@@ -21,6 +21,10 @@ type ProcessBriefProps = {
   defaultCategory?: CategoryId;
   /** Landing-page form: name, email, company and one line. The category is sent as a hidden field. */
   compact?: boolean;
+  /** Landing form without the free-text box: this text is sent as the message. */
+  processDefault?: string;
+  /** Replaces the submit button label. */
+  submitLabel?: string;
 };
 
 export function ProcessBrief({
@@ -29,6 +33,8 @@ export function ProcessBrief({
   email,
   defaultCategory,
   compact = false,
+  processDefault,
+  submitLabel,
 }: ProcessBriefProps) {
   const defaultValue =
     categories.find((item) => item.id === defaultCategory)?.value ??
@@ -122,16 +128,20 @@ export function ProcessBrief({
           </label>
         )}
       </div>
-      <label>
-        {copy.process.label}
-        <textarea
-          name="process"
-          required
-          rows={compact ? 3 : 4}
-          maxLength={1200}
-          placeholder={copy.process.placeholder}
-        />
-      </label>
+      {processDefault ? (
+        <input type="hidden" name="process" value={processDefault} />
+      ) : (
+        <label>
+          {copy.process.label}
+          <textarea
+            name="process"
+            required
+            rows={compact ? 3 : 4}
+            maxLength={1200}
+            placeholder={copy.process.placeholder}
+          />
+        </label>
+      )}
       <div
         aria-hidden="true"
         style={{
@@ -153,7 +163,7 @@ export function ProcessBrief({
         disabled={status === "sending"}
         className="button-primary form-submit"
       >
-        {status === "sending" ? copy.sending : copy.submit}{" "}
+        {status === "sending" ? copy.sending : (submitLabel ?? copy.submit)}{" "}
         <ArrowUpRight size={17} />
       </Button>
       {compact ? null : (

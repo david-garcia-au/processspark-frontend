@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { ArrowDown, ArrowRight, Check, Sparkles } from "lucide-react";
 import { AccentHeading } from "@/components/accent-heading";
 import { Brand } from "@/components/brand";
@@ -25,7 +26,7 @@ import { dataDemo } from "@/lib/data-demo";
 import { deskDemo } from "@/lib/desk-demo";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { invoiceDemo } from "@/lib/invoice-demo";
-import { landingCategory, landingCopy } from "@/lib/landing-copy";
+import { landingCategory, landingCopy, landingHero } from "@/lib/landing-copy";
 import { ncrDemo } from "@/lib/ncr-demo";
 import { quotesDemo } from "@/lib/quotes-demo";
 import { site } from "@/lib/site";
@@ -135,6 +136,7 @@ export default async function LandingPage({
   const item = getProduct(lang, id);
   const main = mainProblem(lang, id);
   const demo = landingDemo(lang, id);
+  const hero = landingHero[id]?.[lang];
   const path = `/lp/${id}`;
 
   return (
@@ -158,32 +160,83 @@ export default async function LandingPage({
         </div>
       </header>
       <main id="main" className="lp-page product-page">
-        <section className="home-hero lp-hero" aria-labelledby="lp-title">
-          <div className="home-hero-glow" aria-hidden="true" />
-          <div className="shell lp-hero-inner">
-            <div className="lp-hero-copy">
-              <h1 id="lp-title">{main.statement}</h1>
-              <p className="lp-product">{item.name}</p>
-              <p className="lp-lead">{item.lead}</p>
-              {demo ? (
-                <SiteLink className="lp-demo-link" href="#demo">
-                  {copy.seeDemo} <ArrowDown size={18} aria-hidden="true" />
-                </SiteLink>
-              ) : null}
+        {hero ? (
+          <section className="lp-hero2" aria-labelledby="lp-title">
+            <div className="shell lp-hero2-inner">
+              <div className="lp-hero2-copy">
+                <h1 id="lp-title">{hero.headline}</h1>
+                <p className="lp-sub">{hero.sub}</p>
+                <div className="lp-form2" id="book">
+                  <ProcessBrief
+                    lang={lang}
+                    copy={dict.contact.form}
+                    email={site.email}
+                    defaultCategory={landingCategory[id]}
+                    compact
+                    processDefault={hero.message}
+                    submitLabel={hero.cta}
+                  />
+                </div>
+                <ul className="lp-ticks">
+                  {hero.ticks.map((text) => (
+                    <li key={text}>
+                      <Check size={16} aria-hidden="true" />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lp-hero2-photo">
+                <Image
+                  src={hero.image}
+                  alt={hero.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1000px) 100vw, 46vw"
+                  style={{ objectPosition: hero.position }}
+                />
+                <div className="sol-chat lp-hero2-chat">
+                  <p>
+                    <Sparkles size={16} aria-hidden="true" />
+                    {item.prompt.question}
+                  </p>
+                  <p>
+                    <Check size={14} aria-hidden="true" />
+                    {item.prompt.reply}
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lp-form" id="book">
-              <h2>{copy.formHeading}</h2>
-              <p className="lp-note">{copy.note}</p>
-              <ProcessBrief
-                lang={lang}
-                copy={dict.contact.form}
-                email={site.email}
-                defaultCategory={landingCategory[id]}
-                compact
-              />
+          </section>
+        ) : (
+          <section className="home-hero lp-hero" aria-labelledby="lp-title">
+            <div className="home-hero-glow" aria-hidden="true" />
+            <div className="shell lp-hero-inner">
+              <div className="lp-hero-copy">
+                <h1 id="lp-title">{main.statement}</h1>
+                <p className="lp-product">{item.name}</p>
+                <p className="lp-lead">{item.lead}</p>
+
+                {demo ? (
+                  <SiteLink className="lp-demo-link" href="#demo">
+                    {copy.seeDemo} <ArrowDown size={18} aria-hidden="true" />
+                  </SiteLink>
+                ) : null}
+              </div>
+              <div className="lp-form" id="book">
+                <h2>{copy.formHeading}</h2>
+                <p className="lp-note">{copy.note}</p>
+                <ProcessBrief
+                  lang={lang}
+                  copy={dict.contact.form}
+                  email={site.email}
+                  defaultCategory={landingCategory[id]}
+                  compact
+                />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {demo ? (
           <section

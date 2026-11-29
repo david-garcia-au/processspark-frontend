@@ -220,3 +220,131 @@ html body .lp-close h2 {
 html body .lp-form .brief-form .form-row:has(input[name="company"]) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Benefit-led hero (redesign): headline, one sentence, a three-field form with
+   a benefit button and reassurances on the left; a real photo on the right. */
+html body .lp-page .lp-hero2 {
+  color: var(--on-dark);
+  background:
+    radial-gradient(
+      90% 80% at 100% 0%,
+      rgb(47 91 255 / 0.55) 0%,
+      transparent 60%
+    ),
+    linear-gradient(165deg, #172d57 0%, #0d1b33 60%, #081226 100%);
+}
+.lp-hero2-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: stretch;
+  padding-block: clamp(36px, 4.5vw, 64px);
+}
+.lp-hero2-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html body .lp-page .lp-hero2 h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-wrap: balance;
+}
+.lp-sub {
+  max-width: 54ch;
+  margin: 20px 0 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.88);
+}
+.lp-form2 {
+  margin-top: 28px;
+  max-width: 600px;
+  scroll-margin-top: 92px;
+}
+html body .lp-form2 .brief-form {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+}
+html body .lp-form2 .brief-form label {
+  font-size: 0.82rem;
+  color: rgb(255 255 255 / 0.85);
+}
+html body .lp-form2 .brief-form input:not([type="hidden"]) {
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+html body .lp-form2 .brief-form .button-primary {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-deep);
+  font-size: 16px;
+  font-weight: 700;
+}
+html body .lp-form2 .brief-form .button-primary:hover {
+  background: var(--accent-wash);
+}
+html body .lp-form2 .brief-form .form-row:has(input[name="company"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+html body .lp-form2 .form-status {
+  color: #fff;
+}
+.lp-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: rgb(255 255 255 / 0.85);
+}
+.lp-ticks li {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.lp-ticks svg {
+  flex: none;
+  color: #8fb0ff;
+}
+.lp-hero2-photo {
+  position: relative;
+  min-height: 460px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -24px rgb(2 8 30 / 0.7);
+}
+.lp-hero2-photo img {
+  object-fit: cover;
+  object-position: 34% 40%;
+}
+.lp-hero2-chat {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+}
+@media (max-width: 1000px) {
+  .lp-hero2-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-hero2-photo {
+    order: 2;
+    min-height: 340px;
+  }
+}
