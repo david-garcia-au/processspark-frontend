@@ -8,6 +8,7 @@ import { contractsDemo, crmDemoUi, docsDemo } from "@/lib/crm-demo";
 import { demoEntries, demoGalleryCopy, demoTeamIds } from "@/lib/demo-gallery";
 import { deskDemo } from "@/lib/desk-demo";
 import { invoiceDemo } from "@/lib/invoice-demo";
+import { flowDemos } from "@/lib/flow-demo";
 import { formsDemo } from "@/lib/forms-demo";
 import { ncrDemo } from "@/lib/ncr-demo";
 import { dataDemo } from "@/lib/data-demo";
@@ -89,6 +90,7 @@ export default async function DemosPage({ params }: PageProps<"/[lang]/demos">) 
                 forms: formsDemo[lang],
                 ncr: ncrDemo[lang],
                 data: dataDemo[lang],
+                flow: flowDemos[lang],
               }}
               products={products}
               teams={teams}

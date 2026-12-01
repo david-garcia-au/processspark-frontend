@@ -8,14 +8,16 @@
 import type { ProductId } from "@/lib/catalogue";
 import type { Locale } from "@/lib/i18n/config";
 
-export const demoTeamIds = ["service", "quality", "contracts", "projects", "finance", "people", "sales"] as const;
+export const demoTeamIds = ["service", "quality", "contracts", "projects", "finance", "people", "sales", "training", "manufacturing", "safety", "procurement", "marketing"] as const;
 export type DemoTeamId = (typeof demoTeamIds)[number];
 
 /** Which player renders the demo, and with which script. */
-export type DemoKind = "docs-manuals" | "docs-contracts" | "quotes" | "desk" | "invoices" | "forms" | "ncr" | "data";
+export type DemoKind = "docs-manuals" | "docs-contracts" | "quotes" | "desk" | "invoices" | "forms" | "ncr" | "data" | "flow";
 
 export type DemoEntry = {
   id: string;
+  /** For kind "flow": the script id in lib/flow-demo.ts. */
+  flow?: string;
   kind: DemoKind;
   products: readonly ProductId[];
   teams: readonly DemoTeamId[];
@@ -71,6 +73,55 @@ export const demoEntries: readonly DemoEntry[] = [
     products: ["digitise-paperwork"],
     teams: ["service"],
   },
+  {
+    id: "crm-lead-to-project",
+    kind: "flow",
+    flow: "lead-to-project",
+    products: [],
+    teams: ["sales", "projects"],
+  },
+  {
+    id: "crm-leave",
+    kind: "flow",
+    flow: "leave",
+    products: [],
+    teams: ["people"],
+  },
+  {
+    id: "crm-purchase-to-invoice",
+    kind: "flow",
+    flow: "purchase-to-invoice",
+    products: [],
+    teams: ["procurement", "finance"],
+  },
+  {
+    id: "crm-training-qualified",
+    kind: "flow",
+    flow: "training-qualified",
+    products: [],
+    teams: ["training", "people"],
+  },
+  {
+    id: "crm-workstation-traceability",
+    kind: "flow",
+    flow: "workstation-traceability",
+    products: [],
+    teams: ["manufacturing", "quality"],
+  },
+  {
+    id: "crm-risk-notice",
+    kind: "flow",
+    flow: "risk-notice",
+    products: [],
+    teams: ["safety"],
+  },
+  {
+    id: "crm-social",
+    kind: "flow",
+    flow: "social",
+    products: [],
+    teams: ["marketing", "sales"],
+  },
 ];
 
 export type DemoGalleryCopy = {
@@ -103,6 +154,11 @@ export const demoGalleryCopy: Record<Locale, DemoGalleryCopy> = {
     teams: {
       service: "Service & maintenance",
       quality: "Quality",
+      training: "Training",
+      manufacturing: "Manufacturing",
+      safety: "Health & safety",
+      procurement: "Procurement",
+      marketing: "Social media",
       contracts: "Contracts",
       projects: "Project management",
       finance: "Finance",
@@ -125,6 +181,11 @@ export const demoGalleryCopy: Record<Locale, DemoGalleryCopy> = {
     teams: {
       service: "Servicio y mantenimiento",
       quality: "Calidad",
+      training: "Formación",
+      manufacturing: "Fabricación",
+      safety: "Seguridad y salud",
+      procurement: "Compras",
+      marketing: "Redes sociales",
       contracts: "Contratos",
       projects: "Gestión de proyectos",
       finance: "Finanzas",

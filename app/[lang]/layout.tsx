@@ -38,6 +38,7 @@ import "../problem-explorer.css";
 import "../solution-demo.css";
 import "../crm-demo.css";
 import "../quotes-demo.css";
+import "../flow-demo.css";
 import "../desk-demo.css";
 import "../invoice-demo.css";
 import "../forms-demo.css";

@@ -1,0 +1,217 @@
+/* Data-driven CRM demos (components/flow-demo.tsx). Builds on app/crm-demo.css
+   (stage, cards, cursor, controls) and app/quotes-demo.css (.qd-toast). ---- */
+.fd-stage[data-beat="intro"] .crm-win {
+  animation: crm-cross 1.4s ease;
+}
+.fd-wrap {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  animation: crm-fade 0.5s ease;
+}
+.fd-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 22px 24px;
+}
+.fd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fd-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.fd-head p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--crm-muted);
+}
+.fd-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fd-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--crm-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fd-btn[data-kind="ghost"] {
+  background: #fff;
+  color: var(--crm-ink-2);
+  border: 1px solid var(--crm-line);
+}
+.fd-btn[data-kind="danger"] {
+  background: #b91c1c;
+}
+.fd-banner {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: #eef0f3;
+  color: var(--crm-ink-2);
+  animation: crm-rowin 0.4s ease;
+}
+.fd-banner[data-tone="green"] {
+  background: #ecfdf3;
+  color: #047857;
+}
+.fd-banner[data-tone="amber"] {
+  background: #fff4e5;
+  color: var(--crm-amber);
+}
+.fd-banner[data-tone="red"] {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.fd-banner[data-tone="blue"] {
+  background: var(--crm-blue-soft);
+  color: var(--crm-blue);
+}
+.fd-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.fd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.fd-field[data-wide="true"] {
+  grid-column: 1 / -1;
+}
+.fd-field small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--crm-muted);
+}
+.fd-val,
+.fd-input {
+  display: block;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--crm-line);
+  border-radius: 10px;
+  background: #fafbfc;
+  font-size: 0.88rem;
+  color: var(--crm-ink);
+}
+.fd-input {
+  background: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.fd-input[data-active="true"] {
+  border-color: var(--crm-blue);
+  box-shadow: 0 0 0 3px var(--crm-blue-soft);
+}
+.fd-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--crm-line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--crm-ink-2);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.fd-opt b {
+  font-weight: 600;
+  color: var(--crm-ink);
+}
+.fd-opt[data-on="true"] {
+  border-color: var(--crm-blue);
+  background: var(--crm-blue-soft);
+}
+.fd-table {
+  align-self: stretch;
+}
+.fd-tr[data-flash="true"] {
+  animation: crm-rowin 0.5s cubic-bezier(0.22, 1, 0.36, 1), crm-rowflash 2.4s ease-out;
+}
+.fd-c0 {
+  font-size: 0.88rem;
+  font-weight: 500;
+  min-width: 0;
+}
+.fd-cx {
+  font-size: 0.84rem;
+  color: var(--crm-ink-2);
+  min-width: 0;
+}
+.fd-pill {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.3;
+  background: #eef0f3;
+  color: var(--crm-ink-2);
+  animation: crm-rowin 0.35s ease;
+}
+.fd-pill[data-tone="blue"] {
+  background: var(--crm-blue-soft);
+  color: var(--crm-blue);
+}
+.fd-pill[data-tone="amber"] {
+  background: #fff4e5;
+  color: var(--crm-amber);
+}
+.fd-pill[data-tone="green"] {
+  background: #ecfdf3;
+  color: #047857;
+}
+.fd-pill[data-tone="red"] {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+@media (max-width: 760px) {
+  .fd-screen {
+    padding: 16px 14px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .fd-screen::-webkit-scrollbar {
+    display: none;
+  }
+  .fd-head {
+    flex-direction: column;
+  }
+  .fd-btns {
+    justify-content: flex-start;
+  }
+  .fd-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fd-table .crm-th {
+    display: none;
+  }
+  .fd-table .crm-tr {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px;
+  }
+  .fd-table .fd-cx {
+    display: none;
+  }
+}
