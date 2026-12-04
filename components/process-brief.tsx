@@ -1,6 +1,7 @@
 "use client";
-import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Download } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { AlertTriangle, ArrowUpRight, Check, Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   categories,
@@ -40,6 +41,15 @@ export function ProcessBrief({
     categories.find((item) => item.id === defaultCategory)?.value ??
     defaultCategoryValue;
   const [status, setStatus] = useState<Status>("idle");
+  const [thanksOpen, setThanksOpen] = useState(false);
+  useEffect(() => {
+    if (!thanksOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setThanksOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [thanksOpen]);
   async function submitBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
@@ -63,8 +73,10 @@ export function ProcessBrief({
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
       setStatus("sent");
+      setThanksOpen(true);
     } catch {
       setStatus("error");
+      setThanksOpen(true);
     }
   }
   return (
@@ -190,6 +202,51 @@ export function ProcessBrief({
           </span>
         )}
       </p>
+      {thanksOpen
+        ? createPortal(
+            <div
+              className="thanks-overlay"
+              onClick={() => setThanksOpen(false)}
+            >
+              <div
+                className="thanks-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="thanks-text"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="thanks-close"
+                  aria-label="Close"
+                  onClick={() => setThanksOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+                {status === "error" ? (
+                  <>
+                    <span className="thanks-check thanks-check-error">
+                      <AlertTriangle size={26} />
+                    </span>
+                    <p id="thanks-text">
+                      {copy.statusError.before}{" "}
+                      <a href={`mailto:${email}`}>{email}</a>
+                      {copy.statusError.after}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <span className="thanks-check">
+                      <Check size={26} />
+                    </span>
+                    <p id="thanks-text">{copy.statusSent}</p>
+                  </>
+                )}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </form>
   );
 }

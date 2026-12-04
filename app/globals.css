@@ -1809,3 +1809,64 @@ h2 {
     font-size: 12px;
   }
 }
+
+/* Contact form: confirmation overlay shown after a successful submit */
+.thanks-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(32 41 35 / 0.55);
+}
+.thanks-dialog {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 40px 32px 34px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgb(32 41 35 / 0.3);
+}
+.thanks-dialog p {
+  margin: 18px 0 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.thanks-check {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--leaf-wash);
+  color: var(--leaf-ink);
+}
+.thanks-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.thanks-close:hover {
+  background: var(--tint);
+}
+.thanks-check-error {
+  background: #fbe3d6;
+  color: var(--orange-ink);
+}
+.thanks-dialog a {
+  color: var(--orange-ink);
+  text-decoration: underline;
+}

@@ -453,11 +453,11 @@ export const es: Dictionary = {
       pdf: "Descarga nuestra presentación (PDF en inglés, 2 páginas)",
       statusSending: "Enviando tu resumen...",
       statusSent:
-        "Gracias. Hemos recibido tu resumen y te hemos enviado una confirmación por correo electrónico.",
+        "Gracias por contactarnos. Alguien de nuestro equipo te responderá pronto.",
       statusError: {
         before:
-          "No hemos podido enviar tu resumen en este momento. Inténtalo de nuevo o envíalo por correo electrónico a",
-        after: ".",
+          "Hemos encontrado un problema técnico y el formulario no se ha enviado. Escríbenos un correo electrónico a",
+        after: " y te responderemos en breve.",
       },
     },
   },

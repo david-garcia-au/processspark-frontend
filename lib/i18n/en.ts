@@ -441,11 +441,11 @@ export const en = {
       pdf: "Download our overview (PDF, 2 pages)",
       statusSending: "Sending your brief...",
       statusSent:
-        "Thanks. We have received your brief and sent a confirmation to your email.",
+        "Thanks for reaching out. Someone from our team will get back to you soon.",
       statusError: {
         before:
-          "We could not send your brief right now. Please try again, or email it to",
-        after: ".",
+          "We found a technical issue and the form was not submitted. Please send us an email to",
+        after: " and we will get back to you shortly.",
       },
     },
   },
