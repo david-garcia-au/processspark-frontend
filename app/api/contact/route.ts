@@ -2,18 +2,15 @@ import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { contactConfig } from "@/lib/contact-config";
 import {
   defaultLocale,
-  getDictionary,
   hasLocale,
   type Locale,
 } from "@/lib/i18n";
-import { siteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 20 * 1024;
 const MAX_SUBJECT = 150;
-const MAX_FIRST_NAME = 60;
 const LIMITS = {
   name: 120,
   email: 254,
@@ -95,7 +92,7 @@ const shell = (inner: string) =>
 
 function notificationEmail(b: Brief, locale: Locale) {
   const subject = oneLine(
-    `New process brief from ${b.name} (${b.company})`,
+    `Home Contact Form received, Sender: ${b.name}`,
   ).slice(0, MAX_SUBJECT);
   const rows: [string, string][] = [
     ["Name", b.name],
@@ -127,25 +124,6 @@ function notificationEmail(b: Brief, locale: Locale) {
       `<p style="margin:0;font-size:15px;line-height:1.6;color:#1f3a2d;white-space:pre-wrap;">${escapeHtml(b.process)}</p>`,
   );
   return { subject, text, html };
-}
-
-function confirmationEmail(name: string, locale: Locale) {
-  const copy = getDictionary(locale).emails.confirmation;
-  const first = (name.split(/\s+/)[0] ?? "").slice(0, MAX_FIRST_NAME);
-  const greeting = first ? `${copy.greeting} ${first},` : `${copy.greeting},`;
-  const lines = copy.lines;
-  const text = `${greeting}\n\n${lines.join("\n\n")}\n\n${copy.signoff}\n${siteUrl}\n`;
-  const html = shell(
-    `<p style="margin:0 0 16px;font-size:16px;color:#1f3a2d;">${escapeHtml(greeting)}</p>` +
-      lines
-        .map(
-          (l) =>
-            `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#1f3a2d;">${escapeHtml(l)}</p>`,
-        )
-        .join("") +
-      `<p style="margin:22px 0 0;font-size:15px;color:#1f3a2d;">${escapeHtml(copy.signoff)}<br><a href="${escapeHtml(siteUrl)}" style="color:#c2571a;">${escapeHtml(siteUrl)}</a></p>`,
-  );
-  return { subject: copy.subject, text, html };
 }
 
 function send(
@@ -234,15 +212,5 @@ export async function POST(request: Request) {
     return json({ ok: false, error: "send-failed" }, 502);
   }
 
-  try {
-    await send(
-      [brief.email],
-      contactConfig.replyTo,
-      confirmationEmail(brief.name, locale),
-    );
-  } catch (error) {
-    // The team already has the brief, so the visitor still sees success.
-    logFailure("confirmation failed", error);
-  }
   return json({ ok: true });
 }

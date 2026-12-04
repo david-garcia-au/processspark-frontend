@@ -25,7 +25,11 @@ export const contactConfig = {
   region: env("CONTACT_SES_REGION") ?? "ap-southeast-2",
   to: toOverride
     ? list(toOverride)
-    : ["david@processspark.com", "david.garcia.au@gmail.com"],
+    : [
+        "david@processspark.com",
+        "david.garcia.au@gmail.com",
+        "info@processspark.com",
+      ],
   from: env("CONTACT_FROM") ?? "ProcessSpark <forms@processspark.com>",
   replyTo: env("CONTACT_REPLY_TO") ?? "david@processspark.com",
   // Only for pointing the client at a local mock in tests.
