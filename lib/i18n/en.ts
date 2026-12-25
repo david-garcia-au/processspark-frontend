@@ -9,7 +9,7 @@
  */
 export const en = {
   seo: {
-    title: "ProcessSpark | Digital transformation with AI and process automation",
+    title: "AI & Business Process Automation for SMEs | ProcessSpark",
     description:
       "Digital transformation with AI and process automation for SMEs on Excel, Word and paper: manufacturers, construction contractors, maintenance and accountants.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
@@ -110,11 +110,11 @@ export const en = {
     },
   },
   hero: {
-    title: "Transform the way your business operates.",
-    kicker: "Protect your margins. Don’t let opportunities slip away.",
-    subtitle: "Still running the business on Excel, Word and paper?",
+    title: "AI and business process automation for SMEs.",
+    kicker: "Protect your margins. Don't let opportunities slip away.",
+    subtitle: "Still losing time to manual work and disconnected systems?",
     description:
-      "We make AI and process automation accessible to small and medium-sized businesses, with solutions that adapt to the way you work—not the other way round.",
+      "Automate repetitive work, connect information and simplify everyday processes. We build AI solutions around your existing systems, with your people in control.",
     ctaPrimary: "Book a discovery call",
     ctaSecondary: "See it in action",
   },

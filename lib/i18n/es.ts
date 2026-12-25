@@ -23,7 +23,7 @@ import type { Dictionary } from "./en";
  */
 export const es: Dictionary = {
   seo: {
-    title: "ProcessSpark | Transformación digital con IA y automatización de procesos",
+    title: "Automatización de procesos con IA para pymes | ProcessSpark",
     description:
       "Transformación digital con IA y automatización de procesos para pymes que siguen con Excel, Word y papel: fabricantes, constructoras, mantenimiento y asesorías.",
     tagline: "Protege tus márgenes. No dejes escapar oportunidades.",
@@ -124,11 +124,11 @@ export const es: Dictionary = {
     },
   },
   hero: {
-    title: "Transforma la forma de trabajar de tu empresa.",
+    title: "IA y automatización de procesos empresariales para pymes.",
     kicker: "Protege tus márgenes. No dejes escapar oportunidades.",
-    subtitle: "¿Tu empresa sigue funcionando con Excel, Word y papel?",
+    subtitle: "¿Sigues perdiendo tiempo con tareas manuales y sistemas desconectados?",
     description:
-      "Acercamos la inteligencia artificial y la automatización de procesos a las pymes con soluciones que se adaptan a vuestra forma de trabajar, y no al revés.",
+      "Automatiza las tareas repetitivas, conecta la información y simplifica los procesos del día a día. Creamos soluciones de IA adaptadas a tus sistemas actuales, con tu equipo al mando.",
     ctaPrimary: "Reserva una llamada",
     ctaSecondary: "Míralo en acción",
   },
