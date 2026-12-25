@@ -594,19 +594,19 @@ export const esCatalogue: CatalogueCopy = {
     manufacturing: {
       name: "Fabricación e industria",
       shortName: "Fabricación e industria",
-      menuHint: "ofertas · certificados · avisos de máquinas",
+      menuHint: "ofertas · calidad · visibilidad de producción",
       heroTitle:
-        "Menos reescritura en planta y menos llamadas para saber dónde está un pedido.",
+        "Digitalización industrial y automatización de procesos con IA",
       heroLead:
-        "Para fabricantes medianos que siguen funcionando con Excel, Word y papel: certificados, albaranes, ofertas y un conocimiento que está en unas pocas cabezas.",
+        "Automatiza ofertas, registros de calidad y revisión de facturas. Mejora la visibilidad de la producción con flujos digitales que se adaptan a tus sistemas actuales.",
       whoFor:
-        "Fabricantes y empresas industriales medianas que funcionan con Excel, Word y papel.",
+        "Pymes industriales y empresas de fabricación en España.",
       story: {
-        heading: "Cómo encaja todo en una planta",
+        heading: "Cómo encaja la automatización de procesos en tu fábrica",
         steps: {
           "digitise-paperwork": {
-            title: "Captura en origen",
-            text: "Los registros de inspección, certificados y albaranes se capturan en formularios web electrónicos o se leen desde papel y PDF, y llegan como datos limpios.",
+            title: "Captura datos de producción y calidad en origen",
+            text: "Registra comprobaciones de montaje e inspecciones en una tableta o extrae información de certificados de proveedor y albaranes sin volver a teclearla.",
           },
           "talk-to-your-documents": {
             title: "Hazlo consultable",
@@ -637,9 +637,9 @@ export const esCatalogue: CatalogueCopy = {
         "contractor-portal":
           "Los subcontratistas de una planta presentan seguros, licencias y formación, y ves quién tiene autorización antes de una parada.",
         "digitise-paperwork":
-          "Certificados de proveedor, albaranes, registros de inspección y formularios de visitas de mantenimiento y calibración.",
+          "Registros digitales de inspección y montaje, certificados de proveedor y partes de no conformidad con seguimiento desde su detección hasta su cierre.",
         "talk-to-your-data":
-          "Producción, desechos y entregas a tiempo por línea o por producto.",
+          "Avance de la producción, unidades fabricadas, rechazos y entregas a tiempo por línea o producto, a partir de tus registros actuales.",
         "talk-to-your-documents":
           "Procedimientos de mantenimiento y calibración, manuales de equipos y registros de averías anteriores.",
         "employee-service-desk":
@@ -648,9 +648,9 @@ export const esCatalogue: CatalogueCopy = {
           "Facturas de proveedores cotejadas con pedidos de compra y mercancía recibida.",
       },
       seo: {
-        title: "Software para fabricantes con Excel y papel",
+        title: "Digitalización industrial con IA",
         description:
-          "Herramientas para fabricantes medianos con Excel, Word y papel: formularios web electrónicos, respuestas de manuales, portales y ofertas desde tu tarifa.",
+          "Digitalización industrial con IA para pymes. Automatiza ofertas, registros de calidad y revisión de facturas, aprovechando tus sistemas actuales.",
       },
     },
     "equipment-maintenance": {

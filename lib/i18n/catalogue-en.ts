@@ -591,19 +591,18 @@ export const enCatalogue: CatalogueCopy = {
     manufacturing: {
       name: "Manufacturing and industrial",
       shortName: "Manufacturing",
-      menuHint: "quotes · supplier certificates · machine alerts",
-      heroTitle:
-        "Less re-typing on the floor, and fewer calls to ask where an order is.",
+      menuHint: "quotations · quality records · production visibility",
+      heroTitle: "AI and process automation for manufacturers",
       heroLead:
-        "For medium-sized manufacturers that still run on Excel, Word and paper: certificates, delivery notes, quotes and know-how that lives in a few heads.",
+        "Automate quotations, quality records and supplier invoice checks. Improve shop-floor visibility with digital workflows that fit your existing systems.",
       whoFor:
-        "Manufacturers and industrial businesses of medium size that work mainly in Excel, Word and paper.",
+        "Small and medium-sized manufacturers and industrial businesses in Australia.",
       story: {
-        heading: "How it fits together in a plant",
+        heading: "How process automation fits into your factory",
         steps: {
           "digitise-paperwork": {
-            title: "Capture it at the source",
-            text: "Inspection records, certificates and delivery notes are captured on electronic web forms or read from paper and PDFs, and arrive as clean data.",
+            title: "Capture production and quality data at the source",
+            text: "Capture assembly checks and inspection records on a tablet, or extract information from supplier certificates and delivery notes without retyping.",
           },
           "talk-to-your-documents": {
             title: "Make it searchable",
@@ -634,9 +633,9 @@ export const enCatalogue: CatalogueCopy = {
         "contractor-portal":
           "Contractors on a plant site submit insurance, licences and inductions, and you see who is cleared before a shutdown.",
         "digitise-paperwork":
-          "Supplier certificates, delivery notes, inspection records, and maintenance and calibration visit forms.",
+          "Digital inspection and assembly records, supplier certificates and non-conformance reports that can be tracked from detection to closure.",
         "talk-to-your-data":
-          "Output, scrap and on-time delivery by line or product.",
+          "Production progress, output, scrap and on-time delivery by line or product, using your existing records.",
         "talk-to-your-documents":
           "Maintenance and calibration procedures, equipment manuals and past fault records.",
         "employee-service-desk": "Safety procedures, SOPs, and HR and IT questions.",
@@ -644,9 +643,9 @@ export const enCatalogue: CatalogueCopy = {
           "Supplier invoices matched to purchase orders and goods received.",
       },
       seo: {
-        title: "Software for manufacturers on Excel and paper",
+        title: "AI Automation for Manufacturing",
         description:
-          "Practical tools for medium-sized manufacturers on Excel, Word and paper: electronic web forms, answers from manuals, portals, and quotes from your price list.",
+          "AI automation for manufacturing SMEs. Digitise production and quality records, streamline quotations and invoice checks, and connect existing systems.",
       },
     },
     "equipment-maintenance": {

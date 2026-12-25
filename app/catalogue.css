@@ -1164,6 +1164,16 @@ html body .product-page .team-hero .hero-breadcrumb {
 html body .product-page .team-hero .home-hero-inner {
   row-gap: 14px;
 }
+html body .industry-page .team-hero {
+  min-height: 0;
+  padding: 64px 0 48px;
+}
+html body .industry-page .team-hero .hero-breadcrumb {
+  margin-bottom: 8px;
+}
+html body .industry-page .team-hero .home-hero-inner {
+  row-gap: 14px;
+}
 @media (min-width: 1001px) {
   /* Problem line and title on the left, the lead beside them on the right. */
   html body .product-page .team-hero .product-lead-problem {
@@ -1177,6 +1187,15 @@ html body .product-page .team-hero .home-hero-inner {
   html body .product-page .team-hero .home-hero-side {
     grid-column: 2;
     grid-row: 2 / 4;
+    align-self: end;
+  }
+  html body .industry-page .team-hero h1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  html body .industry-page .team-hero .home-hero-side {
+    grid-column: 2;
+    grid-row: 2;
     align-self: end;
   }
 }
