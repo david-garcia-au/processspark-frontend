@@ -18,6 +18,9 @@ export type ProductCopy = {
   /** Menu hint, at most 60 characters. */
   menuHint: string;
   oneLine: string;
+  /** Optional solution-specific page headings; short labels stay unchanged. */
+  heroTitle?: string;
+  whatHeading?: string;
   /** Hero paragraph: what it does. */
   lead: string;
   /** 3 to 6 points. */
@@ -33,6 +36,8 @@ export type ProductCopy = {
   /** Illustrative exchange shown on the hero image. */
   prompt: { question: string; reply: string };
   seo: { title: string; description: string };
+  /** Additional visible questions, also included in the same FAQ JSON-LD. */
+  extraFaq?: { question: string; answer: string }[];
 };
 
 export type ProblemCopy = {
