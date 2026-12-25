@@ -2,12 +2,15 @@ import {
   industries,
   industryIds,
   isIndustryId,
+  isProblemPageId,
   isProductId,
   mainProblem,
   product as getProduct,
   productIds,
+  problemPageIds,
 } from "@/lib/catalogue";
 import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
+import { problemPageCopy } from "@/lib/i18n/problem-pages";
 import { renderPageImage, type PageImageCopy } from "@/lib/og";
 
 // One share card per catalogue page, in each language. The path after
@@ -21,11 +24,11 @@ const indexPages = ["problems", "industries", "solutions"] as const;
 export function generateStaticParams() {
   return locales.flatMap((lang) => [
     ...indexPages.map((page) => ({ lang, slug: [page] })),
+    ...problemPageIds.map((id) => ({ lang, slug: ["problems", id] })),
     ...productIds.map((id) => ({ lang, slug: ["solutions", id] })),
     ...industryIds.map((id) => ({ lang, slug: ["industries", id] })),
   ]);
 }
-
 function copyFor(lang: Locale, slug: string[]): PageImageCopy | null {
   const dict = getDictionary(lang);
   const [section, id] = slug;
@@ -42,6 +45,14 @@ function copyFor(lang: Locale, slug: string[]): PageImageCopy | null {
       const { heading, seo } = dict.solutionsPage;
       return { eyebrow: dict.header.solutions, title: heading, line: seo.description };
     }
+  }
+  if (slug.length === 2 && section === "problems" && isProblemPageId(id)) {
+    const item = problemPageCopy[lang][id];
+    return {
+      eyebrow: dict.header.links.problems,
+      title: item.title,
+      line: item.description,
+    };
   }
   if (slug.length === 2 && section === "solutions" && isProductId(id)) {
     const item = getProduct(lang, id);

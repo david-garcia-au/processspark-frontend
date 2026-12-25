@@ -443,6 +443,19 @@ export const headlineProblems = [
   "machine-stops",
 ] as const satisfies readonly ProblemId[];
 export type HeadlineProblemId = (typeof headlineProblems)[number];
+
+/** Problems with their own pages. The supplier menu item uses its own ID. */
+export const problemPageIds = [
+  "retyping-paper",
+  "spreadsheet-few-people",
+  "know-how-in-heads",
+  "forms-not-filled",
+  "invoice-mismatch",
+  "chasing-suppliers",
+  "slow-quotes",
+  "machine-stops",
+] as const satisfies readonly ProblemId[];
+export type ProblemPageId = (typeof problemPageIds)[number];
 /**
  * The home page "Which of these sounds like you?" block, "All industries" view:
  * 5 to 7 problems, each led by a different product. The industry views use

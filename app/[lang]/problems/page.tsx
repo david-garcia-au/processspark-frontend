@@ -1,6 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 import { CollectionStructuredData } from "@/components/structured-data";
 import { CtaBand } from "@/components/cta-band";
 import { Footer } from "@/components/footer";
@@ -9,7 +8,9 @@ import { Media } from "@/components/media";
 import { ProblemHub, type HubGroup } from "@/components/problem-hub";
 import {
   industries,
+  isProblemPageId,
   problem,
+  problemHref,
   problemsByGroup,
   product,
   productHref,
@@ -17,6 +18,7 @@ import {
 import type { MediaSlot } from "@/lib/media";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
+import { problemPageUi } from "@/lib/i18n/problem-pages";
 
 export const dynamicParams = false;
 
@@ -69,6 +71,7 @@ export default async function ProblemsPage({
         id,
         statement: p.statement,
         change: p.change,
+        detailHref: isProblemPageId(id) ? problemHref(lang, id) : undefined,
         links: p.products.map((pid) => ({
           name: product(lang, pid).shortName,
           href: productHref(lang, pid),
@@ -129,6 +132,7 @@ export default async function ProblemsPage({
             whatChanges: dict.problemCard.whatChanges,
             seeSolution: dict.problemCard.seeSolution,
             industries: dict.problemCard.industries,
+            seeProblem: problemPageUi[lang].details,
           }}
         />
       </main>

@@ -30,6 +30,7 @@ export {
   controlPatterns,
   headlineProblems,
   industryIds,
+  problemPageIds,
   problemIds,
   productGroupIds,
   productIds,
@@ -42,6 +43,7 @@ export type {
   IndustryId,
   NavCardId,
   ProblemId,
+  ProblemPageId,
   ProductGroupId,
   ProductId,
 } from "@/lib/catalogue/structure";
@@ -133,6 +135,11 @@ export function productHref(lang: Locale, id: ProductId): string {
 export function industryHref(lang: Locale, id: IndustryId): string {
   return localePath(lang, `/industries/${id}`);
 }
+export function problemHref(lang: Locale, id: structure.ProblemId): string {
+  return isProblemPageId(id)
+    ? localePath(lang, `/problems/${id}`)
+    : `${localePath(lang, "/problems")}#${id}`;
+}
 
 export function isProductId(value: string): value is ProductId {
   return (structure.productIds as readonly string[]).includes(value);
@@ -142,6 +149,9 @@ export function isIndustryId(value: string): value is IndustryId {
 }
 export function isProblemId(value: string): value is ProblemId {
   return (structure.problemIds as readonly string[]).includes(value);
+}
+export function isProblemPageId(value: string): value is structure.ProblemPageId {
+  return (structure.problemPageIds as readonly string[]).includes(value);
 }
 
 // Products ------------------------------------------------------------------
@@ -395,9 +405,8 @@ export type NavCard = {
 };
 
 /**
- * Header and mobile-menu data (option E). Problem items link to
- * /{lang}/problems#id everywhere, hub included; the header also dispatches a
- * select event so the hub reacts even when the URL does not change.
+ * Header and mobile-menu data (option E). Featured problems link to their
+ * individual pages.
  */
 export function menus(
   lang: Locale,
@@ -408,18 +417,17 @@ export function menus(
   const c = copies[lang];
   const here = path;
   const hubPath = localePath(lang, "/problems");
-  const problemItems: MenuItem[] = structure.headlineProblems.map((id) => ({
-    id,
-    // "Chase suppliers for documents" opens the Supplier Portal page directly.
-    href:
-      id === "client-document-chasing"
-        ? productHref(lang, "supplier-portal")
-        : `${hubPath}#${id}`,
-    problem: id !== "client-document-chasing",
-    icon: structure.problems[id].icon,
-    label: c.menu.problemLabels[id],
-    hint: c.menu.problemHints[id],
-  }));
+  const problemItems: MenuItem[] = structure.headlineProblems.map((id) => {
+    const problemId = id === "client-document-chasing" ? "chasing-suppliers" : id;
+    return {
+      id: problemId,
+      href: problemHref(lang, problemId),
+      icon: structure.problems[id].icon,
+      label: c.menu.problemLabels[id],
+      hint: c.menu.problemHints[id],
+      current: here === `/problems/${problemId}`,
+    };
+  });
   const industryItems: MenuItem[] = structure.industryIds.map((id) => ({
     id,
     href: industryHref(lang, id),
@@ -433,7 +441,7 @@ export function menus(
     label: copy.solve,
     href: hubPath,
     toggleLabel: copy.solveToggle,
-    current: here === "/problems",
+    current: here === "/problems" || here.startsWith("/problems/"),
     columns: [
       {
         heading: copy.startProblem,
