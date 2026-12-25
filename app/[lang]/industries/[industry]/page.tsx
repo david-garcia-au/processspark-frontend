@@ -94,12 +94,22 @@ export default async function IndustryPage({
           </div>
         </section>
 
-        <section className="shell cat-section" aria-labelledby="familiar-title">
+        <section
+          className="shell cat-section industry-familiar-section"
+          aria-labelledby="familiar-title"
+        >
           <div className="cat-split">
             <div>
               <h2 id="familiar-title" className="cat-heading">
                 {copy.familiarHeading}
               </h2>
+              {industry.copy.familiarIntro?.length ? (
+                <div className="industry-familiar-copy">
+                  {industry.copy.familiarIntro.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              ) : null}
             </div>
             <Media
               slot={industry.media}

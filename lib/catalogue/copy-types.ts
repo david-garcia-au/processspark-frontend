@@ -49,6 +49,7 @@ export type IndustryCopy<I extends IndustryId> = {
   heroTitle: string;
   heroLead: string;
   whoFor: string;
+  familiarIntro?: string[];
   story: {
     heading: string;
     steps: Record<IndustryStory<I>, { title: string; text: string }>;
