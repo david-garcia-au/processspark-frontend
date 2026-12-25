@@ -9,14 +9,14 @@
  */
 export const en = {
   seo: {
-    title: "ProcessSpark | Digital transformation with AI and process automation",
+    title: "AI & Business Process Automation for SMEs | ProcessSpark",
     description:
-      "Digital transformation with AI and process automation for SMEs on Excel, Word and paper: manufacturers, construction contractors, maintenance and accountants.",
+      "AI and business process automation for Australian SMEs. Streamline quotations, invoice checks, paperwork and everyday workflows using your existing systems.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
     socialTitle:
-      "Still on Excel, Word and paper? Protect your margins.",
+      "AI automation for SMEs. Protect your margins.",
     socialDescription:
-      "Digital transformation with AI and process automation for SMEs on Excel, Word and paper: manufacturers, construction contractors, maintenance and accountants.",
+      "AI and business process automation for Australian SMEs. Streamline quotations, invoice checks, paperwork and everyday workflows using your existing systems.",
     keywords: [
       "digital transformation",
       "business transformation",
@@ -40,10 +40,10 @@ export const en = {
       "business process automation",
     ],
     socialImage: {
-      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for Excel, Word and paper.",
+      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for SMEs.",
       line1: "Protect your margins.",
       line2: "Don’t let opportunities slip away.",
-      sub: "AI and process automation for Excel, Word and paper.",
+      sub: "AI and process automation for SMEs.",
       tagline: "MANUFACTURING. MAINTENANCE. ACCOUNTING.",
     },
     jsonLd: {
@@ -52,7 +52,7 @@ export const en = {
     },
     llms: {
       intro:
-        "ProcessSpark makes AI and process automation accessible to SMEs that still run important work on Excel, Word and paper. We start from the customer's problem, in their own words, and match it to one solution. Every project starts with one process as a pilot, is built around the customer's existing systems and hands anything uncertain to a person.",
+        "ProcessSpark provides AI and business process automation services for SMEs. We start from the customer's problem, identify a practical automation opportunity and build around their existing systems. Every project starts with one process as a pilot, with people reviewing uncertain outcomes.",
       whoFor: "Who it is for",
       problems: "Problems we solve",
       solutions: "Solutions",
@@ -110,12 +110,12 @@ export const en = {
     },
   },
   hero: {
-    title: "Transform the way your business operates.",
+    title: "AI and business process automation for SMEs.",
     kicker: "Protect your margins. Don’t let opportunities slip away.",
-    subtitle: "Still running the business on Excel, Word and paper?",
+    subtitle: "Still losing time to manual work and disconnected systems?",
     description:
-      "We make AI and process automation accessible to small and medium-sized businesses, with solutions that adapt to the way you work—not the other way round.",
-    ctaPrimary: "Book a discovery call",
+      "Automate repetitive work, connect information and simplify everyday processes. We build AI solutions around your existing systems, with your people in control.",
+    ctaPrimary: "Book a free discovery call",
     ctaSecondary: "See it in action",
   },
   band: {
@@ -540,7 +540,7 @@ export const en = {
   },
   homePage: {
     selector: {
-      heading: "Which of these sounds like you?",
+      heading: "Which processes could you automate?",
       intro:
         "Pick the one that costs you most. Each one shows what changes and the solutions behind it.",
       supporting: "Supporting capabilities:",
@@ -556,7 +556,7 @@ export const en = {
       seeIndustry: "See everything for {industry}",
       seeAll: "See all problems we solve",
     },
-    teamsHeading: "Where does your team need help?",
+    teamsHeading: "Process automation across your business",
     /** Blue call-to-action band above the trust panel (home only). */
     assureCta: {
       heading: "Where could your business gain the most?",
@@ -574,7 +574,7 @@ export const en = {
         },
         {
           title: "Identify your highest-value use case",
-          text: "From our eleven solutions, we find the one that fits your business today.",
+          text: "We identify the solution that fits your process and the outcome you want.",
         },
         {
           title: "Pilot: one team, one quarter",
@@ -612,7 +612,7 @@ export const en = {
         line1: "You’ve built the business.",
         line2: "Let’s make the everyday work easier.",
       },
-      text: "Our experience spans manufacturing, process engineering and IT. We understand the paperwork, disconnected information and dependence on a few experienced people—and work with you to improve them.",
+      text: "Our experience spans manufacturing, process engineering and IT. We start with your business problem, then identify where automation can make a practical difference.",
       cta: "Book a 15-minute discovery call",
     },
   },
