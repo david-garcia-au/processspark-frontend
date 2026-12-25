@@ -102,9 +102,20 @@ export default async function ProductPage({
               <span aria-current="page">{item.shortName}</span>
             </nav>
             <p className="hero-lead-problem">{main.statement}</p>
-            <h1 id="product-title">{item.name}</h1>
+            <h1 id="product-title">{item.heroTitle ?? item.name}</h1>
             <div className="home-hero-side">
               <p>{item.lead}</p>
+              {id === "quotes-rfqs" ? (
+                <div className="home-hero-actions">
+                  <SiteLink className="pill pill-light" href={`${localePath(lang)}#contact`}>
+                    {dict.hero.ctaPrimary}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </SiteLink>
+                  <SiteLink className="pill pill-ghost" href="#demo">
+                    {dict.hero.ctaSecondary}
+                  </SiteLink>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -232,7 +243,7 @@ export default async function ProductPage({
             </div>
             <div className="sol-team-body">
               <h2 className="cat-heading" id="what-title">
-                {copy.whatItDoesHeading}
+                {item.whatHeading ?? copy.whatItDoesHeading}
               </h2>
               <ul className="cat-checks" aria-labelledby="what-title">
                 {item.covers.map((text) => (

@@ -400,38 +400,58 @@ export const esCatalogue: CatalogueCopy = {
     "quotes-rfqs": {
       name: "Automatización de ofertas",
       shortName: "Automatiza tus ofertas",
-      menuHint: "Borradores con precios de tus tarifas y descuentos por cliente.",
+      heroTitle: "Automatización de presupuestos y ofertas con IA",
+      whatHeading: "Cómo funciona la automatización de presupuestos comerciales",
+      menuHint: "Borradores de ofertas con tus tarifas y descuentos",
       oneLine:
-        "Convierte consultas y RFQ en ofertas borrador con tu tarifa y tus descuentos.",
-      lead: "Para trabajos que se calculan con una tarifa más descuentos por cliente. Convierte consultas y RFQ en ofertas borrador con tu lista de precios, los descuentos de cada cliente, la disponibilidad y los datos de producto. Cada precio se puede rastrear.",
+        "Automatiza la gestión de solicitudes de oferta y presupuestos comerciales a partir de tus tarifas y descuentos, con la aprobación de tu equipo.",
+      lead: "Responde antes a las solicitudes de presupuesto (RFQ) sin preparar cada oferta desde cero. La IA interpreta las consultas y tus reglas de precios generan un borrador utilizando tus tarifas, descuentos por cliente y datos de producto. Tu equipo comercial revisa y aprueba cada oferta.",
       covers: [
-        "Los correos de RFQ y las consultas se leen y se convierten en una oferta borrador.",
-        "Los precios salen de tu tarifa, los descuentos por cliente, la disponibilidad y los datos de producto.",
-        "Se basa en reglas, así que cada precio se puede rastrear.",
-        "Tu equipo aprueba antes de enviar nada.",
-        "Se prueba con ofertas pasadas para confirmar que los precios coinciden.",
+        "Lee los correos con solicitudes de presupuesto y extrae los productos y cantidades solicitados.",
+        "Identifica los artículos en tu catálogo y señala las coincidencias dudosas o inexistentes para que las revise tu equipo.",
+        "Aplica tus tarifas y descuentos por cliente, y comprueba la disponibilidad si tiene acceso a los datos de stock.",
+        "Prepara un borrador de oferta comercial con precios para que tu equipo lo revise y apruebe antes de enviarlo.",
+        "Prueba el piloto con presupuestos anteriores y compara los resultados con las reglas de precios acordadas.",
       ],
       controlText:
-        "Tu equipo aprueba cada oferta antes de enviarla. El producto la redacta con tus reglas y muestra cómo se llegó a cada precio.",
+        "Tu equipo comercial aprueba cada oferta antes de enviarla. La IA ayuda a interpretar la consulta; los precios se calculan con tus reglas. Tu equipo revisa las excepciones y puede consultar cómo se ha calculado cada precio.",
       firstStep:
-        "Un canal de consultas, por ejemplo correos de RFQ, llevado hasta una oferta borrador con precio y probado con ofertas pasadas para confirmar que los precios coinciden.",
+        "Empezamos con un canal de entrada, por ejemplo los correos con solicitudes de presupuesto, y una gama de productos. Acordamos tus reglas de precios y aprobación, creamos el flujo de elaboración de ofertas y lo validamos con presupuestos anteriores antes de ampliarlo.",
       whoFor:
-        "Fabricantes, distribuidores, mayoristas y proveedores que ofertan con tarifa y descuentos.",
+        "Fabricantes, proveedores industriales, distribuidores y mayoristas en España que preparan presupuestos B2B con catálogos, tarifas y descuentos por cliente, a menudo utilizando correo electrónico, Excel o un ERP.",
       goodToKnow: [
-        "Se apoya en que tu tarifa y tus reglas de descuento estén escritas en algún sitio donde pueda leerlas.",
+        "La información de producto, las tarifas y las reglas de descuento deben estar disponibles en un formato legible y coherente.",
+        "Las referencias sin coincidencia clara y las excepciones de precios requieren revisión humana. Los presupuestos de ingeniería sin una tarifa definida necesitan un flujo diferente.",
       ],
       worksWith:
-        "La automatización de presupuestos y licitaciones es su contraparte para trabajos sin lista de precios. Los clientes pueden seguir la oferta en un portal de clientes.",
+        "Para presupuestos a medida sin tarifa de precios, utiliza la automatización de presupuestos y licitaciones. Un portal de clientes puede mostrar el estado de las ofertas si forma parte del flujo acordado.",
       prompt: {
         question: "¿Qué solicitudes de oferta siguen sin responder?",
         reply:
           "Estas solicitudes aún no tienen oferta. Hay ofertas borrador listas para que tu equipo las apruebe en las que coincide la tarifa.",
       },
       seo: {
-        title: "Automatización de ofertas y RFQ",
+        title: "Automatización de presupuestos comerciales",
         description:
-          "Convierte correos de RFQ y consultas en ofertas borrador con tu tarifa y tus descuentos. Cada precio se rastrea y tu equipo aprueba antes de enviar.",
+          "Software de presupuestos comerciales para pymes industriales en España. Automatiza solicitudes y borradores de ofertas con tus tarifas y tu aprobación.",
       },
+      extraFaq: [
+        {
+          question: "¿En qué se diferencia de un programa para hacer presupuestos?",
+          answer:
+            "Automatiza el trabajo anterior a la creación de la oferta: interpretar solicitudes, identificar productos y aplicar tus propias reglas de precios. Puede complementar las herramientas de presupuestos que ya utilizas sin obligarte a sustituirlas.",
+        },
+        {
+          question: "¿Podemos utilizar nuestras tarifas en Excel o los datos de nuestro ERP?",
+          answer:
+            "Sí, siempre que se pueda acceder a los datos de producto y precios en un formato legible. Durante el piloto evaluamos las hojas de cálculo, las exportaciones y las opciones de integración según tus sistemas y datos.",
+        },
+        {
+          question: "¿Qué ocurre si una solicitud incluye un producto desconocido o un precio especial?",
+          answer:
+            "El flujo señala para revisión las referencias dudosas, los precios que faltan y las excepciones. No debe inventar un precio ni enviar una oferta sin aprobación.",
+        },
+      ],
     },
     "sensors-iot": {
       name: "Sensores e IoT",
@@ -635,7 +655,7 @@ export const esCatalogue: CatalogueCopy = {
         "supplier-portal":
           "Los proveedores ven qué facturas han llegado y qué está pendiente, como un certificado de calidad que falta, y lo suben.",
         "quotes-rfqs":
-          "Los correos de RFQ se convierten en ofertas borrador con precio, calculadas con tu tarifa y los descuentos de cada cliente, y aprobadas por tu equipo.",
+          "La IA interpreta las solicitudes de presupuesto, identifica productos y prepara borradores de ofertas con tus tarifas y descuentos para que los apruebe tu equipo comercial.",
         "sensors-iot":
           "Lecturas de prensas, hornos o compresores en una vista, con un aviso cuando una sale del rango acordado.",
         "contractor-portal":

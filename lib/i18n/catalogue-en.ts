@@ -399,38 +399,58 @@ export const enCatalogue: CatalogueCopy = {
     "quotes-rfqs": {
       name: "Automate Your Quotes",
       shortName: "Automate Your Quotes",
-      menuHint: "RFQs turned into priced draft quotes",
+      heroTitle: "RFQ and quotation automation for manufacturers",
+      whatHeading: "How RFQ and quotation automation works",
+      menuHint: "Draft quotes from incoming RFQs and pricing rules",
       oneLine:
-        "Turn enquiries and RFQs into draft quotes from your price list and discounts.",
-      lead: "For work priced from a tariff plus customer discounts. Turns enquiries and RFQs into draft quotes using your price list, customer-specific discounts, availability and product data. Every price can be traced.",
+        "Automate RFQ handling and sales quotations using your existing price lists and customer discounts, with staff approval.",
+      lead: "Respond to requests for quotation (RFQs) faster without rebuilding every quote manually. AI reads incoming enquiries, and your pricing rules prepare draft quotations using your price list, customer discounts and product data. Your sales team reviews and approves each quote.",
       covers: [
-        "RFQ emails and enquiries are read and turned into a draft quote.",
-        "Prices come from your price list, customer-specific discounts, availability and product data.",
-        "It is rules-based, so every price can be traced.",
-        "Staff approve before anything is sent.",
-        "Tested on past quotes to confirm the prices match.",
+        "Read incoming RFQ emails and extract requested products and quantities.",
+        "Match requested items against your product catalogue and flag unclear or missing matches for review.",
+        "Apply your price list and customer-specific discounts, and check availability when stock data is accessible.",
+        "Prepare a priced draft quotation for your team to review and approve before sending.",
+        "Test the pilot against historical quotations and compare the results with your agreed pricing rules.",
       ],
       controlText:
-        "Staff approve every quote before it is sent. The product drafts it from your rules and shows how each price was reached.",
+        "Your sales team approves every quote before it is sent. AI helps interpret the enquiry, while your pricing rules determine the prices. Your team reviews exceptions and can see how each price was calculated.",
       firstStep:
-        "One enquiry channel, for example RFQ emails, taken to a priced draft quote and tested on past quotes to confirm the prices match.",
+        "Start with one incoming enquiry channel, such as RFQ emails, and one product range. We agree your pricing and approval rules, build a draft quotation workflow and validate it against historical quotations before expanding.",
       whoFor:
-        "Manufacturers, distributors, wholesalers and suppliers who quote from a tariff and discounts.",
+        "Australian manufacturers, industrial suppliers, distributors and wholesalers who prepare B2B quotations from product catalogues, price lists and customer-specific discounts, often using email, Excel or an ERP system.",
       goodToKnow: [
-        "It relies on your price list and discount rules being written down somewhere it can read.",
+        "Your product information, price lists and discount rules need to be available in a consistent, readable format.",
+        "Missing or ambiguous product matches and pricing exceptions require human review. Bespoke engineering estimates without an agreed price list need a different workflow.",
       ],
       worksWith:
-        "Estimating & Bid Automation is the counterpart for work with no price list. Customers can follow the quote in a Customer Portal.",
+        "For bespoke estimates without a price list, use Estimating & Bid Automation. A Customer Portal can give customers visibility of quotation status where that is part of the agreed workflow.",
       prompt: {
         question: "Which quote requests are still unanswered?",
         reply:
           "These requests have no quote yet. Draft quotes are ready for your staff to approve for the ones with a price list match.",
       },
       seo: {
-        title: "Quote and RFQ automation",
+        title: "RFQ & Quotation Automation for Manufacturers",
         description:
-          "Turn RFQ emails and enquiries into draft quotes from your price list and customer discounts. Every price can be traced and your staff approve before sending.",
+          "AI quotation software for Australian manufacturers and distributors. Turn incoming RFQs into priced draft quotes using your rules, with staff approval.",
       },
+      extraFaq: [
+        {
+          question: "How is this different from conventional quotation software?",
+          answer:
+            "The focus is on the work before a quotation is created: interpreting incoming RFQs, matching products and applying your existing pricing rules. It can complement the quoting tools your team already uses rather than requiring you to replace them.",
+        },
+        {
+          question: "Can we use our existing Excel price lists or ERP data?",
+          answer:
+            "Yes, where your product and pricing data can be made available in a readable format. We assess the existing spreadsheets, exports or integration options during the pilot; the approach depends on the systems and data available.",
+        },
+        {
+          question: "What happens when an RFQ contains an unknown product or special pricing request?",
+          answer:
+            "Unclear product matches, missing prices and exceptions are flagged for your team. The workflow should not invent a price or send an unapproved quotation.",
+        },
+      ],
     },
     "sensors-iot": {
       name: "Sensors & IoT",
@@ -631,7 +651,7 @@ export const enCatalogue: CatalogueCopy = {
         "supplier-portal":
           "Suppliers see which invoices arrived and what is outstanding, such as a missing quality certificate, and upload it.",
         "quotes-rfqs":
-          "RFQ emails become priced draft quotes built from your price list and customer discounts, approved by your staff.",
+          "AI reads incoming RFQs, identifies products and prepares draft quotations from your price list and customer discounts for your sales team to approve.",
         "sensors-iot":
           "Readings from presses, ovens or compressors in one view, with an alert when one leaves the agreed range.",
         "contractor-portal":

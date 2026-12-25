@@ -10,13 +10,14 @@ type FaqProduct = {
   controlText: string;
   firstStep: string;
   goodToKnow: string[];
+  extraFaq?: FaqItem[];
 };
 
 /**
  * Questions and answers for a solution page. Every answer is text the page
- * already shows (or a site-wide statement kept in the dictionary), so the
- * visible FAQ and the FAQPage JSON-LD say the same thing and nothing is
- * invented here.
+ * already shows, a site-wide statement kept in the dictionary, or explicitly
+ * authored product-specific FAQ copy. The visible FAQ and FAQPage JSON-LD
+ * use this same list.
  */
 export function productFaq(
   copy: Dictionary["productPage"]["faq"],
@@ -33,5 +34,6 @@ export function productFaq(
     ...(item.goodToKnow.length
       ? [{ question: copy.limits, answer: item.goodToKnow.join(" ") }]
       : []),
+    ...(item.extraFaq ?? []),
   ];
 }
