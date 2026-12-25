@@ -679,6 +679,13 @@ export const en = {
     startHeading: "How we start",
     startText:
       "We start with one process as a pilot, built around your existing systems, and your people stay in control. After the pilot we can also train your team and keep the solution running.",
+    manufacturingNav: {
+      label: "On this page",
+      challenge: "The challenge",
+      workflow: "How it works",
+      solutions: "Solutions",
+      example: "In practice",
+    },
     contactHeading: "Tell us about your business",
     contactText:
       "Bring us one process that creates delays, repeated work or unanswered questions. We will suggest a first step.",
