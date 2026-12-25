@@ -23,14 +23,14 @@ import type { Dictionary } from "./en";
  */
 export const es: Dictionary = {
   seo: {
-    title: "ProcessSpark | Transformación digital con IA y automatización de procesos",
+    title: "Automatización de procesos con IA para pymes | ProcessSpark",
     description:
-      "Transformación digital con IA y automatización de procesos para pymes que siguen con Excel, Word y papel: fabricantes, constructoras, mantenimiento y asesorías.",
+      "Automatización de procesos con IA para pymes en España. Agiliza ofertas, revisión de facturas, papeleo y tareas diarias con tus sistemas actuales.",
     tagline: "Protege tus márgenes. No dejes escapar oportunidades.",
     socialTitle:
-      "¿Sigues con Excel, Word y papel? Protege tus márgenes.",
+      "Automatización con IA para pymes. Protege tus márgenes.",
     socialDescription:
-      "Transformación digital con IA y automatización de procesos para pymes que siguen con Excel, Word y papel: fabricantes, constructoras, mantenimiento y asesorías.",
+      "Automatización de procesos con IA para pymes en España. Agiliza ofertas, revisión de facturas, papeleo y tareas diarias con tus sistemas actuales.",
     keywords: [
       "transformación digital",
       "transformación empresarial",
@@ -54,10 +54,10 @@ export const es: Dictionary = {
       "automatización de procesos empresariales",
     ],
     socialImage: {
-      alt: "Protege tus márgenes. No dejes escapar oportunidades. IA y automatización de procesos para Excel, Word y papel.",
+      alt: "Protege tus márgenes. No dejes escapar oportunidades. IA y automatización de procesos para pymes.",
       line1: "Protege tus márgenes.",
       line2: "No dejes escapar oportunidades.",
-      sub: "IA y automatización de procesos para Excel, Word y papel.",
+      sub: "IA y automatización de procesos para pymes.",
       tagline: "FABRICACIÓN. MANTENIMIENTO. CONTABILIDAD.",
     },
     jsonLd: {
@@ -66,7 +66,7 @@ export const es: Dictionary = {
     },
     llms: {
       intro:
-        "ProcessSpark acerca la IA y la automatización de procesos a las pymes que siguen haciendo trabajo importante con Excel, Word y papel. Partimos del problema del cliente, con sus propias palabras, y lo asociamos a una solución. Cada proyecto empieza con un proceso como piloto, se construye alrededor de los sistemas que el cliente ya tiene y deriva a una persona todo lo que no está claro.",
+        "ProcessSpark ofrece servicios de automatización de procesos con IA para pymes. Partimos del problema del cliente, identificamos una oportunidad práctica de automatización y nos adaptamos a los sistemas que ya utiliza. Cada proyecto empieza con un proceso como piloto y las personas revisan los resultados que generan dudas.",
       whoFor: "Para quién es",
       problems: "Problemas que resolvemos",
       solutions: "Soluciones",
@@ -124,12 +124,12 @@ export const es: Dictionary = {
     },
   },
   hero: {
-    title: "Transforma la forma de trabajar de tu empresa.",
+    title: "Automatización de procesos con IA para pymes.",
     kicker: "Protege tus márgenes. No dejes escapar oportunidades.",
-    subtitle: "¿Tu empresa sigue funcionando con Excel, Word y papel?",
+    subtitle: "¿Sigues perdiendo tiempo con tareas manuales y sistemas desconectados?",
     description:
-      "Acercamos la inteligencia artificial y la automatización de procesos a las pymes con soluciones que se adaptan a vuestra forma de trabajar, y no al revés.",
-    ctaPrimary: "Reserva una llamada",
+      "Automatiza tareas repetitivas, conecta la información y simplifica el trabajo diario. Diseñamos soluciones con IA que se adaptan a tus sistemas actuales, con tu equipo al mando.",
+    ctaPrimary: "Reserva una llamada gratuita",
     ctaSecondary: "Míralo en acción",
   },
   band: {
@@ -546,7 +546,7 @@ export const es: Dictionary = {
   },
   homePage: {
     selector: {
-      heading: "¿Cuál de estos te suena?",
+      heading: "¿Qué procesos podrías automatizar?",
       intro:
         "Elige el que más te cuesta. Cada uno muestra qué cambia y las soluciones que hay detrás.",
       supporting: "Soluciones de apoyo:",
@@ -562,7 +562,7 @@ export const es: Dictionary = {
       seeIndustry: "Ver todo para {industry}",
       seeAll: "Ver todo lo que resolvemos",
     },
-    teamsHeading: "¿Dónde necesita ayuda tu equipo?",
+    teamsHeading: "Automatización de procesos en toda tu empresa",
     assureCta: {
       heading: "¿Dónde podría ganar más tu empresa?",
       text: "Trae un problema que se repite. En una llamada de 15 minutos, veremos dónde una mejora práctica podría marcar la diferencia.",
@@ -579,7 +579,7 @@ export const es: Dictionary = {
         },
         {
           title: "Identifica tu caso de uso de mayor valor",
-          text: "De entre nuestras once soluciones, encontramos la que encaja hoy con tu negocio.",
+          text: "Identificamos la solución que encaja con tu proceso y el resultado que quieres conseguir.",
         },
         {
           title: "Piloto: un equipo, un trimestre",
@@ -621,7 +621,7 @@ export const es: Dictionary = {
         line1: "Tú has construido la empresa.",
         line2: "Hagamos más fácil el trabajo del día a día.",
       },
-      text: "Nuestra experiencia abarca fabricación, ingeniería de procesos e informática. Conocemos el papeleo, la información desconectada y la dependencia de unas pocas personas con experiencia, y trabajamos contigo para mejorar todo eso.",
+      text: "Nuestra experiencia abarca fabricación, ingeniería de procesos e informática. Partimos del problema de tu empresa e identificamos dónde la automatización puede aportar valor.",
       cta: "Reserva una llamada sin compromiso de 15 minutos",
     },
   },
