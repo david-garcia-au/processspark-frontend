@@ -597,6 +597,7 @@ export const enCatalogue: CatalogueCopy = {
         "Automate quotations, quality records and supplier invoice checks. Improve shop-floor visibility with digital workflows that fit your existing systems.",
       whoFor:
         "Small and medium-sized manufacturers and industrial businesses in Australia.",
+      solutionsHeading: "AI and process automation solutions for manufacturers",
       familiarIntro: [
         "Manufacturing work can still rely on paper forms, spreadsheets and disconnected systems for quotations, production updates, quality checks and supplier invoices. Re-entering details or chasing status across tools can make shop-floor visibility harder and delay action on exceptions.",
         "For manufacturing SMEs, AI automation can digitise production and quality records, streamline quotations and supplier invoice checks, and connect updates to existing systems. Practical digital workflows help teams follow progress, resolve issues and keep people in control of approvals.",

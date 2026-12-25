@@ -1204,6 +1204,14 @@ html body .industry-page .team-hero .home-hero-inner {
     grid-row: 2 / 4;
     align-self: end;
   }
+  html body .industry-page .team-hero.manufacturing-hero .home-hero-side {
+    grid-row: 2 / 5;
+  }
+  html body .industry-page .team-hero.manufacturing-hero .industry-hero-actions {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 14px;
+  }
 }
 html body .product-page .sol-team {
   padding: 72px 0 0;

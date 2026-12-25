@@ -601,6 +601,7 @@ export const esCatalogue: CatalogueCopy = {
         "Automatiza ofertas, registros de calidad y revisión de facturas. Mejora la visibilidad de la producción con flujos digitales que se adaptan a tus sistemas actuales.",
       whoFor:
         "Pymes industriales y empresas de fabricación en España.",
+      solutionsHeading: "Soluciones de automatización de procesos para pymes industriales",
       familiarIntro: [
         "En muchas plantas, las ofertas, los avances de producción, los controles de calidad y las facturas de proveedores todavía pasan por formularios en papel, hojas de cálculo y sistemas separados. Volver a introducir datos o perseguir actualizaciones dificulta la visibilidad de la producción y puede retrasar la respuesta ante incidencias.",
         "Para las pymes industriales, la digitalización industrial con IA ayuda a centralizar los registros de producción y calidad, agilizar las ofertas y revisar facturas de proveedores, conectando las actualizaciones con los sistemas actuales. Los flujos digitales prácticos ayudan al equipo a seguir el avance, resolver excepciones y conservar el control de las aprobaciones.",

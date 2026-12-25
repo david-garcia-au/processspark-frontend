@@ -8,6 +8,7 @@ import { Media } from "@/components/media";
 import { ProblemCard } from "@/components/problem-card";
 import { SiteLink } from "@/components/site-link";
 import { IndustryStructuredData } from "@/components/structured-data";
+import { Button } from "@/components/ui/button";
 import {
   industry as getIndustry,
   industryIds,
@@ -16,8 +17,9 @@ import {
   problemsForIndustry,
   productsForIndustry,
 } from "@/lib/catalogue";
-import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
+import { demoPath } from "@/lib/catalogue/structure";
 
 export const dynamicParams = false;
 
@@ -52,6 +54,9 @@ export default async function IndustryPage({
   const { featured, more } = problemsForIndustry(lang, id);
   const offered = productsForIndustry(lang, id);
   const name = industry.copy.shortName;
+  const solutionsHeading =
+    industry.copy.solutionsHeading ??
+    copy.productsHeading.replace("{industry}", name);
   const spotlight = getProduct(lang, industry.spotlight);
   return (
     <>
@@ -71,7 +76,7 @@ export default async function IndustryPage({
       />
       <main id="main" className="sol-page industry-page">
         <section
-          className="home-hero about-hero team-hero"
+          className={`home-hero about-hero team-hero${id === "manufacturing" ? " manufacturing-hero" : ""}`}
           aria-labelledby="industry-title"
         >
           <div className="home-hero-glow" aria-hidden="true" />
@@ -90,6 +95,22 @@ export default async function IndustryPage({
             <div className="home-hero-side">
               <p>{industry.copy.heroLead}</p>
             </div>
+            {id === "manufacturing" ? (
+              <div className="home-hero-actions industry-hero-actions">
+                <Button asChild className="pill pill-light">
+                  <a href="#contact">
+                    {dict.hero.ctaPrimary}{" "}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </Button>
+                <a
+                  className="pill pill-ghost"
+                  href={localePath(lang, demoPath)}
+                >
+                  {dict.hero.ctaSecondary}
+                </a>
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -157,7 +178,7 @@ export default async function IndustryPage({
 
         <section className="shell cat-section" aria-labelledby="products-title">
           <h2 id="products-title" className="cat-heading">
-            {copy.productsHeading.replace("{industry}", name)}
+            {solutionsHeading}
           </h2>
           <p className="cat-intro">{copy.productsIntro}</p>
           <ul className="cat-rows">

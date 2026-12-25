@@ -89,6 +89,7 @@ type LooseIndustryCopy = {
   heroLead: string;
   whoFor: string;
   familiarIntro?: string[];
+  solutionsHeading?: string;
   story: {
     heading: string;
     steps: Partial<Record<ProductId, { title: string; text: string }>>;
