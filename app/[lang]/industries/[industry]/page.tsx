@@ -10,7 +10,6 @@ import { SiteLink } from "@/components/site-link";
 import { IndustryStructuredData } from "@/components/structured-data";
 import {
   industry as getIndustry,
-  industries,
   industryIds,
   isIndustryId,
   product as getProduct,
@@ -226,19 +225,6 @@ export default async function IndustryPage({
           heading={copy.contactHeading}
           text={copy.contactText}
         />
-
-        <nav className="shell sol-others" aria-labelledby="other-industries">
-          <h2 id="other-industries">{copy.othersHeading}</h2>
-          <ul>
-            {industries(lang)
-              .filter((other) => other.id !== id)
-              .map((other) => (
-                <li key={other.id}>
-                  <SiteLink href={other.href}>{other.copy.shortName}</SiteLink>
-                </li>
-              ))}
-          </ul>
-        </nav>
       </main>
       <Footer
         lang={lang}
