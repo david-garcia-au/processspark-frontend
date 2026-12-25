@@ -101,7 +101,7 @@ export default async function ProductPage({
               <span aria-hidden="true">/</span>
               <span aria-current="page">{item.shortName}</span>
             </nav>
-            <p className="product-lead-problem">{main.statement}</p>
+            <p className="hero-lead-problem">{main.statement}</p>
             <h1 id="product-title">{item.name}</h1>
             <div className="home-hero-side">
               <p>{item.lead}</p>

@@ -84,12 +84,12 @@ export default async function IndustryPage({
               <span aria-hidden="true">/</span>
               <span aria-current="page">{name}</span>
             </nav>
+            {featured[0]?.statement ? (
+              <p className="hero-lead-problem">{featured[0].statement}</p>
+            ) : null}
             <h1 id="industry-title">{industry.copy.heroTitle}</h1>
             <div className="home-hero-side">
               <p>{industry.copy.heroLead}</p>
-              <ul className="hero-chips">
-                <li>{industry.copy.whoFor}</li>
-              </ul>
             </div>
           </div>
         </section>

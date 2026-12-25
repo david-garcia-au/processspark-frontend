@@ -1141,7 +1141,7 @@ html body .solutions-index .sol-nav {
 html body .solutions-index .cat-section[id] {
   scroll-margin-top: 150px;
 }
-.product-lead-problem {
+.hero-lead-problem {
   grid-column: 1 / -1;
   max-width: 34ch;
   font-size: clamp(1.25rem, 2.2vw, 1.7rem);
@@ -1150,52 +1150,40 @@ html body .solutions-index .cat-section[id] {
   letter-spacing: -0.02em;
   color: var(--accent-bright);
 }
-html body .product-page .team-hero h1 {
+html body .product-page .team-hero h1,
+html body .industry-page .team-hero h1 {
   max-width: 24ch;
 }
-/* Solution pages: a short hero, so the demo and content come up sooner. */
-html body .product-page .team-hero {
-  min-height: 0;
-  padding: 64px 0 48px;
-}
-html body .product-page .team-hero .hero-breadcrumb {
-  margin-bottom: 8px;
-}
-html body .product-page .team-hero .home-hero-inner {
-  row-gap: 14px;
-}
+/* Solution and industry pages use the same compact hero. */
+html body .product-page .team-hero,
 html body .industry-page .team-hero {
   min-height: 0;
   padding: 64px 0 48px;
 }
+html body .product-page .team-hero .hero-breadcrumb,
 html body .industry-page .team-hero .hero-breadcrumb {
   margin-bottom: 8px;
 }
+html body .product-page .team-hero .home-hero-inner,
 html body .industry-page .team-hero .home-hero-inner {
   row-gap: 14px;
 }
 @media (min-width: 1001px) {
   /* Problem line and title on the left, the lead beside them on the right. */
-  html body .product-page .team-hero .product-lead-problem {
+  html body .product-page .team-hero .hero-lead-problem,
+  html body .industry-page .team-hero .hero-lead-problem {
     grid-column: 1;
     grid-row: 2;
   }
-  html body .product-page .team-hero h1 {
+  html body .product-page .team-hero h1,
+  html body .industry-page .team-hero h1 {
     grid-column: 1;
     grid-row: 3;
   }
-  html body .product-page .team-hero .home-hero-side {
-    grid-column: 2;
-    grid-row: 2 / 4;
-    align-self: end;
-  }
-  html body .industry-page .team-hero h1 {
-    grid-column: 1;
-    grid-row: 2;
-  }
+  html body .product-page .team-hero .home-hero-side,
   html body .industry-page .team-hero .home-hero-side {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 2 / 4;
     align-self: end;
   }
 }
