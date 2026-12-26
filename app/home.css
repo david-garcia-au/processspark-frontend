@@ -1410,6 +1410,13 @@ html body .mobile-nav-wrap > .mobile-nav {
   overflow: hidden;
   transition: padding 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+html body .mobile-nav-wrap[data-open="true"] > .mobile-nav {
+  max-height: calc(100vh - 77px);
+  max-height: calc(100dvh - 77px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
 html body .mobile-nav-wrap[data-open="false"] > .mobile-nav {
   padding-top: 0;
   padding-bottom: 0;
