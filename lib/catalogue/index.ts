@@ -25,6 +25,7 @@ import {
 } from "@/lib/catalogue/structure";
 import { validateCatalogue } from "@/lib/catalogue/validate";
 import type { MediaSlot } from "@/lib/media";
+import { qualityCopy, qualityPath } from "@/lib/i18n/quality-management";
 
 export {
   controlPatterns,
@@ -467,10 +468,9 @@ export function menus(
     label: copy.solutions,
     href: localePath(lang, "/solutions"),
     toggleLabel: copy.solutionsToggle,
-    current: here === "/solutions",
-    columns: structure.productGroupIds.map((group) => ({
-      heading: c.groups[group].name,
-      items: structure.productIds
+    current: here === "/solutions" || here.startsWith("/solutions/"),
+    columns: structure.productGroupIds.map((group) => {
+      const items: MenuItem[] = structure.productIds
         .filter(
           (p) =>
             structure.products[p].group === group &&
@@ -483,8 +483,24 @@ export function menus(
           hint: c.products[p].menuHint,
           icon: structure.products[p].icon,
           current: here === `/solutions/${p}`,
-        })),
-    })),
+        }));
+      // Quality is an independent solution page (not a catalogue product).
+      // Link its existing canonical route without generating a duplicate.
+      if (group === "monitor") {
+        items.unshift({
+          id: "quality-management",
+          href: localePath(lang, qualityPath),
+          label: qualityCopy[lang].menuLabel,
+          hint: qualityCopy[lang].menuHint,
+          icon: "shield-check",
+          current: here === qualityPath,
+        });
+      }
+      return {
+        heading: group === "monitor" ? qualityCopy[lang].menuGroup : c.groups[group].name,
+        items,
+      };
+    }),
     links: [
       {
         href: `${localePath(lang, "/solutions")}#compare`,

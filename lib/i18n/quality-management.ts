@@ -2,6 +2,9 @@ export const qualityPath = "/solutions/quality-management";
 
 export const qualityCopy = {
   en: {
+    menuLabel: "Quality management",
+    menuHint: "Non-conformances and corrective actions",
+    menuGroup: "Quality and monitoring",
     title: "Non-conformance management software for manufacturing",
     description: "Capture non-conformances, link evidence to jobs and materials, investigate causes, assign corrective actions and follow them through to closure.",
     heading: "Quality management that follows every non-conformance through.",
@@ -30,6 +33,9 @@ export const qualityCopy = {
     ctaText:"Tell us how defects are recorded and resolved today. We'll explore a practical first workflow.",
   },
   es: {
+    menuLabel: "Gestión de calidad",
+    menuHint: "No conformidades y acciones correctivas",
+    menuGroup: "Calidad y monitorización",
     title:"Software de gestión de no conformidades para fabricación",
     description:"Registra no conformidades, vincula evidencias a trabajos y materiales, investiga causas y realiza el seguimiento de acciones correctivas hasta su cierre.",
     heading:"Gestiona cada no conformidad hasta su resolución.",
