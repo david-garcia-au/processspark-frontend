@@ -18,6 +18,7 @@ export type HubProblem = {
   id: ProblemId;
   statement: string;
   change: string;
+  detailHref?: string;
   links: { name: string; href: string }[];
   where: string;
 };
@@ -45,6 +46,7 @@ type ProblemHubProps = {
     whatChanges: string;
     seeSolution: string;
     industries: string;
+    seeProblem: string;
   };
 };
 
@@ -255,6 +257,14 @@ export function ProblemHub({
                               {problem.change}
                             </p>
                             <ul className="ph-links">
+                              {problem.detailHref ? (
+                                <li>
+                                  <SiteLink href={problem.detailHref}>
+                                    {copy.seeProblem}
+                                    <ArrowUpRight size={16} aria-hidden="true" />
+                                  </SiteLink>
+                                </li>
+                              ) : null}
                               {problem.links.map((link) => (
                                 <li key={link.href}>
                                   <SiteLink href={link.href}>

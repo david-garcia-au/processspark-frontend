@@ -648,9 +648,9 @@ export const enCatalogue: CatalogueCopy = {
           "Supplier invoices matched to purchase orders and goods received.",
       },
       seo: {
-        title: "AI Automation for Manufacturing",
+        title: "Manufacturing operations software",
         description:
-          "AI automation for manufacturing SMEs. Digitise production and quality records, streamline quotations and invoice checks, and connect existing systems.",
+          "Manage production, quality and traceability. Automate quotations, customer orders, supplier invoice checks and paperwork with ProcessSpark.",
       },
     },
     "equipment-maintenance": {

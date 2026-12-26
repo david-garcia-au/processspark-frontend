@@ -653,9 +653,9 @@ export const esCatalogue: CatalogueCopy = {
           "Facturas de proveedores cotejadas con pedidos de compra y mercancía recibida.",
       },
       seo: {
-        title: "Digitalización industrial con IA",
+        title: "Software de gestión de fabricación",
         description:
-          "Digitalización industrial con IA para pymes. Automatiza ofertas, registros de calidad y revisión de facturas, aprovechando tus sistemas actuales.",
+          "Gestiona producción, calidad y trazabilidad. Automatiza ofertas, pedidos, revisión de facturas de proveedor y papeleo con ProcessSpark.",
       },
     },
     "equipment-maintenance": {

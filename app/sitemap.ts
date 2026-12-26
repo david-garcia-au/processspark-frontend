@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { languageAlternates } from "@/lib/alternates";
-import { industryIds, productIds } from "@/lib/catalogue";
+import { industryIds, problemPageIds, productIds } from "@/lib/catalogue";
 import { localePath, locales } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 
@@ -18,6 +18,11 @@ type Entry = {
 const pages: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/problems", priority: 0.8, changeFrequency: "monthly" },
+  ...problemPageIds.map((id) => ({
+    path: `/problems/${id}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  })),
   { path: "/industries", priority: 0.8, changeFrequency: "monthly" },
   ...industryIds.map((id) => ({
     path: `/industries/${id}`,

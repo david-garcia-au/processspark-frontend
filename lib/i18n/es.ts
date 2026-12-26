@@ -864,6 +864,13 @@ export const es: Dictionary = {
     startHeading: "Cómo empezamos",
     startText:
       "Empezamos con un proceso como piloto, construido alrededor de tus sistemas actuales, y tu gente sigue al mando. Después del piloto también podemos formar a tu equipo y mantener la solución en marcha.",
+    manufacturingNav: {
+      label: "En esta página",
+      challenge: "El reto",
+      workflow: "Cómo funciona",
+      solutions: "Soluciones",
+      example: "En la práctica",
+    },
     contactHeading: "Cuéntanos tu negocio",
     contactText:
       "Cuéntanos un proceso que genere retrasos, trabajo repetido o preguntas sin respuesta. Te sugeriremos un primer paso.",
