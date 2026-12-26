@@ -3,7 +3,6 @@ import { ArrowUpRight, Check, AlertCircle, Sparkles } from "lucide-react";
 import { industryHref, productHref } from "@/lib/catalogue";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { demoPath } from "@/lib/catalogue/structure";
-import { HeroTasks } from "@/components/hero-tasks";
 import {
   ProductDemo,
   type ProductShot,
@@ -101,7 +100,6 @@ export function RedesignedHero({
   return (
     <section className="home-hero ps-hero" aria-labelledby="hero-title">
       <div className="home-hero-glow" aria-hidden="true" />
-      <HeroTasks lang={lang} />
       <div className="shell ps-hero-grid">
         <div className="ps-hero-copy">
           <h1 id="hero-title">{hero.title}</h1>
