@@ -1,5 +1,5 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { HomeScrollMotion } from "@/components/home-scroll-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -65,15 +65,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </span>
           </h2>
           <p>{homePage.statement.text}</p>
-          <div className="home-statement-actions">
-            <a className="pill button-primary" href="#contact">
-              {homePage.statement.cta}{" "}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <a className="pill pill-outline" href={localePath(lang, demoPath)}>
-              {hero.ctaSecondary}
-            </a>
-          </div>
+          <MarketingActions className="ps-statement-actions" align="center">
+            <MarketingButton href="#contact" tone="light">{hero.ctaPrimary}</MarketingButton>
+            <MarketingButton tone="light" variant="secondary" href={localePath(lang, demoPath)}>{hero.ctaSecondary}</MarketingButton>
+          </MarketingActions>
         </section>
         <RedesignedTeams
           lang={lang}
@@ -88,24 +83,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <h2 id="assure-cta-title">{homePage.assureCta.heading}</h2>
                 <p>{homePage.assureCta.text}</p>
               </div>
-              <div className="about-cta-actions">
-                <a className="pill pill-light" href="#contact">
-                  {contact.discoveryButton}{" "}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-                <a
-                  className="pill pill-ghost"
-                  href={localePath(lang, demoPath)}
-                >
-                  {hero.ctaSecondary}
-                </a>
-              </div>
+              <MarketingActions stack>
+                <MarketingButton href="#contact">{hero.ctaPrimary}</MarketingButton>
+                <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{hero.ctaSecondary}</MarketingButton>
+              </MarketingActions>
             </div>
           </section>
           <TrustPanel lang={lang} />
         </div>
         <RedesignedIndustries lang={lang} copy={copy} />
-        <ApproachJourney copy={homePage.how} />
+        <ApproachJourney copy={homePage.how} cta={hero.ctaPrimary} />
         <section
           id="contact"
           className="home-contact"

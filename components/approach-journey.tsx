@@ -1,4 +1,5 @@
-import { ArrowRight, Phone } from "lucide-react";
+import { MarketingButton, MarketingActions } from "@/components/marketing-cta";
+import { Phone } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
 /**
  * Home page "How it works": four steps on one path. Scrolling draws the line
@@ -6,9 +7,10 @@ import type { Dictionary } from "@/lib/i18n";
  * contain no results, figures or customer names.
  */
 export function ApproachJourney({
-  copy,
+  copy, cta,
 }: {
   copy: Dictionary["homePage"]["how"];
+  cta: string;
 }) {
   const [one, two, three, four] = copy.steps;
   return (
@@ -99,9 +101,7 @@ export function ApproachJourney({
           </div>
         </li>
       </ol>
-      <a className="journey-cta pill" href="#contact">
-        {copy.cta} <ArrowRight size={18} aria-hidden="true" />
-      </a>
+      <MarketingActions className="ps-journey-actions"><MarketingButton tone="light" href="#contact">{cta}</MarketingButton></MarketingActions>
     </section>
   );
 }

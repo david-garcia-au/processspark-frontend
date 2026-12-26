@@ -162,7 +162,9 @@ export function ProductDemo({
             key={scene.label}
             id={`${variant}-scene-${i}`}
             className="ps-demo-scene"
-            hidden={active !== i}
+            data-inactive={active !== i ? "" : undefined}
+            aria-hidden={active !== i}
+            inert={active !== i}
           >
             <div
               className={`ps-demo-art ${scene.shots.length > 1 ? "ps-demo-art--layered" : ""}`}

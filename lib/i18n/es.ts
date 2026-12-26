@@ -408,7 +408,7 @@ export const es: Dictionary = {
       assessment: "Una valoración sincera de la oportunidad",
       nextStep: "Un siguiente paso claro y práctico",
     },
-    discoveryButton: "Reserva una reunión gratuita con nuestro equipo",
+    discoveryButton: "Reserva una llamada gratuita",
     signoff: {
       line1: "No hace falta ningún conocimiento técnico.",
       strong: "¿Quieres ver cómo funcionaría en tu caso?",

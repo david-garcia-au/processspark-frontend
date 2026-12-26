@@ -1,3 +1,4 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import { RelatedResourceLinks } from "@/components/resource-articles";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -9,6 +10,7 @@ import {
 } from "@/components/manufacturing-visuals";
 import { SiteLink, sectionHref } from "@/components/site-link";
 import { localePath, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n";
 import { manufacturingPageCopy } from "@/lib/i18n/manufacturing-page";
 import styles from "./manufacturing-page.module.css";
 
@@ -98,6 +100,7 @@ function Story({
 
 export function ManufacturingPage({ lang }: ManufacturingPageProps) {
   const copy = manufacturingPageCopy[lang];
+  const { hero } = getDictionary(lang);
   const contactHref = sectionHref(lang, "industries", "#contact");
   const solution = (path: string) => localePath(lang, path);
 
@@ -117,22 +120,10 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
               <p className={styles.eyebrow}>{copy.hero.eyebrow}</p>
               <h1 id="manufacturing-title">{copy.hero.title}</h1>
               <p className={styles.heroLead}>{copy.hero.lead}</p>
-              <div className={styles.heroActions}>
-                <SiteLink
-                  className={`${styles.pill} ${styles.light}`}
-                  href={contactHref}
-                >
-                  {copy.hero.primary}
-                  <span aria-hidden="true">↗</span>
-                </SiteLink>
-                <a
-                  className={`${styles.pill} ${styles.ghost}`}
-                  href="#automation"
-                >
-                  {copy.hero.secondary}
-                  <span aria-hidden="true">↓</span>
-                </a>
-              </div>
+              <MarketingActions>
+                <MarketingButton href={contactHref}>{hero.ctaPrimary}</MarketingButton>
+                <MarketingButton variant="secondary" href="#automation">{copy.hero.secondary}</MarketingButton>
+              </MarketingActions>
             </div>
             <div className={styles.heroMedia}>
               <Image
@@ -751,22 +742,10 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
         <div className={styles.shell}>
           <h2 id="cta-title">{copy.cta.title}</h2>
           <p>{copy.cta.text}</p>
-          <div className={styles.heroActions}>
-            <SiteLink
-              className={`${styles.pill} ${styles.light}`}
-              href={contactHref}
-            >
-              {copy.cta.primary}
-              <span aria-hidden="true">↗</span>
-            </SiteLink>
-            <SiteLink
-              className={`${styles.pill} ${styles.ghost}`}
-              href={localePath(lang, "/demos")}
-            >
-              {copy.cta.secondary}
-              <span aria-hidden="true">↗</span>
-            </SiteLink>
-          </div>
+          <MarketingActions>
+            <MarketingButton href={contactHref}>{hero.ctaPrimary}</MarketingButton>
+            <MarketingButton variant="secondary" href={localePath(lang, "/demos")}>{hero.ctaSecondary}</MarketingButton>
+          </MarketingActions>
         </div>
       </section>
     </main>

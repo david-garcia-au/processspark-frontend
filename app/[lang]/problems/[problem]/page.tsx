@@ -1,7 +1,8 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { AccentHeading } from "@/components/accent-heading";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -77,14 +78,10 @@ export default async function ProblemPage({
               <div>
                 <h1 id="problem-title">{guide.heading}</h1>
                 <p className={styles.heroLead}>{copy.introduction}</p>
-                <div className={styles.actions}>
-                  <SiteLink className={styles.primary} href={contactHref}>
-                    {ui.contact}<ArrowUpRight size={17} aria-hidden="true" />
-                  </SiteLink>
-                  <a className={styles.secondary} href="#approach">
-                    {ui.how}<ArrowDown size={17} aria-hidden="true" />
-                  </a>
-                </div>
+                <MarketingActions>
+                  <MarketingButton href={contactHref}>{dict.hero.ctaPrimary}</MarketingButton>
+                  <MarketingButton variant="secondary" href="#approach">{ui.how}</MarketingButton>
+                </MarketingActions>
               </div>
               <Media
                 slot={solution.media}
@@ -203,14 +200,10 @@ export default async function ProblemPage({
           <div className={styles.shell}>
             <h2 id="contact-title">{ui.contactTitle}</h2>
             <p>{ui.contactText}</p>
-            <div className={styles.actions}>
-              <SiteLink className={styles.primary} href={contactHref}>
-                {ui.contact}<ArrowUpRight size={17} aria-hidden="true" />
-              </SiteLink>
-              <SiteLink className={styles.secondary} href={localePath(lang, "/problems")}>
-                {ui.allProblems}<ArrowUpRight size={17} aria-hidden="true" />
-              </SiteLink>
-            </div>
+            <MarketingActions>
+              <MarketingButton href={contactHref}>{dict.hero.ctaPrimary}</MarketingButton>
+              <MarketingButton variant="secondary" href={localePath(lang, "/problems")}>{ui.allProblems}</MarketingButton>
+            </MarketingActions>
           </div>
         </section>
       </main>

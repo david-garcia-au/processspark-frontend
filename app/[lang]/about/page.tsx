@@ -1,7 +1,7 @@
+import { MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import {
-  ArrowUpRight,
   Cloud,
   Factory,
   ScanEye,
@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { SiteLink, sectionHref } from "@/components/site-link";
+import { sectionHref } from "@/components/site-link";
 import { AboutStructuredData } from "@/components/structured-data";
 import { languageAlternates } from "@/lib/alternates";
 import {
@@ -166,13 +166,7 @@ export default async function AboutPage({
               <h2>{contact.signoff.strong}</h2>
               <p>{contact.signoff.line1}</p>
             </div>
-            <SiteLink
-              className="pill pill-light"
-              href={sectionHref(lang, "about", "#contact")}
-            >
-              {contact.discoveryButton}{" "}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </SiteLink>
+            <MarketingButton href={sectionHref(lang, "about", "#contact")}>{dict.hero.ctaPrimary}</MarketingButton>
           </div>
         </section>
       </main>

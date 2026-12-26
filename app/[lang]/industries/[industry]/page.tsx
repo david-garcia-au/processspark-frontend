@@ -1,3 +1,4 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -10,7 +11,6 @@ import { Media } from "@/components/media";
 import { ProblemCard } from "@/components/problem-card";
 import { SiteLink } from "@/components/site-link";
 import { IndustryStructuredData } from "@/components/structured-data";
-import { Button } from "@/components/ui/button";
 import {
   industry as getIndustry,
   industryIds,
@@ -109,20 +109,10 @@ export default async function IndustryPage({
                   <div className="home-hero-side">
                     <p>{industry.copy.heroLead}</p>
                   </div>
-                  <div className="home-hero-actions industry-hero-actions">
-                    <Button asChild className="pill pill-light">
-                      <a href="#contact">
-                        {dict.hero.ctaPrimary}{" "}
-                        <ArrowUpRight size={18} aria-hidden="true" />
-                      </a>
-                    </Button>
-                    <a
-                      className="pill pill-ghost"
-                      href={localePath(lang, demoPath)}
-                    >
-                      {dict.hero.ctaSecondary}
-                    </a>
-                  </div>
+                  <MarketingActions className="home-hero-actions industry-hero-actions">
+                    <MarketingButton href="#contact">{dict.hero.ctaPrimary}</MarketingButton>
+                    <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{dict.hero.ctaSecondary}</MarketingButton>
+                  </MarketingActions>
                 </div>
                 <div className="manufacturing-hero-visual">
                   <Media
@@ -229,20 +219,10 @@ export default async function IndustryPage({
                 <h2 id="manufacturing-cta-title">{copy.startHeading}</h2>
                 <p>{copy.startText}</p>
               </div>
-              <div className="manufacturing-cta-actions">
-                <Button asChild className="pill pill-light">
-                  <a href="#contact">
-                    {dict.contact.discoveryButton}{" "}
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </a>
-                </Button>
-                <a
-                  className="pill pill-ghost"
-                  href={localePath(lang, demoPath)}
-                >
-                  {dict.hero.ctaSecondary}
-                </a>
-              </div>
+              <MarketingActions stack>
+                  <MarketingButton href="#contact">{dict.hero.ctaPrimary}</MarketingButton>
+                  <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{dict.hero.ctaSecondary}</MarketingButton>
+                </MarketingActions>
             </div>
           </section>
         ) : null}

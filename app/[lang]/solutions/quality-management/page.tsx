@@ -1,3 +1,4 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -40,7 +41,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/solutio
           <nav className={styles.breadcrumb} aria-label={en ? "Breadcrumb" : "Ruta de navegación"}><SiteLink href={localePath(lang, "/solutions")}>{en ? "Solutions" : "Soluciones"}</SiteLink><span aria-hidden="true">/</span><span aria-current="page">{copy.title}</span></nav>
           <div className={styles.heroGrid}>
             <div><h1 id="quality-title">{copy.heading}</h1><p className={styles.heroLead}>{copy.intro}</p>
-              <div className={styles.actions}><SiteLink className={styles.primary} href={`${localePath(lang)}#contact`}>{dict.contact.discoveryButton}<ArrowUpRight size={17} aria-hidden="true" /></SiteLink><a className={styles.secondary} href="#demo">{en ? "See it in action" : "Ver la demo"}</a></div>
+              <MarketingActions><MarketingButton href={`${localePath(lang)}#contact`}>{dict.hero.ctaPrimary}</MarketingButton><MarketingButton variant="secondary" href="#demo">{dict.hero.ctaSecondary}</MarketingButton></MarketingActions>
             </div>
             <figure className={styles.evidence}><Image src="/images/homepage-redesign/non-conformance.jpg" alt={copy.exampleAlt} width={833} height={775} sizes="(max-width: 840px) 100vw, 50vw" priority /></figure>
           </div>
@@ -56,7 +57,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/solutio
       <section className={styles.faq} aria-labelledby="faq-title"><div className={styles.shell}><h2 id="faq-title">{en ? "Frequently asked questions" : "Preguntas frecuentes"}</h2><div className={styles.faqList}>{copy.faq.map(({question,answer}) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
       <nav className={styles.related} aria-labelledby="related-title"><div className={styles.shell}><h2 id="related-title">{copy.linksHeading}</h2><ul>{["/industries/manufacturing","/problems/forms-not-filled","/solutions/digitise-paperwork"].map((path,i) => <li key={path}><SiteLink href={localePath(lang,path)}>{copy.links[i]}<ArrowUpRight size={16} aria-hidden="true" /></SiteLink></li>)}</ul></div></nav>
       <RelatedResourceLinks lang={lang} ids={["digitise-non-conformance-management","digital-production-traceability"]}/>
-      <section className={styles.cta} aria-labelledby="contact-title"><div className={styles.shell}><h2 id="contact-title">{copy.cta}</h2><p>{copy.ctaText}</p><SiteLink className={styles.primary} href={`${localePath(lang)}#contact`}>{dict.contact.discoveryButton}<ArrowUpRight size={17} aria-hidden="true" /></SiteLink></div></section>
+      <section className={styles.cta} aria-labelledby="contact-title"><div className={styles.shell}><h2 id="contact-title">{copy.cta}</h2><p>{copy.ctaText}</p><MarketingButton href={`${localePath(lang)}#contact`}>{dict.hero.ctaPrimary}</MarketingButton></div></section>
     </main>
     <Footer lang={lang} copy={dict.footer} switcherCopy={dict.languageSwitcher} brandLabel={dict.common.brandLabel} page="solutions" path={qualityPath} />
   </>;

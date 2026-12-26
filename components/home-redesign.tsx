@@ -1,3 +1,4 @@
+import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import Image from "next/image";
 import { ArrowUpRight, Check, AlertCircle, Sparkles } from "lucide-react";
 import { industryHref, productHref } from "@/lib/catalogue";
@@ -106,14 +107,10 @@ export function RedesignedHero({
           <h1 id="hero-title">{hero.title}</h1>
           <p className="ps-hero-kicker">{hero.kicker}</p>
           <p className="ps-hero-desc">{copy.heroDescription}</p>
-          <div className="home-hero-actions">
-            <a className="pill pill-light" href="#contact">
-              {hero.ctaPrimary} <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <a className="pill pill-ghost" href={localePath(lang, demoPath)}>
-              {hero.ctaSecondary}
-            </a>
-          </div>
+          <MarketingActions className="home-hero-actions">
+            <MarketingButton href="#contact">{hero.ctaPrimary}</MarketingButton>
+            <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{hero.ctaSecondary}</MarketingButton>
+          </MarketingActions>
         </div>
         <ProductDemo
           scenes={scenes}

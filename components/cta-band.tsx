@@ -1,5 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-import { SiteLink } from "@/components/site-link";
+import { MarketingButton } from "@/components/marketing-cta";
 
 type CtaBandProps = {
   heading: string;
@@ -18,9 +17,7 @@ export function CtaBand({ heading, text, button, href }: CtaBandProps) {
           <h2>{heading}</h2>
           <p>{text}</p>
         </div>
-        <SiteLink className="pill pill-light" href={href}>
-          {button} <ArrowUpRight size={18} aria-hidden="true" />
-        </SiteLink>
+        <MarketingButton href={href}>{button}</MarketingButton>
       </div>
     </section>
   );

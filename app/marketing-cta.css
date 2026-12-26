@@ -1,0 +1,68 @@
+/* A single responsive pattern for the site's principal conversion actions. */
+html body .marketing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+html body .marketing-actions[data-align="center"] {
+  justify-content: center;
+  align-items: center;
+}
+html body .marketing-actions[data-stack="true"] {
+  flex-direction: column;
+}
+html body a.marketing-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 54px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+html body a.marketing-button > span { min-width: 0; }
+html body a.marketing-button > svg { flex: none; }
+html body a.marketing-button[data-tone="dark"][data-variant="primary"] {
+  background: var(--surface);
+  color: var(--accent-deep);
+  box-shadow: 0 10px 30px -12px rgb(2 8 30 / 0.6);
+}
+html body a.marketing-button[data-tone="dark"][data-variant="primary"]:hover { background: var(--accent-wash); }
+html body a.marketing-button[data-tone="dark"][data-variant="secondary"] {
+  color: var(--on-dark);
+  border-color: rgb(255 255 255 / .55);
+}
+html body a.marketing-button[data-tone="dark"][data-variant="secondary"]:hover { background: rgb(255 255 255 / .12); }
+html body a.marketing-button[data-tone="light"][data-variant="primary"] {
+  background: var(--accent);
+  color: white;
+}
+html body a.marketing-button[data-tone="light"][data-variant="primary"]:hover { background: var(--accent-hover); }
+html body a.marketing-button[data-tone="light"][data-variant="secondary"] {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+html body a.marketing-button[data-tone="light"][data-variant="secondary"]:hover { background: var(--tint); }
+html body a.marketing-button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 700px) {
+  html body .marketing-actions { flex-direction: column; }
+  html body a.marketing-button { padding-inline: clamp(16px, 6.5vw, 26px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body a.marketing-button { transition: none; }
+}

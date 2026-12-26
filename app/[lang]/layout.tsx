@@ -50,6 +50,7 @@ import "../home-type.css";
 import "../product-page.css";
 import "../landing.css";
 import "../home-redesign.css";
+import "../marketing-cta.css";
 
 // Self-hosted at build time by next/font, no runtime request to Google.
 const sans = Manrope({

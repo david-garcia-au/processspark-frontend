@@ -394,7 +394,7 @@ export const en = {
       nextStep: "A clear and practical next step",
     },
     /** Button of the closing bands at the foot of the inner pages. */
-    discoveryButton: "Book a free discovery meeting with our team",
+    discoveryButton: "Book a free discovery call",
     signoff: {
       line1: "No technical knowledge required.",
       strong: "Want to see how this would work for you?",

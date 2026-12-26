@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Check, Sparkles } from "lucide-react";
+import { MarketingButton } from "@/components/marketing-cta";
+import { ArrowDown, Check, Sparkles } from "lucide-react";
 import { AccentHeading } from "@/components/accent-heading";
 import { Brand } from "@/components/brand";
 import { DataDemo } from "@/components/data-demo";
@@ -295,9 +296,7 @@ export default async function LandingPage({
                 ))}
               </ul>
             </div>
-            <SiteLink className="pill pill-light" href="#book">
-              {copy.cta} <ArrowRight size={18} aria-hidden="true" />
-            </SiteLink>
+            <MarketingButton href="#book">{dict.hero.ctaPrimary}</MarketingButton>
           </div>
         </section>
       </main>
