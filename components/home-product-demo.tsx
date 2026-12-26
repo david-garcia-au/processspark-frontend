@@ -108,7 +108,6 @@ export function ProductDemo({
     <div
       ref={root}
       className={`ps-demo ps-demo--${variant}`}
-      data-home-reveal={variant === "teams" ? "teams" : undefined}
       role="region"
       aria-label={label}
       onPointerEnter={() => setInteracting(true)}

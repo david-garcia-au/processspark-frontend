@@ -1,6 +1,5 @@
 import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import { notFound } from "next/navigation";
-import { HomeScrollMotion } from "@/components/home-scroll-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrustPanel } from "@/components/trust-panel";
@@ -45,7 +44,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         mediaCopy={dict.media}
       />
       <main id="main" className="home home-redesign">
-        <HomeScrollMotion />
         <RedesignedHero lang={lang} hero={hero} copy={copy} />
         <RedesignedProblems
           lang={lang}
@@ -83,7 +81,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <h2 id="assure-cta-title">{homePage.assureCta.heading}</h2>
                 <p>{homePage.assureCta.text}</p>
               </div>
-              <MarketingActions stack>
+              <MarketingActions className="ps-assure-actions">
                 <MarketingButton href="#contact">{hero.ctaPrimary}</MarketingButton>
                 <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{hero.ctaSecondary}</MarketingButton>
               </MarketingActions>
