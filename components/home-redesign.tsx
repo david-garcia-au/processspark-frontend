@@ -67,6 +67,7 @@ function ScreenshotPanel({
   return (
     <figure
       className={`ps-shot-panel ${warning ? "ps-shot-panel--warning" : ""}`}
+      data-home-reveal="shot"
     >
       <div className="ps-shot-frame">
         <Screenshot image={image} alt={alt} />
@@ -323,7 +324,7 @@ export function RedesignedIndustries({
                 <ArrowUpRight size={18} aria-hidden="true" />
               </span>
             </div>
-            <div className="ps-industry-visual">
+            <div className="ps-industry-visual" data-home-reveal="industry">
               <Screenshot
                 image={images[i]}
                 alt={item.alt}

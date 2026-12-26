@@ -567,15 +567,33 @@ html body main.home.home-redesign .ps-order h2 {
 /* Scoped homepage CTA rhythm and native scrolling. */
 html body .home-redesign .ps-statement-actions { margin-top: 32px; }
 html body .home-redesign .ps-journey-actions { margin-top: 56px; }
-/* Keep content static during scrolling, including legacy view-timeline effects.
-   The product demo's timed scene transitions remain independent of page scroll. */
+/* One-time screenshot reveals, independent of scroll progress. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-redesign [data-home-motion="pending"] :is(.ps-shot-frame, .ps-industry-shot, .ps-demo-display) {
+    opacity: .4; transform: translateY(48px) scale(.92);
+  }
+  .home-redesign [data-home-motion="pending"] :is(figcaption, .ps-industry-detail) {
+    opacity: .4; translate: 0 60px;
+  }
+  .home-redesign [data-home-motion="revealed"] :is(.ps-shot-frame, .ps-industry-shot, .ps-demo-display) {
+    animation: ps-image-reveal 920ms cubic-bezier(.2,.75,.2,1) both;
+  }
+  .home-redesign [data-home-motion="revealed"] :is(figcaption, .ps-industry-detail) {
+    animation: ps-image-detail 1000ms cubic-bezier(.2,.75,.2,1) 100ms both;
+  }
+}
+@keyframes ps-image-reveal {
+  from { opacity: .4; transform: translateY(48px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ps-image-detail {
+  from { opacity: .4; translate: 0 60px; }
+  to { opacity: 1; translate: 0 0; }
+}
+/* Keep the older continuous scroll-linked effects disabled.
+   The product demo's timed transitions and screenshot reveals remain active. */
 html:has(main.home-redesign) {
   scroll-behavior: auto;
-}
-html:has(main.home-redesign) body .header {
-  background: var(--surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 .home-redesign .home-hero-glow {
   animation: none;
