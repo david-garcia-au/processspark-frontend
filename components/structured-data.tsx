@@ -3,11 +3,15 @@ import {
   industriesForProduct,
   problem,
   problemIds,
+  problemHref,
   productsByGroup,
   products,
   type IndustryId,
   type ProductId,
+  type ProblemPageId,
 } from "@/lib/catalogue";
+import { qualityCopy, qualityPath } from "@/lib/i18n/quality-management";
+import { problemGuides } from "@/lib/i18n/problem-guides";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { productFaq } from "@/lib/faq";
 import { hreflang, localePath, socialImagePath } from "@/lib/i18n";
@@ -235,11 +239,11 @@ function buildCollectionGraph(
   }[kind];
   const items =
     kind === "solutions"
-      ? products(lang).map((p) => ({
+      ? [...products(lang).map((p) => ({
           name: p.name,
           description: p.oneLine,
           url: absoluteUrl(p.href),
-        }))
+        })), { name: qualityCopy[lang].title, description: qualityCopy[lang].description, url: absoluteUrl(localePath(lang, qualityPath)) }]
       : kind === "industries"
         ? industries(lang).map((i) => ({
             name: i.copy.name,
@@ -251,9 +255,7 @@ function buildCollectionGraph(
             return {
               name: item.statement,
               description: item.change,
-              url: absoluteUrl(
-                localePath(lang, `/solutions/${item.products[0]}`),
-              ),
+              url: absoluteUrl(problemHref(lang, id)),
             };
           });
   return {
@@ -370,4 +372,35 @@ export function CollectionStructuredData({
   kind: CollectionKind;
 }) {
   return <JsonLd graph={buildCollectionGraph(lang, dict, kind)} />;
+}
+
+export function ProblemStructuredData({ lang, id }: { lang: Locale; id: ProblemPageId }) {
+  const guide = problemGuides[lang][id];
+  const path = `/problems/${id}`;
+  const { url, websiteId, webpageId } = pageNodes(lang, path);
+  return <JsonLd graph={{
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": webpageId, url, name: guide.seoTitle,
+        description: guide.description, inLanguage: hreflang[lang], isPartOf: { "@id": websiteId } },
+      breadcrumb(lang, [
+        { name: lang === "en" ? "Home" : "Inicio", path: "/" },
+        { name: lang === "en" ? "Problems we solve" : "Problemas que resolvemos", path: "/problems" },
+        { name: guide.seoTitle, path },
+      ]),
+    ],
+  }} />;
+}
+
+export function QualityStructuredData({ lang }: { lang: Locale }) {
+  const copy = qualityCopy[lang];
+  const { url, websiteId, webpageId } = pageNodes(lang, qualityPath);
+  return <JsonLd graph={{
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": webpageId, url, name: copy.title, description: copy.description, inLanguage: hreflang[lang], isPartOf: { "@id": websiteId }, about: { "@id": `${url}#service` } },
+      { "@type": "Service", "@id": `${url}#service`, url, name: copy.title, description: copy.description, provider: { "@id": organizationId } },
+      breadcrumb(lang, [{ name: lang === "en" ? "Home" : "Inicio", path: "/" }, { name: lang === "en" ? "Solutions" : "Soluciones", path: "/solutions" }, { name: copy.title, path: qualityPath }]),
+    ],
+  }} />;
 }

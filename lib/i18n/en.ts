@@ -793,13 +793,11 @@ export const en = {
   },
   problemsPage: {
     seo: {
-      title: "What we solve: problems and solutions",
-      description:
-        "The problems we hear most, in the words customers use, each with the solution that fixes it and the industries where it comes up.",
+      title: "Business process automation examples for SMEs",
+      description: "Explore 20 practical business process automation examples, from manual data entry and quotations to supplier invoices and equipment monitoring.",
     },
-    heading: "What we solve",
-    summary:
-      "The problems we hear most, in the words customers use. Each one shows what changes, the solution behind it and where it comes up.",
+    heading: "What business problems can you automate?",
+    summary: "Explore 20 practical automation opportunities for SMEs. Start with the problem your team experiences, see what could change, and find the relevant solution for your industry.",
     filterLabel: "Show problems for",
     filterAll: "All industries",
     liveAll: "Showing all {count} problems",

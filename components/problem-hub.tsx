@@ -19,6 +19,7 @@ export type HubProblem = {
   statement: string;
   change: string;
   detailHref?: string;
+  detailLabel?: string;
   links: { name: string; href: string }[];
   where: string;
 };
@@ -260,7 +261,7 @@ export function ProblemHub({
                               {problem.detailHref ? (
                                 <li>
                                   <SiteLink href={problem.detailHref}>
-                                    {copy.seeProblem}
+                                    {problem.detailLabel ?? copy.seeProblem}
                                     <ArrowUpRight size={16} aria-hidden="true" />
                                   </SiteLink>
                                 </li>

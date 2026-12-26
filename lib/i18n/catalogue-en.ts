@@ -97,7 +97,7 @@ export const enCatalogue: CatalogueCopy = {
           "Yes. The supplier and batch match the order, and it is valid until the date shown. Sent on to your system.",
       },
       seo: {
-        title: "Digitise paperwork with electronic forms",
+        title: "Digital forms and document automation",
         description:
           "Replace paper with electronic web forms and read the paper and PDFs that still arrive. Clean data goes to your systems and people review exceptions.",
       },
@@ -135,7 +135,7 @@ export const enCatalogue: CatalogueCopy = {
           "The assets with the most repeats are listed below, each with the register entries behind its count.",
       },
       seo: {
-        title: "Talk to your data in plain English",
+        title: "AI data assistant for Excel and databases",
         description:
           "Ask questions about your spreadsheets, databases and systems in plain English and see the figures and where they came from. Your people set the rules.",
       },
@@ -172,7 +172,7 @@ export const enCatalogue: CatalogueCopy = {
           "The press manual lists the check and reset steps for this code, and a past job record shows the same fault fixed. Both sources are shown.",
       },
       seo: {
-        title: "Talk to your documents and manuals",
+        title: "AI document search and knowledge management",
         description:
           "Ask about your manuals, procedures and past job records in plain English and get the answer with its source. Works from what is written down.",
       },
@@ -281,7 +281,7 @@ export const enCatalogue: CatalogueCopy = {
           "It was received and is being processed. It is due under your terms on the date shown.",
       },
       seo: {
-        title: "Supplier portal for invoices and documents",
+        title: "Supplier portal for documents and invoices",
         description:
           "A secure portal where suppliers check invoice status, see what is missing and upload it. Answers come from your accounting system, within what you share.",
       },
@@ -355,9 +355,9 @@ export const enCatalogue: CatalogueCopy = {
           "The invoices with differences are listed below with the lines that do not match, ready for a person to review.",
       },
       seo: {
-        title: "Invoice checking and bookkeeping automation",
+        title: "Supplier invoice automation and PO matching",
         description:
-          "Check supplier invoices against purchase orders and deliveries before they reach the books. Coding and entries are prepared, and a person approves.",
+          "Automate supplier invoice extraction, validation and purchase order matching as part of your accounts payable workflow. Your finance team approves.",
       },
     },
     "estimating-bids": {
@@ -427,9 +427,9 @@ export const enCatalogue: CatalogueCopy = {
           "These requests have no quote yet. Draft quotes are ready for your staff to approve for the ones with a price list match.",
       },
       seo: {
-        title: "Quote and RFQ automation",
+        title: "Quotation software and RFQ automation",
         description:
-          "Turn RFQ emails and enquiries into draft quotes from your price list and customer discounts. Every price can be traced and your staff approve before sending.",
+          "Quotation software for industrial SMEs: automate RFQ processing and draft quotes from price lists and customer discounts, with human approval.",
       },
     },
     "sensors-iot": {
@@ -465,7 +465,7 @@ export const enCatalogue: CatalogueCopy = {
           "One pump has crossed its agreed limit. The reading is shown below and the person on call has been alerted.",
       },
       seo: {
-        title: "Sensors and IoT monitoring with alerts",
+        title: "Industrial IoT and equipment monitoring",
         description:
           "Bring sensors and machine readings into one live view and get alerted when something leaves the range you agreed. Works with the equipment you already have.",
       },

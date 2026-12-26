@@ -18,6 +18,7 @@ import {
 import type { MediaSlot } from "@/lib/media";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
+import { problemGuides } from "@/lib/i18n/problem-guides";
 import { problemPageUi } from "@/lib/i18n/problem-pages";
 
 export const dynamicParams = false;
@@ -72,6 +73,7 @@ export default async function ProblemsPage({
         statement: p.statement,
         change: p.change,
         detailHref: isProblemPageId(id) ? problemHref(lang, id) : undefined,
+        detailLabel: isProblemPageId(id) ? problemGuides[lang][id].seoTitle : undefined,
         links: p.products.map((pid) => ({
           name: product(lang, pid).shortName,
           href: productHref(lang, pid),

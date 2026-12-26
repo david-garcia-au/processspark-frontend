@@ -3,10 +3,13 @@ import { CatalogueIcon } from "@/components/catalogue-icon";
 import { SiteLink } from "@/components/site-link";
 import {
   industries,
+  isProblemPageId,
+  problemHref,
   product,
   productHref,
   type ProblemView,
 } from "@/lib/catalogue";
+import { problemGuides } from "@/lib/i18n/problem-guides";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 type ProblemCardProps = {
@@ -61,6 +64,9 @@ export function ProblemCard({
         <p>{problem.change}</p>
       </div>
       <ul className="problem-links">
+        {isProblemPageId(problem.id) ? (
+          <li><SiteLink href={problemHref(lang, problem.id)}>{problemGuides[lang][problem.id].seoTitle}<ArrowUpRight size={16} aria-hidden="true" /></SiteLink></li>
+        ) : null}
         {problem.products.map((id) => (
           <li key={id}>
             <SiteLink href={productHref(lang, id)}>

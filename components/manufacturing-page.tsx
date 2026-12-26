@@ -600,8 +600,8 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
           accent: copy.quality.titleAccent,
           text: copy.quality.text,
           benefits: copy.quality.benefits,
-          link: copy.quality.link,
-          href: contactHref,
+          link: lang === "en" ? "Explore quality and non-conformance management" : "Explora la gestión de calidad y no conformidades",
+          href: solution("/solutions/quality-management"),
           id: "quality-title",
         }}
         visual={

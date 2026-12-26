@@ -1,0 +1,40 @@
+# SEO page ownership — 26 December 2026
+
+Maintain **one primary URL per keyword/search-intent cluster per locale**. Related terms can appear naturally elsewhere as context, but diagnostic pages should not duplicate product sales copy. Keep all existing problem hub anchors and locale-prefixed URLs. Problem guides explain symptoms, examples, review/control, measurements, and FAQs; solution pages own commercial intent; industry pages own sector-specific demand.
+
+## Page map
+Paths below are locale-less; both /en and /es are indexable, self-canonical, reciprocal hreflang. Commercial landing pages under /lp/ remain noindex, not in sitemap.
+
+| Path | EN primary theme | ES primary theme | Intent / boundary |
+|---|---|---|---|
+| / | AI and business process automation for SMEs | automatización de procesos con IA para pymes | core commercial |
+| /problems | business process automation examples | ejemplos de automatización de procesos | broad discovery; 20 short problem summaries |
+| /problems/retyping-paper | manual data entry, PDF data extraction | extracción de datos de PDF | diagnose received documents; not electronic form software |
+| /problems/spreadsheet-few-people | analyse Excel with AI | analizar Excel con IA | diagnose reporting bottlenecks |
+| /problems/know-how-in-heads | knowledge retention, AI for technical manuals | gestión del conocimiento técnico | diagnose expert dependency |
+| /problems/forms-not-filled | paper inspection checklists, paperless inspections | digitalización de inspecciones, partes de trabajo digitales | diagnose missing records at source; not document OCR |
+| /problems/invoice-mismatch | invoice discrepancies, three-way matching | errores y validación de facturas de proveedores | investigate discrepancies; not AP software sales |
+| /problems/chasing-suppliers | missing and expired supplier documents | control de documentación de proveedores | expiry/collection workflow |
+| /problems/slow-quotes | RFQ processing time, manual quoting | agilizar presupuestos comerciales | diagnose bottleneck; not quotation software |
+| /problems/machine-stops | equipment condition monitoring | monitorización de equipos industriales | threshold alerts; not predictive claims |
+| /solutions/digitise-paperwork | digital forms, document automation | formularios digitales, automatización de documentos | commercial |
+| /solutions/talk-to-your-data | AI business data assistant | asistente de IA para datos empresariales | commercial |
+| /solutions/talk-to-your-documents | AI document search, AI knowledge management | búsqueda documental y gestión del conocimiento con IA | commercial; not full DMS |
+| /solutions/invoice-bookkeeping | supplier invoice automation, invoice matching software, AP invoice verification | automatización de facturas de proveedores | commercial; not full AP suite |
+| /solutions/quotes-rfqs | quotation software, manufacturing quoting software, RFQ automation | software de presupuestos comerciales | commercial; tariff and discount-based quoting |
+| /solutions/estimating-bids | estimating and bid automation | automatización de presupuestos a medida y licitaciones | separate no-tariff estimating intent |
+| /solutions/supplier-portal | supplier portal software | portal de proveedores | commercial |
+| /solutions/sensors-iot | industrial IoT monitoring | monitorización industrial con sensores IoT | commercial, thresholds not validated predictive models |
+| /solutions/quality-management | non conformance management software, non conformance reporting | gestión de no conformidades, software de gestión de calidad | commercial focusing on NCR/corrective actions, not a comprehensive or certified QMS |
+| /industries/manufacturing | manufacturing process automation, production management software | digitalización industrial, automatización de procesos industriales | industry |
+| /industries/equipment-maintenance | equipment maintenance workflows, digital inspections | software de mantenimiento industrial, partes de trabajo digitales | industry, not full CMMS |
+| /industries/accounting-firms | accounting workflow automation | automatización de procesos para despachos contables | industry |
+
+## Keyword evidence
+Original workbook: ProcessSpark_SEO_Keyword_Research.xlsx, 25 Dec 2026, AU/ES regional estimates from SE Ranking, Serpstat and DataForSEO. Commercial priorities: AU accounts payable automation 320/month KD25; quotation software 210 KD21; manufacturing quoting software 40 KD18; digital forms 260 KD17; non conformance management software 10 KD8. ES automatización de facturas 40 KD9; programa para hacer presupuestos 170 KD32; formularios digitales 50; gestión de no conformidades 20 (KD unavailable).
+
+Supplemental Treg/Serpstat lookup, 26 Dec 2026 ($0.0045 actual): AU database PDF data extraction 50/month KD6; three way matching 50 KD3; knowledge retention 30 KD1 (broad intent); equipment condition monitoring 20 KD13; condition monitoring sensors 10 KD1; non conformance reporting 20 KD7; non conformance management software 10 KD1. ES database formularios digitales 50/month and validación de facturas 30/month, no KD returned. Other requested phrases returned no data, not proof of zero demand. Provider-specific estimates, not Google Search Console actual impressions or guarantees. Preserve original commercial ownership when a term has broad or overlapping intent.
+
+## Follow-up
+After deployment inspect sitemap and key URLs in Search Console (especially quotes, invoice, quality); request indexing where appropriate. Monitor query-to-page clicks/impressions by country and locale after data accumulates. If two URLs repeatedly swap for the same query, inspect actual SERP intent and adjust internal links and copy. Don't redirect or canonicalise distinct pages merely because they share a theme.
+The eight expanded problem pages are themselves practical guides; avoid launching near-duplicate articles. Future standalone articles should target distinct questions such as measuring quotation cycle time using a worked example or building an invoice exception review checklist, only after validating demand and intent.

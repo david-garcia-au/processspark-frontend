@@ -801,13 +801,11 @@ export const es: Dictionary = {
   },
   problemsPage: {
     seo: {
-      title: "Qué resolvemos: problemas y soluciones",
-      description:
-        "Los problemas que más oímos, con las palabras de los clientes, cada uno con la solución que lo resuelve y los sectores donde aparece.",
+      title: "Ejemplos de automatización para pymes",
+      description: "Descubre 20 ejemplos de automatización de procesos: entrada de datos, presupuestos, facturas de proveedores, formularios y monitorización de equipos.",
     },
-    heading: "Qué resolvemos",
-    summary:
-      "Los problemas que más oímos, con las palabras de los clientes. Cada uno muestra qué cambia, la solución que hay detrás y dónde aparece.",
+    heading: "¿Qué problemas de tu empresa puedes automatizar?",
+    summary: "Descubre 20 oportunidades de automatización para pymes. Empieza por el problema de tu equipo, comprueba qué podría cambiar y encuentra la solución adecuada para tu sector.",
     filterLabel: "Mostrar problemas de",
     filterAll: "Todos los sectores",
     liveAll: "Mostrando los {count} problemas",

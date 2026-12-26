@@ -97,7 +97,7 @@ export const esCatalogue: CatalogueCopy = {
           "Sí. El proveedor y el lote coinciden con el pedido, y es válido hasta la fecha indicada. Enviado a tu sistema.",
       },
       seo: {
-        title: "Digitaliza el papeleo con formularios web",
+        title: "Formularios y automatización documental",
         description:
           "Sustituye el papel por formularios electrónicos y web, y lee el papel y los PDF que siguen llegando. Los datos limpios van a tus sistemas.",
       },
@@ -135,7 +135,7 @@ export const esCatalogue: CatalogueCopy = {
           "Abajo aparecen los equipos con más repeticiones, cada uno con las entradas del registro que sostienen su recuento.",
       },
       seo: {
-        title: "Habla con tus datos en lenguaje normal",
+        title: "Asistente de IA para Excel y datos",
         description:
           "Pregunta por tus hojas de cálculo, bases de datos y sistemas en lenguaje normal y comprueba las cifras y su origen. Tu gente fija las reglas.",
       },
@@ -172,7 +172,7 @@ export const esCatalogue: CatalogueCopy = {
           "El manual de la prensa recoge los pasos de comprobación y reinicio para este código, y un registro de un trabajo anterior muestra la misma avería resuelta. Se muestran ambas fuentes.",
       },
       seo: {
-        title: "Habla con tus documentos y manuales",
+        title: "Búsqueda documental con IA",
         description:
           "Pregunta por tus manuales, procedimientos y trabajos anteriores en lenguaje normal y recibe la respuesta con su fuente. Solo usa lo que está escrito.",
       },
@@ -281,7 +281,7 @@ export const esCatalogue: CatalogueCopy = {
           "Se recibió y se está procesando. Vence según tus condiciones en la fecha indicada.",
       },
       seo: {
-        title: "Portal de proveedores para facturas",
+        title: "Portal de proveedores y documentación",
         description:
           "Un portal seguro donde los proveedores consultan el estado de sus facturas, ven qué falta y lo suben. Las respuestas salen de tu sistema contable.",
       },
@@ -355,9 +355,9 @@ export const esCatalogue: CatalogueCopy = {
           "Abajo aparecen las facturas con diferencias y las líneas que no cuadran, listas para que una persona las revise.",
       },
       seo: {
-        title: "Automatización de facturas y contabilidad",
+        title: "Automatización de facturas de proveedores",
         description:
-          "Comprueba las facturas de proveedores con pedidos y entregas antes de que lleguen a la contabilidad. Se prepara la imputación y una persona aprueba.",
+          "Automatiza la extracción, validación y conciliación de facturas de proveedores con pedidos y albaranes. Tu equipo comprueba y aprueba.",
       },
     },
     "estimating-bids": {
@@ -428,9 +428,9 @@ export const esCatalogue: CatalogueCopy = {
           "Estas solicitudes aún no tienen oferta. Hay ofertas borrador listas para que tu equipo las apruebe en las que coincide la tarifa.",
       },
       seo: {
-        title: "Automatización de ofertas y RFQ",
+        title: "Software de presupuestos comerciales",
         description:
-          "Convierte correos de RFQ y consultas en ofertas borrador con tu tarifa y tus descuentos. Cada precio se rastrea y tu equipo aprueba antes de enviar.",
+          "Software de presupuestos para pymes industriales: convierte solicitudes de oferta en borradores con tus tarifas y descuentos, para revisión.",
       },
     },
     "sensors-iot": {
@@ -466,7 +466,7 @@ export const esCatalogue: CatalogueCopy = {
           "Una bomba ha superado su límite acordado. La lectura aparece abajo y se ha avisado a la persona de guardia.",
       },
       seo: {
-        title: "Sensores e IoT con avisos en directo",
+        title: "Monitorización industrial con sensores IoT",
         description:
           "Reúne sensores y lecturas de máquinas en una vista en directo y recibe un aviso cuando algo sale del rango acordado. Funciona con los equipos que ya tienes.",
       },

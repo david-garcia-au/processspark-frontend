@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { languageAlternates } from "@/lib/alternates";
 import { industryIds, problemPageIds, productIds } from "@/lib/catalogue";
 import { localePath, locales } from "@/lib/i18n";
+import { qualityPath } from "@/lib/i18n/quality-management";
 import { absoluteUrl } from "@/lib/site";
 
 // Evaluated at build time, so lastModified is the date of the latest deploy.
@@ -35,6 +36,7 @@ const pages: Entry[] = [
     priority: 0.7,
     changeFrequency: "monthly" as const,
   })),
+  { path: qualityPath, priority: 0.7, changeFrequency: "monthly" },
   { path: "/demos", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/resources", priority: 0.5, changeFrequency: "monthly" },

@@ -75,6 +75,11 @@ export default async function SolutionsPage({
             </div>
           </div>
         </section>
+        <section className="shell cat-section">
+          <h2 className="cat-heading">{lang === "en" ? "Quality and non-conformance management" : "Gestión de calidad y no conformidades"}</h2>
+          <p className="cat-intro">{lang === "en" ? "Capture defects, investigations and corrective actions in one workflow." : "Registra defectos, investigaciones y acciones correctivas en un único flujo de trabajo."}</p>
+          <SiteLink className="text-link" href={localePath(lang, "/solutions/quality-management")}>{lang === "en" ? "Explore non-conformance management" : "Explora la gestión de no conformidades"}<ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
+        </section>
         {alias("groups")}
         <nav className="shell sol-nav" aria-label={copy.groupNavLabel}>
           <ul>

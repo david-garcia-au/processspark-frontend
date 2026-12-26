@@ -10,7 +10,8 @@ import {
   problemPageIds,
 } from "@/lib/catalogue";
 import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
-import { problemPageCopy } from "@/lib/i18n/problem-pages";
+import { qualityCopy } from "@/lib/i18n/quality-management";
+import { problemGuides } from "@/lib/i18n/problem-guides";
 import { renderPageImage, type PageImageCopy } from "@/lib/og";
 
 // One share card per catalogue page, in each language. The path after
@@ -26,6 +27,7 @@ export function generateStaticParams() {
     ...indexPages.map((page) => ({ lang, slug: [page] })),
     ...problemPageIds.map((id) => ({ lang, slug: ["problems", id] })),
     ...productIds.map((id) => ({ lang, slug: ["solutions", id] })),
+    { lang, slug: ["solutions", "quality-management"] },
     ...industryIds.map((id) => ({ lang, slug: ["industries", id] })),
   ]);
 }
@@ -47,12 +49,15 @@ function copyFor(lang: Locale, slug: string[]): PageImageCopy | null {
     }
   }
   if (slug.length === 2 && section === "problems" && isProblemPageId(id)) {
-    const item = problemPageCopy[lang][id];
+    const item = problemGuides[lang][id];
     return {
       eyebrow: dict.header.links.problems,
-      title: item.title,
+      title: item.heading,
       line: item.description,
     };
+  }
+  if (slug.length === 2 && section === "solutions" && id === "quality-management") {
+    return { eyebrow: dict.header.solutions, title: qualityCopy[lang].heading, line: qualityCopy[lang].description };
   }
   if (slug.length === 2 && section === "solutions" && isProductId(id)) {
     const item = getProduct(lang, id);
