@@ -25,11 +25,11 @@ export const es: Dictionary = {
   seo: {
     title: "Automatización de procesos con IA para pymes | ProcessSpark",
     description:
-      "Automatización de procesos con IA para pymes en España. Agiliza ofertas, revisión de facturas, papeleo y tareas diarias con tus sistemas actuales.",
+      "Automatización de procesos con IA para pymes en España. Automatiza presupuestos, revisa facturas y digitaliza documentos. Reserva una llamada.",
     tagline: "Protege tus márgenes. No dejes escapar oportunidades.",
     socialTitle: "Automatización con IA para pymes. Protege tus márgenes.",
     socialDescription:
-      "Automatización de procesos con IA para pymes en España. Agiliza ofertas, revisión de facturas, papeleo y tareas diarias con tus sistemas actuales.",
+      "Automatización de procesos con IA para pymes en España. Automatiza presupuestos, revisa facturas y digitaliza documentos. Reserva una llamada.",
     keywords: [
       "transformación digital",
       "transformación empresarial",
@@ -125,7 +125,8 @@ export const es: Dictionary = {
   hero: {
     title: "Automatización de procesos con IA para pymes.",
     kicker: "Protege tus márgenes. No dejes escapar oportunidades.",
-    subtitle: "¿Sigues perdiendo tiempo con tareas manuales y sistemas desconectados?",
+    subtitle:
+      "¿Sigues perdiendo tiempo con tareas manuales y sistemas desconectados?",
     description:
       "Automatiza tareas repetitivas, conecta la información y simplifica el trabajo diario. Diseñamos soluciones con IA que se adaptan a tus sistemas actuales, con tu equipo al mando.",
     ctaPrimary: "Reserva una llamada gratuita",
@@ -432,7 +433,8 @@ export const es: Dictionary = {
         options: {
           paperwork: "Papeles, formularios e introducción de datos",
           "data-questions": "Preguntas sobre nuestras cifras",
-          "document-answers": "Respuestas de manuales, procedimientos y registros",
+          "document-answers":
+            "Respuestas de manuales, procedimientos y registros",
           "staff-questions": "Preguntas del personal",
           portals: "Portales para clientes, proveedores o subcontratas",
           invoices: "Revisión de facturas y contabilidad",
@@ -544,6 +546,179 @@ export const es: Dictionary = {
     allIndustries: "Todos los sectores",
   },
   homePage: {
+    redesign: {
+      heroDescription:
+        "Pon la IA a trabajar en tu empresa. Prepara presupuestos, revisa facturas, digitaliza documentos y gestiona las operaciones del día a día, con tu equipo al mando.",
+      screenLabel: "Pantallas reales de ProcessSpark",
+      pause: "Pausar",
+      play: "Reanudar",
+      heroScenes: [
+        {
+          label: "Correo y RFQ",
+          title: "La IA entiende la solicitud.",
+          text: "Clasifica los correos entrantes y dirige las consultas de forma automática.",
+          alt: "Flujo de IA de ProcessSpark que clasifica los correos entrantes por categorías.",
+        },
+        {
+          label: "Revisión de facturas",
+          title: "Detecta la discrepancia antes de aprobar.",
+          text: "Revisa las excepciones en lugar de comprobar cada número manualmente.",
+          alt: "Totales de factura con un aviso de discrepancia entre las líneas y el importe total.",
+        },
+        {
+          label: "Revisión de pedidos",
+          title: "Comprueba los pedidos antes de aceptarlos.",
+          text: "Compara las líneas extraídas con tu catálogo.",
+          alt: "Pantalla de revisión de pedidos con diferencias de precio y un producto sin coincidencia.",
+        },
+      ],
+      problemsIntro:
+        "Descubre cómo la automatización de flujos de trabajo reduce las tareas repetitivas, la introducción manual de datos y los errores evitables.",
+      problems: [
+        {
+          problem: "Presupuestos preparados a mano",
+          title: "Automatización de presupuestos: de la petición al borrador.",
+          text: "Deja que la IA lea las solicitudes de oferta y extraiga referencias y cantidades. Nuestro software de presupuestos prepara borradores con los datos del catálogo para que tu equipo los revise.",
+          link: "Explora el software de presupuestos",
+          caption:
+            "Solicitud de oferta identificada y dirigida al flujo adecuado",
+        },
+        {
+          problem: "Facturas que no cuadran",
+          title: "Automatiza la revisión de facturas de proveedores.",
+          text: "Facilita la automatización de cuentas a pagar: extrae las líneas de factura, comprueba los totales y señala las discrepancias para revisarlas antes de pagar.",
+          link: "Explora la automatización de facturas",
+          caption: "Discrepancia señalada para su revisión",
+        },
+        {
+          problem: "Volver a introducir datos de papel y PDF",
+          title: "Formularios digitales, menos trabajo manual.",
+          text: "Utiliza la automatización documental con IA para convertir formularios en papel en formularios digitales editables, extraer datos de documentos cumplimentados y verificar los registros.",
+          link: "Explora los formularios digitales",
+          caption: "Convierte formularios en papel y extrae información",
+        },
+      ],
+      moreProblems: [
+        {
+          problem: "Cifras que solo conoce una persona",
+          title: "Pregunta a tus datos.",
+          text: "Encuentra respuestas en tus datos empresariales sin volver a preparar un informe.",
+          link: "Habla con tus datos",
+        },
+        {
+          problem: "Conocimiento en unas pocas cabezas",
+          title: "Encuentra la respuesta en tus manuales.",
+          text: "Utiliza la gestión del conocimiento con IA para encontrar respuestas en manuales, procedimientos y registros técnicos.",
+          link: "Explora la búsqueda documental con IA",
+        },
+        {
+          problem: "Las mismas preguntas una y otra vez",
+          title: "Da a tu equipo un sitio donde encontrar ayuda.",
+          text: "Ofrece a tus empleados un portal de autoservicio para encontrar información y enviar solicitudes sin interrumpir a otros.",
+          link: "Portal del empleado",
+        },
+      ],
+      teamsIntro:
+        "Nuestro software de automatización de procesos empresariales conecta los flujos de trabajo de ventas, compras, producción, calidad y RR. HH.",
+      teams: [
+        {
+          label: "Ventas y atención al cliente",
+          title: "De la consulta al pedido.",
+          text: "Automatiza solicitudes de oferta y presupuestos, dirige consultas y revisa pedidos antes de aceptarlos.",
+          link: "Explora el software de presupuestos y RFQ",
+          alt: "Flujo de clasificación de correos y revisión de pedidos",
+        },
+        {
+          label: "Finanzas y compras",
+          title: "Detecta las discrepancias antes de que sean un problema.",
+          text: "Automatiza la revisión de facturas, comprueba discrepancias y señala los documentos de proveedor caducados.",
+          link: "Explora la revisión de facturas",
+          alt: "Discrepancias de facturas y estado de documentos de proveedor",
+        },
+        {
+          label: "Operaciones y producción",
+          title: "Visualiza lo que ocurre en planta.",
+          text: "Utiliza el software de gestión de producción para seguir órdenes, operaciones y costes registrados de materiales y mano de obra.",
+          link: "Explora el software de fabricación",
+          alt: "Orden de fabricación y costes de materiales y mano de obra",
+        },
+        {
+          label: "Ingeniería y calidad",
+          title: "Sigue cada no conformidad hasta su verificación.",
+          text: "Simplifica la gestión de calidad y las no conformidades: registra incidencias, investiga y realiza el seguimiento de las acciones correctivas.",
+          link: "Explora calidad y trazabilidad",
+          alt: "Registro de no conformidad y flujo de acciones correctivas",
+        },
+        {
+          label: "Personas y RR. HH.",
+          title: "Ayuda a las personas a realizar el trabajo adecuado.",
+          text: "Coordina solicitudes, supervisa competencias y comprueba la formación requerida antes de comenzar el trabajo.",
+          link: "Explora el portal del empleado",
+          alt: "Orden de fabricación y asignación de trabajos",
+        },
+        {
+          label: "Dirección y gestión",
+          title: "Toma decisiones con la información que ya tienes.",
+          text: "Sigue las oportunidades de venta y la información clave de tu empresa sin perseguir actualizaciones.",
+          link: "Explora la automatización de datos empresariales",
+          alt: "Panel de oportunidades comerciales y contactos",
+        },
+      ],
+      order: {
+        label: "Automatización de pedidos de clientes",
+        title: "Protege tus márgenes antes de aceptar un pedido.",
+        text: "ProcessSpark lee los pedidos de compra de tus clientes y contrasta la información extraída con el catálogo y las ofertas. Tu equipo puede investigar las excepciones antes de aceptar el pedido.",
+        points: [
+          "Señala diferencias de precio",
+          "Identifica productos sin coincidencia",
+          "Prepara un borrador de aceptación para su revisión",
+        ],
+        link: "Explora la automatización de ofertas y pedidos",
+        caption: "Diferencia de precio y referencia sin coincidencia señaladas",
+      },
+      industriesHeading: "Automatización para tu sector.",
+      industriesIntro:
+        "Empieza por los procesos que más importan en tu sector.",
+      industries: [
+        {
+          title: "Fabricación",
+          benefit: "Conecta producción, calidad y compras.",
+          text: "Software de fabricación para gestión de producción, trazabilidad, calidad y compras.",
+          link: "Explora el software de fabricación",
+          alt: "Orden de fabricación de ProcessSpark con operaciones, unidades y costes registrados",
+        },
+        {
+          title: "Mantenimiento de equipos",
+          benefit: "Convierte el papeleo en registros útiles.",
+          text: "Inspecciones digitales, partes de mantenimiento, conocimiento técnico y automatización de flujos de servicio.",
+          link: "Explora la automatización de mantenimiento",
+          alt: "Herramientas de ProcessSpark para digitalizar formularios y buscar registros",
+        },
+        {
+          title: "Asesorías contables",
+          benefit: "Revisa las excepciones, no cada cifra.",
+          text: "Documentación de clientes, procesamiento de facturas y automatización de tareas contables repetitivas.",
+          link: "Explora la automatización contable",
+          alt: "Totales de factura de ProcessSpark mostrando una discrepancia para revisar",
+        },
+      ],
+      trust: {
+        securityTitle: "Tratamiento de datos y despliegue",
+        securityText:
+          "Acordamos cómo se aloja y trata tu información antes de la implantación.",
+        securityPoints: [
+          "Comentamos tus políticas y requisitos normativos",
+          "Acordamos contigo los requisitos de tratamiento y despliegue",
+        ],
+        accessTitle: "Control de acceso y aprobaciones",
+        accessText:
+          "Asigna roles y mantén a las personas al mando de las decisiones importantes.",
+        accessPoints: [
+          "Configura quién puede consultar o aprobar el trabajo",
+          "Revisa las aprobaciones y cambios registrados cuando esté disponible",
+        ],
+      },
+    },
     selector: {
       heading: "¿Qué procesos podrías automatizar?",
       intro:
@@ -582,7 +757,7 @@ export const es: Dictionary = {
         },
         {
           title: "Piloto: un equipo, un trimestre",
-          text: "Lo ponemos en marcha en un ámbito acotado. Tus datos siguen siendo tuyos: gobernados, seguros y auditables.",
+          text: "Lo ponemos en marcha en un ámbito acotado. Acordamos los requisitos de tratamiento de datos y aprobaciones.",
         },
         {
           title: "Mide antes de ampliar",
@@ -607,7 +782,7 @@ export const es: Dictionary = {
       pilot: {
         label: "Ámbito del piloto",
         chips: ["Un equipo", "Un trimestre", "Tus datos siguen siendo tuyos"],
-        foot: "Gobernado · seguro · auditable",
+        foot: "Tratamiento de datos y aprobaciones acordados",
       },
       measure: {
         before: "Antes",
@@ -682,7 +857,8 @@ export const es: Dictionary = {
     breadcrumbRoot: "Sectores",
     familiarHeading: "¿Te suena?",
     productsHeading: "Cómo se ve en {industry}",
-    productsIntro: "Las soluciones que ofrecemos aquí, las principales primero.",
+    productsIntro:
+      "Las soluciones que ofrecemos aquí, las principales primero.",
     seeSolution: "Ver la solución",
     moreHeading: "Más problemas que resolvemos en {industry}",
     startHeading: "Cómo empezamos",
@@ -726,7 +902,8 @@ export const es: Dictionary = {
         "Sí. Cada solución se construye alrededor de tus sistemas actuales y pasa a una persona todo lo que no está claro.",
       first: "¿Cuál es el primer paso?",
       data: "¿Se usan nuestros datos para entrenar modelos de IA?",
-      dataAnswer: "No. Tu información nunca se usa para entrenar modelos de IA.",
+      dataAnswer:
+        "No. Tu información nunca se usa para entrenar modelos de IA.",
       limits: "¿Qué conviene saber antes de empezar?",
     },
   },
@@ -817,7 +994,8 @@ export const es: Dictionary = {
       alt: "La oficina de un despacho contable con documentos de clientes que llegan en pantalla y en papel",
     },
     "product-digitise-paperwork": {
-      label: "Registro en papel junto a los mismos campos en un formulario web electrónico",
+      label:
+        "Registro en papel junto a los mismos campos en un formulario web electrónico",
       alt: "Registro de inspección en papel, ilustrativo, con sus campos manuscritos resaltados junto a un panel con la información capturada",
     },
     "product-talk-to-your-data": {
