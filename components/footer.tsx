@@ -13,6 +13,7 @@ import { localePath, type Locale } from "@/lib/i18n/config";
 import { PhoneCards } from "@/components/phone-cards";
 import { footerProducts, industries } from "@/lib/catalogue";
 import { site, socialLinks } from "@/lib/site";
+import { resourceCopy } from "@/lib/resources/copy";
 
 const socialIcons = {
   linkedin: Linkedin,
@@ -114,6 +115,11 @@ export function Footer({
                   aria-current={current(localePath(lang, "/resources"))}
                 >
                   {copy.links.resources}
+                </SiteLink>
+              </li>
+              <li>
+                <SiteLink href={localePath(lang, "/resources/downloads")} aria-current={current(localePath(lang, "/resources/downloads"))}>
+                  {resourceCopy[lang].downloads}
                 </SiteLink>
               </li>
               <li>

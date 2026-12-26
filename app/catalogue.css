@@ -1471,3 +1471,22 @@ html body .sol-page .text-link:hover {
   line-height: 1.6;
   color: var(--muted);
 }
+
+/* Resources is a short, single-column menu aligned beneath its trigger. */
+html body .nav-dropdown[data-menu="resources"] { position: relative; }
+html body .nav-mega.nav-menu[data-menu="resources"] {
+  left: -80px;
+  right: auto;
+  width: min(440px, calc(100vw - 40px));
+}
+.nav-mega[data-menu="resources"] .nav-mega-columns {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 22px 20px 16px;
+}
+.nav-mega[data-menu="resources"] .nav-mega-list a { white-space: normal; }
+/* With a third desktop menu, preserve breathing room for the longer Spanish
+   labels at laptop widths while retaining the established mobile breakpoints. */
+@media (min-width: 1031px) and (max-width: 1320px) {
+  html body .nav { gap: 16px; }
+  html body .nav .desktop-nav { margin-left: 10px; gap: 14px; }
+}

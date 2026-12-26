@@ -10,6 +10,8 @@ import {
 import { demoGalleryCopy } from "@/lib/demo-gallery";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { absoluteUrl, readyPhones, site, socialLinks } from "@/lib/site";
+import { articles } from "@/lib/resources/articles";
+import { resourceCopy } from "@/lib/resources/copy";
 
 /**
  * Plain-text summary for AI assistants and answer engines (llms.txt
@@ -78,7 +80,10 @@ export function buildLlmsTxt(locale: Locale): string {
     `- [${dict.header.solutions}](${url("/solutions")}): ${dict.solutionsPage.seo.description}`,
     `- [${demoGalleryCopy[locale].title}](${url("/demos")}): ${demoGalleryCopy[locale].description}`,
     `- [${dict.aboutPage.title}](${url("/about")}): ${dict.aboutPage.description}`,
-    `- [${dict.resourcesPage.title}](${url("/resources")}): ${dict.resourcesPage.description}`,
+    `- [${resourceCopy[locale].title}](${url("/resources")}): ${resourceCopy[locale].description}`,
+    `- [${dict.resourcesPage.title}](${url("/resources/downloads")}): ${dict.resourcesPage.description}`,
+    `- [${resourceCopy[locale].articles}](${url("/resources/articles")}): ${resourceCopy[locale].articlesDescription}`,
+    ...articles(locale).map(item => `- [${item.title}](${url(item.path)}): ${item.description}`),
     `- [${dict.privacyPage.title}](${url("/privacy")}): ${dict.privacyPage.intro}`,
     `- [${seo.llms.contactLink}](${url("/")}#contact): ${seo.llms.contactDescription}`,
     `- [${seo.llms.sitemap}](${absoluteUrl("/sitemap.xml")})`,

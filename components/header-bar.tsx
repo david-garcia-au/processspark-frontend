@@ -187,7 +187,6 @@ export function HeaderBar({
   };
 
   const aboutHref = localePath(lang, "/about");
-  const resourcesHref = localePath(lang, "/resources");
   const here = path ?? pagePath(page);
   const aboutCurrent = page === "about" ? ("page" as const) : undefined;
 
@@ -366,13 +365,6 @@ export function HeaderBar({
           </SiteLink>
         </nav>
         <LanguageSwitcher lang={lang} copy={switcherCopy} path={here} />
-        <SiteLink
-          href={resourcesHref}
-          className="nav-resources-link"
-          aria-current={page === "resources" ? "page" : undefined}
-        >
-          {copy.resources}
-        </SiteLink>
         <Button asChild className="nav-cta">
           <SiteLink href={contactHref}>
             {copy.demo} <ArrowUpRight size={16} />
@@ -514,15 +506,6 @@ export function HeaderBar({
             onClick={() => setOpen(false)}
           >
             {copy.links.about}
-            <ArrowUpRight size={16} />
-          </SiteLink>
-          <SiteLink
-            href={resourcesHref}
-            className="mobile-resources-link"
-            aria-current={page === "resources" ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
-            {copy.resources}
             <ArrowUpRight size={16} />
           </SiteLink>
           <SiteLink href={contactHref} onClick={() => setOpen(false)}>

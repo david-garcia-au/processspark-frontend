@@ -92,7 +92,7 @@ export const en = {
       about: "About",
     },
     solutions: "Solutions",
-    resources: "Downloads",
+    resources: "Resources",
     cta: "Find your first win",
     demo: "Book a call",
     menu: {
@@ -466,7 +466,7 @@ export const en = {
       approach: "How we work",
       about: "About",
       solutions: "Solutions",
-      resources: "Downloads",
+      resources: "Resources",
       demo: "Demo",
       seeItInAction: "See it in action",
       privacy: "Privacy Policy",

@@ -4,6 +4,7 @@ import { industryIds, problemPageIds, productIds } from "@/lib/catalogue";
 import { localePath, locales } from "@/lib/i18n";
 import { qualityPath } from "@/lib/i18n/quality-management";
 import { absoluteUrl } from "@/lib/site";
+import { articleIds, articlePath } from "@/lib/resources/articles";
 
 // Evaluated at build time, so lastModified is the date of the latest deploy.
 const lastModified = new Date();
@@ -39,7 +40,10 @@ const pages: Entry[] = [
   { path: qualityPath, priority: 0.7, changeFrequency: "monthly" },
   { path: "/demos", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/resources", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/resources/articles", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/resources/downloads", priority: 0.5, changeFrequency: "monthly" },
+  ...articleIds.map(id => ({ path: articlePath(id), priority: 0.6, changeFrequency: "monthly" as const })),
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
 ];
 

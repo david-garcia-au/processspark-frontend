@@ -5,6 +5,7 @@ import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ManufacturingPage } from "@/components/manufacturing-page";
+import { RelatedResourceLinks } from "@/components/resource-articles";
 import { Media } from "@/components/media";
 import { ProblemCard } from "@/components/problem-card";
 import { SiteLink } from "@/components/site-link";
@@ -369,6 +370,7 @@ export default async function IndustryPage({
           </section>
         ) : null}
 
+        {id === "equipment-maintenance" ? <RelatedResourceLinks lang={lang} ids={["digital-maintenance-inspections"]}/> : null}
         <ContactSection
           lang={lang}
           contact={dict.contact}

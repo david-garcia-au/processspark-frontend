@@ -106,7 +106,7 @@ export const es: Dictionary = {
       about: "Sobre nosotros",
     },
     solutions: "Soluciones",
-    resources: "Descargas",
+    resources: "Recursos",
     cta: "Encuentra tu primera mejora",
     demo: "Reserva una llamada",
     menu: {
@@ -478,7 +478,7 @@ export const es: Dictionary = {
       approach: "Cómo trabajamos",
       about: "Sobre nosotros",
       solutions: "Soluciones",
-      resources: "Descargas",
+      resources: "Recursos",
       demo: "Demo",
       seeItInAction: "Míralo en acción",
       privacy: "Política de privacidad",

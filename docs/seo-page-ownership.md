@@ -38,3 +38,19 @@ Supplemental Treg/Serpstat lookup, 26 Dec 2026 ($0.0045 actual): AU database PDF
 ## Follow-up
 After deployment inspect sitemap and key URLs in Search Console (especially quotes, invoice, quality); request indexing where appropriate. Monitor query-to-page clicks/impressions by country and locale after data accumulates. If two URLs repeatedly swap for the same query, inspect actual SERP intent and adjust internal links and copy. Don't redirect or canonicalise distinct pages merely because they share a theme.
 The eight expanded problem pages are themselves practical guides; avoid launching near-duplicate articles. Future standalone articles should target distinct questions such as measuring quotation cycle time using a worked example or building an invoice exception review checklist, only after validating demand and intent.
+
+## Editorial resources (26 December 2026)
+
+Resources is now a top-level navigation category. The existing /resources URL is a discovery hub and links directly to the unchanged downloadable PDF files and guide summaries under /resources/downloads. /demos remains its existing canonical route. The seven articles use the same stable slugs in both locales (per the repository's localisation convention), self-canonical URLs, alternate languages, Article and BreadcrumbList JSON-LD, and individual share cards. The article bodies avoid product sales intent and give implementation examples rather than invented performance claims.
+
+| Article slug (under /resources/articles/) | Informational intent | Commercial or diagnostic destination |
+|---|---|---|
+| automate-rfqs | Measure RFQ turnaround, build a draft-only workflow, handle commercial exceptions | /solutions/quotes-rfqs |
+| automate-supplier-invoice-verification | Invoice exception review checklist and practical matching rules | /solutions/invoice-bookkeeping |
+| manufacturing-processes-to-automate | Assess seven processes around an existing ERP | /industries/manufacturing |
+| digitise-non-conformance-management | Worked NCR example, evidence, actions and effectiveness checks | /solutions/quality-management |
+| digital-production-traceability | Design a record model and test forward/backward retrieval | /industries/manufacturing |
+| digital-maintenance-inspections | Design inspection-to-action handoffs and escalation rules | /industries/equipment-maintenance |
+| ai-business-process-automation-guide | Select, baseline and validate a bounded AI pilot | /problems |
+
+Do not assign the original commercial keyword volume estimates to these informational articles: they are related long-tail topics, not newly validated search-volume figures. Monitor query/page data in Search Console and refine as evidence accumulates. All screenshots are existing published demonstration assets; future maintenance imagery can be captured from staging after reviewing the article and industry page together. Each relevant article reuses an existing interactive scripted demo; no new third-party video embeds are introduced.

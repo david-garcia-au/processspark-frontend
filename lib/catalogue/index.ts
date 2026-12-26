@@ -26,6 +26,7 @@ import {
 import { validateCatalogue } from "@/lib/catalogue/validate";
 import type { MediaSlot } from "@/lib/media";
 import { qualityCopy, qualityPath } from "@/lib/i18n/quality-management";
+import { resourceCopy } from "@/lib/resources/copy";
 
 export {
   controlPatterns,
@@ -375,7 +376,7 @@ export type MenuColumn = {
   more?: { href: string; label: string };
 };
 export type Menu = {
-  id: "solve" | "solutions";
+  id: "solve" | "solutions" | "resources";
   label: string;
   href: string;
   toggleLabel: string;
@@ -510,7 +511,24 @@ export function menus(
     ],
     card: { placement: "strip" },
   };
-  return [solve, solutions];
+  const resources = resourceCopy[lang];
+  const resourcesMenu: Menu = {
+    id: "resources",
+    label: resources.title,
+    href: localePath(lang, "/resources"),
+    toggleLabel: resources.menuToggle,
+    current: here === "/resources",
+    columns: [{
+      heading: resources.menuHeading,
+      items: [
+        { id: "articles", href: localePath(lang, "/resources/articles"), label: resources.articles, hint: resources.articlesDescription, icon: "book-open", current: here === "/resources/articles" },
+        { id: "demos", href: localePath(lang, "/demos"), label: resources.demos, hint: resources.demosDescription, icon: "activity", current: here === "/demos" },
+        { id: "downloads", href: localePath(lang, "/resources/downloads"), label: resources.downloads, hint: resources.downloadsDescription, icon: "file-text", current: here === "/resources/downloads" },
+      ],
+    }],
+    links: [{ href: localePath(lang, "/resources"), label: resources.allResources }],
+  };
+  return [solve, solutions, resourcesMenu];
 }
 
 export function navCards(lang: Locale): NavCard[] {

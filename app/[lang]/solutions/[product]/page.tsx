@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { AccentHeading } from "@/components/accent-heading";
 import { CtaBand } from "@/components/cta-band";
+import { RelatedResourceLinks } from "@/components/resource-articles";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Media } from "@/components/media";
@@ -368,6 +369,9 @@ export default async function ProductPage({
             </ul>
           </nav>
         ) : null}
+        {id === "quotes-rfqs" ? <RelatedResourceLinks lang={lang} ids={["automate-rfqs"]}/> : null}
+        {id === "invoice-bookkeeping" ? <RelatedResourceLinks lang={lang} ids={["automate-supplier-invoice-verification"]}/> : null}
+        {id === "digitise-paperwork" ? <RelatedResourceLinks lang={lang} ids={["digital-maintenance-inspections","digitise-non-conformance-management"]}/> : null}
         <CtaBand
           heading={copy.contactHeading}
           text={copy.contactText}

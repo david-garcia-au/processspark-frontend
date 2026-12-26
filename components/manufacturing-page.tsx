@@ -1,3 +1,4 @@
+import { RelatedResourceLinks } from "@/components/resource-articles";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -745,6 +746,7 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
         </div>
       </section>
 
+      <RelatedResourceLinks lang={lang} ids={["manufacturing-processes-to-automate","digital-production-traceability","digitise-non-conformance-management"]}/>
       <section className={styles.cta} id="contact" aria-labelledby="cta-title">
         <div className={styles.shell}>
           <h2 id="cta-title">{copy.cta.title}</h2>

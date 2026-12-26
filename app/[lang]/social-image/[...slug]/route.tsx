@@ -13,6 +13,8 @@ import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
 import { qualityCopy } from "@/lib/i18n/quality-management";
 import { problemGuides } from "@/lib/i18n/problem-guides";
 import { renderPageImage, type PageImageCopy } from "@/lib/og";
+import { article, articleIds, isArticleId } from "@/lib/resources/articles";
+import { resourceCopy } from "@/lib/resources/copy";
 
 // One share card per catalogue page, in each language. The path after
 // /social-image mirrors the page path: /en/social-image/solutions/quotes-rfqs
@@ -20,7 +22,7 @@ import { renderPageImage, type PageImageCopy } from "@/lib/og";
 // pages here.
 export const dynamicParams = false;
 
-const indexPages = ["problems", "industries", "solutions"] as const;
+const indexPages = ["problems", "industries", "solutions", "resources"] as const;
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => [
@@ -29,11 +31,22 @@ export function generateStaticParams() {
     ...productIds.map((id) => ({ lang, slug: ["solutions", id] })),
     { lang, slug: ["solutions", "quality-management"] },
     ...industryIds.map((id) => ({ lang, slug: ["industries", id] })),
+    { lang, slug: ["resources","articles"] },
+    ...articleIds.map(id => ({lang,slug:["resources","articles",id]})),
   ]);
 }
 function copyFor(lang: Locale, slug: string[]): PageImageCopy | null {
   const dict = getDictionary(lang);
-  const [section, id] = slug;
+  const [section, id, articleId] = slug;
+  if (section === "resources") {
+    const copy = resourceCopy[lang];
+    if (slug.length === 1) return {eyebrow: copy.title,title: copy.heading,line: copy.articles};
+    if (slug.length === 2 && id === "articles") return {eyebrow: copy.title,title: copy.articlesHeading,line: copy.title};
+    if (slug.length === 3 && id === "articles" && isArticleId(articleId)) {
+      const item = article(lang,articleId);
+      return {eyebrow: item.category,title: item.seoTitle,line: copy.articles};
+    }
+  }
   if (slug.length === 1) {
     if (section === "problems") {
       const { heading, seo } = dict.problemsPage;

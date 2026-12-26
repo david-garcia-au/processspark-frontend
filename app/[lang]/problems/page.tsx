@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionStructuredData } from "@/components/structured-data";
 import { CtaBand } from "@/components/cta-band";
+import { RelatedResourceLinks } from "@/components/resource-articles";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Media } from "@/components/media";
@@ -137,6 +138,7 @@ export default async function ProblemsPage({
             seeProblem: problemPageUi[lang].details,
           }}
         />
+        <RelatedResourceLinks lang={lang} ids={["ai-business-process-automation-guide"]}/>
       </main>
       <Footer
         lang={lang}
