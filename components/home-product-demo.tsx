@@ -58,15 +58,17 @@ export function ProductDemo({
   useEffect(() => {
     const target = root.current;
     if (!target) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 },
-    );
-    observer.observe(target);
+    const observer = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(
+          ([entry]) => setInView(entry.isIntersecting),
+          { threshold: 0.25 },
+        );
+    observer?.observe(target);
     const visibility = () => setDocumentVisible(!document.hidden);
     document.addEventListener("visibilitychange", visibility);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
@@ -106,6 +108,7 @@ export function ProductDemo({
     <div
       ref={root}
       className={`ps-demo ps-demo--${variant}`}
+      data-home-reveal={variant === "teams" ? "teams" : undefined}
       role="region"
       aria-label={label}
       onPointerEnter={() => setInteracting(true)}

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { HomeScrollMotion } from "@/components/home-scroll-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TrustPanel } from "@/components/trust-panel";
@@ -44,6 +45,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         mediaCopy={dict.media}
       />
       <main id="main" className="home home-redesign">
+        <HomeScrollMotion />
         <RedesignedHero lang={lang} hero={hero} copy={copy} />
         <RedesignedProblems
           lang={lang}
