@@ -9,13 +9,13 @@
  */
 export const en = {
   seo: {
-    title: "AI & Business Process Automation for SMEs | ProcessSpark",
+    title: "AI and Business Process Automation for SMEs | ProcessSpark",
     description:
-      "AI and business process automation for Australian SMEs. Streamline quotations, invoice checks, paperwork and everyday workflows using your existing systems.",
+      "AI and business process automation for Australian SMEs. Automate quotations, invoice checks, paperwork and workflows. Book a free discovery call.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
     socialTitle: "AI automation for SMEs. Protect your margins.",
     socialDescription:
-      "AI and business process automation for Australian SMEs. Streamline quotations, invoice checks, paperwork and everyday workflows using your existing systems.",
+      "AI and business process automation for Australian SMEs. Automate quotations, invoice checks, paperwork and workflows. Book a free discovery call.",
     keywords: [
       "digital transformation",
       "business transformation",
@@ -538,6 +538,178 @@ export const en = {
     allIndustries: "Every industry",
   },
   homePage: {
+    redesign: {
+      heroDescription:
+        "Put AI automation to work in your business. Prepare quotations, check invoices, digitise paperwork and manage everyday operations, while your team stays in control.",
+      screenLabel: "Actual ProcessSpark screens",
+      pause: "Pause",
+      play: "Play",
+      heroScenes: [
+        {
+          label: "Email & RFQs",
+          title: "AI understands the request.",
+          text: "Classify incoming emails and route enquiries automatically.",
+          alt: "ProcessSpark AI workflow classifying incoming emails into categories.",
+        },
+        {
+          label: "Invoice checks",
+          title: "Catch the discrepancy before approval.",
+          text: "See exceptions instead of rechecking every number by hand.",
+          alt: "Supplier invoice totals with a warning that the line amounts and invoice total differ.",
+        },
+        {
+          label: "Order checks",
+          title: "Check customer orders before accepting.",
+          text: "Compare extracted order lines with your catalogue.",
+          alt: "Customer order review screen highlighting a price difference and unmatched product.",
+        },
+      ],
+      problemsIntro:
+        "See how workflow automation can reduce repetitive tasks, manual data entry and avoidable errors in your business.",
+      problems: [
+        {
+          problem: "Quotes built by hand",
+          title: "Quotation automation: from RFQ to draft.",
+          text: "Let AI read incoming RFQs and extract items and quantities. Our quotation software prepares drafts using catalogue data, ready for your team to review.",
+          link: "Explore quotation software",
+          caption: "RFQ identified and routed to the right workflow",
+        },
+        {
+          problem: "Invoices that don’t match",
+          title: "Automate supplier invoice checks.",
+          text: "Support accounts payable automation: extract invoice lines, check totals and flag discrepancies for your team to review before payment.",
+          link: "Explore invoice automation",
+          caption: "Discrepancy flagged for your team to investigate",
+        },
+        {
+          problem: "Re-typing paper and PDFs",
+          title: "Digital forms, less retyping.",
+          text: "Use AI document automation to turn paper forms into editable digital forms, extract information from completed documents and verify the records.",
+          link: "Explore digital forms",
+          caption: "Convert paper forms and extract information",
+        },
+      ],
+      moreProblems: [
+        {
+          problem: "Numbers only one person gets",
+          title: "Ask your data a question.",
+          text: "Find answers in your business data without rebuilding a report.",
+          link: "Talk to your data",
+        },
+        {
+          problem: "Know-how kept in a few heads",
+          title: "Find the answer in your manuals.",
+          text: "Use AI knowledge management to find answers in manuals, procedures and technical records when you need them.",
+          link: "Explore AI document search",
+        },
+        {
+          problem: "The same questions, again and again",
+          title: "Give staff a place to get help.",
+          text: "Give employees a self-service portal to find information and submit requests without interrupting others.",
+          link: "Employee service desk",
+        },
+      ],
+      teamsIntro:
+        "Our business process automation software connects everyday workflows across sales, purchasing, production, quality and HR.",
+      teams: [
+        {
+          label: "Sales & customer service",
+          title: "From enquiry to order.",
+          text: "Automate RFQs and quotations, route customer enquiries and review orders before accepting them.",
+          link: "Explore quotation and RFQ software",
+          alt: "AI classification and order review workflow",
+        },
+        {
+          label: "Finance & purchasing",
+          title: "Spot discrepancies before they become problems.",
+          text: "Automate supplier invoice verification, review discrepancies and flag expired supplier documents.",
+          link: "Explore invoice verification",
+          alt: "Invoice discrepancies and supplier document status",
+        },
+        {
+          label: "Operations & production",
+          title: "See what is happening on the shop floor.",
+          text: "Use production management software to follow jobs, operation status and recorded material and labour costs.",
+          link: "Explore manufacturing software",
+          alt: "Production job with operation status, material and labour costs",
+        },
+        {
+          label: "Engineering & quality",
+          title: "Follow every non-conformance through to verification.",
+          text: "Make quality management and non-conformance reporting easier: capture issues, investigate and track corrective actions.",
+          link: "Explore quality and traceability",
+          alt: "Non-conformance report and corrective action workflow",
+        },
+        {
+          label: "People & HR",
+          title: "Help people do the right work.",
+          text: "Coordinate employee requests, monitor competencies and check required training before work begins.",
+          link: "Explore employee service desk",
+          alt: "Manufacturing job and operator work assignments",
+        },
+        {
+          label: "Leadership & management",
+          title: "Make decisions with the information you have.",
+          text: "Track your sales pipeline and key business information without chasing updates.",
+          link: "Explore business data automation",
+          alt: "Sales pipeline and lead dashboard",
+        },
+      ],
+      order: {
+        label: "Customer order automation",
+        title: "Protect your margins before an order goes through.",
+        text: "ProcessSpark reads customer purchase orders and checks the extracted information against your product catalogue and quotations. Your team can investigate exceptions before accepting an order.",
+        points: [
+          "Flag price differences",
+          "Identify products that could not be matched",
+          "Prepare an order acceptance draft for review",
+        ],
+        link: "Explore RFQ and order automation",
+        caption: "Price difference and unmatched catalogue item flagged",
+      },
+      industriesHeading: "Automation for your industry.",
+      industriesIntro:
+        "Start with the processes that matter most in your industry.",
+      industries: [
+        {
+          title: "Manufacturing",
+          benefit: "Keep production, quality and procurement connected.",
+          text: "Manufacturing software for production management, traceability, quality and purchasing.",
+          link: "Explore manufacturing software",
+          alt: "ProcessSpark manufacturing job with operations, units and recorded costs",
+        },
+        {
+          title: "Equipment maintenance",
+          benefit: "Turn paperwork into actionable records.",
+          text: "Digital inspections, maintenance reporting, technical knowledge and service workflow automation.",
+          link: "Explore maintenance automation",
+          alt: "ProcessSpark tools for digitising forms and searching completed records",
+        },
+        {
+          title: "Accounting firms",
+          benefit: "Review exceptions, not every number.",
+          text: "Client paperwork, invoice processing and repetitive accounting workflows.",
+          link: "Explore accounting automation",
+          alt: "ProcessSpark invoice totals showing a discrepancy for review",
+        },
+      ],
+      trust: {
+        securityTitle: "Data handling and deployment",
+        securityText:
+          "Agree how your information is hosted and handled before implementation.",
+        securityPoints: [
+          "Discuss your policies and compliance requirements",
+          "Agree data handling and deployment requirements with you",
+        ],
+        accessTitle: "Access control and approvals",
+        accessText:
+          "Assign roles and keep people in control of important decisions.",
+        accessPoints: [
+          "Configure who can view or approve work",
+          "Review recorded approvals and changes where supported",
+        ],
+      },
+    },
     selector: {
       heading: "Which processes could you automate?",
       intro:
@@ -577,7 +749,7 @@ export const en = {
         },
         {
           title: "Pilot: one team, one quarter",
-          text: "We deploy in a contained scope. Your data stays yours: governed, secure, auditable.",
+          text: "We deploy in a contained scope. We agree requirements for data handling and approvals.",
         },
         {
           title: "Measure before you scale",
@@ -591,14 +763,18 @@ export const en = {
         mapped: "Mapped to a solution we run",
       },
       pick: {
-        options: ["Re-typing paper", "Supplier invoice checks", "Quote drafting"],
+        options: [
+          "Re-typing paper",
+          "Supplier invoice checks",
+          "Quote drafting",
+        ],
         chosen: 1,
         foot: "Best fit for your business today",
       },
       pilot: {
         label: "Pilot scope",
         chips: ["One team", "One quarter", "Your data stays yours"],
-        foot: "Governed · secure · auditable",
+        foot: "Agreed data handling and approvals",
       },
       measure: {
         before: "Before",
