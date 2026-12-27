@@ -8,3 +8,6 @@ next-env.d.ts
 
 # Agent workflow scratch (task reports, reviews, verdicts)
 .agents/
+
+# Storybook generated output
+storybook-static/
