@@ -189,7 +189,7 @@
 }
 .psds .psds-cta-accent {
   text-align: center;
-  margin-top: -18px;
+  margin-top: 10px;
 }
 .psds [data-tone="light"] .psds-payoff,
 .psds [data-tone="tint"] .psds-payoff {
@@ -725,5 +725,19 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.psds [data-tone="dark"] .psds-payoff,
+.psds [data-tone="dark"] .psds-cta-accent {
+  color: var(--ds-accent);
+}
+.psds [data-tone="light"] .psds-cta-accent,
+.psds [data-tone="tint"] .psds-cta-accent {
+  color: var(--ds-ink);
+}
+@media (min-width: 851px) and (max-height: 800px) {
+  .psds-hero[data-variant="wide"] {
+    padding-block: 48px;
   }
 }

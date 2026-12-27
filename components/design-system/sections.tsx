@@ -78,7 +78,8 @@ function Section({
   id,
   children,
   center = false,
-}: SectionBase & { children: ReactNode; center?: boolean }) {
+  accent,
+}: SectionBase & { children: ReactNode; center?: boolean; accent?: string }) {
   const label = useId();
   return (
     <section
@@ -90,6 +91,7 @@ function Section({
       <div className="psds-shell">
         <header className="psds-section-heading" data-center={center}>
           <h2 id={label}>{title}</h2>
+          {accent && <p className="psds-cta-accent">{accent}</p>}
           {description && <p>{description}</p>}
         </header>
         {children}
@@ -343,8 +345,14 @@ export function CTABanner({
   id,
 }: SectionBase & { accent?: string; actions: Action[] }) {
   return (
-    <Section title={title} description={description} tone={tone} id={id} center>
-      {accent && <p className="psds-cta-accent">{accent}</p>}
+    <Section
+      title={title}
+      description={description}
+      tone={tone}
+      id={id}
+      center
+      accent={accent}
+    >
       <Actions actions={actions} dark={tone === "dark"} center />
     </Section>
   );

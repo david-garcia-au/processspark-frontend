@@ -82,6 +82,26 @@ export function HomepageTemplate({ lang = "en" }: { lang?: Lang }) {
                   ? "Ideas para mejorar tus procesos."
                   : "Ideas to help you simplify everyday work.",
             },
+            {
+              title:
+                lang === "es" ? "Demostraciones" : "Product demonstrations",
+              description:
+                lang === "es"
+                  ? "Descubre ejemplos reales de automatización."
+                  : "See practical automation workflows in action.",
+              link: {
+                label:
+                  lang === "es" ? "Ver demostraciones" : "See it in action",
+                href: "#demo",
+              },
+            },
+            {
+              title: lang === "es" ? "Recursos descargables" : "Downloads",
+              description:
+                lang === "es"
+                  ? "Información para explorar nuestras soluciones."
+                  : "Explore more information about ProcessSpark solutions.",
+            },
           ]}
           tone="light"
         />
