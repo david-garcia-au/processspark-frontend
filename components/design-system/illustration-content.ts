@@ -4,11 +4,7 @@ import { visuals } from "./examples";
 
 export type SceneKey =
   "quotation" | "invoice" | "production" | "quality" | "paperwork";
-const caption = {
-  en: "Illustrative product view · example data",
-  es: "Vista ilustrativa del producto · datos de ejemplo",
-};
-type SceneData = Omit<IllustrationScene, "caption" | "reference">;
+type SceneData = Omit<IllustrationScene, "reference">;
 const english: Record<SceneKey, SceneData> = {
   quotation: {
     title: "Quotation automation",
@@ -233,7 +229,6 @@ export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
   };
   return {
     ...(lang === "es" ? spanish : english)[key],
-    caption: caption[lang],
     reference: references[key],
   };
 }

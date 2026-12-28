@@ -17,7 +17,6 @@ export function homeOverview(lang: Lang): IllustrationOverviewData {
       ...invoice.outcome,
       title: es ? "Discrepancia en factura detectada" : "Invoice discrepancy flagged",
     },
-    caption: es ? "Ejemplos de procesos · datos ilustrativos" : "Example workflows · illustrative data",
   };
 }
 
@@ -156,7 +155,6 @@ export function marketingContent(lang: Lang) {
       source: { label: "", value: "", icon: "workflow" },
       panel: { title: m.heading, rows: m.rows },
       outcome: { title: m.outcome, description: m.detail, status: "neutral" },
-      caption: es ? "Ejemplo de modalidad" : "Implementation model example",
     };
     return { ...mode, illustration: scene };
   });

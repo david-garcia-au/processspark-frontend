@@ -20,7 +20,6 @@ export type IllustrationScene = {
   source: { label: string; value: string; icon: IllustrationIcon };
   panel: { title: string; rows: { label: string; value: string }[] };
   outcome: { title: string; description: string; status: IllustrationStatus };
-  caption: string;
   /** Evidence for the marketing illustration; not rendered on the customer-facing card. */
   reference?: ImageAsset;
 };
@@ -90,10 +89,9 @@ export function IllustrationConnector() {
 }
 
 export function IllustrationCanvas({
-  children, caption, photo, compact = false, presentation = "floating",
+  children, photo, compact = false, presentation = "floating",
 }: {
   children: ReactNode;
-  caption: string;
   photo?: ImageAsset;
   compact?: boolean;
   presentation?: "floating" | "framed";
@@ -107,7 +105,6 @@ export function IllustrationCanvas({
         )}
         {children}
       </div>
-      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -125,7 +122,7 @@ export function ProductIllustration({
   layout?: "offset" | "stack";
 }) {
   return (
-    <IllustrationCanvas caption={scene.caption} photo={photo} compact={compact} presentation={presentation}>
+    <IllustrationCanvas photo={photo} compact={compact} presentation={presentation}>
       <div className="psds-illustration-composition" data-layout={layout}>
         {!compact && <IllustrationSourceCard {...scene.source} />}
         {!compact && <IllustrationConnector />}
@@ -141,11 +138,10 @@ export function ProductIllustration({
 export type IllustrationOverviewData = {
   panels: IllustrationScene["panel"][];
   outcome: IllustrationScene["outcome"];
-  caption: string;
 };
-export function IllustrationOverview({ panels, outcome, caption }: IllustrationOverviewData) {
+export function IllustrationOverview({ panels, outcome }: IllustrationOverviewData) {
   return (
-    <IllustrationCanvas caption={caption}>
+    <IllustrationCanvas>
       <div className="psds-illustration-overview">
         {panels.map((panel) => <IllustrationDetailCard key={panel.title} {...panel} />)}
         <IllustrationOutcomeCard {...outcome} />

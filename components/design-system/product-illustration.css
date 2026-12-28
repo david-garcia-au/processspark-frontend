@@ -163,12 +163,6 @@
   width: 90%;
   justify-self: start;
 }
-.psds-illustration figcaption {
-  padding: 6px 12px;
-  font-size: .72rem;
-  text-align: center;
-  color: var(--ds-muted);
-}
 .psds-illustration[data-photo="true"] .psds-illustration-stage {
   min-height: 370px;
   align-items: end;
@@ -232,5 +226,3 @@
   .psds-illustration-overview > :nth-child(2),
   .psds-illustration-overview > :last-child { width: 100%; }
 }
-.psds [data-tone="dark"] .psds-illustration figcaption { color: var(--ds-on-dark-muted); }
-.psds [data-tone="dark"] .psds-illustration[data-presentation="framed"] figcaption { color: var(--ds-muted); }

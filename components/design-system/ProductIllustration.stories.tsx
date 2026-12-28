@@ -49,7 +49,7 @@ export const SideBySide: Story = {
     const scene = illustration("invoice", ctx.globals.locale === "es" ? "es" : "en");
     return (
       <div className="psds-shell psds-section" style={{ maxWidth: 700 }}>
-        <IllustrationCanvas caption={scene.caption}>
+        <IllustrationCanvas>
           <div className="psds-illustration-arrangement">
             <IllustrationSourceCard {...scene.source} />
             <IllustrationDetailCard {...scene.panel} />
@@ -74,15 +74,7 @@ export const ScreenshotComparison: Story = {
         <div className="psds-split">
           <div>
             {scene.reference && (
-              <ProductVisual
-                image={{
-                  ...scene.reference,
-                  caption:
-                    lang === "es"
-                      ? "Captura real de referencia (inglés)"
-                      : "Actual source screenshot (English)",
-                }}
-              />
+              <ProductVisual image={scene.reference} />
             )}
           </div>
           <ProductIllustration scene={scene} />
