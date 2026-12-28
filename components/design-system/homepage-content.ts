@@ -165,7 +165,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Libera a tu equipo del papeleo, las tareas repetitivas y la búsqueda de información. Automatiza el trabajo diario y céntrate en mejorar tu negocio."
         : "Free your team from paperwork, repetitive tasks and searching for information. Automate everyday work and focus on improving your business.",
-      overview: m.overview,
+      illustration: illustration("quotation", lang),
       actions: [
         contact,
         {
