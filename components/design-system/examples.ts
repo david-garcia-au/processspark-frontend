@@ -4,7 +4,6 @@ import type {
   CardItem,
   ShowcaseTab,
   ContactLabels,
-  NavGroup,
 } from "./sections";
 export type Lang = "en" | "es";
 const asset = (name: string, alt: string, caption?: string): ImageAsset => ({
@@ -565,71 +564,3 @@ export const spanish: typeof english = {
   },
 };
 export const copy = (lang: Lang) => (lang === "es" ? spanish : english);
-export function navigation(lang: Lang) {
-  const c = copy(lang);
-  const n = c.nav;
-  const group = (
-    label: string,
-    items: CardItem[],
-    href = "#demo",
-  ): NavGroup => ({
-    label,
-    items: items.map((i) => ({
-      title: i.title,
-      description: i.description ?? "",
-      href,
-    })),
-  });
-  return [
-    {
-      label: n.platform,
-      groups: [
-        group(n.sales, [c.useCases[0], c.tabs[0]]),
-        group(n.purchasing, [
-          c.useCases[1],
-          c.useCases[2],
-          ...c.invoiceCapabilities.slice(0, 3),
-        ]),
-        group(n.operations, [c.tabs[2], c.tabs[3], c.useCases[3]]),
-        group(n.people, [c.useCases[4], c.useCases[7]]),
-      ],
-    },
-    {
-      label: n.services,
-      groups: [
-        group(
-          lang === "es" ? "Servicios tecnológicos" : "Technology services",
-          c.pillars,
-          "#services",
-        ),
-      ],
-    },
-    {
-      label: n.solutions,
-      groups: [
-        group(n.byNeed, c.useCases, "#solutions"),
-        group(n.byIndustry, c.industries, "#industries"),
-      ],
-    },
-    {
-      label: n.resources,
-      groups: [
-        group(
-          lang === "es" ? "Recursos prácticos" : "Practical resources",
-          [
-            {
-              title:
-                lang === "es" ? "Artículos y guías" : "Articles and guides",
-              description:
-                lang === "es"
-                  ? "Recursos para mejorar tus procesos."
-                  : "Practical ideas for improving your processes.",
-            },
-          ],
-          "#resources",
-        ),
-      ],
-    },
-    { label: n.about, href: "#implementation" },
-  ];
-}

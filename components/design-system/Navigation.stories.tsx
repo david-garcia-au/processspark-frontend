@@ -1,45 +1,32 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Navigation, Footer } from "./sections";
-import { copy, navigation, type Lang } from "./examples";
+import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
+
 const meta = {
   title: "Foundations/Navigation",
-  component: Navigation,
+  component: SiteNavigation,
+  parameters: { siteChrome: true },
   tags: ["autodocs"],
-  args: {
-    homeHref: "#top",
-    items: navigation("en"),
-    action: copy("en").actions[0],
-  },
-} satisfies Meta<typeof Navigation>;
+  args: { lang: "en" },
+} satisfies Meta<typeof SiteNavigation>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const English: Story = {
-  args: { items: navigation("en"), action: copy("en").actions[0] },
-};
-export const Spanish: Story = {
-  args: { items: navigation("es"), action: copy("es").actions[0] },
-};
+
+export const English: Story = { args: { lang: "en" } };
+export const Spanish: Story = { args: { lang: "es" } };
 export const Localized: Story = {
-  render: (_a, c) => {
-    const lang: Lang = c.globals.locale === "es" ? "es" : "en";
-    return (
-      <Navigation
-        homeHref="#top"
-        items={navigation(lang)}
-        action={copy(lang).actions[0]}
-      />
-    );
-  },
+  render: (_args, ctx) => (
+    <SiteNavigation lang={ctx.globals.locale === "es" ? "es" : "en"} />
+  ),
 };
+// Preserve the existing story link; Footer has its own stories too.
 export const FooterPreview: Story = {
-  render: (_a, ctx) => {
-    const c = copy(ctx.globals.locale === "es" ? "es" : "en");
+  render: (_args, ctx) => {
+    const lang = ctx.globals.locale === "es" ? "es" : "en";
     return (
-      <Footer
-        description={c.homeDescription}
-        links={c.actions}
-        copyright="ProcessSpark"
-      />
+      <>
+        <SiteConsent lang={lang} />
+        <SiteFooter lang={lang} />
+      </>
     );
   },
 };

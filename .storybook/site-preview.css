@@ -1,0 +1,5 @@
+/* Storybook loads the same site stylesheet cascade as the locale layout.
+   Use the locally bundled Manrope rather than requesting a Google font. */
+:root {
+  --font-brand: "Manrope Variable", Arial, sans-serif;
+}

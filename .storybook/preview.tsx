@@ -1,7 +1,41 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import "@fontsource-variable/manrope";
 import { DesignTheme, type Theme } from "../components/design-system/sections";
+import "../app/globals.css";
+import "../app/transformation.css";
+import "../app/media.css";
+import "../app/footer.css";
+import "../app/language-switcher.css";
+import "../app/about.css";
+import "../app/solutions.css";
+import "../app/focused.css";
+import "../app/home.css";
+import "../app/journey.css";
+import "../app/about-page.css";
+import "../app/solutions-page.css";
+import "../app/home-rhythm.css";
+import "../app/resources-page.css";
+import "../app/consent.css";
+import "../app/catalogue.css";
+import "../app/problem-explorer.css";
+import "../app/solution-demo.css";
+import "../app/crm-demo.css";
+import "../app/quotes-demo.css";
+import "../app/flow-demo.css";
+import "../app/desk-demo.css";
+import "../app/invoice-demo.css";
+import "../app/forms-demo.css";
+import "../app/ncr-demo.css";
+import "../app/data-demo.css";
+import "../app/demo-gallery.css";
+import "../app/problems-hub.css";
+import "../app/home-type.css";
+import "../app/product-page.css";
+import "../app/landing.css";
+import "../app/home-redesign.css";
+import "../app/marketing-cta.css";
 import "../components/design-system/design-system.css";
+import "./site-preview.css";
 
 const preview: Preview = {
   globalTypes: {
@@ -33,17 +67,21 @@ const preview: Preview = {
   },
   initialGlobals: { brand: "processspark", locale: "en" },
   decorators: [
-    (Story, context) => (
-      <DesignTheme
-        theme={context.globals.brand as Theme}
-        lang={context.globals.locale}
-      >
+    (Story, context) =>
+      context.parameters.siteChrome ? (
         <Story />
-      </DesignTheme>
-    ),
+      ) : (
+        <DesignTheme
+          theme={context.globals.brand as Theme}
+          lang={context.globals.locale}
+        >
+          <Story />
+        </DesignTheme>
+      ),
   ],
   parameters: {
     layout: "fullscreen",
+    nextjs: { appDirectory: true },
     viewport: {
       options: {
         desktop: {
