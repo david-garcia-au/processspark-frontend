@@ -3,6 +3,10 @@
 import { useId, useState, type ReactNode, type FormEvent } from "react";
 import { ArrowUpRight, ArrowRight, Check, ChevronDown } from "lucide-react";
 import "./design-system.css";
+import {
+  ProductIllustration,
+  type IllustrationScene,
+} from "./product-illustration";
 
 export type Theme = "processspark" | "industrial" | "services";
 export type Tone = "light" | "tint" | "dark";
@@ -14,6 +18,7 @@ export type CardItem = {
   link?: Action;
   image?: ImageAsset;
   icon?: ReactNode;
+  illustration?: IllustrationScene;
 };
 type SectionBase = {
   title: string;
@@ -116,24 +121,33 @@ export function Hero({
   accent,
   actions,
   image,
+  illustration,
   tone = "dark",
   variant = "wide",
 }: SectionBase & {
   accent?: string;
   actions?: Action[];
   image?: ImageAsset;
+  illustration?: IllustrationScene;
   variant?: "wide" | "contained" | "compact";
 }) {
   return (
     <section className="psds-hero" data-tone={tone} data-variant={variant}>
-      <div className="psds-shell psds-split" data-single={!image}>
+      <div
+        className="psds-shell psds-split"
+        data-single={!image && !illustration}
+      >
         <div>
           <h1>{title}</h1>
           {accent && <p className="psds-payoff">{accent}</p>}
           {description && <p className="psds-lead">{description}</p>}
           <Actions actions={actions} dark={tone === "dark"} />
         </div>
-        {image && <ProductVisual image={image} />}
+        {illustration ? (
+          <ProductIllustration scene={illustration} />
+        ) : (
+          image && <ProductVisual image={image} />
+        )}
       </div>
     </section>
   );
@@ -143,6 +157,7 @@ export function FeatureShowcase({
   title,
   description,
   image,
+  illustration,
   bullets,
   items,
   actions,
@@ -150,7 +165,8 @@ export function FeatureShowcase({
   tone = "light",
   id,
 }: SectionBase & {
-  image: ImageAsset;
+  image?: ImageAsset;
+  illustration?: IllustrationScene;
   bullets?: string[];
   items?: CardItem[];
   actions?: Action[];
@@ -182,6 +198,9 @@ export function FeatureShowcase({
             <div className="psds-mini-grid">
               {items.map((i) => (
                 <div key={i.title}>
+                  {i.icon && (
+                    <span className="psds-feature-icon">{i.icon}</span>
+                  )}
                   <h3>{i.title}</h3>
                   <p>{i.description}</p>
                 </div>
@@ -190,7 +209,11 @@ export function FeatureShowcase({
           )}
           <Actions actions={actions} dark={tone === "dark"} />
         </div>
-        <ProductVisual image={image} />
+        {illustration ? (
+          <ProductIllustration scene={illustration} />
+        ) : (
+          image && <ProductVisual image={image} />
+        )}
       </div>
     </section>
   );
@@ -200,16 +223,22 @@ export type ShowcaseTab = {
   label: string;
   title: string;
   description: string;
-  image: ImageAsset;
+  image?: ImageAsset;
+  illustration?: IllustrationScene;
+  photo?: ImageAsset;
   actions?: Action[];
 };
 export function TabbedShowcase({
   title,
   description,
   tabs,
+  variant = "standard",
   tone = "light",
   id,
-}: SectionBase & { tabs: ShowcaseTab[] }) {
+}: SectionBase & {
+  tabs: ShowcaseTab[];
+  variant?: "standard" | "pill" | "context";
+}) {
   const [selected, setSelected] = useState(0);
   const uid = useId();
   const idx = Math.min(selected, tabs.length - 1);
@@ -217,7 +246,12 @@ export function TabbedShowcase({
   if (!active) return null;
   return (
     <Section title={title} description={description} tone={tone} id={id} center>
-      <div className="psds-tabs" role="tablist" aria-label={title}>
+      <div
+        className="psds-tabs"
+        data-variant={variant}
+        role="tablist"
+        aria-label={title}
+      >
         {tabs.map((t, i) => (
           <button
             key={t.label}
@@ -248,6 +282,7 @@ export function TabbedShowcase({
       </div>
       <div
         className="psds-split psds-tab-panel"
+        data-variant={variant}
         role="tabpanel"
         id={uid + "panel"}
         aria-labelledby={uid + "tab" + idx}
@@ -258,7 +293,17 @@ export function TabbedShowcase({
           <p>{active.description}</p>
           <Actions actions={active.actions} />
         </div>
-        <ProductVisual key={active.image.src} image={active.image} />
+        {active.illustration ? (
+          <ProductIllustration
+            key={active.label}
+            scene={active.illustration}
+            photo={active.photo}
+          />
+        ) : (
+          active.image && (
+            <ProductVisual key={active.image.src} image={active.image} />
+          )
+        )}
       </div>
     </Section>
   );
@@ -272,14 +317,16 @@ export function ContentGrid({
   tone = "tint",
   id,
   showLinks = true,
+  variant = "standard",
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
   showLinks?: boolean;
+  variant?: "standard" | "compact";
 }) {
   return (
     <Section title={title} description={description} tone={tone} id={id}>
-      <div className="psds-grid" data-columns={columns}>
+      <div className="psds-grid" data-columns={columns} data-variant={variant}>
         {items.map((i) => (
           <article className="psds-card" key={i.title}>
             {i.icon && <span className="psds-icon">{i.icon}</span>}
@@ -305,13 +352,31 @@ export function VisualCards({
   columns = 3,
   tone = "light",
   id,
-}: SectionBase & { items: CardItem[]; columns?: 2 | 3 | 4 }) {
+  variant = "image-first",
+  actions,
+}: SectionBase & {
+  items: CardItem[];
+  columns?: 2 | 3 | 4;
+  variant?: "image-first" | "copy-first";
+  actions?: Action[];
+}) {
   return (
-    <Section title={title} description={description} tone={tone} id={id}>
-      <div className="psds-grid" data-columns={columns}>
+    <Section
+      title={title}
+      description={description}
+      tone={tone}
+      id={id}
+      center={variant === "copy-first"}
+    >
+      <div className="psds-grid" data-columns={columns} data-variant={variant}>
         {items.map((i) => (
           <article className="psds-card psds-image-card" key={i.title}>
-            {i.image && <ProductVisual image={i.image} />}
+            {variant === "image-first" &&
+              (i.illustration ? (
+                <ProductIllustration scene={i.illustration} compact />
+              ) : (
+                i.image && <ProductVisual image={i.image} />
+              ))}
             <div className="psds-card-body">
               <h3>{i.title}</h3>
               {i.description && <p>{i.description}</p>}
@@ -322,9 +387,16 @@ export function VisualCards({
                 </a>
               )}
             </div>
+            {variant === "copy-first" &&
+              (i.illustration ? (
+                <ProductIllustration scene={i.illustration} compact />
+              ) : (
+                i.image && <ProductVisual image={i.image} />
+              ))}
           </article>
         ))}
       </div>
+      <Actions actions={actions} center />
     </Section>
   );
 }
@@ -336,7 +408,28 @@ export function CTABanner({
   actions,
   tone = "dark",
   id,
-}: SectionBase & { accent?: string; actions: Action[] }) {
+  illustration,
+}: SectionBase & {
+  accent?: string;
+  actions: Action[];
+  illustration?: IllustrationScene;
+}) {
+  const label = useId();
+  if (illustration)
+    return (
+      <section className="psds-section" id={id} aria-labelledby={label}>
+        <div className="psds-shell">
+          <div className="psds-cta-illustrated psds-split" data-tone={tone}>
+            <div>
+              <h2 id={label}>{title}</h2>
+              {description && <p>{description}</p>}
+              <Actions actions={actions} dark={tone === "dark"} />
+            </div>
+            <ProductIllustration scene={illustration} />
+          </div>
+        </div>
+      </section>
+    );
   return (
     <Section
       title={title}

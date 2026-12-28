@@ -561,3 +561,68 @@
     padding-block: 48px;
   }
 }
+
+/* Approved review candidates: small variants, rather than new section families. */
+.psds-tabs[data-variant="pill"],
+.psds-tabs[data-variant="context"] {
+  border: 1px solid var(--ds-line);
+  border-radius: 18px;
+  background: var(--ds-tint);
+  padding: 5px;
+  gap: 4px;
+}
+.psds-tabs[data-variant="pill"] button,
+.psds-tabs[data-variant="context"] button {
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.psds-tabs[data-variant="pill"] button[aria-selected="true"],
+.psds-tabs[data-variant="context"] button[aria-selected="true"] {
+  background: white;
+  border-color: var(--ds-line);
+  box-shadow: 0 2px 6px #0d1b3310;
+}
+.psds-tab-panel[data-variant="context"] {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.4fr);
+}
+.psds-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  color: var(--ds-brand-ink);
+  border-radius: 12px;
+  background: var(--ds-tint);
+}
+.psds-grid[data-variant="copy-first"] .psds-card {
+  background: var(--ds-tint);
+  border: 0;
+}
+.psds-grid[data-variant="copy-first"] .psds-card-body {
+  padding: 26px;
+  flex: 1;
+}
+.psds-grid[data-variant="copy-first"] .psds-illustration {
+  margin: 0 14px 14px;
+  width: calc(100% - 28px);
+  border-radius: 14px;
+}
+.psds-grid[data-variant="compact"] .psds-card {
+  border-radius: 16px;
+  padding: 24px;
+  gap: 12px;
+}
+.psds-cta-illustrated {
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: var(--ds-radius);
+  background: var(--ds-tint);
+}
+.psds-cta-illustrated .psds-illustration {
+  box-shadow: 0 16px 40px #0d1b331c;
+}
+@media (max-width: 850px) {
+  .psds-tab-panel[data-variant="context"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

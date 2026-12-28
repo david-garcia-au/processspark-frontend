@@ -1,0 +1,66 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { ProductIllustration } from "./product-illustration";
+import { ProductVisual } from "./sections";
+import { illustration, type SceneKey } from "./illustration-content";
+import type { Lang } from "./examples";
+const meta = {
+  title: "Marketing assets/Product illustrations",
+  component: ProductIllustration,
+  parameters: { layout: "fullscreen" },
+  args: { scene: illustration("invoice", "en") },
+} satisfies Meta<typeof ProductIllustration>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+const story = (key: SceneKey): Story => ({
+  render: (_args, ctx) => (
+    <div className="psds-shell psds-section" style={{ maxWidth: 780 }}>
+      <ProductIllustration
+        scene={illustration(key, ctx.globals.locale === "es" ? "es" : "en")}
+      />
+    </div>
+  ),
+});
+export const Quotations = story("quotation");
+export const Invoices = story("invoice");
+export const Production = story("production");
+export const NonConformance = story("quality");
+export const DigitalPaperwork = story("paperwork");
+export const EditableInvoice: Story = {
+  args: { scene: illustration("invoice", "en") },
+  render: (args) => (
+    <div className="psds-shell psds-section" style={{ maxWidth: 780 }}>
+      <ProductIllustration {...args} />
+    </div>
+  ),
+};
+export const ScreenshotComparison: Story = {
+  render: (_args, ctx) => {
+    const lang: Lang = ctx.globals.locale === "es" ? "es" : "en";
+    const scene = illustration("invoice", lang);
+    return (
+      <div className="psds-section psds-shell">
+        <h2 style={{ marginBottom: 24 }}>
+          {lang === "es"
+            ? "Captura real y vista comercial"
+            : "Actual screenshot and marketing illustration"}
+        </h2>
+        <div className="psds-split">
+          <div>
+            {scene.reference && (
+              <ProductVisual
+                image={{
+                  ...scene.reference,
+                  caption:
+                    lang === "es"
+                      ? "Captura real de referencia (inglés)"
+                      : "Actual source screenshot (English)",
+                }}
+              />
+            )}
+          </div>
+          <ProductIllustration scene={scene} />
+        </div>
+      </div>
+    );
+  },
+};
