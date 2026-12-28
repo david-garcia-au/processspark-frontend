@@ -7,12 +7,15 @@ import {
   ProductIllustration,
   IllustrationOverview,
   IllustrationDetailCard,
+  IllustrationSourceCard,
+  IllustrationOutcomeCard,
   type IllustrationOverviewData,
   type IllustrationScene,
 } from "./product-illustration";
 
 export type Theme = "processspark" | "industrial" | "services";
 export type Tone = "light" | "tint" | "dark";
+export type BackgroundPreset = "brand" | "cool" | "warm" | "neutral";
 export type Action = { label: string; href: string };
 export type ImageAsset = { src: string; alt: string; caption?: string };
 export type CardItem = {
@@ -443,15 +446,43 @@ export function CTABanner({
   description,
   accent,
   actions,
-  tone = "dark",
+  variant = "standard",
+  tone = variant === "background" ? "light" : "dark",
   id,
   illustration,
+  backgroundPreset = "brand",
 }: SectionBase & {
   accent?: string;
   actions: Action[];
   illustration?: IllustrationScene;
+  variant?: "standard" | "background";
+  backgroundPreset?: BackgroundPreset;
 }) {
   const label = useId();
+  if (variant === "background")
+    return (
+      <section className="psds-section" id={id} aria-labelledby={label}>
+        <div className="psds-shell">
+          <div className="psds-cta-background" data-background={backgroundPreset} data-artwork={!!illustration} data-tone={tone}>
+            <div className="psds-cta-copy">
+              <h2 id={label}>{title}</h2>
+              {accent && <p className="psds-cta-accent">{accent}</p>}
+              {description && <p className="psds-subheading">{description}</p>}
+              <Actions actions={actions} dark={tone === "dark"} center />
+            </div>
+            {illustration && (
+              <div className="psds-cta-artwork" aria-hidden="true">
+                <div className="psds-cta-artwork-composition">
+                  <IllustrationSourceCard {...illustration.source} />
+                  <IllustrationDetailCard {...illustration.panel} />
+                  <IllustrationOutcomeCard {...illustration.outcome} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
   if (illustration)
     return (
       <section className="psds-section" id={id} aria-labelledby={label}>

@@ -4,18 +4,22 @@ import {
   TabbedShowcase,
   Hero,
   CTABanner,
+  type BackgroundPreset,
   ContentGrid,
   FeatureShowcase,
   VisualCards,
 } from "./sections";
 import { marketingContent } from "./marketing-content";
 import type { Lang } from "./examples";
+import { illustration, type SceneKey } from "./illustration-content";
 
 type MarketingArgs = {
   lang: Lang;
   cardAccent?: "gradient" | "none";
   subheading?: string;
   showSubheading?: boolean;
+  backgroundPreset?: BackgroundPreset;
+  artwork?: SceneKey | "none";
 };
 const meta = {
   title: "Marketing assets/Section patterns",
@@ -167,6 +171,28 @@ export const EditorialCards: Story = {
         variant="editorial"
         cardAccent={args.cardAccent}
         actions={[c.contact]}
+      />
+    );
+  },
+};
+
+export const BackgroundCallToAction: Story = {
+  args: { backgroundPreset: "brand", artwork: "quotation" },
+  argTypes: {
+    backgroundPreset: { control: "inline-radio", options: ["brand", "cool", "warm", "neutral"] },
+    artwork: { control: "select", options: ["quotation", "invoice", "production", "quality", "paperwork", "none"] },
+  },
+  render: (args, ctx) => {
+    const lang = locale(args, ctx.globals);
+    const c = marketingContent(lang);
+    return (
+      <CTABanner
+        {...c.banner}
+        description={subheading(args, c.banner.description)}
+        illustration={args.artwork === "none" ? undefined : illustration(args.artwork ?? "quotation", lang)}
+        variant="background"
+        backgroundPreset={args.backgroundPreset}
+        tone="light"
       />
     );
   },
