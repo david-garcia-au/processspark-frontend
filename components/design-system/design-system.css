@@ -1035,3 +1035,90 @@
     grid-row: 1 / 3;
   }
 }
+
+/* Split editorial introduction and photo-led role cards. */
+.psds-section-heading[data-split="true"] {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ds-gap);
+  align-items: start;
+}
+.psds-section-intro {
+  display: grid;
+  gap: var(--ds-heading-gap);
+  min-width: 0;
+}
+.psds-section-intro .psds-subheading { margin-top: 0; }
+.psds-grid[data-variant="photo-overlay"] { align-items: start; }
+.psds-grid[data-variant="photo-overlay"] .psds-photo-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ds-radius);
+  background: var(--ds-bg);
+  align-items: stretch;
+}
+.psds-photo-cover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.12;
+  background: var(--ds-dark);
+  overflow: hidden;
+}
+.psds-photo-cover > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.psds-photo-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0d1b3326 0%, transparent 35%, #081226dc 83%, #081226f5);
+  z-index: -1;
+}
+.psds-photo-label {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  padding: var(--ds-card-padding);
+  display: grid;
+  gap: 6px;
+}
+.psds .psds-photo-label p,
+.psds [data-tone="dark"] .psds-photo-label p {
+  color: white;
+}
+.psds-photo-toggle {
+  position: absolute;
+  top: var(--ds-grid-gap);
+  right: var(--ds-grid-gap);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: white;
+  background: #08122688;
+  border: 1px solid #ffffffb3;
+  border-radius: 50%;
+  transition: background .18s;
+}
+.psds-photo-toggle:hover { background: var(--ds-dark); }
+.psds .psds-photo-toggle:focus-visible { outline-color: white; outline-offset: 3px; }
+.psds-photo-details:not([hidden]) {
+  display: grid;
+  gap: var(--ds-card-gap);
+  padding: var(--ds-card-padding);
+}
+.psds .psds-photo-details p { color: var(--ds-muted); }
+@media (max-width: 850px) {
+  .psds-section-heading[data-split="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-heading-gap);
+  }
+}

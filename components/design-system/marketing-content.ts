@@ -171,6 +171,40 @@ export function marketingContent(lang: Lang) {
       illustration: illustration("paperwork", lang),
       actions: [contact, { label: es ? "Ver demostración" : "Explore a demo", href: "#demo" }],
     },
+    industryPeople: {
+      title: es ? "¿Sigue dependiendo tu fábrica del papel?" : "Is paperwork slowing down your factory?",
+      description: es
+        ? "Los registros manuales dificultan el seguimiento de las órdenes, las incidencias de calidad y las inspecciones."
+        : "Manual records make it harder to keep track of work orders, quality issues and inspections.",
+      introParagraphs: [
+        es
+          ? "Ayudamos a los equipos de producción, calidad y operaciones a digitalizar sus tareas diarias, manteniendo las decisiones en manos de las personas adecuadas."
+          : "We help production, quality and operations teams digitise their daily work, while keeping decisions with the right people.",
+      ],
+      items: [
+        {
+          title: es ? "Equipos de producción" : "Production teams",
+          subtitle: es ? "Visibilidad de las órdenes" : "Visibility of work orders",
+          description: es ? "Consulta el avance de cada orden y registra los pasos del proceso sin tener que buscar hojas de trabajo en papel." : "See the progress of each work order and record process steps without searching through paper job sheets.",
+          image: contextualTabs[0].photo,
+          photoPosition: "center 42%",
+        },
+        {
+          title: es ? "Equipos de calidad" : "Quality teams",
+          subtitle: es ? "Seguimiento de incidencias" : "Follow issues through to resolution",
+          description: es ? "Registra no conformidades, asigna acciones y consulta las comprobaciones realizadas en cada etapa." : "Record non-conformances, assign actions and review the checks performed at each stage.",
+          image: contextualTabs[1].photo,
+          photoPosition: "center 40%",
+        },
+        {
+          title: es ? "Equipos de operaciones" : "Operations teams",
+          subtitle: es ? "Inspecciones digitales" : "Digital inspections",
+          description: es ? "Convierte formularios e inspecciones en registros consultables para que las personas responsables puedan revisar y hacer seguimiento." : "Turn forms and inspections into searchable records so the right people can review and follow up.",
+          image: contextualTabs[2].photo,
+          photoPosition: "center 40%",
+        },
+      ] satisfies CardItem[],
+    },
     relatedSolutions: {
       title: es ? "Sigue simplificando el trabajo de tu equipo." : "Simplify more of your everyday work.",
       description: es

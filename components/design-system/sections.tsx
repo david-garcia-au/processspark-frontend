@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode, type FormEvent } from "react";
-import { ArrowUpRight, ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Check, ChevronDown, Plus, Minus } from "lucide-react";
 import "./design-system.css";
 import {
   ProductIllustration,
@@ -26,6 +26,8 @@ export type CardItem = {
   icon?: ReactNode;
   illustration?: IllustrationScene;
   backgroundPreset?: BackgroundPreset;
+  subtitle?: string;
+  photoPosition?: string;
 };
 type SectionBase = {
   title: string;
@@ -84,7 +86,9 @@ function Section({
   children,
   center = false,
   accent,
-}: SectionBase & { children: ReactNode; center?: boolean; accent?: string }) {
+  splitHeading = false,
+  introParagraphs = [],
+}: SectionBase & { children: ReactNode; center?: boolean; accent?: string; splitHeading?: boolean; introParagraphs?: string[] }) {
   const label = useId();
   return (
     <section
@@ -94,10 +98,21 @@ function Section({
       aria-labelledby={label}
     >
       <div className="psds-shell">
-        <header className="psds-section-heading" data-center={center}>
+        <header className="psds-section-heading" data-center={center} data-split={splitHeading}>
           <h2 id={label}>{title}</h2>
-          {accent && <p className="psds-cta-accent">{accent}</p>}
-          {description && <p className="psds-subheading">{description}</p>}
+          {splitHeading ? (
+            (description || introParagraphs.length > 0) && (
+              <div className="psds-section-intro">
+                {description && <p className="psds-subheading">{description}</p>}
+                {introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            )
+          ) : (
+            <>
+              {accent && <p className="psds-cta-accent">{accent}</p>}
+              {description && <p className="psds-subheading">{description}</p>}
+            </>
+          )}
         </header>
         {children}
       </div>
@@ -379,6 +394,38 @@ export function ContentGrid({
   );
 }
 
+/** Expandable contextual photo card. The image is never used as evidence of a real employee or customer. */
+function PhotoOverlayCard({ item }: { item: CardItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const uid = useId();
+  const hasDetails = !!(item.description || item.link);
+  return (
+    <article className="psds-card psds-photo-card">
+      <div className="psds-photo-cover">
+        {item.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.image.src} alt={item.image.alt} loading="lazy" style={{ objectPosition: item.photoPosition ?? "center" }} />
+        )}
+        <div className="psds-photo-label">
+          <h3 id={uid + "-title"}>{item.title}</h3>
+          {item.subtitle && <p>{item.subtitle}</p>}
+        </div>
+        {hasDetails && (
+          <button type="button" className="psds-photo-toggle" aria-expanded={expanded} aria-controls={uid + "-details"} aria-labelledby={uid + "-title"} onClick={() => setExpanded(!expanded)}>
+            {expanded ? <Minus size={20} aria-hidden="true" /> : <Plus size={20} aria-hidden="true" />}
+          </button>
+        )}
+      </div>
+      {hasDetails && (
+        <div className="psds-photo-details" id={uid + "-details"} hidden={!expanded}>
+          {item.description && <p>{item.description}</p>}
+          {item.link && <a className="psds-text-link" href={item.link.href}>{item.link.label}<ArrowRight size={16} aria-hidden="true" /></a>}
+        </div>
+      )}
+    </article>
+  );
+}
+
 export function VisualCards({
   title,
   description,
@@ -387,14 +434,16 @@ export function VisualCards({
   tone = "light",
   id,
   variant = "image-first",
-  cardAccent = variant === "image-first" || variant === "media-first" ? "none" : "gradient",
+  cardAccent = variant === "image-first" || variant === "media-first" || variant === "photo-overlay" ? "none" : "gradient",
   actions,
+  introParagraphs,
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
-  variant?: "image-first" | "copy-first" | "illustrated" | "editorial" | "media-first";
+  variant?: "image-first" | "copy-first" | "illustrated" | "editorial" | "media-first" | "photo-overlay";
   cardAccent?: "gradient" | "none";
   actions?: Action[];
+  introParagraphs?: string[];
 }) {
   return (
     <Section
@@ -402,10 +451,14 @@ export function VisualCards({
       description={description}
       tone={tone}
       id={id}
-      center={variant !== "image-first"}
+      center={variant !== "image-first" && variant !== "photo-overlay"}
+      splitHeading={variant === "photo-overlay"}
+      introParagraphs={introParagraphs}
     >
       <div className="psds-grid" data-columns={columns} data-variant={variant} data-card-accent={cardAccent}>
-        {items.map((i) => (
+        {items.map((i) => variant === "photo-overlay" ? (
+          <PhotoOverlayCard item={i} key={i.title} />
+        ) : (
           <article className="psds-card psds-image-card" key={i.title}>
             {variant === "image-first" &&
               (i.illustration ? (

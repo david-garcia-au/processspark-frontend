@@ -221,3 +221,20 @@ export const RelatedSolutionCards: Story = {
     );
   },
 };
+
+export const IndustryPeopleCards: Story = {
+  args: { cardAccent: "none" },
+  argTypes: { cardAccent: { control: "inline-radio", options: ["gradient", "none"] } },
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    return (
+      <VisualCards
+        {...c.industryPeople}
+        description={subheading(args, c.industryPeople.description)}
+        variant="photo-overlay"
+        tone="tint"
+        cardAccent={args.cardAccent}
+      />
+    );
+  },
+};
