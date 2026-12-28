@@ -15,6 +15,8 @@ import {
   VisualCards,
 } from "./sections";
 import { copy, visuals, type Lang } from "./examples";
+import { homeOverview } from "./marketing-content";
+import { illustration } from "./illustration-content";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 
 /** Composition previews. Not registered as public routes or wired to lead APIs. */
@@ -37,7 +39,8 @@ export function HomepageTemplate({
             accent={c.homeAccent}
             description={c.homeDescription}
             actions={c.actions}
-            image={visuals.order}
+            overview={homeOverview(lang)}
+            tone="light"
           />
           <ContentGrid
             id="solutions"
@@ -151,7 +154,7 @@ export function SolutionTemplate({
             title={c.invoiceTitle}
             description={c.invoiceDescription}
             actions={c.actions}
-            image={visuals.invoice}
+            illustration={illustration("invoice", lang)}
             tone="light"
             variant="contained"
           />

@@ -5,6 +5,8 @@ import { ArrowUpRight, ArrowRight, Check, ChevronDown } from "lucide-react";
 import "./design-system.css";
 import {
   ProductIllustration,
+  IllustrationOverview,
+  type IllustrationOverviewData,
   type IllustrationScene,
 } from "./product-illustration";
 
@@ -122,6 +124,7 @@ export function Hero({
   actions,
   image,
   illustration,
+  overview,
   tone = "dark",
   variant = "wide",
 }: SectionBase & {
@@ -129,13 +132,14 @@ export function Hero({
   actions?: Action[];
   image?: ImageAsset;
   illustration?: IllustrationScene;
+  overview?: IllustrationOverviewData;
   variant?: "wide" | "contained" | "compact";
 }) {
   return (
-    <section className="psds-hero" data-tone={tone} data-variant={variant}>
+    <section className="psds-hero" data-tone={tone} data-variant={variant} data-overview={!!overview}>
       <div
         className="psds-shell psds-split"
-        data-single={!image && !illustration}
+        data-single={!image && !illustration && !overview}
       >
         <div>
           <h1>{title}</h1>
@@ -143,7 +147,9 @@ export function Hero({
           {description && <p className="psds-lead">{description}</p>}
           <Actions actions={actions} dark={tone === "dark"} />
         </div>
-        {illustration ? (
+        {overview ? (
+          <IllustrationOverview {...overview} />
+        ) : illustration ? (
           <ProductIllustration scene={illustration} />
         ) : (
           image && <ProductVisual image={image} />
@@ -355,12 +361,12 @@ export function VisualCards({
   tone = "light",
   id,
   variant = "image-first",
-  cardAccent = variant === "copy-first" ? "gradient" : "none",
+  cardAccent = variant === "image-first" ? "none" : "gradient",
   actions,
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
-  variant?: "image-first" | "copy-first";
+  variant?: "image-first" | "copy-first" | "illustrated";
   cardAccent?: "gradient" | "none";
   actions?: Action[];
 }) {
@@ -370,7 +376,7 @@ export function VisualCards({
       description={description}
       tone={tone}
       id={id}
-      center={variant === "copy-first"}
+      center={variant !== "image-first"}
     >
       <div className="psds-grid" data-columns={columns} data-variant={variant} data-card-accent={cardAccent}>
         {items.map((i) => (
@@ -391,12 +397,11 @@ export function VisualCards({
                 </a>
               )}
             </div>
-            {variant === "copy-first" &&
-              (i.illustration ? (
-                <ProductIllustration scene={i.illustration} compact />
-              ) : (
-                i.image && <ProductVisual image={i.image} />
-              ))}
+            {variant !== "image-first" && (i.illustration || i.image) && (
+              <div className="psds-card-visual">
+                {i.illustration ? <ProductIllustration scene={i.illustration} compact /> : i.image && <ProductVisual image={i.image} />}
+              </div>
+            )}
           </article>
         ))}
       </div>

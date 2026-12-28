@@ -135,3 +135,21 @@ export function ProductIllustration({
     </IllustrationCanvas>
   );
 }
+
+/** Cross-business hero composition. These independent cards are different
+ * examples, not sequential steps in a single workflow. */
+export type IllustrationOverviewData = {
+  panels: IllustrationScene["panel"][];
+  outcome: IllustrationScene["outcome"];
+  caption: string;
+};
+export function IllustrationOverview({ panels, outcome, caption }: IllustrationOverviewData) {
+  return (
+    <IllustrationCanvas caption={caption}>
+      <div className="psds-illustration-overview">
+        {panels.map((panel) => <IllustrationDetailCard key={panel.title} {...panel} />)}
+        <IllustrationOutcomeCard {...outcome} />
+      </div>
+    </IllustrationCanvas>
+  );
+}

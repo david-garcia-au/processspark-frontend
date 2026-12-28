@@ -1,9 +1,25 @@
 /** Candidate marketing content, independent of Storybook. Reuse these objects on
  * the real website after approval. Links are preview anchors for now. */
 import { illustration } from "./illustration-content";
-import type { IllustrationScene } from "./product-illustration";
+import type { IllustrationScene, IllustrationOverviewData } from "./product-illustration";
 import { copy, type Lang } from "./examples";
 import type { Action, CardItem, ShowcaseTab } from "./sections";
+
+export function homeOverview(lang: Lang): IllustrationOverviewData {
+  const es = lang === "es";
+  const invoice = illustration("invoice", lang);
+  return {
+    panels: [
+      illustration("quotation", lang).panel,
+      illustration("production", lang).panel,
+    ],
+    outcome: {
+      ...invoice.outcome,
+      title: es ? "Discrepancia en factura detectada" : "Invoice discrepancy flagged",
+    },
+    caption: es ? "Ejemplos de procesos · datos ilustrativos" : "Example workflows · illustrative data",
+  };
+}
 
 export function marketingContent(lang: Lang) {
   const es = lang === "es";
@@ -147,6 +163,41 @@ export function marketingContent(lang: Lang) {
   return {
     quote,
     contact,
+    overview: homeOverview(lang),
+    tabsDescription: es
+      ? "Descubre cómo podemos reducir el trabajo manual en cada área."
+      : "See how we can reduce manual work across your teams.",
+    rolesDescription: es
+      ? "Información y procesos más claros para las personas que los gestionan."
+      : "Give the people managing your business clearer information and processes.",
+    implementationDescription: es
+      ? "Configura la solución por tu cuenta, con nuestro apoyo o con una implantación gestionada."
+      : "Choose the level of support that suits your team, from self-service to fully managed implementation.",
+    connected: {
+      title: es
+        ? "Conecta los procesos que hacen funcionar tu empresa."
+        : "Connect the processes that keep your business moving.",
+      description: es
+        ? "Simplifica el trabajo diario de ventas, compras y operaciones con flujos adaptados a tu equipo."
+        : "Simplify everyday sales, purchasing and operations with workflows built around your team.",
+      items: [
+        {
+          title: es ? "De la solicitud a la oferta" : "From enquiry to quotation",
+          description: es ? "Prepara borradores de ofertas a partir de solicitudes y datos del catálogo." : "Prepare quotation drafts from incoming enquiries and catalogue data.",
+          illustration: illustration("quotation", lang),
+        },
+        {
+          title: es ? "Revisa antes de aprobar" : "Check invoices before approval",
+          description: es ? "Detecta discrepancias en los importes antes de aprobar una factura." : "Flag invoice amount discrepancies before your team approves them.",
+          illustration: illustration("invoice", lang),
+        },
+        {
+          title: es ? "Digitaliza las inspecciones" : "Digitise inspections and paperwork",
+          description: es ? "Registra inspecciones y asigna el seguimiento sin depender del papel." : "Capture inspection records and assign follow-up without relying on paper.",
+          illustration: illustration("paperwork", lang),
+        },
+      ] satisfies CardItem[],
+    },
     tabs,
     contextualTabs,
     modes,
@@ -212,6 +263,9 @@ export function marketingContent(lang: Lang) {
     },
     grid: {
       title: es ? "¿Qué podemos automatizar?" : "What can we automate?",
+      description: es
+        ? "Empieza por los procesos que más tiempo le quitan a tu equipo."
+        : "Start with the everyday processes that take time away from your team.",
       items: c.useCases.map((item) => ({
         ...item,
         link: {

@@ -199,3 +199,38 @@
   .psds-illustration-arrangement { grid-template-columns: minmax(0, 1fr); max-width: 340px; }
   .psds-illustration-arrangement .psds-illustration-panel { grid-area: auto; }
 }
+
+/* A hero-sized collection of separate UI fragments, not a screenshot frame. */
+.psds-illustration-overview {
+  display: grid;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.psds-illustration-overview > :first-child {
+  grid-column: 1 / -1;
+  width: 69%;
+}
+.psds-illustration-overview > :nth-child(2) {
+  grid-column: 1 / -1;
+  width: 76%;
+  justify-self: end;
+}
+.psds-illustration-overview > :last-child {
+  grid-column: 1 / -1;
+  width: 82%;
+}
+.psds-illustration-overview .psds-illustration-panel {
+  box-shadow: 0 12px 32px #0d1b3312, 0 2px 4px #0d1b3309;
+}
+@media (max-width: 520px) {
+  .psds-illustration-overview { gap: 10px; }
+  .psds-illustration-overview > :first-child,
+  .psds-illustration-overview > :nth-child(2),
+  .psds-illustration-overview > :last-child { width: 100%; }
+}
+.psds [data-tone="dark"] .psds-illustration figcaption { color: var(--ds-on-dark-muted); }
+.psds [data-tone="dark"] .psds-illustration[data-presentation="framed"] figcaption { color: var(--ds-muted); }
