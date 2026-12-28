@@ -92,7 +92,7 @@ function Section({
         <header className="psds-section-heading" data-center={center}>
           <h2 id={label}>{title}</h2>
           {accent && <p className="psds-cta-accent">{accent}</p>}
-          {description && <p>{description}</p>}
+          {description && <p className="psds-subheading">{description}</p>}
         </header>
         {children}
       </div>
@@ -144,7 +144,7 @@ export function Hero({
         <div>
           <h1>{title}</h1>
           {accent && <p className="psds-payoff">{accent}</p>}
-          {description && <p className="psds-lead">{description}</p>}
+          {description && <p className="psds-lead psds-subheading">{description}</p>}
           <Actions actions={actions} dark={tone === "dark"} />
         </div>
         {overview ? (
@@ -189,7 +189,7 @@ export function FeatureShowcase({
       <div className="psds-shell psds-split" data-reverse={reverse}>
         <div className="psds-feature-copy">
           <h2 id={label}>{title}</h2>
-          {description && <p>{description}</p>}
+          {description && <p className="psds-subheading">{description}</p>}
           {!!bullets?.length && (
             <ul className="psds-checks">
               {bullets.map((b) => (
@@ -431,7 +431,7 @@ export function CTABanner({
           <div className="psds-cta-illustrated psds-split" data-tone={tone}>
             <div>
               <h2 id={label}>{title}</h2>
-              {description && <p>{description}</p>}
+              {description && <p className="psds-subheading">{description}</p>}
               <Actions actions={actions} dark={tone === "dark"} />
             </div>
             <ProductIllustration scene={illustration} />
@@ -547,7 +547,7 @@ export function ContactSection({
       <div className="psds-shell psds-split">
         <div>
           <h2 id={label}>{title}</h2>
-          {description && <p>{description}</p>}
+          {description && <p className="psds-subheading">{description}</p>}
         </div>
         <div className="psds-contact-card">{children}</div>
       </div>

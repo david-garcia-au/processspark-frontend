@@ -20,20 +20,37 @@
     var(--ds-card-accent-end));
   --ds-card-accent-height: 3px;
   --ds-font: var(--font-brand, "Manrope Variable", Arial, sans-serif);
-  --ds-section: clamp(56px, 6vw, 96px);
-  --ds-gap: clamp(26px, 4.5vw, 64px);
+  /* Shared rhythm. Use these tokens instead of per-pattern overrides. */
+  --ds-section: clamp(48px, 5.56vw, 80px);
+  --ds-gap: clamp(24px, 4vw, 56px);
+  --ds-heading-gap: 12px;
+  --ds-heading-bottom: clamp(24px, 2.78vw, 40px);
+  --ds-grid-gap: clamp(16px, 1.67vw, 24px);
+  --ds-card-padding: clamp(24px, 2.23vw, 32px);
+  --ds-card-gap: 12px;
+  --ds-action-gap: 24px;
+  --ds-panel-padding: clamp(24px, 3.34vw, 48px);
   --ds-radius: 22px;
   --ds-card-radius: 16px;
   --ds-max: 1280px;
   --ds-gutter: clamp(20px, 5vw, 64px);
-  --ds-h1: clamp(2.5rem, 4.5vw, 4.25rem);
-  --ds-h2: clamp(1.75rem, 3vw, 2.65rem);
-  --ds-h3: 1.125rem;
+  /* Marketing typography; product UI fragments have their own compact scale. */
+  --ds-h1: clamp(2.25rem, 4vw, 3.5rem);
+  --ds-h2: clamp(1.75rem, 2.78vw, 2.5rem);
+  --ds-h3: clamp(1.25rem, 1.53vw, 1.375rem);
+  --ds-feature-heading: clamp(1.5rem, 2.23vw, 2rem);
+  --ds-subheading: clamp(1rem, 1.25vw, 1.125rem);
+  --ds-body: 1rem;
+  --ds-small: .875rem;
+  --ds-heading-weight: 650;
+  --ds-body-weight: 400;
+  --ds-label-weight: 650;
+  --ds-body-line: 1.6;
   background: var(--ds-bg);
   color: var(--ds-ink);
   font-family: var(--ds-font);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--ds-body);
+  line-height: var(--ds-body-line);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -80,15 +97,17 @@
   letter-spacing: -0.035em;
   text-wrap: balance;
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: var(--ds-heading-weight);
 }
 .psds h1 {
   font-size: var(--ds-h1);
   line-height: 1.1;
 }
-.psds h2,
-.psds .psds-feature-title {
+.psds h2 {
   font-size: var(--ds-h2);
+}
+.psds .psds-feature-title {
+  font-size: var(--ds-feature-heading);
 }
 .psds h3 {
   font-size: var(--ds-h3);
@@ -96,8 +115,9 @@
 }
 .psds p {
   color: var(--ds-muted);
-  line-height: 1.65;
-  font-size: 1rem;
+  line-height: var(--ds-body-line);
+  font-size: var(--ds-body);
+  font-weight: var(--ds-body-weight);
 }
 .psds a {
   color: inherit;
@@ -147,12 +167,16 @@
   outline-color: white;
 }
 .psds-section-heading {
-  margin-bottom: clamp(24px, 3.2vw, 42px);
+  margin-bottom: var(--ds-heading-bottom);
   max-width: 820px;
 }
-.psds-section-heading p {
-  margin-top: 12px;
+.psds .psds-subheading {
+  margin-top: var(--ds-heading-gap);
+  font-size: var(--ds-subheading);
+  line-height: var(--ds-body-line);
+  max-width: 75ch;
 }
+.psds-section-heading[data-center="true"] .psds-subheading { margin-inline: auto; }
 .psds-section-heading[data-center="true"] {
   margin-inline: auto;
   text-align: center;
@@ -169,35 +193,35 @@
 .psds-split[data-reverse="true"] > :first-child {
   order: 2;
 }
-.psds-split p {
-  margin-top: 16px;
+.psds-split > div > p:not(.psds-subheading) {
+  margin-top: var(--ds-heading-gap);
 }
 .psds-hero {
-  padding-block: clamp(48px, 6vw, 90px);
+  padding-block: var(--ds-section);
 }
 .psds-hero[data-variant="contained"] {
-  margin: 20px auto;
+  margin: 0 auto;
   max-width: var(--ds-max);
   border-radius: var(--ds-radius);
-  width: calc(100% - 2 * var(--ds-gutter));
+  width: 100%;
 }
 .psds-hero[data-variant="compact"] {
-  padding-block: clamp(40px, 5vw, 64px);
+  padding-block: var(--ds-section);
 }
 .psds .psds-lead {
-  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  font-size: var(--ds-subheading);
   max-width: 60ch;
 }
 .psds .psds-payoff,
 .psds .psds-cta-accent {
   color: var(--ds-accent);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: var(--ds-h3);
   font-weight: 650;
   line-height: 1.35;
 }
 .psds .psds-cta-accent {
   text-align: center;
-  margin-top: 10px;
+  margin-top: var(--ds-heading-gap);
 }
 .psds [data-tone="light"] .psds-payoff,
 .psds [data-tone="tint"] .psds-payoff {
@@ -208,7 +232,7 @@
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  margin-top: 26px;
+  margin-top: var(--ds-action-gap);
 }
 .psds-actions[data-center="true"] {
   justify-content: center;
@@ -226,7 +250,7 @@
   border-radius: 999px;
   background: var(--ds-brand);
   color: white;
-  font-weight: 650;
+  font-weight: var(--ds-label-weight);
   font-size: 15px;
   line-height: 1.35;
   text-align: center;
@@ -322,7 +346,7 @@
   gap: 6px;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 28px;
+  margin: 0 auto var(--ds-heading-bottom);
   border-bottom: 1px solid var(--ds-line);
   overflow-x: auto;
   padding: 4px;
@@ -356,7 +380,7 @@
 .psds-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--ds-grid-gap);
 }
 .psds-grid[data-columns="2"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -368,9 +392,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--ds-card-gap);
   border-radius: var(--ds-card-radius);
-  padding: clamp(20px, 2.5vw, 30px);
+  padding: var(--ds-card-padding);
   border: 1px solid var(--ds-line);
   background: var(--ds-bg);
   color: var(--ds-ink);
@@ -402,7 +426,7 @@
   align-items: center;
   color: var(--ds-brand-ink);
   font-weight: 650;
-  font-size: 0.9rem;
+  font-size: var(--ds-small);
 }
 .psds-icon {
   color: var(--ds-brand);
@@ -428,8 +452,8 @@
 }
 .psds-card-body {
   display: grid;
-  gap: 10px;
-  padding: 24px;
+  gap: var(--ds-card-gap);
+  padding: var(--ds-card-padding);
 }
 .psds-steps {
   list-style: none;
@@ -556,9 +580,6 @@
   .psds-tabs {
     margin-inline: 0;
   }
-  .psds-hero[data-variant="contained"] {
-    width: calc(100% - 24px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .psds *,
@@ -577,11 +598,6 @@
 .psds [data-tone="light"] .psds-cta-accent,
 .psds [data-tone="tint"] .psds-cta-accent {
   color: var(--ds-ink);
-}
-@media (min-width: 851px) and (max-height: 800px) {
-  .psds-hero[data-variant="wide"] {
-    padding-block: 48px;
-  }
 }
 
 /* Approved review candidates: small variants, rather than new section families. */
@@ -626,15 +642,11 @@
 }
 .psds-grid[data-variant="copy-first"] .psds-card-body,
 .psds-grid[data-variant="illustrated"] .psds-card-body {
-  padding: clamp(24px, 3vw, 34px);
+  padding: var(--ds-card-padding);
   width: 100%;
   flex: 1;
   align-content: start;
-  gap: 14px;
-}
-.psds-grid[data-variant="copy-first"] .psds-card-body h3,
-.psds-grid[data-variant="illustrated"] .psds-card-body h3 {
-  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  gap: var(--ds-card-gap);
 }
 .psds-grid[data-variant="copy-first"] .psds-card-visual {
   width: 100%;
@@ -663,12 +675,13 @@
   .psds-grid[data-variant="illustrated"] .psds-card { min-height: 0; }
 }
 .psds-grid[data-variant="compact"] .psds-card {
-  border-radius: 16px;
+  border-radius: var(--ds-card-radius);
+  /* Four-column cards deliberately use the narrower spacing preset. */
   padding: 24px;
-  gap: 12px;
+  gap: var(--ds-card-gap);
 }
 .psds-cta-illustrated {
-  padding: clamp(24px, 5vw, 64px);
+  padding: var(--ds-panel-padding);
   border-radius: var(--ds-radius);
   background: var(--ds-tint);
 }
@@ -690,9 +703,6 @@
     row-gap: 0;
     align-items: stretch;
   }
-}
-.psds-hero[data-overview="true"] h1 {
-  font-size: clamp(2.25rem, 4vw, 3.65rem);
 }
 @media (min-width: 851px) {
   .psds-hero[data-overview="true"] .psds-split {
