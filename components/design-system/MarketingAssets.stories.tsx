@@ -11,14 +11,15 @@ import {
 import { marketingContent } from "./marketing-content";
 import type { Lang } from "./examples";
 
+type MarketingArgs = { lang: Lang; cardAccent?: "gradient" | "none" };
 const meta = {
   title: "Marketing assets/Section patterns",
   parameters: { layout: "fullscreen" },
   args: { lang: "en" },
   argTypes: { lang: { control: "inline-radio", options: ["en", "es"] } },
-} satisfies Meta<{ lang: Lang }>;
+} satisfies Meta<MarketingArgs>;
 export default meta;
-type Story = StoryObj<{ lang?: Lang }>;
+type Story = StoryObj<Partial<MarketingArgs>>;
 // Explicit English/Spanish control for each pattern; toolbar Spanish also supported.
 function locale(
   args: { lang?: Lang },
@@ -48,6 +49,8 @@ export const RoleBasedShowcase: Story = {
   },
 };
 export const ImplementationOptions: Story = {
+  args: { cardAccent: "gradient" },
+  argTypes: { cardAccent: { control: "inline-radio", options: ["gradient", "none"] } },
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return (
@@ -55,6 +58,7 @@ export const ImplementationOptions: Story = {
         title={c.implementationTitle}
         items={c.modes}
         variant="copy-first"
+        cardAccent={args.cardAccent}
         actions={[c.contact]}
       />
     );
@@ -94,10 +98,12 @@ export const IllustratedHero: Story = {
   },
 };
 export const SolutionCardGrid: Story = {
+  args: { cardAccent: "gradient" },
+  argTypes: { cardAccent: { control: "inline-radio", options: ["gradient", "none"] } },
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return (
-      <ContentGrid {...c.grid} columns={4} variant="compact" tone="tint" />
+      <ContentGrid {...c.grid} columns={4} variant="compact" tone="tint" cardAccent={args.cardAccent} />
     );
   },
 };

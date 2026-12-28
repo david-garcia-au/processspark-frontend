@@ -318,15 +318,17 @@ export function ContentGrid({
   id,
   showLinks = true,
   variant = "standard",
+  cardAccent = "gradient",
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
   showLinks?: boolean;
   variant?: "standard" | "compact";
+  cardAccent?: "gradient" | "none";
 }) {
   return (
     <Section title={title} description={description} tone={tone} id={id}>
-      <div className="psds-grid" data-columns={columns} data-variant={variant}>
+      <div className="psds-grid" data-columns={columns} data-variant={variant} data-card-accent={cardAccent}>
         {items.map((i) => (
           <article className="psds-card" key={i.title}>
             {i.icon && <span className="psds-icon">{i.icon}</span>}
@@ -353,11 +355,13 @@ export function VisualCards({
   tone = "light",
   id,
   variant = "image-first",
+  cardAccent = variant === "copy-first" ? "gradient" : "none",
   actions,
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
   variant?: "image-first" | "copy-first";
+  cardAccent?: "gradient" | "none";
   actions?: Action[];
 }) {
   return (
@@ -368,7 +372,7 @@ export function VisualCards({
       id={id}
       center={variant === "copy-first"}
     >
-      <div className="psds-grid" data-columns={columns} data-variant={variant}>
+      <div className="psds-grid" data-columns={columns} data-variant={variant} data-card-accent={cardAccent}>
         {items.map((i) => (
           <article className="psds-card psds-image-card" key={i.title}>
             {variant === "image-first" &&

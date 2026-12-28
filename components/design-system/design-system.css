@@ -13,6 +13,12 @@
   --ds-on-dark: #f7f9fd;
   --ds-on-dark-muted: #d6def0;
   --ds-accent: #ed643b;
+  --ds-card-accent-end: #83d3c2;
+  --ds-card-gradient: linear-gradient(90deg,
+    color-mix(in srgb, var(--ds-accent) 48%, white),
+    color-mix(in srgb, var(--ds-brand) 45%, white) 54%,
+    var(--ds-card-accent-end));
+  --ds-card-accent-height: 3px;
   --ds-font: var(--font-brand, "Manrope Variable", Arial, sans-serif);
   --ds-section: clamp(56px, 6vw, 96px);
   --ds-gap: clamp(26px, 4.5vw, 64px);
@@ -40,6 +46,7 @@
   --ds-ink: #18372e;
   --ds-tint: #edf4ef;
   --ds-accent: #dfae62;
+  --ds-card-accent-end: #85c8b5;
   --ds-radius: 12px;
   --ds-card-radius: 10px;
 }
@@ -52,6 +59,7 @@
   --ds-ink: #29233e;
   --ds-tint: #f3eff9;
   --ds-accent: #efb86a;
+  --ds-card-accent-end: #c0afe8;
 }
 .psds *,
 .psds *::before,
@@ -367,6 +375,20 @@
   background: var(--ds-bg);
   color: var(--ds-ink);
   min-width: 0;
+}
+.psds-grid[data-card-accent="gradient"] > .psds-card {
+  position: relative;
+}
+.psds-grid[data-card-accent="gradient"] > .psds-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: var(--ds-card-radius);
+  height: var(--ds-card-accent-height);
+  background: var(--ds-card-gradient);
+  border-radius: 0 0 3px 3px;
+  pointer-events: none;
+  z-index: 1;
 }
 .psds-card p,
 .psds [data-tone="dark"] .psds-card p {
