@@ -140,3 +140,34 @@ export const IllustratedFeatureCards: Story = {
     );
   },
 };
+
+export const GradientHero: Story = {
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    return (
+      <Hero
+        {...c.gradientHero}
+        description={subheading(args, c.gradientHero.description)}
+        tone="light"
+        variant="gradient"
+      />
+    );
+  },
+};
+
+export const EditorialCards: Story = {
+  args: { cardAccent: "gradient" },
+  argTypes: { cardAccent: { control: "inline-radio", options: ["gradient", "none"] } },
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    return (
+      <VisualCards
+        {...c.editorial}
+        description={subheading(args, c.editorial.description)}
+        variant="editorial"
+        cardAccent={args.cardAccent}
+        actions={[c.contact]}
+      />
+    );
+  },
+};

@@ -6,6 +6,7 @@ import "./design-system.css";
 import {
   ProductIllustration,
   IllustrationOverview,
+  IllustrationDetailCard,
   type IllustrationOverviewData,
   type IllustrationScene,
 } from "./product-illustration";
@@ -127,34 +128,44 @@ export function Hero({
   overview,
   tone = "dark",
   variant = "wide",
+  id,
 }: SectionBase & {
   accent?: string;
   actions?: Action[];
   image?: ImageAsset;
   illustration?: IllustrationScene;
   overview?: IllustrationOverviewData;
-  variant?: "wide" | "contained" | "compact";
+  variant?: "wide" | "contained" | "compact" | "gradient";
 }) {
-  return (
-    <section className="psds-hero" data-tone={tone} data-variant={variant} data-overview={!!overview}>
-      <div
-        className="psds-shell psds-split"
-        data-single={!image && !illustration && !overview}
-      >
-        <div>
-          <h1>{title}</h1>
-          {accent && <p className="psds-payoff">{accent}</p>}
-          {description && <p className="psds-lead psds-subheading">{description}</p>}
-          <Actions actions={actions} dark={tone === "dark"} />
-        </div>
-        {overview ? (
-          <IllustrationOverview {...overview} />
-        ) : illustration ? (
-          <ProductIllustration scene={illustration} />
-        ) : (
-          image && <ProductVisual image={image} />
-        )}
+  const content = (
+    <>
+      <div>
+        <h1>{title}</h1>
+        {accent && <p className="psds-payoff">{accent}</p>}
+        {description && <p className="psds-lead psds-subheading">{description}</p>}
+        <Actions actions={actions} dark={tone === "dark"} />
       </div>
+      {overview ? (
+        <IllustrationOverview {...overview} />
+      ) : illustration ? (
+        <ProductIllustration scene={illustration} />
+      ) : (
+        image && <ProductVisual image={image} />
+      )}
+    </>
+  );
+  const single = !image && !illustration && !overview;
+  return (
+    <section className="psds-hero" data-tone={variant === "gradient" ? undefined : tone} data-variant={variant} data-overview={!!overview} id={id}>
+      {variant === "gradient" ? (
+        <div className="psds-shell">
+          <div className="psds-gradient-panel psds-split" data-tone={tone} data-single={single}>
+            {content}
+          </div>
+        </div>
+      ) : (
+        <div className="psds-shell psds-split" data-single={single}>{content}</div>
+      )}
     </section>
   );
 }
@@ -264,7 +275,7 @@ export function TabbedShowcase({
             type="button"
             role="tab"
             id={uid + "tab" + i}
-            aria-controls={uid + "panel"}
+            aria-controls={uid + "panel" + i}
             aria-selected={i === idx}
             tabIndex={i === idx ? 0 : -1}
             onClick={() => setSelected(i)}
@@ -286,30 +297,41 @@ export function TabbedShowcase({
           </button>
         ))}
       </div>
-      <div
-        className="psds-split psds-tab-panel"
-        data-variant={variant}
-        role="tabpanel"
-        id={uid + "panel"}
-        aria-labelledby={uid + "tab" + idx}
-        tabIndex={0}
-      >
-        <div>
-          <h3 className="psds-feature-title">{active.title}</h3>
-          <p>{active.description}</p>
-          <Actions actions={active.actions} />
-        </div>
-        {active.illustration ? (
-          <ProductIllustration
-            key={active.label}
-            scene={active.illustration}
-            photo={active.photo}
-          />
-        ) : (
-          active.image && (
-            <ProductVisual key={active.image.src} image={active.image} />
-          )
-        )}
+      <div className="psds-tab-stage" data-variant={variant}>
+        {tabs.map((tab, i) => {
+          const selected = i === idx;
+          // Inactive panels participate in sizing but are visually and
+          // interactively hidden, so the section never jumps between tabs.
+          return (
+            <div
+              className="psds-split psds-tab-panel"
+              data-variant={variant}
+              data-active={selected}
+              role="tabpanel"
+              id={uid + "panel" + i}
+              aria-labelledby={uid + "tab" + i}
+              aria-hidden={!selected}
+              inert={!selected}
+              tabIndex={selected ? 0 : -1}
+              key={tab.label}
+            >
+              <div className="psds-tab-copy">
+                <h3 className="psds-feature-title">{tab.title}</h3>
+                <p>{tab.description}</p>
+                <Actions actions={tab.actions} />
+              </div>
+              {(tab.illustration || tab.image) && (
+                <div className="psds-tab-visual">
+                  {tab.illustration ? (
+                    <ProductIllustration scene={tab.illustration} photo={tab.photo} />
+                  ) : tab.image && (
+                    <ProductVisual image={tab.image} />
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </Section>
   );
@@ -366,7 +388,7 @@ export function VisualCards({
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
-  variant?: "image-first" | "copy-first" | "illustrated";
+  variant?: "image-first" | "copy-first" | "illustrated" | "editorial";
   cardAccent?: "gradient" | "none";
   actions?: Action[];
 }) {
@@ -399,7 +421,13 @@ export function VisualCards({
             </div>
             {variant !== "image-first" && (i.illustration || i.image) && (
               <div className="psds-card-visual">
-                {i.illustration ? <ProductIllustration scene={i.illustration} compact /> : i.image && <ProductVisual image={i.image} />}
+                {i.illustration ? (
+                  variant === "editorial" ? (
+                    <div className="psds-editorial-fragment">
+                      <IllustrationDetailCard {...i.illustration.panel} />
+                    </div>
+                  ) : <ProductIllustration scene={i.illustration} compact />
+                ) : i.image && <ProductVisual image={i.image} />}
               </div>
             )}
           </article>

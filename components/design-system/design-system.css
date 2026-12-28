@@ -19,6 +19,9 @@
     color-mix(in srgb, var(--ds-brand) 45%, white) 54%,
     var(--ds-card-accent-end));
   --ds-card-accent-height: 3px;
+  --ds-surface-gradient:
+    radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--ds-accent) 17%, white), transparent 55%),
+    linear-gradient(120deg, var(--ds-tint) 5%, color-mix(in srgb, var(--ds-brand) 15%, white) 60%, color-mix(in srgb, var(--ds-card-accent-end) 36%, white));
   --ds-font: var(--font-brand, "Manrope Variable", Arial, sans-serif);
   /* Shared rhythm. Use these tokens instead of per-pattern overrides. */
   --ds-section: clamp(48px, 5.56vw, 80px);
@@ -30,6 +33,7 @@
   --ds-card-gap: 12px;
   --ds-action-gap: 24px;
   --ds-panel-padding: clamp(24px, 3.34vw, 48px);
+  --ds-showcase-height: clamp(400px, 34vw, 490px);
   --ds-radius: 22px;
   --ds-card-radius: 16px;
   --ds-max: 1280px;
@@ -620,9 +624,6 @@
   border-color: var(--ds-line);
   box-shadow: 0 2px 6px #0d1b3310;
 }
-.psds-tab-panel[data-variant="context"] {
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.4fr);
-}
 .psds-feature-icon {
   display: grid;
   place-items: center;
@@ -688,11 +689,6 @@
 .psds-cta-illustrated .psds-illustration[data-presentation="framed"] {
   box-shadow: 0 16px 40px #0d1b331c;
 }
-@media (max-width: 850px) {
-  .psds-tab-panel[data-variant="context"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 /* Keep the illustrated card bands aligned despite different copy lengths. */
 @supports (grid-template-rows: subgrid) {
@@ -708,4 +704,154 @@
   .psds-hero[data-overview="true"] .psds-split {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   }
+}
+
+/* Gradient hero: same page gutter and typography, with an intentional inset panel. */
+.psds-gradient-panel {
+  padding: var(--ds-panel-padding);
+  border-radius: var(--ds-radius);
+}
+.psds .psds-gradient-panel:not([data-tone="dark"]) {
+  background: var(--ds-surface-gradient);
+}
+.psds-gradient-panel .psds-button[data-secondary="true"] {
+  background: color-mix(in srgb, var(--ds-bg) 76%, transparent);
+  border-color: transparent;
+}
+.psds-gradient-panel[data-tone="dark"] .psds-button[data-secondary="true"] {
+  background: transparent;
+  border-color: #ffffff80;
+}
+.psds-gradient-panel[data-tone="dark"] .psds-button[data-secondary="true"]:hover {
+  background: #ffffff15;
+}
+
+/* Editorial cards: short benefit statements with one independent focal fragment.
+   No new typography scale, fake controls, or decorative cards within cards. */
+.psds-grid[data-variant="editorial"] .psds-card {
+  background: var(--ds-tint);
+  border: 0;
+  border-radius: var(--ds-radius);
+  min-height: 320px;
+}
+.psds-grid[data-variant="editorial"] .psds-card-body {
+  flex: 1;
+  width: 100%;
+  align-content: start;
+}
+.psds-grid[data-variant="editorial"] .psds-card-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 192px;
+  padding: var(--ds-card-padding);
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--ds-brand) 13%, white), transparent 78%);
+}
+.psds-grid[data-variant="editorial"] .psds-card:nth-child(2n) .psds-card-visual {
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--ds-accent) 13%, white), transparent 78%);
+}
+.psds-grid[data-variant="editorial"] .psds-card:nth-child(3n) .psds-card-visual {
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--ds-card-accent-end) 28%, white), transparent 78%);
+}
+.psds-editorial-fragment {
+  min-width: 0;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+@media (max-width: 540px) {
+  .psds-grid[data-variant="editorial"] .psds-card { min-height: 0; }
+  .psds-grid[data-variant="editorial"] .psds-card-visual { min-height: 0; }
+}
+
+/* All tabs share a single grid cell, measured by the longest panel.
+   The visual stage has a shared dimension at each breakpoint. */
+.psds-tab-stage {
+  display: grid;
+  min-width: 0;
+}
+.psds-tab-stage > .psds-tab-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  animation: none;
+}
+.psds-tab-panel[data-active="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.psds-tab-panel[data-variant="pill"],
+.psds-tab-panel[data-variant="context"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+.psds-tab-visual {
+  min-width: 0;
+  width: 100%;
+  height: var(--ds-showcase-height);
+  display: grid;
+  align-items: center;
+  border-radius: var(--ds-radius);
+  overflow: hidden;
+}
+.psds-tab-panel[data-variant="pill"] .psds-tab-visual {
+  background: var(--ds-surface-gradient);
+}
+.psds-tab-visual > .psds-illustration,
+.psds-tab-visual > .psds-visual {
+  width: 100%;
+  height: 100%;
+}
+.psds-tab-visual .psds-illustration-stage {
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  padding: var(--ds-card-padding);
+}
+.psds-tab-visual .psds-illustration-composition {
+  max-width: 390px;
+}
+.psds-tab-visual .psds-illustration[data-photo="true"] .psds-illustration-composition {
+  max-width: min(390px, 57%);
+  margin-left: auto;
+  margin-right: 0;
+}
+.psds-tab-visual .psds-visual { align-content: center; }
+.psds-tab-visual .psds-visual img {
+  max-height: calc(var(--ds-showcase-height) - 68px);
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 850px) {
+  .psds-tab-panel[data-variant="pill"],
+  .psds-tab-panel[data-variant="context"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Align the copy and visual rows across every tab, including on mobile. */
+  .psds-tab-stage {
+    grid-template-rows: auto auto;
+    row-gap: var(--ds-gap);
+  }
+  .psds-tab-stage > .psds-tab-panel {
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    align-items: end;
+  }
+}
+@media (max-width: 540px) {
+  .psds-tab-stage { --ds-showcase-height: 490px; }
+  .psds-tab-visual .psds-illustration-stage {
+    padding: 16px;
+    align-items: center;
+  }
+  .psds-tab-visual .psds-illustration[data-photo="true"] .psds-illustration-stage {
+    padding-top: 132px;
+    align-items: end;
+  }
+  .psds-tab-visual .psds-illustration[data-photo="true"] .psds-illustration-composition {
+    max-width: 100%;
+  }
+}
+/* Extra wrapping room for the narrowest bilingual illustration compositions. */
+@media (max-width: 360px) {
+  .psds-tab-stage { --ds-showcase-height: 550px; }
 }

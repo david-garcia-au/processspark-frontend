@@ -161,6 +161,36 @@ export function marketingContent(lang: Lang) {
   return {
     quote,
     contact,
+    gradientHero: {
+      title: es
+        ? "Menos papeleo. Más tiempo para tu empresa."
+        : "Less paperwork. More time for your business.",
+      description: es
+        ? "Convierte formularios en papel en registros digitales, extrae datos de documentos y simplifica las tareas repetitivas de tu equipo."
+        : "Turn paper forms into digital records, extract information from documents and simplify repetitive tasks for your team.",
+      illustration: illustration("paperwork", lang),
+      actions: [contact, { label: es ? "Ver demostración" : "Explore a demo", href: "#demo" }],
+    },
+    editorial: {
+      title: es ? "Más tiempo para lo que importa." : "More time for the work that matters.",
+      description: es
+        ? "Reduce las tareas manuales sin perder el control de tus procesos."
+        : "Reduce manual tasks while keeping your team in control.",
+      items: [
+        {
+          title: es ? "Responde antes a tus clientes con ofertas listas para revisar." : "Respond sooner with quotations ready for your team to review.",
+          illustration: illustration("quotation", lang),
+        },
+        {
+          title: es ? "Detecta errores en las facturas antes de aprobarlas." : "Spot invoice errors before approving payments.",
+          illustration: illustration("invoice", lang),
+        },
+        {
+          title: es ? "Mantén las incidencias de calidad visibles hasta resolverlas." : "Keep quality issues visible until they are resolved.",
+          illustration: illustration("quality", lang),
+        },
+      ] satisfies CardItem[],
+    },
     overview: homeOverview(lang),
     tabsDescription: es
       ? "Descubre cómo podemos reducir el trabajo manual en cada área."
