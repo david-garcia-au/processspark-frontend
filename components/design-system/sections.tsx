@@ -25,6 +25,7 @@ export type CardItem = {
   image?: ImageAsset;
   icon?: ReactNode;
   illustration?: IllustrationScene;
+  backgroundPreset?: BackgroundPreset;
 };
 type SectionBase = {
   title: string;
@@ -386,12 +387,12 @@ export function VisualCards({
   tone = "light",
   id,
   variant = "image-first",
-  cardAccent = variant === "image-first" ? "none" : "gradient",
+  cardAccent = variant === "image-first" || variant === "media-first" ? "none" : "gradient",
   actions,
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
-  variant?: "image-first" | "copy-first" | "illustrated" | "editorial";
+  variant?: "image-first" | "copy-first" | "illustrated" | "editorial" | "media-first";
   cardAccent?: "gradient" | "none";
   actions?: Action[];
 }) {
@@ -412,17 +413,33 @@ export function VisualCards({
               ) : (
                 i.image && <ProductVisual image={i.image} />
               ))}
+            {variant === "media-first" && (i.illustration || i.image) && (
+              <div className="psds-card-media" data-background={i.backgroundPreset ?? "brand"}>
+                {i.illustration ? (
+                  <div className="psds-card-media-composition">
+                    <IllustrationDetailCard {...i.illustration.panel} />
+                    <IllustrationOutcomeCard {...i.illustration.outcome} />
+                  </div>
+                ) : i.image && <ProductVisual image={i.image} />}
+              </div>
+            )}
             <div className="psds-card-body">
               <h3>{i.title}</h3>
               {i.description && <p>{i.description}</p>}
               {i.link && (
-                <a className="psds-text-link" href={i.link.href}>
-                  {i.link.label}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                variant === "media-first" ? (
+                  <a className="psds-card-arrow" href={i.link.href} aria-label={i.link.label + ": " + i.title}>
+                    <ArrowUpRight size={19} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <a className="psds-text-link" href={i.link.href}>
+                    {i.link.label}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                )
               )}
             </div>
-            {variant !== "image-first" && (i.illustration || i.image) && (
+            {variant !== "image-first" && variant !== "media-first" && (i.illustration || i.image) && (
               <div className="psds-card-visual">
                 {i.illustration ? (
                   variant === "editorial" ? (

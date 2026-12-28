@@ -20,6 +20,7 @@ type MarketingArgs = {
   showSubheading?: boolean;
   backgroundPreset?: BackgroundPreset;
   artwork?: SceneKey | "none";
+  cardBackground?: BackgroundPreset | "mixed";
 };
 const meta = {
   title: "Marketing assets/Section patterns",
@@ -193,6 +194,29 @@ export const BackgroundCallToAction: Story = {
         variant="background"
         backgroundPreset={args.backgroundPreset}
         tone="light"
+      />
+    );
+  },
+};
+
+export const RelatedSolutionCards: Story = {
+  args: { cardBackground: "mixed", cardAccent: "none" },
+  argTypes: {
+    cardBackground: { control: "inline-radio", options: ["mixed", "brand", "cool", "warm", "neutral"] },
+    cardAccent: { control: "inline-radio", options: ["gradient", "none"] },
+  },
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    return (
+      <VisualCards
+        {...c.relatedSolutions}
+        description={subheading(args, c.relatedSolutions.description)}
+        items={c.relatedSolutions.items.map(item => ({
+          ...item,
+          backgroundPreset: args.cardBackground && args.cardBackground !== "mixed" ? args.cardBackground : item.backgroundPreset,
+        }))}
+        variant="media-first"
+        cardAccent={args.cardAccent}
       />
     );
   },

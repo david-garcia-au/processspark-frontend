@@ -865,9 +865,12 @@
 
 /* Horizontal CTA: an original brand-gradient surface with decorative product
    fragments, deliberately separate from the accessible message and action. */
+.psds-cta-background,
+.psds-card-media {
+  --ds-visual-glow: var(--ds-brand);
+  --ds-visual-end: var(--ds-card-accent-end);
+}
 .psds-cta-background {
-  --ds-cta-glow: var(--ds-brand);
-  --ds-cta-end: var(--ds-card-accent-end);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -877,22 +880,25 @@
   display: grid;
   align-items: center;
 }
-.psds-cta-background[data-background="cool"] {
-  --ds-cta-glow: var(--ds-card-accent-end);
-  --ds-cta-end: var(--ds-brand);
+.psds-cta-background[data-background="cool"],
+.psds-card-media[data-background="cool"] {
+  --ds-visual-glow: var(--ds-card-accent-end);
+  --ds-visual-end: var(--ds-brand);
 }
-.psds-cta-background[data-background="warm"] {
-  --ds-cta-glow: var(--ds-accent);
-  --ds-cta-end: var(--ds-accent);
+.psds-cta-background[data-background="warm"],
+.psds-card-media[data-background="warm"] {
+  --ds-visual-glow: var(--ds-accent);
+  --ds-visual-end: var(--ds-accent);
 }
-.psds-cta-background[data-background="neutral"] {
-  --ds-cta-glow: var(--ds-line);
-  --ds-cta-end: var(--ds-muted);
+.psds-cta-background[data-background="neutral"],
+.psds-card-media[data-background="neutral"] {
+  --ds-visual-glow: var(--ds-line);
+  --ds-visual-end: var(--ds-muted);
 }
 .psds .psds-cta-background:not([data-tone="dark"]) {
   background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ds-cta-glow) 38%, white), transparent 65%),
-    linear-gradient(115deg, var(--ds-tint) 12%, var(--ds-bg) 46%, color-mix(in srgb, var(--ds-cta-end) 26%, white) 100%);
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ds-visual-glow) 38%, white), transparent 65%),
+    linear-gradient(115deg, var(--ds-tint) 12%, var(--ds-bg) 46%, color-mix(in srgb, var(--ds-visual-end) 26%, white) 100%);
 }
 .psds-cta-copy {
   position: relative;
@@ -959,5 +965,73 @@
   .psds-cta-artwork-composition {
     width: max(100%, 480px);
     transform: translateX(4%) rotate(-9deg);
+  }
+}
+
+/* Media-first solution cards reuse the same theme-derived background presets
+   as the background CTA, with a more saturated visual display surface. */
+.psds-grid[data-variant="media-first"] > .psds-card {
+  background: var(--ds-tint);
+  border: 0;
+  border-radius: var(--ds-radius);
+  align-items: stretch;
+}
+.psds-card-media {
+  min-width: 0;
+  width: 100%;
+  min-height: 220px;
+  padding: var(--ds-card-padding);
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--ds-visual-glow) 48%, white), transparent 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ds-visual-glow) 23%, white), color-mix(in srgb, var(--ds-visual-end) 58%, white));
+}
+.psds-card-media-composition {
+  min-width: 0;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  display: grid;
+  gap: 9px;
+}
+.psds-card-media-composition > :last-child {
+  width: 91%;
+  margin-inline-start: auto;
+}
+.psds-grid[data-variant="media-first"] .psds-card-body {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.psds .psds-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-self: flex-end;
+  margin-top: auto;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-bg);
+  color: var(--ds-brand-ink);
+  border-radius: 50%;
+  transition: background .18s, color .18s;
+}
+.psds .psds-card-arrow:hover { background: var(--ds-brand-ink); color: white; }
+.psds-grid[data-variant="media-first"] .psds-card-arrow:focus-visible { outline-offset: 3px; }
+.psds-grid[data-variant="media-first"] .psds-card-body:has(.psds-card-arrow) {
+  gap: var(--ds-card-gap);
+}
+@supports (grid-template-rows: subgrid) {
+  .psds-grid[data-variant="media-first"] > .psds-card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .psds-grid[data-variant="media-first"] > .psds-card:not(:has(.psds-card-media)) .psds-card-body {
+    grid-row: 1 / 3;
   }
 }

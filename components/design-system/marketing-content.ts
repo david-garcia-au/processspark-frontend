@@ -171,6 +171,35 @@ export function marketingContent(lang: Lang) {
       illustration: illustration("paperwork", lang),
       actions: [contact, { label: es ? "Ver demostración" : "Explore a demo", href: "#demo" }],
     },
+    relatedSolutions: {
+      title: es ? "Sigue simplificando el trabajo de tu equipo." : "Simplify more of your everyday work.",
+      description: es
+        ? "Descubre otras soluciones que se adaptan a tus procesos."
+        : "Explore more solutions that fit your business processes.",
+      items: [
+        {
+          title: es ? "Automatización de ofertas" : "Quotation automation",
+          description: es ? "Prepara ofertas listas para revisar a partir de las solicitudes de tus clientes." : "Turn customer enquiries into quotations ready for your team to review.",
+          illustration: illustration("quotation", lang),
+          backgroundPreset: "brand",
+          link: { label: es ? "Ver solución" : "Explore solution", href: `/${lang}/solutions/quotes-rfqs` },
+        },
+        {
+          title: es ? "Verificación de facturas" : "Supplier invoice checks",
+          description: es ? "Detecta discrepancias en los importes antes de aprobar una factura." : "Flag discrepancies in invoice amounts before your team approves payment.",
+          illustration: illustration("invoice", lang),
+          backgroundPreset: "warm",
+          link: { label: es ? "Ver solución" : "Explore solution", href: `/${lang}/solutions/invoice-bookkeeping` },
+        },
+        {
+          title: es ? "Digitalización de documentos" : "Digital paperwork",
+          description: es ? "Convierte formularios en papel en registros digitales que puedes consultar." : "Turn paper forms into digital records your team can search and review.",
+          illustration: illustration("paperwork", lang),
+          backgroundPreset: "cool",
+          link: { label: es ? "Ver solución" : "Explore solution", href: `/${lang}/solutions/digitise-paperwork` },
+        },
+      ] satisfies CardItem[],
+    },
     editorial: {
       title: es ? "Más tiempo para lo que importa." : "More time for the work that matters.",
       description: es
