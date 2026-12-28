@@ -8,7 +8,7 @@ Use `npm run dev` separately for the current website. This branch introduces no 
 
 ## Review workflow
 
-- Review the approved foundations, section components and marketing patterns before composing new pages. The old Homepage and Invoice processing previews have been retired; Page templates will return once fresh compositions are created. Use the English/Spanish stories or Localized story with the toolbar.
+- Review the approved foundations, section components and marketing patterns before composing new pages. The previous Homepage and Invoice processing previews were retired. **Page templates / Homepage** now contains the new Phase 3 candidate in English and Spanish; no invoice page preview is currently included. Use the English/Spanish stories or Localized story with the toolbar.
 - Use the viewport toolbar for 1440, 1280, 768, 390 and 320 px examples. Brand theme is a toolbar selection.
 - Each section has English, Spanish and/or variant stories. The English/Spanish stories expose serializable props in Controls. **Localized** uses curated content, not Controls. Storybook controls alone do not persist changes: save approved values as args or page config.
 - Review headings and copy, spacing, keyboard interactions, contrast and layouts. Run the accessibility addon; a pass is not an accessibility certification.
@@ -79,3 +79,7 @@ Use `VisualCards variant="photo-overlay"` for a people-led industry section, wit
 ### Frequently asked questions
 
 Use the shared `FAQSection` near the end of commercial pages, normally before the final CTA. Select questions relevant to the specific audience and purpose of the page, rather than repeating a generic set everywhere. Articles only need an FAQ if it adds useful information. The default marketing story demonstrates centered and left-aligned layouts, light and tinted surfaces, optional subheading and general or quotation-specific EN/ES copy. Native details/summary keeps the answers in the HTML even when collapsed and supports keyboard interaction without additional JavaScript. Do not promise rich search results or add misleading claims.
+
+### Phase 3 homepage candidate
+
+The new homepage is built from existing approved section families only: gradient Hero with the modular overview, compact solution directory, pill TabbedShowcase, three industry image cards, copy-first implementation cards, centered FAQ, horizontal background CTA and a locally simulated contact form. Page-specific EN/ES content lives in `homepage-content.ts`; composition lives in `homepage-template.tsx`. Existing route destinations and actual site chrome are retained; the new page is not deployed or connected to the lead API. Review content, ordering and layout before creating further templates.
