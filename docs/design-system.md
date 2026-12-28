@@ -8,7 +8,7 @@ Use `npm run dev` separately for the current website. This branch introduces no 
 
 ## Review workflow
 
-- Open **Page templates / Homepage** or **Invoice processing** to see a complete composition. Use the English/Spanish stories or Localized story with the toolbar.
+- Review the approved foundations, section components and marketing patterns before composing new pages. The old Homepage and Invoice processing previews have been retired; Page templates will return once fresh compositions are created. Use the English/Spanish stories or Localized story with the toolbar.
 - Use the viewport toolbar for 1440, 1280, 768, 390 and 320 px examples. Brand theme is a toolbar selection.
 - Each section has English, Spanish and/or variant stories. The English/Spanish stories expose serializable props in Controls. **Localized** uses curated content, not Controls. Storybook controls alone do not persist changes: save approved values as args or page config.
 - Review headings and copy, spacing, keyboard interactions, contrast and layouts. Run the accessibility addon; a pass is not an accessibility certification.
@@ -28,9 +28,9 @@ The gallery uses original designs inspired by common SaaS patterns, not propriet
 
 ## Component library
 
-Ten families: Hero, FeatureShowcase, TabbedShowcase, ContentGrid, VisualCards, CTABanner, ProcessSteps, TrustEvidence, FAQSection, ContactSection. Foundations: DesignTheme and Actions use scoped .psds styles. The Navigation and Footer stories import the website’s actual Header and Footer via thin locale adapters, with the site’s original CSS and local Manrope font. The homepage and invoice previews use the same real chrome; the experiment theme applies only to the new page sections. The cookie banner uses the real consent component in footer and full-page previews (no analytics script). Route links retain their production hrefs but Storybook is not a Next.js router or live website; switch language through the Storybook toolbar or explicit English/Spanish stories.
+Ten families: Hero, FeatureShowcase, TabbedShowcase, ContentGrid, VisualCards, CTABanner, ProcessSteps, TrustEvidence, FAQSection, ContactSection. Foundations: DesignTheme and Actions use scoped .psds styles. The Navigation and Footer stories import the website’s actual Header and Footer via thin locale adapters, with the site’s original CSS and local Manrope font. New page previews should use the same real chrome; the experiment theme applies only to the new page sections. The cookie banner uses the real consent component in footer and full-page previews (no analytics script). Route links retain their production hrefs but Storybook is not a Next.js router or live website; switch language through the Storybook toolbar or explicit English/Spanish stories.
 Component props contain content, theme, layout, media and links, not customer-specific APIs. The ContactSection accepts the production ProcessBrief via children; the contact example is a local-only form, never a lead submission. Replace preview anchors with verified destinations during page migration. Existing production header/contact/footer are not changed.
-The sample homepage puts business problems before technology pillars, highlights the three implementation options early and shows actual available public SaaS image assets. The invoice example is a proposed sales composition; confirm all claims before publishing. Product assets are currently English screenshots for both locales; capture Spanish images after review.
+Build new page compositions from the approved marketing patterns instead of reviving the retired templates. Confirm all claims before publishing. Product assets are currently English screenshots for both locales; capture Spanish images after review.
 The new theme uses the repository navy/blue/orange palette, scoped separately from legacy CSS. Alternative themes are examples, not client projects. Keep generic components independent of Next router and APIs; first extract to a private versioned package when a second project needs them. Do not create unnecessary monorepo overhead.
 
 ## Next

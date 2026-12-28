@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { FoundationPreview } from "./templates";
+import { FoundationPreview } from "./foundations";
 const meta = {
   title: "Foundations/Typography and CTAs",
   component: FoundationPreview,
