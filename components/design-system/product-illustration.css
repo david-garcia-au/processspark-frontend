@@ -1,30 +1,26 @@
-/* Illustration system: only marketing surfaces, not the application UI. */
+/* Independent marketing UI fragments. No fixed canvas or card height. */
 .psds-illustration {
   color: var(--ds-ink);
   min-width: 0;
-  overflow: hidden;
-  border-radius: var(--ds-radius);
-  background: #fff;
-  border: 1px solid var(--ds-line);
+  margin: 0;
 }
 .psds-illustration-stage {
   position: relative;
   isolation: isolate;
-  min-height: 390px;
   display: grid;
   align-items: center;
-  background:
-    radial-gradient(
-      ellipse at 90% 5%,
-      color-mix(in srgb, var(--ds-accent) 13%, white),
-      transparent 53%
-    ),
-    linear-gradient(
-      140deg,
-      #f1f4fa,
-      color-mix(in srgb, var(--ds-brand) 14%, white)
-    );
-  padding: clamp(20px, 4vw, 46px);
+  padding: 8px 12px;
+}
+.psds-illustration[data-presentation="framed"] {
+  overflow: hidden;
+  border-radius: var(--ds-radius);
+  background: white;
+  border: 1px solid var(--ds-line);
+}
+.psds-illustration[data-presentation="framed"] .psds-illustration-stage {
+  padding: clamp(16px, 3vw, 32px);
+  background: radial-gradient(ellipse at 90% 5%, color-mix(in srgb, var(--ds-accent) 13%, white), transparent 53%),
+    linear-gradient(140deg, #f1f4fa, color-mix(in srgb, var(--ds-brand) 14%, white));
 }
 .psds-illustration-photo {
   position: absolute;
@@ -44,115 +40,109 @@
 }
 .psds-illustration-composition {
   display: grid;
-  gap: 12px;
+  gap: 9px;
   width: 100%;
-  max-width: 500px;
+  max-width: 340px;
   margin-inline: auto;
 }
-.psds-illustration-source,
-.psds-illustration-panel,
-.psds-illustration-outcome {
+.psds-illustration-fragment {
+  color: var(--ds-ink);
   background: white;
   border: 1px solid #dfe5ee;
-  border-radius: 13px;
-  box-shadow: 0 12px 30px #0d1b3312;
+  border-radius: 11px;
+  box-shadow: 0 7px 20px #0d1b3310, 0 2px 4px #0d1b3309;
   min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 .psds-illustration-source,
 .psds-illustration-outcome {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px;
+  gap: 9px;
+  padding: 10px 12px;
 }
-.psds-illustration-source {
-  width: 86%;
-  justify-self: start;
-}
+.psds-illustration-source > div,
+.psds-illustration-outcome > div { min-width: 0; }
 .psds-illustration-source strong,
 .psds-illustration-outcome strong {
   display: block;
-  font-size: 1rem;
-  line-height: 1.35;
-  font-weight: 750;
+  font-size: .88rem;
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .psds-illustration-source div > span,
 .psds-illustration-outcome div > span {
   display: block;
   color: var(--ds-muted);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: .75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .psds-illustration-icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
   background: #edf1ff;
   color: var(--ds-brand-ink);
 }
 .psds-illustration-connector {
-  margin: -10px 0 -10px 12%;
-  height: 22px;
+  width: 18px;
+  height: 16px;
+  margin: -4px 0 -4px 30px;
   color: var(--ds-brand-ink);
 }
 .psds-illustration-panel {
-  width: 94%;
-  justify-self: end;
   overflow: hidden;
 }
 .psds-illustration-panel-heading {
-  font-weight: 750;
-  padding: 14px 17px;
+  font-weight: 700;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   border-bottom: 1px solid var(--ds-line);
-  font-size: 1rem;
+  font-size: .9rem;
 }
 .psds-illustration-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--ds-brand);
   flex: none;
 }
 .psds-illustration-panel dl {
   margin: 0;
-  padding: 7px 17px;
+  padding: 2px 12px;
 }
 .psds-illustration-panel dl > div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 10px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--ds-line);
 }
-.psds-illustration-panel dl > div:last-child {
-  border: 0;
-}
+.psds-illustration-panel dl > div:last-child { border: 0; }
 .psds-illustration-panel dt {
-  font-size: 0.86rem;
+  font-size: .76rem;
   color: var(--ds-muted);
+  overflow-wrap: anywhere;
 }
 .psds-illustration-panel dd {
   margin: 0;
-  font-size: 0.9rem;
+  max-width: 12ch;
+  font-size: .82rem;
   font-weight: 700;
   text-align: right;
   overflow-wrap: anywhere;
 }
-.psds-illustration-outcome {
-  width: 92%;
-  justify-self: start;
-  border-left: 3px solid var(--ds-brand);
-}
-.psds-illustration-outcome[data-status="attention"] {
-  border-left-color: var(--ds-accent);
-}
+.psds-illustration-outcome { border-left: 3px solid var(--ds-brand); }
+.psds-illustration-outcome[data-status="attention"] { border-left-color: var(--ds-accent); }
 .psds-illustration-outcome[data-status="attention"] .psds-illustration-icon {
   background: #fff0e8;
   color: #a13b10;
@@ -161,67 +151,51 @@
   color: #126044;
   background: #e3f6ec;
 }
+.psds-illustration-composition[data-layout="offset"] .psds-illustration-source {
+  width: 84%;
+  justify-self: start;
+}
+.psds-illustration-composition[data-layout="offset"] .psds-illustration-panel {
+  width: 91%;
+  justify-self: end;
+}
+.psds-illustration-composition[data-layout="offset"] .psds-illustration-outcome {
+  width: 90%;
+  justify-self: start;
+}
 .psds-illustration figcaption {
-  padding: 10px 16px;
-  font-size: 0.75rem;
+  padding: 6px 12px;
+  font-size: .72rem;
   text-align: center;
   color: var(--ds-muted);
-  background: #fff;
 }
 .psds-illustration[data-photo="true"] .psds-illustration-stage {
-  min-height: 440px;
+  min-height: 370px;
   align-items: end;
 }
 .psds-illustration[data-photo="true"] .psds-illustration-composition {
-  max-width: 350px;
+  max-width: 300px;
   margin-left: auto;
   margin-right: 0;
 }
-.psds-illustration[data-compact="true"] .psds-illustration-stage {
-  min-height: 0;
-  padding: 16px;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-panel,
-.psds-illustration[data-compact="true"] .psds-illustration-outcome {
+.psds-illustration[data-compact="true"] .psds-illustration-stage { padding: 8px; }
+.psds-illustration[data-compact="true"] .psds-illustration-composition > .psds-illustration-fragment { width: 100%; }
+/* Example of a free arrangement: a wider details card alongside smaller cards. */
+.psds-illustration-arrangement {
   width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: center;
 }
-.psds-illustration[data-compact="true"] .psds-illustration-outcome {
-  padding: 10px;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-panel-heading {
-  font-size: 0.88rem;
-  padding: 10px;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-panel dl {
-  padding-inline: 10px;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-panel dl > div {
-  padding-block: 7px;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-outcome strong {
-  font-size: 0.85rem;
-}
-.psds-illustration[data-compact="true"] .psds-illustration-icon {
-  width: 32px;
-  height: 32px;
-}
+.psds-illustration-arrangement .psds-illustration-panel { grid-area: 1 / 2 / 3 / 3; }
 @media (max-width: 520px) {
-  .psds-illustration-stage {
-    min-height: 0;
-    padding: 18px;
-  }
-  .psds-illustration-source,
-  .psds-illustration-panel,
-  .psds-illustration-outcome {
-    width: 100%;
-  }
-  .psds-illustration[data-photo="true"] .psds-illustration-stage {
-    padding-top: 160px;
-  }
-  .psds-illustration[data-photo="true"] .psds-illustration-photo {
-    object-position: left top;
-  }
-  .psds-illustration-panel dl > div {
-    gap: 8px;
-  }
+  .psds-illustration-stage { padding: 8px; }
+  .psds-illustration-composition[data-layout="offset"] > .psds-illustration-fragment { width: 100%; }
+  .psds-illustration[data-photo="true"] .psds-illustration-stage { padding-top: 132px; }
+  .psds-illustration[data-photo="true"] .psds-illustration-photo { object-position: left top; }
+  .psds-illustration-arrangement { grid-template-columns: minmax(0, 1fr); max-width: 340px; }
+  .psds-illustration-arrangement .psds-illustration-panel { grid-area: auto; }
 }

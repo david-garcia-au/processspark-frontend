@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ProductIllustration } from "./product-illustration";
+import {
+  ProductIllustration, IllustrationCanvas, IllustrationSourceCard,
+  IllustrationDetailCard, IllustrationOutcomeCard,
+} from "./product-illustration";
 import { ProductVisual } from "./sections";
 import { illustration, type SceneKey } from "./illustration-content";
 import type { Lang } from "./examples";
@@ -32,6 +35,30 @@ export const EditableInvoice: Story = {
       <ProductIllustration {...args} />
     </div>
   ),
+};
+export const CompactStack: Story = {
+  args: { scene: illustration("invoice", "en"), layout: "stack" },
+  render: (args) => (
+    <div className="psds-shell psds-section" style={{ maxWidth: 410 }}>
+      <ProductIllustration {...args} />
+    </div>
+  ),
+};
+export const SideBySide: Story = {
+  render: (_args, ctx) => {
+    const scene = illustration("invoice", ctx.globals.locale === "es" ? "es" : "en");
+    return (
+      <div className="psds-shell psds-section" style={{ maxWidth: 700 }}>
+        <IllustrationCanvas caption={scene.caption}>
+          <div className="psds-illustration-arrangement">
+            <IllustrationSourceCard {...scene.source} />
+            <IllustrationDetailCard {...scene.panel} />
+            <IllustrationOutcomeCard {...scene.outcome} />
+          </div>
+        </IllustrationCanvas>
+      </div>
+    );
+  },
 };
 export const ScreenshotComparison: Story = {
   render: (_args, ctx) => {

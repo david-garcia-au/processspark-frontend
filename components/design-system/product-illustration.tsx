@@ -9,6 +9,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import type { ImageAsset } from "./sections";
 import "./product-illustration.css";
 
@@ -30,87 +31,107 @@ const icons: Record<IllustrationIcon, LucideIcon> = {
   layers: Layers3,
 };
 
-/** An original marketing composition, not an interactive SaaS screen.
- * Keep content grounded in the provided product reference. Illustrative data only.
+/** Independent, content-sized marketing UI fragments (not application controls). */
+export function IllustrationSourceCard({ label, value, icon }: IllustrationScene["source"]) {
+  const Icon = icons[icon];
+  return (
+    <div className="psds-illustration-source psds-illustration-fragment">
+      <span className="psds-illustration-icon">
+        <Icon size={18} aria-hidden="true" />
+      </span>
+      <div>
+        <span>{label}</span>
+        <strong>{value}</strong>
+      </div>
+    </div>
+  );
+}
+
+export function IllustrationDetailCard({ title, rows }: IllustrationScene["panel"]) {
+  return (
+    <div className="psds-illustration-panel psds-illustration-fragment">
+      <div className="psds-illustration-panel-heading">
+        <span className="psds-illustration-dot" aria-hidden="true" />
+        {title}
+      </div>
+      <dl>
+        {rows.map((row) => (
+          <div key={row.label}>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+export function IllustrationOutcomeCard({ title, description, status }: IllustrationScene["outcome"]) {
+  const Icon = status === "attention" ? CircleAlert : status === "success" ? Check : ArrowRight;
+  return (
+    <div className="psds-illustration-outcome psds-illustration-fragment" data-status={status}>
+      <span className="psds-illustration-icon">
+        <Icon size={19} aria-hidden="true" />
+      </span>
+      <div>
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </div>
+    </div>
+  );
+}
+
+export function IllustrationConnector() {
+  return (
+    <div className="psds-illustration-connector" aria-hidden="true">
+      <ArrowDownRight size={16} />
+    </div>
+  );
+}
+
+export function IllustrationCanvas({
+  children, caption, photo, compact = false, presentation = "floating",
+}: {
+  children: ReactNode;
+  caption: string;
+  photo?: ImageAsset;
+  compact?: boolean;
+  presentation?: "floating" | "framed";
+}) {
+  return (
+    <figure className="psds-illustration" data-photo={!!photo} data-compact={compact} data-presentation={photo ? "framed" : presentation}>
+      <div className="psds-illustration-stage">
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="psds-illustration-photo" src={photo.src} alt={photo.alt} loading="lazy" />
+        )}
+        {children}
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** Standard preset assembled from independent fragments. Custom scenes may
+ * place the same fragments anywhere in their own layout or IllustrationCanvas.
  */
 export function ProductIllustration({
-  scene,
-  photo,
-  compact = false,
+  scene, photo, compact = false, presentation = "floating", layout = "offset",
 }: {
   scene: IllustrationScene;
   photo?: ImageAsset;
   compact?: boolean;
+  presentation?: "floating" | "framed";
+  layout?: "offset" | "stack";
 }) {
-  const Icon = icons[scene.source.icon];
-  const OutcomeIcon =
-    scene.outcome.status === "attention"
-      ? CircleAlert
-      : scene.outcome.status === "success"
-        ? Check
-        : ArrowRight;
   return (
-    <figure
-      className="psds-illustration"
-      data-photo={!!photo}
-      data-compact={compact}
-    >
-      <div className="psds-illustration-stage">
-        {photo && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="psds-illustration-photo"
-            src={photo.src}
-            alt={photo.alt}
-            loading="lazy"
-          />
-        )}
-        <div className="psds-illustration-composition">
-          {!compact && (
-            <div className="psds-illustration-source">
-              <span className="psds-illustration-icon">
-                <Icon size={21} aria-hidden="true" />
-              </span>
-              <div>
-                <span>{scene.source.label}</span>
-                <strong>{scene.source.value}</strong>
-              </div>
-            </div>
-          )}
-          {!compact && (
-            <div className="psds-illustration-connector" aria-hidden="true">
-              <ArrowDownRight size={20} />
-            </div>
-          )}
-          <div className="psds-illustration-panel">
-            <div className="psds-illustration-panel-heading">
-              <span className="psds-illustration-dot" />
-              {scene.panel.title}
-            </div>
-            <dl>
-              {scene.panel.rows.map((row) => (
-                <div key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div
-            className="psds-illustration-outcome"
-            data-status={scene.outcome.status}
-          >
-            <span className="psds-illustration-icon">
-              <OutcomeIcon size={22} aria-hidden="true" />
-            </span>
-            <div>
-              <strong>{scene.outcome.title}</strong>
-              <span>{scene.outcome.description}</span>
-            </div>
-          </div>
-        </div>
+    <IllustrationCanvas caption={scene.caption} photo={photo} compact={compact} presentation={presentation}>
+      <div className="psds-illustration-composition" data-layout={layout}>
+        {!compact && <IllustrationSourceCard {...scene.source} />}
+        {!compact && <IllustrationConnector />}
+        <IllustrationDetailCard {...scene.panel} />
+        <IllustrationOutcomeCard {...scene.outcome} />
       </div>
-      <figcaption>{scene.caption}</figcaption>
-    </figure>
+    </IllustrationCanvas>
   );
 }

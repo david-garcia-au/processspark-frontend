@@ -618,7 +618,7 @@
   border-radius: var(--ds-radius);
   background: var(--ds-tint);
 }
-.psds-cta-illustrated .psds-illustration {
+.psds-cta-illustrated .psds-illustration[data-presentation="framed"] {
   box-shadow: 0 16px 40px #0d1b331c;
 }
 @media (max-width: 850px) {
