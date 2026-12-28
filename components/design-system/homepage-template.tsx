@@ -35,19 +35,21 @@ export function HomepageTemplate({
       <SiteNavigation lang={lang} hasContact />
       <DesignTheme theme={theme} lang={lang}>
         <main id="main">
-          <Hero {...c.hero} variant="gradient" tone="light" />
+          <Hero {...c.hero} variant="gradient" tone="dark" />
           <ContentGrid
             {...c.solutions}
             id="problems"
             columns={4}
             variant="compact"
-            tone="light"
+            tone="wash"
           />
+          <CTABanner {...c.statement} variant="statement" tone="light" />
           <TabbedShowcase
             {...c.showcase}
             id="teams"
             variant="pill"
-            tone="tint"
+            visualBackground="vivid"
+            tone="light"
           />
           <VisualCards
             {...c.industries}
@@ -59,10 +61,10 @@ export function HomepageTemplate({
             {...c.implementation}
             id="approach"
             variant="copy-first"
-            tone="light"
+            tone="dark"
           />
-          <FAQSection {...c.faq} id="faq" layout="centered" tone="tint" />
-          <CTABanner {...c.cta} variant="background" tone="light" />
+          <FAQSection {...c.faq} id="faq" layout="centered" tone="light" />
+          <CTABanner {...c.cta} variant="background" backgroundPreset="warm" tone="light" />
           <ContactSection
             title={c.contact.title}
             description={c.contact.description}

@@ -20,6 +20,8 @@ type MarketingArgs = {
   subheading?: string;
   showSubheading?: boolean;
   backgroundPreset?: BackgroundPreset;
+  visualBackground?: "soft" | "vivid";
+  heroTone?: "light" | "dark";
   artwork?: SceneKey | "none";
   cardBackground?: BackgroundPreset | "mixed";
   faqTopic?: "general" | "quotation";
@@ -51,9 +53,11 @@ function subheading(args: Partial<MarketingArgs>, localized: string) {
 const invoiceIcons = [ScanLine, ClipboardCheck, FileSearch, Workflow];
 
 export const BusinessAreaTabs: Story = {
+  args: { visualBackground: "soft" },
+  argTypes: { visualBackground: { control: "inline-radio", options: ["soft", "vivid"] } },
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
-    return <TabbedShowcase title={c.tabsTitle} description={subheading(args, c.tabsDescription)} tabs={c.tabs} variant="pill" />;
+    return <TabbedShowcase title={c.tabsTitle} description={subheading(args, c.tabsDescription)} tabs={c.tabs} variant="pill" visualBackground={args.visualBackground} />;
   },
 };
 export const RoleBasedShowcase: Story = {
@@ -151,13 +155,15 @@ export const IllustratedFeatureCards: Story = {
 };
 
 export const GradientHero: Story = {
+  args: { heroTone: "light" },
+  argTypes: { heroTone: { control: "inline-radio", options: ["light", "dark"] } },
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return (
       <Hero
         {...c.gradientHero}
         description={subheading(args, c.gradientHero.description)}
-        tone="light"
+        tone={args.heroTone ?? "light"}
         variant="gradient"
       />
     );
@@ -261,5 +267,12 @@ export const FrequentlyAskedQuestions: Story = {
         tone={args.faqTone}
       />
     );
+  },
+};
+
+export const StatementCallToAction: Story = {
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    return <CTABanner {...c.statement} description={subheading(args, c.statement.description)} variant="statement" tone="light" />;
   },
 };

@@ -187,6 +187,7 @@ export function homepageContent(lang: Lang) {
         link: explore(entry.path, t(entry.linkLabel)),
       })),
     },
+    statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
     showcase: {
       title: m.tabsTitle,
       description: m.tabsDescription,

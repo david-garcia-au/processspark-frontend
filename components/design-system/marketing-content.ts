@@ -161,6 +161,17 @@ export function marketingContent(lang: Lang) {
   return {
     quote,
     contact,
+    statement: {
+      title: es ? "Has construido tu empresa." : "You’ve built the business.",
+      accent: es ? "Hagamos más fácil el trabajo del día a día." : "Let’s make the everyday work easier.",
+      description: es
+        ? "Nuestra experiencia abarca la fabricación, la ingeniería de procesos y la tecnología. Partimos de tu problema de negocio para identificar dónde puede aportar valor la automatización."
+        : "Our experience spans manufacturing, process engineering and IT. We start with your business problem, then identify where automation can make a practical difference.",
+      actions: [
+        { label: es ? "Reserva una llamada gratuita" : "Book a free discovery call", href: "#contact" },
+        { label: es ? "Ver cómo funciona" : "See it in action", href: "#demo" },
+      ],
+    },
     gradientHero: {
       title: es
         ? "Menos papeleo. Más tiempo para tu empresa."

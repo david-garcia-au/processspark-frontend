@@ -14,7 +14,7 @@ import {
 } from "./product-illustration";
 
 export type Theme = "processspark" | "industrial" | "services";
-export type Tone = "light" | "tint" | "dark";
+export type Tone = "light" | "tint" | "wash" | "dark";
 export type BackgroundPreset = "brand" | "cool" | "warm" | "neutral";
 export type Action = { label: string; href: string };
 export type ImageAsset = { src: string; alt: string; caption?: string };
@@ -270,10 +270,12 @@ export function TabbedShowcase({
   tabs,
   variant = "standard",
   tone = "light",
+  visualBackground = "soft",
   id,
 }: SectionBase & {
   tabs: ShowcaseTab[];
   variant?: "standard" | "pill" | "context";
+  visualBackground?: "soft" | "vivid";
 }) {
   const [selected, setSelected] = useState(0);
   const uid = useId();
@@ -340,7 +342,7 @@ export function TabbedShowcase({
                 <Actions actions={tab.actions} />
               </div>
               {(tab.illustration || tab.image) && (
-                <div className="psds-tab-visual">
+                <div className="psds-tab-visual" data-background={visualBackground}>
                   {tab.illustration ? (
                     <ProductIllustration scene={tab.illustration} photo={tab.photo} />
                   ) : tab.image && (
@@ -517,7 +519,7 @@ export function CTABanner({
   accent,
   actions,
   variant = "standard",
-  tone = variant === "background" ? "light" : "dark",
+  tone = variant === "background" || variant === "statement" ? "light" : "dark",
   id,
   illustration,
   backgroundPreset = "brand",
@@ -525,10 +527,25 @@ export function CTABanner({
   accent?: string;
   actions: Action[];
   illustration?: IllustrationScene;
-  variant?: "standard" | "background";
+  variant?: "standard" | "background" | "statement";
   backgroundPreset?: BackgroundPreset;
 }) {
   const label = useId();
+  if (variant === "statement")
+    return (
+      <section className="psds-section" data-tone={tone} id={id} aria-labelledby={label}>
+        <div className="psds-shell">
+          <div className="psds-statement">
+            <h2 id={label}>
+              {title}
+              {accent && <>{" "}<span className="psds-statement-accent">{accent}</span></>}
+            </h2>
+            {description && <p className="psds-subheading">{description}</p>}
+            <Actions actions={actions} dark={tone === "dark"} center />
+          </div>
+        </div>
+      </section>
+    );
   if (variant === "background")
     return (
       <section className="psds-section" id={id} aria-labelledby={label}>

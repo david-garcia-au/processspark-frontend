@@ -22,6 +22,19 @@
   --ds-surface-gradient:
     radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--ds-accent) 17%, white), transparent 55%),
     linear-gradient(120deg, var(--ds-tint) 5%, color-mix(in srgb, var(--ds-brand) 15%, white) 60%, color-mix(in srgb, var(--ds-card-accent-end) 36%, white));
+  /* Stronger contrast surfaces remain derived from the active brand. */
+  --ds-surface-wash: linear-gradient(120deg,
+    color-mix(in srgb, var(--ds-accent) 8%, white),
+    color-mix(in srgb, var(--ds-brand) 7%, white) 65%,
+    color-mix(in srgb, var(--ds-card-accent-end) 19%, white));
+  --ds-surface-vivid:
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--ds-accent) 90%, white), transparent 52%),
+    linear-gradient(130deg, var(--ds-brand-ink), var(--ds-brand) 55%, color-mix(in srgb, var(--ds-brand) 40%, var(--ds-card-accent-end)));
+  --ds-hero-dark:
+    radial-gradient(ellipse at 100% 90%, color-mix(in srgb, var(--ds-accent) 65%, var(--ds-dark)), transparent 38%),
+    radial-gradient(ellipse at 95% 0%, var(--ds-brand) 0%, transparent 64%),
+    linear-gradient(115deg, var(--ds-dark-deep) 10%, var(--ds-dark) 54%, var(--ds-brand-ink));
+  --ds-statement-accent: color-mix(in srgb, var(--ds-accent) 92%, var(--ds-ink));
   --ds-font: var(--font-brand, "Manrope Variable", Arial, sans-serif);
   /* Shared rhythm. Use these tokens instead of per-pattern overrides. */
   --ds-section: clamp(48px, 5.56vw, 80px);
@@ -71,6 +84,7 @@
   --ds-ink: #18372e;
   --ds-tint: #edf4ef;
   --ds-accent: #dfae62;
+  --ds-statement-accent: color-mix(in srgb, var(--ds-accent) 65%, var(--ds-ink));
   --ds-card-accent-end: #85c8b5;
   --ds-radius: 12px;
   --ds-card-radius: 10px;
@@ -84,6 +98,7 @@
   --ds-ink: #29233e;
   --ds-tint: #f3eff9;
   --ds-accent: #efb86a;
+  --ds-statement-accent: color-mix(in srgb, var(--ds-accent) 65%, var(--ds-ink));
   --ds-card-accent-end: #c0afe8;
 }
 .psds *,
@@ -158,6 +173,9 @@
 }
 .psds [data-tone="tint"] {
   background: var(--ds-tint);
+}
+.psds [data-tone="wash"] {
+  background: var(--ds-surface-wash);
 }
 .psds [data-tone="dark"] {
   color: var(--ds-on-dark);
@@ -737,6 +755,9 @@
 .psds .psds-gradient-panel:not([data-tone="dark"]) {
   background: var(--ds-surface-gradient);
 }
+.psds .psds-gradient-panel[data-tone="dark"] {
+  background: var(--ds-hero-dark);
+}
 .psds-gradient-panel .psds-button[data-secondary="true"] {
   background: color-mix(in srgb, var(--ds-bg) 76%, transparent);
   border-color: transparent;
@@ -818,6 +839,9 @@
 }
 .psds-tab-panel[data-variant="pill"] .psds-tab-visual {
   background: var(--ds-surface-gradient);
+}
+.psds-tab-panel .psds-tab-visual[data-background="vivid"] {
+  background: var(--ds-surface-vivid);
 }
 .psds-tab-visual > .psds-illustration,
 .psds-tab-visual > .psds-visual {
@@ -1161,4 +1185,22 @@
 .psds-type-dark {
   padding: var(--ds-panel-padding);
   border-radius: var(--ds-card-radius);
+}
+
+/* A standalone brand statement; both lines are part of the semantic H2. */
+.psds-statement {
+  text-align: center;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.psds-statement-accent {
+  display: block;
+  color: var(--ds-statement-accent);
+}
+.psds [data-tone="dark"] .psds-statement-accent {
+  color: color-mix(in srgb, var(--ds-accent) 65%, white);
+}
+.psds-statement .psds-subheading {
+  margin-inline: auto;
+  max-width: 65ch;
 }
