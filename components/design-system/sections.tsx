@@ -631,14 +631,15 @@ export function FAQSection({
   items,
   tone = "light",
   id,
-}: SectionBase & { items: { question: string; answer: string }[] }) {
+  layout = "left",
+}: SectionBase & { items: { question: string; answer: string }[]; layout?: "left" | "centered" }) {
   return (
-    <Section title={title} description={description} tone={tone} id={id}>
-      <div className="psds-faq">
+    <Section title={title} description={description} tone={tone} id={id} center={layout === "centered"}>
+      <div className="psds-faq" data-layout={layout}>
         {items.map((i) => (
           <details key={i.question}>
             <summary>
-              {i.question}
+              <span>{i.question}</span>
               <ChevronDown size={20} aria-hidden="true" />
             </summary>
             <p>{i.answer}</p>

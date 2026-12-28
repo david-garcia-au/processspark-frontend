@@ -8,6 +8,7 @@ import {
   ContentGrid,
   FeatureShowcase,
   VisualCards,
+  FAQSection,
 } from "./sections";
 import { marketingContent } from "./marketing-content";
 import type { Lang } from "./examples";
@@ -21,6 +22,9 @@ type MarketingArgs = {
   backgroundPreset?: BackgroundPreset;
   artwork?: SceneKey | "none";
   cardBackground?: BackgroundPreset | "mixed";
+  faqTopic?: "general" | "quotation";
+  faqLayout?: "left" | "centered";
+  faqTone?: "light" | "tint";
 };
 const meta = {
   title: "Marketing assets/Section patterns",
@@ -234,6 +238,27 @@ export const IndustryPeopleCards: Story = {
         variant="photo-overlay"
         tone="tint"
         cardAccent={args.cardAccent}
+      />
+    );
+  },
+};
+
+export const FrequentlyAskedQuestions: Story = {
+  args: { faqTopic: "general", faqLayout: "centered", faqTone: "light" },
+  argTypes: {
+    faqTopic: { control: "inline-radio", options: ["general", "quotation"] },
+    faqLayout: { control: "inline-radio", options: ["centered", "left"] },
+    faqTone: { control: "inline-radio", options: ["light", "tint"] },
+  },
+  render: (args, ctx) => {
+    const c = marketingContent(locale(args, ctx.globals));
+    const faq = c.faqs[args.faqTopic ?? "general"];
+    return (
+      <FAQSection
+        {...faq}
+        description={subheading(args, faq.description)}
+        layout={args.faqLayout}
+        tone={args.faqTone}
       />
     );
   },

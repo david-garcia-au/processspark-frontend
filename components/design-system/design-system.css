@@ -488,19 +488,27 @@
 }
 .psds-faq {
   max-width: 900px;
+  border-top: 1px solid var(--ds-line);
 }
+.psds-faq[data-layout="centered"] { margin-inline: auto; }
 .psds-faq details {
   border-bottom: 1px solid var(--ds-line);
-  padding-block: 20px;
+  padding-block: var(--ds-grid-gap);
 }
 .psds-faq summary {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  font-weight: 650;
+  gap: var(--ds-grid-gap);
+  font-size: var(--ds-subheading);
+  line-height: 1.4;
+  font-weight: var(--ds-heading-weight);
   cursor: pointer;
   list-style: none;
 }
+.psds-faq summary span { min-width: 0; }
+.psds-faq summary svg { color: var(--ds-brand-ink); }
+.psds [data-tone="dark"] .psds-faq summary svg { color: var(--ds-on-dark); }
 .psds-faq summary::-webkit-details-marker {
   display: none;
 }
@@ -508,7 +516,7 @@
   transform: rotate(180deg);
 }
 .psds-faq details p {
-  margin-top: 12px;
+  margin-top: var(--ds-heading-gap);
   max-width: 72ch;
 }
 .psds-contact-card {

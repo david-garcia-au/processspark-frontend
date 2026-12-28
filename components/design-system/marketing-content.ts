@@ -171,6 +171,38 @@ export function marketingContent(lang: Lang) {
       illustration: illustration("paperwork", lang),
       actions: [contact, { label: es ? "Ver demostración" : "Explore a demo", href: "#demo" }],
     },
+    faqs: {
+      general: {
+        title: c.faqTitle,
+        description: es ? "Resolvemos las dudas más habituales sobre cómo empezar con ProcessSpark." : "Answers to common questions about getting started with ProcessSpark.",
+        items: [
+          ...c.faq,
+          {
+            question: es ? "¿Podemos mantener las aprobaciones manuales?" : "Can our team keep control of approvals?",
+            answer: es ? "Podemos configurar flujos que remitan las decisiones y las excepciones a las personas responsables, en lugar de automatizar todas las decisiones." : "Workflows can route decisions and exceptions to the people responsible for reviewing them, rather than automating every decision.",
+          },
+          {
+            question: es ? "¿Cómo decidimos qué automatizar primero?" : "How do we decide what to automate first?",
+            answer: es ? "Revisamos las tareas repetitivas, el volumen de trabajo y las incidencias. Así podemos identificar dónde tiene más sentido empezar y qué resultados conviene medir." : "Start by reviewing repetitive tasks, workload and recurring issues. This helps identify where automation makes sense and which outcomes to measure.",
+          },
+        ],
+      },
+      quotation: {
+        title: es ? "Preguntas sobre la automatización de ofertas" : "Questions about quotation automation",
+        description: es ? "Cómo puede funcionar la automatización de ofertas en tu empresa." : "How quotation automation can fit your business.",
+        items: es ? [
+          { question: "¿Puede leer las solicitudes de oferta de los clientes?", answer: "La solución puede extraer productos, cantidades y otros datos de las solicitudes recibidas y utilizarlos para preparar un borrador de oferta." },
+          { question: "¿Cómo se utilizan nuestros precios?", answer: "La configuración puede utilizar los datos del catálogo para preparar la oferta. Conviene revisar la estructura de precios, las excepciones y las reglas comerciales antes de implantarla." },
+          { question: "¿Se envían las ofertas automáticamente?", answer: "El flujo puede preparar un borrador para que tu equipo revise los productos, los precios y las condiciones antes de enviarlo." },
+          { question: "¿Puede conectarse con nuestro software actual?", answer: "Evaluamos las herramientas y las opciones de integración disponibles antes de recomendar cómo conectarlas." },
+        ] : [
+          { question: "Can it read customer requests for quotations?", answer: "The solution can extract products, quantities and other information from incoming requests and use it to prepare a quotation draft." },
+          { question: "How does it use our prices?", answer: "The configuration can use catalogue data to prepare the quote. Pricing structures, exceptions and commercial rules should be reviewed before implementation." },
+          { question: "Are quotations sent automatically?", answer: "The workflow can prepare a draft so your team can review products, pricing and terms before sending it." },
+          { question: "Can it connect to our existing software?", answer: "We assess your tools and available integration options before recommending how to connect them." },
+        ],
+      },
+    },
     industryPeople: {
       title: es ? "¿Sigue dependiendo tu fábrica del papel?" : "Is paperwork slowing down your factory?",
       description: es
