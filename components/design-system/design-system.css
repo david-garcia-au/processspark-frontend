@@ -46,10 +46,14 @@
   --ds-subheading: clamp(1rem, 1.25vw, 1.125rem);
   --ds-body: 1rem;
   --ds-small: .875rem;
+  --ds-button: .9375rem;
   --ds-heading-weight: 650;
   --ds-body-weight: 400;
   --ds-label-weight: 650;
   --ds-body-line: 1.6;
+  --ds-heading-line: 1.2;
+  --ds-h1-line: 1.1;
+  --ds-label-line: 1.35;
   background: var(--ds-bg);
   color: var(--ds-ink);
   font-family: var(--ds-font);
@@ -100,18 +104,19 @@
   font-family: inherit;
   letter-spacing: -0.035em;
   text-wrap: balance;
-  line-height: 1.2;
+  line-height: var(--ds-heading-line);
   font-weight: var(--ds-heading-weight);
 }
 .psds h1 {
   font-size: var(--ds-h1);
-  line-height: 1.1;
+  line-height: var(--ds-h1-line);
 }
 .psds h2 {
   font-size: var(--ds-h2);
 }
 .psds .psds-feature-title {
   font-size: var(--ds-feature-heading);
+  letter-spacing: -0.035em;
 }
 .psds h3 {
   font-size: var(--ds-h3);
@@ -220,8 +225,8 @@
 .psds .psds-cta-accent {
   color: var(--ds-accent);
   font-size: var(--ds-h3);
-  font-weight: 650;
-  line-height: 1.35;
+  font-weight: var(--ds-heading-weight);
+  line-height: var(--ds-label-line);
 }
 .psds .psds-cta-accent {
   text-align: center;
@@ -255,8 +260,8 @@
   background: var(--ds-brand);
   color: white;
   font-weight: var(--ds-label-weight);
-  font-size: 15px;
-  line-height: 1.35;
+  font-size: var(--ds-button);
+  line-height: var(--ds-label-line);
   text-align: center;
   text-decoration: none;
   transition:
@@ -313,8 +318,8 @@
 }
 .psds-visual figcaption {
   color: var(--ds-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--ds-small);
+  font-weight: var(--ds-label-weight);
   text-align: center;
 }
 .psds-feature-copy h2 {
@@ -362,7 +367,7 @@
   border-bottom: 3px solid transparent;
   color: var(--ds-muted);
   padding: 10px 16px;
-  font-weight: 650;
+  font-weight: var(--ds-label-weight);
 }
 .psds-tabs button[aria-selected="true"] {
   color: var(--ds-brand-ink);
@@ -429,7 +434,7 @@
   gap: 8px;
   align-items: center;
   color: var(--ds-brand-ink);
-  font-weight: 650;
+  font-weight: var(--ds-label-weight);
   font-size: var(--ds-small);
 }
 .psds-icon {
@@ -481,7 +486,7 @@
   border-radius: 50%;
   background: var(--ds-brand);
   color: white;
-  font-weight: 700;
+  font-weight: var(--ds-label-weight);
 }
 .psds-steps p {
   margin-top: 8px;
@@ -532,8 +537,8 @@
 .psds-form label {
   display: grid;
   gap: 5px;
-  font-weight: 650;
-  font-size: 0.9rem;
+  font-weight: var(--ds-label-weight);
+  font-size: var(--ds-small);
 }
 .psds-form input,
 .psds-form textarea {
@@ -544,6 +549,9 @@
   color: var(--ds-ink);
   width: 100%;
   min-width: 0;
+  font-size: var(--ds-body);
+  font-weight: var(--ds-body-weight);
+  line-height: var(--ds-body-line);
 }
 .psds-form .psds-button {
   width: 100%;
@@ -551,7 +559,7 @@
 .psds .psds-form .psds-form-note,
 .psds [data-tone="dark"] .psds-form p {
   color: var(--ds-muted);
-  font-size: 0.85rem;
+  font-size: var(--ds-small);
 }
 @media (max-width: 850px) {
   .psds-grid[data-columns="4"] {
@@ -1129,4 +1137,28 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ds-heading-gap);
   }
+}
+
+/* Typography reference uses the very same marketing roles as the sections. */
+.psds .psds-small-label {
+  font-size: var(--ds-small);
+  font-weight: var(--ds-label-weight);
+  line-height: var(--ds-label-line);
+}
+.psds-type-specimens {
+  display: grid;
+  gap: var(--ds-heading-bottom);
+}
+.psds-type-specimen {
+  display: grid;
+  gap: var(--ds-heading-gap);
+  border-bottom: 1px solid var(--ds-line);
+  padding-bottom: var(--ds-grid-gap);
+}
+.psds-type-specimen .psds-subheading {
+  margin-top: 0;
+}
+.psds-type-dark {
+  padding: var(--ds-panel-padding);
+  border-radius: var(--ds-card-radius);
 }

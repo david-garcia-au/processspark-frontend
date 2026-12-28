@@ -4,7 +4,7 @@ import { copy, type Lang } from "./examples";
 import type { ComponentProps } from "react";
 const argsFor = (lang: Lang): ComponentProps<typeof TabbedShowcase> => {
   const c = copy(lang);
-  return { title: c.tabsTitle, tabs: c.tabs };
+  return { title: c.tabsTitle, description: c.tabsDescription, tabs: c.tabs };
 };
 const meta = {
   title: "Sections/TabbedShowcase",

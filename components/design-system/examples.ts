@@ -41,6 +41,7 @@ export const english = {
   homeDescription:
     "Free your team from repetitive work. We bring AI, automation, data, cloud and web applications together to simplify the way your business works.",
   useCaseTitle: "What can we automate for your business?",
+  useCaseDescription: "Start with a practical improvement to the work your team does every day.",
   useCases: [
     {
       title: "Customer enquiries and quotations",
@@ -102,6 +103,7 @@ export const english = {
     },
   ] as CardItem[],
   tabsTitle: "Improve processes across your business.",
+  tabsDescription: "Explore examples of automation across different areas of your business.",
   tabs: [
     {
       label: "Sales",
@@ -139,6 +141,7 @@ export const english = {
     },
   ] as ShowcaseTab[],
   pillarsTitle: "The technology behind better business processes.",
+  pillarsDescription: "Choose the tools that fit the way your business works.",
   pillars: [
     {
       title: "Artificial intelligence",
@@ -166,6 +169,7 @@ export const english = {
     },
   ] as CardItem[],
   industryTitle: "Solutions for your industry",
+  industryDescription: "Explore ways to simplify the everyday work in your sector.",
   industries: [
     {
       title: "Manufacturing",
@@ -222,6 +226,7 @@ export const english = {
     },
   ] as CardItem[],
   stepsTitle: "Start with one process.",
+  stepsDescription: "Identify the right opportunity, test the approach and build on what works.",
   steps: [
     {
       title: "Understand the problem",
@@ -238,6 +243,7 @@ export const english = {
     },
   ] as CardItem[],
   trustTitle: "Keep your team in control.",
+  trustDescription: "Design automation around your team’s decisions and responsibilities.",
   trust: [
     {
       title: "Human review",
@@ -253,6 +259,7 @@ export const english = {
     },
   ] as CardItem[],
   faqTitle: "Frequently asked questions",
+  faqDescription: "Answers to common questions about getting started with ProcessSpark.",
   faq: [
     {
       question: "Can we start with just one process?",
@@ -312,6 +319,7 @@ export const spanish: typeof english = {
   homeDescription:
     "Libera a tu equipo de tareas repetitivas. Combinamos IA, automatización, datos, cloud y aplicaciones web para simplificar tu forma de trabajar.",
   useCaseTitle: "¿Qué podemos automatizar en tu empresa?",
+  useCaseDescription: "Empieza por una mejora práctica en el trabajo diario de tu equipo.",
   useCases: [
     {
       title: "Consultas y presupuestos de clientes",
@@ -371,6 +379,7 @@ export const spanish: typeof english = {
     },
   ],
   tabsTitle: "Mejora los procesos de toda tu empresa.",
+  tabsDescription: "Descubre ejemplos de automatización en distintas áreas de tu empresa.",
   tabs: [
     {
       label: "Ventas",
@@ -408,6 +417,7 @@ export const spanish: typeof english = {
     },
   ],
   pillarsTitle: "La tecnología que mejora tus procesos.",
+  pillarsDescription: "Elige las herramientas que encajan con tu forma de trabajar.",
   pillars: [
     {
       title: "Inteligencia artificial",
@@ -431,6 +441,7 @@ export const spanish: typeof english = {
     },
   ],
   industryTitle: "Soluciones para tu sector",
+  industryDescription: "Descubre cómo simplificar el trabajo diario en tu sector.",
   industries: [
     {
       title: "Fabricación",
@@ -484,6 +495,7 @@ export const spanish: typeof english = {
     },
   ],
   stepsTitle: "Empieza por un proceso.",
+  stepsDescription: "Identifica la oportunidad, prueba el enfoque y amplía lo que funciona.",
   steps: [
     {
       title: "Entender el problema",
@@ -499,6 +511,7 @@ export const spanish: typeof english = {
     },
   ],
   trustTitle: "Tu equipo mantiene el control.",
+  trustDescription: "Diseña la automatización en torno a las decisiones y responsabilidades de tu equipo.",
   trust: [
     {
       title: "Revisión humana",
@@ -514,6 +527,7 @@ export const spanish: typeof english = {
     },
   ],
   faqTitle: "Preguntas frecuentes",
+  faqDescription: "Respuestas a las preguntas habituales sobre cómo empezar con ProcessSpark.",
   faq: [
     {
       question: "¿Podemos empezar con un solo proceso?",

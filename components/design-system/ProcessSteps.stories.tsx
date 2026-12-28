@@ -4,7 +4,7 @@ import { copy, type Lang } from "./examples";
 import type { ComponentProps } from "react";
 const argsFor = (lang: Lang): ComponentProps<typeof ProcessSteps> => {
   const c = copy(lang);
-  return { title: c.stepsTitle, items: c.steps };
+  return { title: c.stepsTitle, description: c.stepsDescription, items: c.steps };
 };
 const meta = {
   title: "Sections/ProcessSteps",

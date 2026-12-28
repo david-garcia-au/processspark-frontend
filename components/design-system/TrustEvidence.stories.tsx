@@ -4,7 +4,7 @@ import { copy, type Lang } from "./examples";
 import type { ComponentProps } from "react";
 const argsFor = (lang: Lang): ComponentProps<typeof TrustEvidence> => {
   const c = copy(lang);
-  return { title: c.trustTitle, items: c.trust };
+  return { title: c.trustTitle, description: c.trustDescription, items: c.trust };
 };
 const meta = {
   title: "Sections/TrustEvidence",

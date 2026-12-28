@@ -220,20 +220,45 @@ export function SolutionTemplate({
 }
 export function FoundationPreview({ lang = "en" }: { lang?: Lang }) {
   const c = copy(lang);
+  const es = lang === "es";
   return (
     <div className="psds-section">
-      <div className="psds-shell">
-        <h1>{lang === "es" ? "Título de página" : "Page heading"}</h1>
-        <h2>{lang === "es" ? "Título de sección" : "Section heading"}</h2>
-        <h3>{lang === "es" ? "Título de tarjeta" : "Card heading"}</h3>
-        <p>{c.homeDescription}</p>
-        <Actions actions={c.actions} />
-        <div
-          className="psds-section"
-          data-tone="dark"
-          style={{ padding: 24, marginTop: 24, borderRadius: 16 }}
-        >
+      <div className="psds-shell psds-type-specimens">
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">H1 · 36–56 px · 650</p>
+          <h1>{es ? "Título de página" : "Page heading"}</h1>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">H2 · 28–40 px · 650</p>
+          <h2>{es ? "Título de sección" : "Section heading"}</h2>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">{es ? "Título destacado" : "Featured tab title"} · 24–32 px · 650</p>
+          <h3 className="psds-feature-title">{es ? "Mejora tus procesos" : "Improve your processes"}</h3>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">H3 · 20–22 px · 650</p>
+          <h3>{es ? "Título de tarjeta" : "Card heading"}</h3>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">{es ? "Subtítulo" : "Subheading"} · 16–18 px · 400</p>
+          <p className="psds-subheading">{c.useCaseDescription}</p>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">{es ? "Texto" : "Body"} · 16 px · 400</p>
+          <p>{c.homeDescription}</p>
+        </div>
+        <div className="psds-type-specimen">
+          <p className="psds-small-label">{es ? "Etiqueta pequeña" : "Small label"} · 14 px · 650</p>
+          <p className="psds-small-label">{c.contactLabels.email}</p>
+        </div>
+        <div>
+          <p className="psds-small-label">CTA · 15 px · 650</p>
+          <Actions actions={c.actions} />
+        </div>
+        <div className="psds-type-dark" data-tone="dark">
           <h2>{c.ctaTitle}</h2>
+          <p className="psds-subheading">{c.ctaDescription}</p>
           <Actions actions={c.actions} dark />
         </div>
       </div>

@@ -174,7 +174,7 @@ export function marketingContent(lang: Lang) {
     faqs: {
       general: {
         title: c.faqTitle,
-        description: es ? "Resolvemos las dudas más habituales sobre cómo empezar con ProcessSpark." : "Answers to common questions about getting started with ProcessSpark.",
+        description: c.faqDescription,
         items: [
           ...c.faq,
           {
