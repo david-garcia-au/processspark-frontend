@@ -552,7 +552,7 @@ export function CTABanner({
   const label = useId();
   if (variant === "statement")
     return (
-      <section className="psds-section" data-tone={tone} id={id} aria-labelledby={label}>
+      <section className="psds-section" data-tone={tone} data-cta-variant="statement" id={id} aria-labelledby={label}>
         <div className="psds-shell">
           <div className="psds-statement">
             <h2 id={label}>
@@ -608,7 +608,7 @@ export function CTABanner({
     <Section
       title={title}
       description={description}
-      tone={tone}
+      tone={tone === "light" ? "tint" : tone}
       id={id}
       center
       accent={accent}

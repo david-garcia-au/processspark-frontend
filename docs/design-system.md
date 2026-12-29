@@ -119,3 +119,5 @@ The ProcessSpark implementation comparison uses the existing spark wash/deep tok
 Business-area tabs reuse only the approved industry-card blue, light navy-grey and blue-to-grey backgrounds. The optional gradientDirection reverses or vertically rotates the same colour stops. Training uses a modular competency-check illustration grounded in the existing manufacturing workstation training gate and links to the manufacturing competency section. All tabs retain the same panel height and the tab bar wraps when necessary.
 
 General marketing CTAs use the shared localized action labels Book a free discovery call / See it in action (Reserva una llamada gratuita / Ver cómo funciona). Preserve each section’s existing destination, button hierarchy and styles; specific product/industry navigation and the header retain their own functional labels.
+
+All CTA banner variants have a distinct background: the light statement uses a full-width, very pale spark-orange-to-white gradient; the standard light variant uses the neutral tint; illustrated, background and dark variants retain their existing canvases. The statement preserves its semantic H2, spacing and CTA hierarchy.
