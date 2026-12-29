@@ -780,6 +780,11 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+/* Human-owned work uses the existing spark palette, not a new red. */
+.psds[data-theme="processspark"] .psds-responsibilities dd[data-owner="team"] {
+  color: var(--spark-deep, #a8340f);
+  background: var(--spark-wash, #ffe6da);
+}
 .psds-responsibilities dd[data-owner="shared"] {
   color: var(--ds-ink);
   background: var(--ds-tint);
@@ -1317,6 +1322,13 @@
   overflow: hidden;
   background: var(--ds-home-hero-background);
   padding-block: clamp(48px, 5vw, 76px) clamp(64px, 6vw, 104px);
+}
+/* Increase only desktop hero padding; preserve the illustration and copy
+   dimensions. The 500px allowance covers content and navigation. */
+@media (min-width: 1001px) {
+  .psds .psds-homepage > .psds-hero[data-tone="dark"] {
+    padding-block: clamp(72px, calc((100svh - 500px) / 2), 180px);
+  }
 }
 .psds-homepage > .psds-hero[data-tone="dark"]::before {
   content: "";
