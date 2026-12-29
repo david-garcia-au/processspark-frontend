@@ -151,8 +151,8 @@ export function homepageContent(lang: Lang) {
         ? "Automatiza ofertas, revisión de facturas y papeleo con IA."
         : "Automate quotes, invoice checks and paperwork with AI.",
       description: es
-        ? "Una plataforma de automatización de procesos para pymes. Convierte solicitudes en borradores de oferta, detecta errores en facturas y digitaliza inspecciones. Tu equipo mantiene el control."
-        : "One business process automation platform for SMEs. Turn customer emails into quotation drafts, flag invoice errors and capture inspections digitally. Your team stays in control.",
+        ? "Una plataforma de automatización de procesos con IA para pymes. Automatiza tareas repetitivas, simplifica tus flujos de trabajo y mantén el control de tu negocio."
+        : "An AI-powered business process automation platform for SMEs. Automate repetitive tasks, streamline workflows and keep your team in control.",
       illustration: illustration("quotation", lang),
       visualGradient: "blue-navy" as const,
       actions: [
@@ -178,7 +178,7 @@ export function homepageContent(lang: Lang) {
     },
     statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
     showcase: {
-      title: es ? "Tus procesos de negocio, en un solo lugar." : "Your business processes, all in one place.",
+      title: es ? "Automatiza tus procesos de negocio, en un solo lugar." : "Automate your business processes, all in one place.",
       description: es ? "Una plataforma para ventas, compras, formación y competencias, control horario, gestión de proyectos y operaciones. Descubre cómo funciona en toda tu empresa." : "One platform for sales, procurement, training and competencies, time and attendance, project management and operations. See how it works across your business.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
@@ -216,7 +216,9 @@ export function homepageContent(lang: Lang) {
     },
     contact: {
       title: es ? "Hablemos de tu empresa." : "Let's talk about your business.",
-      description: c.contactDescription,
+      description: es
+        ? `Ayudamos a pymes en España y Australia. ${c.contactDescription}`
+        : `We help SMEs in Australia and Spain. ${c.contactDescription}`,
       labels: c.contactLabels,
     },
   };

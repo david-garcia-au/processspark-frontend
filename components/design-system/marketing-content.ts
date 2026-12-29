@@ -149,6 +149,24 @@ export function marketingContent(lang: Lang) {
         title: c.faqTitle,
         description: c.faqDescription,
         items: [
+          {
+            question: es ? "¿Qué es la automatización de procesos empresariales?" : "What is business process automation?",
+            answer: es
+              ? "Consiste en utilizar software para reducir el trabajo manual en tareas repetitivas, como recopilar datos, preparar documentos, asignar solicitudes y gestionar aprobaciones."
+              : "Business process automation uses software to reduce manual work in recurring tasks such as collecting data, preparing documents, routing requests and managing approvals.",
+          },
+          {
+            question: es ? "¿Qué diferencia hay entre la automatización con IA y los flujos de trabajo tradicionales?" : "How does AI automation differ from traditional workflow automation?",
+            answer: es
+              ? "Los flujos tradicionales siguen reglas definidas. La IA puede interpretar correos y documentos, clasificar solicitudes o preparar borradores. Ambas tecnologías pueden combinarse, manteniendo las decisiones importantes bajo supervisión humana."
+              : "Traditional workflows follow defined rules. AI can interpret emails and documents, classify enquiries or prepare drafts. The two approaches can work together while keeping important decisions under human review.",
+          },
+          {
+            question: es ? "¿Está ProcessSpark pensado para pequeñas y medianas empresas?" : "Is ProcessSpark suitable for small and medium-sized businesses?",
+            answer: es
+              ? "Sí. Nuestra plataforma está pensada para pymes que quieren automatizar tareas sin tener que transformar todos sus procesos a la vez. Puedes empezar por un flujo de trabajo y ampliar su alcance a medida que lo necesites."
+              : "Yes. Our platform is designed for SMEs that want to automate tasks without changing every process at once. Start with one workflow and expand as your needs grow.",
+          },
           ...c.faq,
           {
             question: es ? "¿Podemos mantener las aprobaciones manuales?" : "Can our team keep control of approvals?",

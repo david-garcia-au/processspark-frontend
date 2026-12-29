@@ -1265,7 +1265,7 @@
 
 /* A standalone brand statement; both lines are part of the semantic H2. */
 .psds [data-cta-variant="statement"][data-tone="light"] {
-  background: linear-gradient(180deg,
+  background: linear-gradient(90deg,
     color-mix(in srgb, var(--ds-accent) 8%, white), white);
 }
 .psds-statement {

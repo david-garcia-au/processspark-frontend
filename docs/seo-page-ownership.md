@@ -54,3 +54,26 @@ Resources is now a top-level navigation category. The existing /resources URL is
 | ai-business-process-automation-guide | Select, baseline and validate a bounded AI pilot | /problems |
 
 Do not assign the original commercial keyword volume estimates to these informational articles: they are related long-tail topics, not newly validated search-volume figures. Monitor query/page data in Search Console and refine as evidence accumulates. All screenshots are existing published demonstration assets; future maintenance imagery can be captured from staging after reviewing the article and industry page together. Each relevant article reuses an existing interactive scripted demo; no new third-party video embeds are introduced.
+
+
+## Homepage template SEO refinement — 29 December 2026
+
+Reference the original [keyword research workbook](https://chatgpt.com/library?file_id=libfile_23fa42f2e57881918b3ac70c9fb1f26d&account_id=personal) (140 queries, 25 December) and the 27 December intelligence baseline before creating or revising every page template. The homepage remains the owner of broad business process automation intent, not of individual use-case terms.
+
+| Market | Keyword | Estimated monthly volume | Organic KD (SE Ranking) | Treatment |
+|---|---|---:|---:|---|
+| AU | business process automation | 260 | 36 | Primary homepage category |
+| AU | business process automation software | 70 | 34 | Secondary platform context |
+| AU | workflow automation | 210 | 60 | Natural supporting copy / FAQ |
+| AU | AI automation Australia | 40 | 15 | Regional relevance, not keyword stuffing |
+| AU | AI automation agency | 390 | 13 | Evaluate a dedicated managed implementation/services page after SERP and intent validation; do not reposition the platform or duplicate homepage intent |
+| ES | automatización de procesos | 480 | 23 | Primary homepage category |
+| ES | automatización de procesos con IA | 320 | 33 | Primary supporting category |
+| ES | automatización de tareas | 110 | 8 | Natural supporting copy |
+| ES | automatización de procesos empresariales | 50 | 14 | Natural supporting FAQ |
+
+Retain the concrete outcome-focused hero H1 and the existing title tags and metadata. Strengthen category wording in the hero description, platform H2, three additional FAQ questions (process automation definition, AI vs rule-based workflows, SME suitability), and visible geographic context in the contact copy. Preserve the eight solution cards, seven showcase tabs, existing CTA wording and layouts. The template is a review candidate, not a live page.
+
+Future solution-page priority: dedicated AI email routing/draft replies/tracking, following validation of search demand, product capability and the URL/metadata plan. Keep its existing contact destination until an approved indexable page exists. Assess AI automation services separately before creating a page; the adjacent agency term is not a reason to describe the platform as an agency. Keep knowledge and business-data solution URLs distinct.
+
+For each future solution, industry, problem or article template: record primary intent and keyword evidence for AU/ES, preserve existing canonical routes/hreflang, verify links and claims, and review actual search intent (especially broad AP, MES, CMMS and DMS terms). Use FAQs to answer genuine buyer questions, not to inflate keyword counts. After deployment, validate crawlable HTML, metadata, sitemap/indexing and Core Web Vitals; use Search Console query-to-page performance to refine.
