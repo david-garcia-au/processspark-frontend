@@ -487,6 +487,16 @@
   object-fit: contain;
   padding: 6px;
 }
+/* Existing near-white raster pictograms blend into the shared illustration
+   canvas without stretching the art or adding a second background panel. */
+.psds-image-card .psds-visual[data-visual-background="illustration"] {
+  background: var(--ds-illustration-surface);
+  isolation: isolate;
+}
+.psds-image-card .psds-visual[data-visual-background="illustration"] img {
+  mix-blend-mode: multiply;
+  filter: brightness(1.015);
+}
 .psds-card-body {
   display: grid;
   gap: var(--ds-card-gap);
