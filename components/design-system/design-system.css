@@ -1455,22 +1455,22 @@
 .psds-grid:is([data-variant="compact"], [data-variant="image-first"], [data-variant="service-options"]) > .psds-card {
   box-shadow: var(--ds-card-shadow);
 }
-.psds-grid[data-variant="compact"] > .psds-card {
+.psds-grid:is([data-variant="compact"], [data-variant="image-first"]) > .psds-card {
   position: relative;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
-.psds-grid[data-variant="compact"] > .psds-card:focus-within {
+.psds-grid:is([data-variant="compact"], [data-variant="image-first"]) > .psds-card:focus-within {
   z-index: 1;
   box-shadow: var(--ds-card-shadow-hover);
 }
 @media (hover: hover) and (pointer: fine) {
-  .psds-grid[data-variant="compact"] > .psds-card:hover {
+  .psds-grid:is([data-variant="compact"], [data-variant="image-first"]) > .psds-card:hover {
     z-index: 1;
     box-shadow: var(--ds-card-shadow-hover);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .psds-grid[data-variant="compact"] > .psds-card:hover {
+  .psds-grid:is([data-variant="compact"], [data-variant="image-first"]) > .psds-card:hover {
     transform: scale(1.025);
   }
 }
