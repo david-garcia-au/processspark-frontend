@@ -66,13 +66,22 @@ const menuIcons: Record<string, IconName> = {
 
 export function localized(lang: Locale, text: Text) { return text[lang === "es" ? 1 : 0]; }
 // Storybook review destinations only. Production migration uses /[lang]/platform.
-export const previewPage = (lang: Locale, page: "homepage" | "platform" | "cybersecurity", hash = "") =>
+export const previewPage = (lang: Locale, page: "homepage" | "platform" | "cybersecurity" | "solution" | "industry", hash = "") =>
   `/iframe.html?id=page-templates-${page}--${lang === "es" ? "spanish" : "english"}&viewMode=story${hash}`;
+
+/** Route only the two reviewed page candidates into Storybook. */
+export function previewRoute(lang: Locale, path: string) {
+  const [pathname, hash] = path.split("#");
+  const anchor = hash ? "#" + hash : "";
+  if (pathname === "/solutions/quotes-rfqs") return previewPage(lang, "solution", anchor);
+  if (pathname === "/industries/manufacturing") return previewPage(lang, "industry", anchor);
+  return localePath(lang, path);
+}
 
 export function architectureMenus(lang: Locale, path: string, contactHref: string): Menu[] {
   const dict = getDictionary(lang);
   const t = (text: Text) => localized(lang, text);
-  const route = (p: string) => p === "#contact" ? contactHref : localePath(lang, p);
+  const route = (p: string) => p === "#contact" ? contactHref : previewRoute(lang, p);
   const homeAnchor = (hash: string) => path === "/" ? hash : previewPage(lang, "homepage", hash);
   const platformHref = path === "/platform" ? "#modules" : previewPage(lang, "platform");
   const item = (e: Entry, href: string = route(e.path!)): MenuItem => ({

@@ -1,9 +1,9 @@
 import { DemoShowcase } from "./demo-showcase";
 import { demoPlacements } from "./demo-placement";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { DesignTheme, Hero, ContentGrid, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
-import { localized, platformModules } from "./architecture";
+import { localized, platformModules, previewRoute } from "./architecture";
 import { homeOverview, marketingContent } from "./marketing-content";
 import { homepageContent } from "./homepage-content";
 
@@ -16,7 +16,7 @@ export function PlatformTemplate({ lang = "en", theme = "processspark" }: { lang
     id: "module-" + module.id,
     title: localized(lang, module.name),
     description: localized(lang, module.description!),
-    link: module.path ? { href: localePath(lang, module.path), label: es ? "Explorar solución" : "Explore solution" } : undefined,
+    link: module.path ? { href: previewRoute(lang, module.path), label: es ? "Explorar solución" : "Explore solution" } : undefined,
   }));
   return (
     <>

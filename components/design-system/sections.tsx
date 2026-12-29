@@ -25,6 +25,7 @@ export type CardItem = {
   id?: string;
   title: string;
   description?: string;
+  bullets?: string[];
   link?: Action;
   image?: ImageAsset;
   icon?: ReactNode;
@@ -393,6 +394,7 @@ export function ContentGrid({
             {i.icon && <span className="psds-icon">{i.icon}</span>}
             <h3>{i.title}</h3>
             {i.description && <p>{i.description}</p>}
+            {!!i.bullets?.length && <ul className="psds-checks">{i.bullets.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul>}
             {showLinks && i.link && (
               <a className="psds-text-link" href={i.link.href}>
                 {i.link.label}

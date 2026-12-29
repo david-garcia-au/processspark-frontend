@@ -1,6 +1,7 @@
 // Proposed homepage content. Keep copy independent of Storybook and layout.
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
+import { previewRoute } from "./architecture";
 import { illustration } from "./illustration-content";
 import type { Action, CardItem } from "./sections";
 
@@ -96,7 +97,7 @@ export function homepageContent(lang: Lang) {
   const c = copy(lang);
   const m = marketingContent(lang);
   const [contact, demo] = c.actions;
-  const route = (path: string) => `/${lang}${path}`;
+  const route = (path: string) => previewRoute(lang, path);
   const explore = (path: string, label: string): Action => ({
     label,
     href: path.startsWith("#") ? path : route(path),
