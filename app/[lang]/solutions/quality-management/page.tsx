@@ -1,3 +1,4 @@
+import { ContextualDemo } from "@/components/contextual-demo";
 import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
@@ -7,9 +8,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { RelatedResourceLinks } from "@/components/resource-articles";
 import { SiteLink } from "@/components/site-link";
-import { NcrDemo } from "@/components/ncr-demo";
-import { ncrDemo } from "@/lib/ncr-demo";
-import { crmDemoUi } from "@/lib/crm-demo";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
 import { qualityCopy, qualityPath } from "@/lib/i18n/quality-management";
@@ -52,7 +50,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/solutio
         <div className={styles.diagnosticGrid}>{copy.stages.map(([heading,text]) => <article className={styles.diagnosticCard} key={heading}><h3>{heading}</h3><p>{text}</p></article>)}</div>
       </div></section>
       <section className={styles.example} aria-labelledby="example-title"><div className={styles.shell}><div className={styles.exampleText}><h2 id="example-title">{copy.exampleHeading}</h2><p>{copy.example}</p></div></div></section>
-      <section className="demo-section" id="demo" aria-labelledby="demo-title"><div className="shell"><div className="demo-head"><h2 id="demo-title">{copy.demoHeading}</h2></div><NcrDemo demo={ncrDemo[lang]} ui={crmDemoUi[lang]} /></div></section>
+      <ContextualDemo lang={lang} path={qualityPath} title={copy.demoHeading} />
       <section className={styles.start} aria-labelledby="control-title"><div className={styles.shell}><h2 id="control-title">{copy.controlHeading}</h2><p>{copy.control}</p></div></section>
       <section className={styles.faq} aria-labelledby="faq-title"><div className={styles.shell}><h2 id="faq-title">{en ? "Frequently asked questions" : "Preguntas frecuentes"}</h2><div className={styles.faqList}>{copy.faq.map(({question,answer}) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
       <nav className={styles.related} aria-labelledby="related-title"><div className={styles.shell}><h2 id="related-title">{copy.linksHeading}</h2><ul>{["/industries/manufacturing","/problems/forms-not-filled","/solutions/digitise-paperwork"].map((path,i) => <li key={path}><SiteLink href={localePath(lang,path)}>{copy.links[i]}<ArrowUpRight size={16} aria-hidden="true" /></SiteLink></li>)}</ul></div></nav>

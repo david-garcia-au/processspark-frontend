@@ -201,7 +201,7 @@ export default async function ArticlePage({
                 {item.solutionLabel}
                 <ArrowUpRight size={18} aria-hidden="true" />
               </SiteLink>
-              <SiteLink href={localePath(lang, item.demo)}>
+              <SiteLink href="#article-demo">
                 <CirclePlay size={18} aria-hidden="true" />
                 {item.demoLabel}
                 <ArrowUpRight size={18} aria-hidden="true" />
@@ -209,26 +209,7 @@ export default async function ArticlePage({
             </nav>
           </div>
         </div>
-        <section
-          className="resource-demo-section"
-          id="article-demo"
-          aria-labelledby="article-demo-title"
-        >
-          <div className="shell">
-            <h2 id="article-demo-title" className="resource-section-heading">
-              {copy.next}
-            </h2>
-            <p>{copy.demoNote}</p>
-            <ArticleDemo id={slug} lang={lang} />
-            <SiteLink
-              className="resource-demo-link"
-              href={localePath(lang, item.demo)}
-            >
-              {item.demoLabel}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </SiteLink>
-          </div>
-        </section>
+        <ArticleDemo id={slug} lang={lang} />
       </article>
       <ArticleGrid
         lang={lang}

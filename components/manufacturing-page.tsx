@@ -1,3 +1,4 @@
+import { ContextualDemo } from "@/components/contextual-demo";
 import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import { RelatedResourceLinks } from "@/components/resource-articles";
 import Image from "next/image";
@@ -122,7 +123,7 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
               <p className={styles.heroLead}>{copy.hero.lead}</p>
               <MarketingActions>
                 <MarketingButton href={contactHref}>{hero.ctaPrimary}</MarketingButton>
-                <MarketingButton variant="secondary" href="#automation">{copy.hero.secondary}</MarketingButton>
+                <MarketingButton variant="secondary" href="#demo">{hero.ctaSecondary}</MarketingButton>
               </MarketingActions>
             </div>
             <div className={styles.heroMedia}>
@@ -720,6 +721,8 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
         </div>
       </section>
 
+      <ContextualDemo lang={lang} path="/industries/manufacturing" />
+
       <section className={styles.faq} aria-labelledby="faq-title">
         <div className={`${styles.shell} ${styles.faqGrid}`}>
           <div>
@@ -744,7 +747,7 @@ export function ManufacturingPage({ lang }: ManufacturingPageProps) {
           <p>{copy.cta.text}</p>
           <MarketingActions>
             <MarketingButton href={contactHref}>{hero.ctaPrimary}</MarketingButton>
-            <MarketingButton variant="secondary" href={localePath(lang, "/demos")}>{hero.ctaSecondary}</MarketingButton>
+            <MarketingButton variant="secondary" href="#demo">{hero.ctaSecondary}</MarketingButton>
           </MarketingActions>
         </div>
       </section>

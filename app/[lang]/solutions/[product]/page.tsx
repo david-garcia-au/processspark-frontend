@@ -1,23 +1,12 @@
+import { ContextualDemo } from "@/components/contextual-demo";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
-import { AccentHeading } from "@/components/accent-heading";
 import { CtaBand } from "@/components/cta-band";
 import { RelatedResourceLinks } from "@/components/resource-articles";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Media } from "@/components/media";
-import { DocsDemo } from "@/components/docs-demo";
-import { QuotesDemo } from "@/components/quotes-demo";
-import { DeskDemo } from "@/components/desk-demo";
-import { deskDemo } from "@/lib/desk-demo";
-import { InvoiceDemo } from "@/components/invoice-demo";
-import { invoiceDemo } from "@/lib/invoice-demo";
-import { NcrDemo } from "@/components/ncr-demo";
-import { ncrDemo } from "@/lib/ncr-demo";
-import { DataDemo } from "@/components/data-demo";
-import { dataDemo } from "@/lib/data-demo";
-import { quotesDemo } from "@/lib/quotes-demo";
 import { ProblemCard } from "@/components/problem-card";
 import { SiteLink } from "@/components/site-link";
 import { ProductStructuredData } from "@/components/structured-data";
@@ -34,7 +23,6 @@ import {
 } from "@/lib/catalogue";
 import { getDictionary, hasLocale, locales, localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
-import { crmDemoUi, docsDemo } from "@/lib/crm-demo";
 
 export const dynamicParams = false;
 
@@ -110,104 +98,7 @@ export default async function ProductPage({
           </div>
         </section>
 
-        {id === "talk-to-your-documents" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={docsDemo[lang].heading}
-                    accent={docsDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              <DocsDemo demo={docsDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
-        {id === "quotes-rfqs" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={quotesDemo[lang].heading}
-                    accent={quotesDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              <QuotesDemo demo={quotesDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
-        {id === "employee-service-desk" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={deskDemo[lang].heading}
-                    accent={deskDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              <DeskDemo demo={deskDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
-        {id === "invoice-bookkeeping" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={invoiceDemo[lang].heading}
-                    accent={invoiceDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              <InvoiceDemo demo={invoiceDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
-        {id === "digitise-paperwork" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={ncrDemo[lang].heading}
-                    accent={ncrDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              {/* The NCR demo is the main one here (plant managers); the
-                  inspection demo stays on the demos page. */}
-              <NcrDemo demo={ncrDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
-        {id === "talk-to-your-data" ? (
-          <section className="demo-section" id="demo" aria-labelledby="demo-title">
-            <div className="shell">
-              <div className="demo-head">
-                <p className="demo-eyebrow">{crmDemoUi[lang].regionLabel}</p>
-                <h2 id="demo-title">
-                  <AccentHeading
-                    text={dataDemo[lang].heading}
-                    accent={dataDemo[lang].headingAccent}
-                  />
-                </h2>
-              </div>
-              <DataDemo demo={dataDemo[lang]} ui={crmDemoUi[lang]} />
-            </div>
-          </section>
-        ) : null}
+        <ContextualDemo lang={lang} path={`/solutions/${id}`} />
 
         <section className="shell sol-team sol-team-solo cat-section pp-what">
           <div className="sol-team-grid">

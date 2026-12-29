@@ -1,3 +1,4 @@
+import { ContextualDemo } from "@/components/contextual-demo";
 import { MarketingActions, MarketingButton } from "@/components/marketing-cta";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,7 +22,6 @@ import {
 } from "@/lib/catalogue";
 import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
-import { demoPath } from "@/lib/catalogue/structure";
 
 export const dynamicParams = false;
 
@@ -111,7 +111,7 @@ export default async function IndustryPage({
                   </div>
                   <MarketingActions className="home-hero-actions industry-hero-actions">
                     <MarketingButton href="#contact">{dict.hero.ctaPrimary}</MarketingButton>
-                    <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{dict.hero.ctaSecondary}</MarketingButton>
+                    <MarketingButton variant="secondary" href="#demo">{dict.hero.ctaSecondary}</MarketingButton>
                   </MarketingActions>
                 </div>
                 <div className="manufacturing-hero-visual">
@@ -134,6 +134,10 @@ export default async function IndustryPage({
                 <div className="home-hero-side">
                   <p>{industry.copy.heroLead}</p>
                 </div>
+                <MarketingActions className="home-hero-actions industry-hero-actions">
+                  <MarketingButton href="#contact">{dict.hero.ctaPrimary}</MarketingButton>
+                  <MarketingButton variant="secondary" href="#demo">{dict.hero.ctaSecondary}</MarketingButton>
+                </MarketingActions>
               </>
             )}
           </div>
@@ -212,6 +216,8 @@ export default async function IndustryPage({
           </div>
         </section>
 
+        <ContextualDemo lang={lang} path={`/industries/${id}`} />
+
         {isManufacturingIndustry(id) ? (
           <section className="about-cta manufacturing-cta" aria-labelledby="manufacturing-cta-title">
             <div className="shell manufacturing-cta-inner">
@@ -221,7 +227,7 @@ export default async function IndustryPage({
               </div>
               <MarketingActions stack>
                   <MarketingButton href="#contact">{dict.hero.ctaPrimary}</MarketingButton>
-                  <MarketingButton variant="secondary" href={localePath(lang, demoPath)}>{dict.hero.ctaSecondary}</MarketingButton>
+                  <MarketingButton variant="secondary" href="#demo">{dict.hero.ctaSecondary}</MarketingButton>
                 </MarketingActions>
             </div>
           </section>
