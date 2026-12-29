@@ -182,7 +182,7 @@ export function homepageContent(lang: Lang) {
     statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
     showcase: {
       title: es ? "Tus procesos de negocio, en un solo lugar." : "Your business processes, all in one place.",
-      description: es ? "Una plataforma para ventas, compras y operaciones. Descubre cómo funciona cada proceso." : "One platform for sales, purchasing and operations. Explore the workflows for each team.",
+      description: es ? "Una plataforma para ventas, compras, formación y competencias, control horario, gestión de proyectos y operaciones. Descubre cómo funciona en toda tu empresa." : "One platform for sales, procurement, training and competencies, time and attendance, project management and operations. See how it works across your business.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
         actions: [explore(tabPaths[i].path, t(tabPaths[i].linkLabel))],

@@ -47,6 +47,7 @@ export function marketingContent(lang: Lang) {
     { label: es ? "Ventas" : "Sales", ...quote, gradient: "blue" },
     ...c.tabs.slice(1).map((tab, i) => ({
       ...tab,
+      label: i === 0 && !es ? "Procurement" : tab.label,
       image: undefined,
       gradient: (["soft-navy", "blue-grey", "blue", "soft-navy"] as const)[i],
       gradientDirection: i >= 2 ? "reverse" as const : undefined,
