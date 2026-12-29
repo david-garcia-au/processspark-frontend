@@ -19,8 +19,7 @@
 }
 .psds-illustration[data-presentation="framed"] .psds-illustration-stage {
   padding: clamp(16px, 3vw, 32px);
-  background: radial-gradient(ellipse at 90% 5%, color-mix(in srgb, var(--ds-accent) 13%, white), transparent 53%),
-    linear-gradient(140deg, #f1f4fa, color-mix(in srgb, var(--ds-brand) 14%, white));
+  background: var(--ds-illustration-surface);
 }
 .psds-illustration-photo {
   position: absolute;
@@ -227,55 +226,37 @@
   .psds-illustration-overview > :last-child { width: 100%; }
 }
 
-/* Saturated, coordinated illustration palettes. The canvas has a related-hue
-   gradient, while fragments use independent colour roles. Status is never
-   communicated by colour alone; every coloured value has a textual label. */
+/* Colour belongs to the details, not to the UI cards or the canvas.
+   The canvas is a shared brand-derived wash; fragment palettes are accents only.
+   All labels remain readable on white, including in alternate themes. */
 .psds-illustration, .psds-illustration-panel, .psds-illustration-source {
-  --pi-hue: #2649b4;
-  --pi-wash: #e4ecff;
-  --pi-gradient: radial-gradient(ellipse at 8% 5%, #c5f0ff 0%, transparent 65%),
-    linear-gradient(145deg, #81c9f0 5%, #9bacef 100%);
+  --pi-hue: var(--ds-brand-ink);
+  --pi-wash: color-mix(in srgb, var(--ds-brand) 10%, white);
 }
 .psds-illustration[data-palette="peach"], .psds-illustration-panel[data-palette="peach"], .psds-illustration-source[data-palette="peach"] {
-  --pi-hue: #9b421c; --pi-wash: #fff0de;
-  --pi-gradient: radial-gradient(ellipse at 8% 0%, #ffe1bc 0%, transparent 65%),
-    linear-gradient(145deg, #ffc88b 0%, #f79b7c 100%);
+  --pi-hue: #9b421c; --pi-wash: #fff0e8;
 }
 .psds-illustration[data-palette="aqua"], .psds-illustration-panel[data-palette="aqua"], .psds-illustration-source[data-palette="aqua"] {
-  --pi-hue: #086a76; --pi-wash: #d6f4f2;
-  --pi-gradient: radial-gradient(ellipse at 8% 0%, #d6f8fa 0%, transparent 65%),
-    linear-gradient(145deg, #86d5d6, #76b6cf);
+  --pi-hue: #086a76; --pi-wash: #e1f4f3;
 }
 .psds-illustration[data-palette="violet"], .psds-illustration-panel[data-palette="violet"], .psds-illustration-source[data-palette="violet"] {
-  --pi-hue: #6142a0; --pi-wash: #f2e8ff;
-  --pi-gradient: radial-gradient(ellipse at 8% 0%, #f5dcfc 0%, transparent 65%),
-    linear-gradient(135deg, #d3a9ec, #aea3e9);
+  --pi-hue: #6142a0; --pi-wash: #f2ebfa;
 }
 .psds-illustration[data-palette="mint"], .psds-illustration-panel[data-palette="mint"], .psds-illustration-source[data-palette="mint"] {
-  --pi-hue: #19634f; --pi-wash: #e2f6ed;
-  --pi-gradient: radial-gradient(ellipse at 8% 0%, #e2f8d4 0%, transparent 60%),
-    linear-gradient(145deg, #b4e5ca, #83cfba);
+  --pi-hue: #19634f; --pi-wash: #e5f5ed;
 }
 .psds-illustration[data-presentation="framed"]:not([data-photo="true"]) .psds-illustration-stage {
-  background: var(--pi-gradient);
+  background: var(--ds-illustration-surface);
 }
-.psds-illustration[data-presentation="framed"]:not([data-photo="true"]) { border-color: transparent; }
-.psds-illustration-source {
-  background: var(--pi-hue);
-  border-color: var(--pi-hue);
-  color: #fff;
-}
-.psds-illustration-source div > span { color: #f0f4ff; }
 .psds-illustration-source .psds-illustration-icon {
   color: var(--pi-hue);
-  background: #fff;
+  background: var(--pi-wash);
 }
 .psds-illustration-panel-heading {
-  background: var(--pi-hue);
-  color: #fff;
-  border-color: transparent;
+  color: var(--ds-ink);
+  background: color-mix(in srgb, var(--pi-wash) 55%, white);
 }
-.psds-illustration-dot { background: #fff; }
+.psds-illustration-dot { background: var(--pi-hue); }
 .psds-illustration-panel dd[data-value-tone] {
   border-radius: 5px;
   padding: 2px 6px;
@@ -286,18 +267,17 @@
 .psds-illustration [data-value-tone="success"], .psds-illustration-panel [data-value-tone="success"], .psds-illustration-metrics [data-value-tone="success"] { background: #d8f1de; color: #126044; }
 .psds-illustration [data-value-tone="violet"], .psds-illustration-panel [data-value-tone="violet"] { background: #eee1fa; color: #604096; }
 .psds-illustration [data-value-tone="teal"], .psds-illustration-panel [data-value-tone="teal"] { background: #d3f1ef; color: #0d6470; }
-.psds-illustration-outcome { border: 1px solid #b5dedb; background: #effbf9; }
-.psds-illustration-outcome[data-status="neutral"] .psds-illustration-icon { color: #fff; background: #086a76; }
-.psds-illustration-outcome[data-status="attention"] { border-color: #e7b292; background: #fff5e9; }
-.psds-illustration-outcome[data-status="attention"] .psds-illustration-icon { background: #9b421c; color: #fff; }
-.psds-illustration-outcome[data-status="success"] { border-color: #abdcc1; background: #edf9ef; }
-.psds-illustration-outcome[data-status="success"] .psds-illustration-icon { background: #19634f; color: #fff; }
+/* Keep outcome cards white. Use small semantic icons and edge accents. */
+.psds-illustration-outcome { border-left-color: #086a76; }
+.psds-illustration-outcome[data-status="neutral"] .psds-illustration-icon { color: #086a76; background: #e1f4f3; }
+.psds-illustration-outcome[data-status="success"] { border-left-color: #19634f; }
+.psds-illustration-outcome[data-status="attention"] { border-left-color: var(--ds-accent); }
 .psds-illustration-reviewer {
   width: 58px; height: 58px; flex: none;
   border-radius: 13px; object-fit: cover;
   border: 2px solid #fff;
-  background: #d6f4f2;
-  box-shadow: 0 0 0 1px #b5dedb;
+  background: var(--ds-tint);
+  box-shadow: 0 0 0 1px var(--ds-line);
 }
 .psds-illustration[data-presentation="framed"] .psds-illustration-fragment {
   box-shadow: 0 9px 24px #182c5620, 0 2px 5px #182c5610;
@@ -328,7 +308,7 @@
   border-radius: 16px; border: 2px solid #fff; box-shadow: 0 5px 12px #182c5626;
 }
 .psds-industry-person span {
-  background: var(--pi-hue); color: #fff; padding: 4px 3px; border-radius: 6px;
+  background: var(--pi-wash); color: var(--pi-hue); padding: 4px 3px; border-radius: 6px;
   font-size: .65rem; font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: anywhere;
 }
 .psds-industry-scene .psds-illustration-panel-heading { padding: 8px 9px; font-size: .78rem; }
