@@ -15,7 +15,7 @@ export const resourceCopy = {
       "Explore real workflows for sales, procurement, quality, maintenance and manufacturing.",
     downloads: "Downloads",
     downloadsDescription:
-      "Five concise PDF guides to spotting improvement opportunities and choosing where to start.",
+      "Concise PDF guides to spotting improvement opportunities and choosing where to start.",
     allArticles: "Explore all articles",
     allResources: "All resources",
     readArticle: "Read article",
@@ -50,7 +50,7 @@ export const resourceCopy = {
       "Explora flujos de trabajo de ventas, compras, calidad, mantenimiento y fabricación.",
     downloads: "Descargas",
     downloadsDescription:
-      "Cinco guías breves en PDF para identificar oportunidades de mejora y elegir dónde empezar.",
+      "Guías breves en PDF para identificar oportunidades de mejora y elegir dónde empezar.",
     allArticles: "Ver todos los artículos",
     allResources: "Todos los recursos",
     readArticle: "Leer artículo",

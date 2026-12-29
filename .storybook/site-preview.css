@@ -17,15 +17,15 @@ html body .header[data-architecture-preview] .nav-mega[data-menu="platform"] { w
 /* The narrower Services menu opens directly beneath its own trigger, not the shell edge. */
 html body .header[data-architecture-preview] .nav-dropdown[data-menu="services"] { position: relative; }
 html body .header[data-architecture-preview] .nav-mega[data-menu="services"] {
-  width: min(440px, calc(100vw - 40px));
+  width: min(680px, calc(100vw - 560px));
   left: -12px;
   right: auto;
   max-height: calc(100dvh - 100px);
   overflow-y: auto;
 }
 .header[data-architecture-preview] .nav-mega[data-menu="services"] .nav-mega-columns {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   padding: 22px 24px 16px;
 }
 .header[data-architecture-preview] .nav-mega-heading { text-transform: none; letter-spacing: 0; font-size: 0.92rem; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 0 10px 2px; color: var(--ink); }
