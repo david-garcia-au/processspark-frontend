@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode, type FormEvent } from "react";
+import { useEffect, useId, useState, type ReactNode, type FormEvent } from "react";
 import { ArrowUpRight, ArrowRight, Check, ChevronDown, Plus, Minus } from "lucide-react";
 import "./design-system.css";
 import {
@@ -265,6 +265,8 @@ export function FeatureShowcase({
 }
 
 export type ShowcaseTab = {
+  id?: string;
+  bullets?: string[];
   label: string;
   title: string;
   description: string;
@@ -290,6 +292,16 @@ export function TabbedShowcase({
 }) {
   const [selected, setSelected] = useState(0);
   const uid = useId();
+  // Optional stable panel IDs preserve links to capabilities inside a tabbed section.
+  useEffect(() => {
+    const selectFromHash = () => {
+      const index = tabs.findIndex(tab => tab.id && "#" + tab.id === window.location.hash);
+      if (index !== -1) setSelected(index);
+    };
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, [tabs]);
   const idx = Math.min(selected, tabs.length - 1);
   const active = tabs[idx];
   if (!active) return null;
@@ -307,7 +319,7 @@ export function TabbedShowcase({
             type="button"
             role="tab"
             id={uid + "tab" + i}
-            aria-controls={uid + "panel" + i}
+            aria-controls={t.id ?? uid + "panel" + i}
             aria-selected={i === idx}
             tabIndex={i === idx ? 0 : -1}
             onClick={() => setSelected(i)}
@@ -340,7 +352,7 @@ export function TabbedShowcase({
               data-variant={variant}
               data-active={selected}
               role="tabpanel"
-              id={uid + "panel" + i}
+              id={tab.id ?? uid + "panel" + i}
               aria-labelledby={uid + "tab" + i}
               aria-hidden={!selected}
               inert={!selected}
@@ -350,6 +362,7 @@ export function TabbedShowcase({
               <div className="psds-tab-copy">
                 <h3 className="psds-feature-title">{tab.title}</h3>
                 <p>{tab.description}</p>
+                {!!tab.bullets?.length && <ul className="psds-checks">{tab.bullets.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul>}
                 <Actions actions={tab.actions} />
               </div>
               {(tab.illustration || tab.image) && (
@@ -404,6 +417,37 @@ export function ContentGrid({
           </article>
         ))}
       </div>
+    </Section>
+  );
+}
+
+/** Flat sections for content that does not need the visual weight of a card. */
+export function EditorialList({
+  title, description, items, id, tone = "light", layout = "rows", columns = 3,
+}: SectionBase & { items: CardItem[]; layout?: "rows" | "columns" | "navigation"; columns?: 1 | 2 | 3 | 4 }) {
+  return (
+    <Section title={title} description={description} id={id} tone={tone}>
+      <ul className="psds-editorial-list" data-layout={layout} data-columns={columns}>
+        {items.map(item => (
+          <li key={item.title} id={item.id} className="psds-editorial-item">
+            {layout === "navigation" && item.link ? (
+              <a className="psds-editorial-nav-link" href={item.link.href}>
+                {item.icon && <span className="psds-editorial-icon">{item.icon}</span>}
+                <span>{item.title}</span><ArrowRight size={19} aria-hidden="true" />
+              </a>
+            ) : (
+              <>
+                <h3>{item.title}</h3>
+                {(item.description || !!item.bullets?.length) && <div className="psds-editorial-body">
+                  {item.description && <p>{item.description}</p>}
+                  {!!item.bullets?.length && <ul className="psds-checks">{item.bullets.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul>}
+                </div>}
+                {item.link && <a className="psds-text-link" href={item.link.href}>{item.link.label}<ArrowRight size={16} aria-hidden="true" /></a>}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
-import { DesignTheme, Hero, FeatureShowcase, ContentGrid, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
+import { DesignTheme, Hero, FeatureShowcase, ContentGrid, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
 import { homepageContent } from "./homepage-content";
 import { DemoShowcase } from "./demo-showcase";
 import { demosFor } from "./demo-placement";
@@ -9,6 +9,8 @@ import { demosFor } from "./demo-placement";
 type Section =
   | { kind: "feature"; props: ComponentProps<typeof FeatureShowcase> }
   | { kind: "grid"; props: ComponentProps<typeof ContentGrid> }
+  | { kind: "editorial"; props: ComponentProps<typeof EditorialList> }
+  | { kind: "tabs"; props: ComponentProps<typeof TabbedShowcase> }
   | { kind: "steps"; props: ComponentProps<typeof ProcessSteps> };
 export type MarketingPageData = {
   path: string;
@@ -34,7 +36,6 @@ function PageFrame({ lang, theme, data, page, children }: TemplateProps & { page
         <Hero {...data.hero} actions={actions} variant="wide" tone="dark" />
         {children}
         <FAQSection {...data.faq} id="faq" layout="centered" tone="light" />
-        <CTABanner {...data.cta} actions={actions} variant="background" backgroundPreset="brand" tone="light" illustration={data.hero.illustration} />
         <ContactSection title={c.contact.title} description={c.contact.description} tone="tint">
           <ContactPreview labels={c.contact.labels} />
         </ContactSection>
@@ -50,6 +51,8 @@ function Sections({ sections }: { sections: Section[] }) {
     switch (section.kind) {
       case "feature": return <FeatureShowcase key={key} {...section.props} />;
       case "grid": return <ContentGrid key={key} variant="compact" {...section.props} />;
+      case "editorial": return <EditorialList key={key} {...section.props} />;
+      case "tabs": return <TabbedShowcase key={key} {...section.props} />;
       case "steps": return <ProcessSteps key={key} {...section.props} />;
     }
   })}</>;
@@ -59,11 +62,18 @@ function ContextDemo({ lang, data }: TemplateProps) {
   return <DemoShowcase lang={lang} ids={demosFor(data.path)} id="demo" libraryHref={`https://www.processspark.com/${lang}/demos`} />;
 }
 
+function EarlyCTA({ lang, data }: TemplateProps) {
+  const c = homepageContent(lang);
+  const actions = [c.hero.actions[0], { ...c.hero.actions[1], href: "#demo" }];
+  return <CTABanner {...data.cta} id="discovery" actions={actions} variant="background" backgroundPreset="brand" tone="light" illustration={data.hero.illustration} />;
+}
+
 /** Shared page structures; content adapters supply existing catalogue and industry copy. */
 export function SolutionTemplate(props: TemplateProps) {
   return <PageFrame {...props} page="solutions">
     <Sections sections={props.data.beforeDemo ?? []} />
     <ContextDemo {...props} />
+    <EarlyCTA {...props} />
     <Sections sections={props.data.sections} />
   </PageFrame>;
 }
@@ -72,6 +82,7 @@ export function IndustryTemplate(props: TemplateProps) {
   return <PageFrame {...props} page="industries">
     <Sections sections={props.data.beforeDemo ?? []} />
     <ContextDemo {...props} />
+    <EarlyCTA {...props} />
     <Sections sections={props.data.sections} />
   </PageFrame>;
 }

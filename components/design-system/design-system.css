@@ -491,13 +491,15 @@
 }
 /* Existing near-white raster pictograms blend into the shared illustration
    canvas without stretching the art or adding a second background panel. */
+.psds-visual[data-visual-background="illustration"],
 .psds-image-card .psds-visual[data-visual-background="illustration"] {
   background: var(--ds-illustration-surface);
   isolation: isolate;
 }
-.psds-image-card .psds-visual[data-visual-background="illustration"] img {
+.psds-visual[data-visual-background="illustration"] img {
   mix-blend-mode: multiply;
   filter: brightness(1.015);
+  box-shadow: none;
 }
 .psds-card-body {
   display: grid;
@@ -1517,3 +1519,99 @@
   color: var(--ds-brand-ink); font-weight: var(--ds-label-weight); font-size: var(--ds-button);
 }
 .psds .psds-demo-footer .psds-text-link:hover { text-decoration: underline; }
+
+/* Editorial alternatives to elevated cards: only lines, headings and links. */
+.psds-editorial-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  min-width: 0;
+  border-top: 1px solid var(--ds-line);
+}
+.psds-editorial-list[data-layout="columns"],
+.psds-editorial-list[data-layout="navigation"] {
+  gap: 0 var(--ds-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 0;
+}
+.psds-editorial-list[data-columns="1"] { grid-template-columns: minmax(0, 1fr); }
+.psds-editorial-list[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.psds-editorial-list[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.psds-editorial-list[data-layout="columns"] > .psds-editorial-item,
+.psds-editorial-list[data-layout="navigation"] > .psds-editorial-item {
+  border-top: 1px solid var(--ds-line);
+}
+.psds-editorial-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 0;
+  scroll-margin-top: 100px;
+}
+.psds-editorial-list[data-layout="rows"] > .psds-editorial-item {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(0, .6fr);
+  align-items: start;
+  column-gap: var(--ds-gap);
+  border-bottom: 1px solid var(--ds-line);
+}
+.psds-editorial-list[data-layout="rows"] > .psds-editorial-item:not(:has(.psds-text-link)) {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 2.1fr);
+}
+.psds-editorial-list[data-layout="rows"] > .psds-editorial-item:not(:has(.psds-editorial-body)) {
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, .6fr);
+}
+.psds-editorial-list .psds-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ds-brand-ink);
+  font-weight: var(--ds-label-weight);
+  width: fit-content;
+  text-decoration: none;
+}
+.psds-editorial-list .psds-text-link:hover { text-decoration: underline; }
+.psds-editorial-list .psds-text-link svg { flex: 0 0 auto; }
+.psds-editorial-list[data-layout="rows"] .psds-text-link { justify-self: end; }
+.psds-editorial-body > .psds-checks:first-child { margin-top: 0; }
+.psds-editorial-nav-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--ds-ink);
+  font-weight: var(--ds-label-weight);
+  line-height: var(--ds-label-line);
+}
+.psds-editorial-nav-link:hover { color: var(--ds-brand-ink); }
+.psds-editorial-nav-link > svg { color: var(--ds-brand-ink); }
+.psds-editorial-icon {
+  display: grid;
+  place-items: center;
+  color: var(--ds-brand-ink);
+  width: 42px;
+  height: 42px;
+  background: color-mix(in srgb, var(--ds-brand) 8%, var(--ds-bg));
+  border-radius: 10px;
+}
+.psds-editorial-icon svg { width: 22px; height: 22px; stroke-width: 1.7; }
+.psds-section[id], .psds-tab-panel[id] { scroll-margin-top: 96px; }
+@media (max-width: 1000px) {
+  .psds-editorial-list[data-columns="4"],
+  .psds-editorial-list[data-columns="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .psds-editorial-list[data-layout="columns"],
+  .psds-editorial-list[data-layout="navigation"],
+  .psds-editorial-list[data-layout="rows"] > .psds-editorial-item {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  .psds-editorial-list[data-layout="rows"] .psds-text-link { justify-self: start; }
+  .psds-editorial-item { padding: 18px 0; }
+}
+.psds-tab-visual[data-background="varied"] > .psds-visual { background: transparent; }

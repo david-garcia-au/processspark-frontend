@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { Factory, GraduationCap, ScanLine, ShieldCheck } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { controlPattern, industriesForProduct, product, productsByGroup, problemsForProduct } from "@/lib/catalogue";
 import { manufacturingPageCopy } from "@/lib/i18n/manufacturing-page";
@@ -5,6 +7,7 @@ import { productFaq } from "@/lib/faq";
 import { illustration } from "./illustration-content";
 import { visuals } from "./examples";
 import { previewPage, previewRoute } from "./architecture";
+import type { ImageAsset, ShowcaseTab } from "./sections";
 import type { MarketingPageData } from "./marketing-page-template";
 
 function destination(lang: Locale, path: string) {
@@ -48,17 +51,23 @@ export function quotationContent(lang: Locale): MarketingPageData {
         image: { ...visuals.quote, alt: t("Actual ProcessSpark email classification workflow", "Flujo real de clasificación de correos en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" },
         tone: "light",
       } },
-      { kind: "grid", props: { title: copy.familiarHeading, tone: "tint", columns: 2, items: problemsForProduct(lang, item.id).map(p => ({ title: p.statement, description: p.change })) } },
-      { kind: "grid", props: { title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."), columns: 2, tone: "light", items: [
-        { title: copy.controlHeading, description: pattern.title + " " + item.controlText },
+      { kind: "editorial", props: { title: copy.familiarHeading, tone: "tint", layout: "rows", items: problemsForProduct(lang, item.id).map(p => ({ title: p.statement, description: p.change })) } },
+      { kind: "editorial", props: { title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."), layout: "columns", columns: 2, tone: "light", items: [
+        { title: copy.controlHeading, description: pattern.title.replace(/[.!?]$/, "") + ". " + item.controlText },
         { title: copy.whoForHeading, description: item.whoFor },
         { title: copy.firstStepHeading, description: item.firstStep },
         { title: copy.goodToKnowHeading, bullets: item.goodToKnow },
       ] } },
-      { kind: "grid", props: { title: copy.industriesHeading, tone: "tint", columns: 3, items: industriesForProduct(lang, item.id).map(({industry, example}) => ({
-        title: industry.copy.shortName, description: example, link: { label: t("Explore industry", "Explorar sector"), href: destination(lang, industry.href) },
-      })) } },
-      { kind: "grid", props: { title: copy.worksWithHeading, description: item.worksWith, tone: "light", columns: 3, items: [
+      ...industriesForProduct(lang, item.id).filter(({industry}) => industry.id === "manufacturing").map(({ industry, example }): MarketingPageData["sections"][number] => ({
+        kind: "feature", props: {
+          title: t("Quotation automation for manufacturing.", "Automatización de ofertas para fabricación."),
+          description: example,
+          image: { src: "/images/industry-icons/manufacturing-adrian.webp", alt: t("Factory outline and portrait of Adrian, a production worker", "Icono de fábrica y retrato de Adrián, operario de producción"), fit: "contain", background: "illustration", gradient: "blue-grey" },
+          actions: [{ label: t("Explore manufacturing", "Explorar fabricación"), href: destination(lang, industry.href) }],
+          tone: "tint", reverse: true,
+        },
+      })),
+      { kind: "editorial", props: { title: copy.worksWithHeading, description: item.worksWith, tone: "light", layout: "rows", items: [
         ...related.map(p => ({ title: p.shortName, description: p.oneLine, link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, p.href) } })),
         { title: t("RFQ automation guide", "Guía de automatización de ofertas"), description: t("Explore how to simplify the preparation of quotations from incoming RFQs.", "Descubre cómo simplificar la preparación de ofertas a partir de las solicitudes recibidas."), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/automate-rfqs") } },
       ] } },
@@ -77,18 +86,19 @@ export function manufacturingContent(lang: Locale): MarketingPageData {
   const feature = (id: "production" | "competency" | "traceability" | "quality", image: NonNullable<Parameters<typeof import("./sections").FeatureShowcase>[0]["image"]>, reverse = false): MarketingPageData["sections"][number] => ({
     kind: "feature", props: { id, title: c[id].title, description: c[id].text, bullets: c[id].benefits, image, reverse, tone: reverse ? "tint" : "light" },
   });
-  const card = (id: "automation" | "orders" | "invoices" | "digitise" | "supplier", href: string) => ({
-    id, title: c[id].title, description: c[id].text, bullets: c[id].benefits,
-    link: { label: c[id].link, href: destination(lang, href) },
+  const tab = (id: "automation" | "orders" | "invoices" | "digitise" | "supplier", label: string, href: string, image: ImageAsset, gradient: ShowcaseTab["gradient"]): ShowcaseTab => ({
+    id, label, title: c[id].title, description: c[id].text, bullets: c[id].benefits,
+    image, gradient, actions: [{ label: c[id].link, href: destination(lang, href) }],
   });
   return {
     path,
     hero: { title: c.hero.title, description: c.hero.lead, illustration: illustration("production", lang), visualGradient: "navy-blue" },
     beforeDemo: [
-      { kind: "grid", props: { title: c.overview.title, description: c.overview.text, tone: "light", columns: 3, items: [
-        { title: c.production.eyebrow, description: c.production.calloutText, link: { label: c.production.link, href: "#production" } },
-        { title: c.competency.eyebrow, description: c.competency.calloutText, link: { label: c.competency.link, href: "#competency" } },
-        { title: c.traceability.eyebrow, description: c.traceability.text, link: { label: c.traceability.link, href: "#traceability" } },
+      { kind: "editorial", props: { title: c.overview.title, description: c.overview.text, tone: "light", layout: "navigation", columns: 4, items: [
+        { title: c.production.eyebrow, icon: createElement(Factory), link: { label: c.production.link, href: "#production" } },
+        { title: c.competency.eyebrow, icon: createElement(GraduationCap), link: { label: c.competency.link, href: "#competency" } },
+        { title: c.traceability.eyebrow, icon: createElement(ScanLine), link: { label: c.traceability.link, href: "#traceability" } },
+        { title: c.quality.eyebrow, icon: createElement(ShieldCheck), link: { label: c.quality.link, href: "#quality" } },
       ] } },
     ],
     sections: [
@@ -96,16 +106,22 @@ export function manufacturingContent(lang: Locale): MarketingPageData {
       feature("competency", screenshot("ProcessSpark_workstation_training_gate.webp", c.competency.alt, c.competency.capture), true),
       feature("traceability", screenshot("traceability-pump.webp", c.traceability.alt, c.traceability.caption)),
       feature("quality", { ...visuals.quality, alt: t("Actual ProcessSpark non-conformance record", "Registro real de no conformidad en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, true),
-      { kind: "grid", props: { title: t("Automate the work around production.", "Automatiza el trabajo que rodea a la producción."), tone: "light", columns: 3, items: [
-        card("automation", "/platform"), card("orders", "/solutions/quotes-rfqs"), card("invoices", "/solutions/invoice-bookkeeping"),
-      ] } },
-      { kind: "grid", props: { title: t("Keep records and suppliers under control.", "Mantén los registros y proveedores bajo control."), tone: "tint", columns: 2, items: [
-        card("digitise", "/solutions/digitise-paperwork"), card("supplier", "/solutions/supplier-portal"),
-      ] } },
-      { kind: "grid", props: { title: c.connections.title, description: c.connections.text, tone: "light", columns: 3, items: c.connections.cards.map((entry, i) => ({
+      { kind: "tabs", props: {
+        id: "connected-workflows", title: t("Automate the work around production.", "Automatiza el trabajo que rodea a la producción."),
+        description: t("Connect sales, purchasing, digital records and suppliers to the same platform.", "Conecta ventas, compras, registros digitales y proveedores en la misma plataforma."),
+        tone: "tint", variant: "pill", visualBackground: "varied",
+        tabs: [
+          tab("automation", t("AI workflows", "Flujos con IA"), "/platform", screenshot("ProcessSpark_AI_workflow.jpg", c.automation.steps[0].alt, c.automation.capture), "blue"),
+          tab("orders", t("Sales & orders", "Ventas y pedidos"), "/solutions/quotes-rfqs", { ...visuals.order, alt: t("Actual customer order validation screen", "Pantalla real de validación de pedidos de clientes"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, "blue-grey"),
+          tab("invoices", t("Invoice checks", "Revisión de facturas"), "/solutions/invoice-bookkeeping", screenshot("ProcessSpark_invoice_discrepancy.jpg", c.invoices.alt, c.invoices.capture), "soft-navy"),
+          tab("digitise", t("Digital records", "Registros digitales"), "/solutions/digitise-paperwork", screenshot("ProcessSpark_digitise.jpg", c.digitise.alt, c.digitise.capture), "navy-blue"),
+          tab("supplier", t("Supplier control", "Control de proveedores"), "/solutions/supplier-portal", screenshot("ProcessSpark_supplier_expiry.jpg", c.supplier.alt, c.supplier.capture), "blue-navy"),
+        ],
+      } },
+      { kind: "editorial", props: { title: c.connections.title, description: c.connections.text, tone: "light", layout: "columns", columns: 3, items: c.connections.cards.map((entry, i) => ({
         title: entry.title, description: entry.text, link: { label: entry.link, href: destination(lang, ["/solutions", "#competency", "/solutions/digitise-paperwork"][i]) },
       })) } },
-      { kind: "grid", props: { title: t("Explore manufacturing resources.", "Explora los recursos de fabricación."), tone: "tint", columns: 2, items: [
+      { kind: "editorial", props: { title: t("Explore manufacturing resources.", "Explora los recursos de fabricación."), tone: "tint", layout: "rows", items: [
         { title: t("Manufacturing processes to automate", "Procesos de fabricación que puedes automatizar"), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/manufacturing-processes-to-automate") } },
         { title: t("Digital production traceability", "Trazabilidad digital de producción"), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/digital-production-traceability") } },
       ] } },
