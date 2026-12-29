@@ -159,7 +159,7 @@ export function homepageContent(lang: Lang) {
         contact,
         {
           ...demo,
-          href: "#teams",
+          href: "#interactive-demos",
         },
       ],
     },
@@ -176,7 +176,7 @@ export function homepageContent(lang: Lang) {
         link: explore(entry.path, t(entry.linkLabel)),
       })),
     },
-    statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
+    statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#interactive-demos" }] },
     showcase: {
       title: es ? "Automatiza tus procesos de negocio, en un solo lugar." : "Automate your business processes, all in one place.",
       description: es ? "Una plataforma para ventas, compras, formación y competencias, control horario, gestión de proyectos y operaciones. Descubre cómo funciona en toda tu empresa." : "One platform for sales, procurement, training and competencies, time and attendance, project management and operations. See how it works across your business.",
@@ -210,7 +210,7 @@ export function homepageContent(lang: Lang) {
         contact,
         {
           ...demo,
-          href: route("/demos"),
+          href: "#interactive-demos",
         },
       ],
     },

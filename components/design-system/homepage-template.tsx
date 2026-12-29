@@ -13,6 +13,8 @@ import {
 } from "./sections";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { homepageContent } from "./homepage-content";
+import { DemoShowcase } from "./demo-showcase";
+import { demoPlacements } from "./demo-placement";
 import type { Lang } from "./examples";
 
 /** Phase 3 candidate only. No production page imports this composition. */
@@ -51,6 +53,7 @@ export function HomepageTemplate({
             visualBackground="varied"
             tone="light"
           />
+          <DemoShowcase lang={lang} ids={demoPlacements.homepage} libraryHref={`https://www.processspark.com/${lang}/demos`} />
           <VisualCards
             {...c.industries}
             id="industries"

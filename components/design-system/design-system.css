@@ -110,53 +110,53 @@
 .psds *::after {
   box-sizing: border-box;
 }
-.psds h1,
-.psds h2,
-.psds h3,
-.psds p,
-.psds figure {
+.psds h1:where(:not(.crm-stage *)),
+.psds h2:where(:not(.crm-stage *)),
+.psds h3:where(:not(.crm-stage *)),
+.psds p:where(:not(.crm-stage *)),
+.psds figure:where(:not(.crm-stage *)) {
   margin: 0;
 }
-.psds h1,
-.psds h2,
-.psds h3 {
+.psds h1:where(:not(.crm-stage *)),
+.psds h2:where(:not(.crm-stage *)),
+.psds h3:where(:not(.crm-stage *)) {
   font-family: inherit;
   letter-spacing: -0.035em;
   text-wrap: balance;
   line-height: var(--ds-heading-line);
   font-weight: var(--ds-heading-weight);
 }
-.psds h1 {
+.psds h1:where(:not(.crm-stage *)) {
   font-size: var(--ds-h1);
   line-height: var(--ds-h1-line);
 }
-.psds h2 {
+.psds h2:where(:not(.crm-stage *)) {
   font-size: var(--ds-h2);
 }
 .psds .psds-feature-title {
   font-size: var(--ds-feature-heading);
   letter-spacing: -0.035em;
 }
-.psds h3 {
+.psds h3:where(:not(.crm-stage *)) {
   font-size: var(--ds-h3);
   letter-spacing: -0.015em;
 }
-.psds p {
+.psds p:where(:not(.crm-stage *)) {
   color: var(--ds-muted);
   line-height: var(--ds-body-line);
   font-size: var(--ds-body);
   font-weight: var(--ds-body-weight);
 }
-.psds a {
+.psds a:where(:not(.crm-stage *)) {
   color: inherit;
   text-decoration: none;
 }
-.psds button,
-.psds input,
-.psds textarea {
+.psds button:where(:not(.crm-stage *)),
+.psds input:where(:not(.crm-stage *)),
+.psds textarea:where(:not(.crm-stage *)) {
   font: inherit;
 }
-.psds button {
+.psds button:where(:not(.crm-stage *)) {
   cursor: pointer;
 }
 .psds :focus-visible {
@@ -1490,3 +1490,30 @@
   justify-content: center;
   overflow: visible;
 }
+
+/* Existing interactive demos retain their native stage, controls and scripts. */
+.psds-demo-showcase { scroll-margin-top: 90px; }
+.psds-demo-inner { max-width: 1040px; margin-inline: auto; min-width: 0; }
+.psds-demo-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.psds .psds-demo-switch button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  max-width: 100%; padding: 12px 17px; border-radius: 12px;
+  border: 1px solid var(--ds-line); color: var(--ds-muted); background: white;
+  font-weight: var(--ds-label-weight); font-size: var(--ds-small);
+}
+.psds .psds-demo-switch button[aria-pressed="true"] {
+  color: var(--ds-brand-ink); background: color-mix(in srgb, var(--ds-brand) 8%, white);
+  border-color: color-mix(in srgb, var(--ds-brand) 42%, white);
+}
+.psds-demo-footer { display: flex; justify-content: center; margin-top: 24px; }
+.psds-demo-loading { display: grid; place-items: center; height: min(720px, calc(100svh - 150px)); min-height: 480px; border-radius: var(--ds-radius); background: var(--ds-illustration-surface); }
+@media (max-width: 760px) {
+  .psds-demo-switch { justify-content: flex-start; gap: 6px; margin-bottom: 16px; }
+  .psds .psds-demo-switch button { padding: 9px 12px; }
+  .psds-demo-loading { min-height: 560px; height: min(720px, calc(100svh - 110px)); }
+}
+.psds .psds-demo-footer .psds-text-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ds-brand-ink); font-weight: var(--ds-label-weight); font-size: var(--ds-button);
+}
+.psds .psds-demo-footer .psds-text-link:hover { text-decoration: underline; }
