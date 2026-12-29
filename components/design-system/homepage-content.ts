@@ -118,7 +118,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Conecta ofertas, órdenes de producción, controles de calidad y registros del taller."
         : "Connect quotations, production jobs, quality checks and shop floor records.",
-      image: { src: "/images/industry-icons/manufacturing-adrian.webp", alt: es ? "Icono de fábrica y retrato de Adrián, operario de producción" : "Factory outline icon and portrait of Adrian, a production worker", fit: "contain", background: "illustration" },
+      image: { src: "/images/industry-icons/manufacturing-adrian.webp", alt: es ? "Icono de fábrica y retrato de Adrián, operario de producción" : "Factory outline icon and portrait of Adrian, a production worker", fit: "contain", background: "illustration", gradient: "blue" },
       link: {
         label: es ? "Explorar fabricación" : "Explore manufacturing",
         href: route("/industries/manufacturing"),
@@ -129,7 +129,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Digitaliza inspecciones, registra averías y facilita el seguimiento de las intervenciones."
         : "Digitise inspections, capture defects and simplify maintenance follow-up.",
-      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration" },
+      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration", gradient: "mint" },
       link: {
         label: es ? "Explorar mantenimiento" : "Explore maintenance",
         href: route("/industries/equipment-maintenance"),
@@ -140,7 +140,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Reduce la recopilación manual de documentos y la revisión repetitiva de facturas."
         : "Reduce manual document collection and repetitive invoice checks.",
-      image: { src: "/images/industry-icons/accounting-anna.webp", alt: es ? "Icono de factura y calculadora, con retrato de Anna, contable" : "Invoice and calculator outline icon and portrait of Anna, an accountant", fit: "contain", background: "illustration" },
+      image: { src: "/images/industry-icons/accounting-anna.webp", alt: es ? "Icono de factura y calculadora, con retrato de Anna, contable" : "Invoice and calculator outline icon and portrait of Anna, an accountant", fit: "contain", background: "illustration", gradient: "peach" },
       link: {
         label: es ? "Explorar contabilidad" : "Explore accounting",
         href: route("/industries/accounting-firms"),
@@ -156,6 +156,7 @@ export function homepageContent(lang: Lang) {
         ? "Una plataforma de automatización de procesos para pymes. Convierte solicitudes en borradores de oferta, detecta errores en facturas y digitaliza inspecciones. Tu equipo mantiene el control."
         : "One business process automation platform for SMEs. Turn customer emails into quotation drafts, flag invoice errors and capture inspections digitally. Your team stays in control.",
       illustration: illustration("quotation", lang),
+      visualGradient: "blue-mint" as const,
       actions: [
         contact,
         {
@@ -166,11 +167,11 @@ export function homepageContent(lang: Lang) {
     },
     solutions: {
       title: es
-        ? "¿Qué podemos automatizar en tu empresa?"
-        : "What can we automate for your business?",
+        ? "Envía ofertas más rápido, detecta errores y reduce el papeleo."
+        : "Get quotes out faster, catch errors and cut paperwork.",
       description: es
-        ? "Empieza por las tareas que más tiempo quitan a tu equipo."
-        : "Start with the tasks that consume the most time in your business.",
+        ? "Automatiza las tareas diarias de ventas, finanzas y operaciones, desde los correos entrantes hasta las órdenes de producción."
+        : "Automate everyday tasks across sales, finance and operations, from incoming emails to shop floor work orders.",
       items: [solutions[0], solutions[7], ...solutions.slice(1, 7)].map((entry) => ({
         title: t(entry.title),
         description: t(entry.description),
@@ -180,17 +181,17 @@ export function homepageContent(lang: Lang) {
     statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
     showcase: {
       title: es ? "Tus procesos de negocio, en un solo lugar." : "Your business processes, all in one place.",
-      description: es ? "Una plataforma para ventas, compras y operaciones. Descubre cómo funciona cada proceso." : "One platform for sales, purchasing and operations. Explore how each workflow works.",
+      description: es ? "Una plataforma para ventas, compras y operaciones. Descubre cómo funciona cada proceso." : "One platform for sales, purchasing and operations. Explore the workflows for each team.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
         actions: [explore(tabPaths[i].path, t(tabPaths[i].linkLabel))],
       })),
     },
     industries: {
-      title: es ? "Soluciones para tu sector" : "Solutions for your industry",
+      title: es ? "Mantén la producción en marcha, las inspecciones al día y las cuentas en orden." : "Keep production moving, inspections on track and accounts in order.",
       description: es
-        ? "Automatiza procesos reales con herramientas adaptadas a la forma de trabajar de tu equipo."
-        : "Automate real business processes with tools that fit the way your team works.",
+        ? "Conecta los registros de producción, el seguimiento del mantenimiento y la revisión de facturas de proveedores en una sola plataforma."
+        : "Connect shop floor records, maintenance follow-up and supplier invoice checks in one platform.",
       items: industryItems,
     },
     implementation: {

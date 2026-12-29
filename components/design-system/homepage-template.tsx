@@ -48,7 +48,7 @@ export function HomepageTemplate({
             {...c.showcase}
             id="teams"
             variant="pill"
-            visualBackground="soft"
+            visualBackground="varied"
             tone="light"
           />
           <VisualCards

@@ -18,8 +18,9 @@ import {
 export type Theme = "processspark" | "industrial" | "services";
 export type Tone = "light" | "tint" | "wash" | "dark";
 export type BackgroundPreset = "brand" | "cool" | "warm" | "neutral";
+export type IllustrationGradient = "blue" | "mint" | "peach" | "blue-mint" | "peach-blue" | "mint-blue";
 export type Action = { label: string; href: string };
-export type ImageAsset = { src: string; alt: string; caption?: string; fit?: "cover" | "contain"; background?: "illustration" };
+export type ImageAsset = { src: string; alt: string; caption?: string; fit?: "cover" | "contain"; background?: "illustration"; gradient?: IllustrationGradient };
 export type CardItem = {
   title: string;
   description?: string;
@@ -126,7 +127,7 @@ function Section({
 
 export function ProductVisual({ image }: { image: ImageAsset }) {
   return (
-    <figure className="psds-visual" data-fit={image.fit ?? "cover"} data-visual-background={image.background}>
+    <figure className="psds-visual" data-fit={image.fit ?? "cover"} data-visual-background={image.background} data-illustration-gradient={image.gradient}>
       {/* A regular image keeps reusable components independent of Next.js. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -149,6 +150,7 @@ export function Hero({
   image,
   illustration,
   overview,
+  visualGradient,
   tone = "dark",
   variant = "wide",
   id,
@@ -158,6 +160,7 @@ export function Hero({
   image?: ImageAsset;
   illustration?: IllustrationScene;
   overview?: IllustrationOverviewData;
+  visualGradient?: IllustrationGradient;
   variant?: "wide" | "contained" | "compact" | "gradient";
 }) {
   const content = (
@@ -179,7 +182,7 @@ export function Hero({
   );
   const single = !image && !illustration && !overview;
   return (
-    <section className="psds-hero" data-tone={variant === "gradient" ? undefined : tone} data-variant={variant} data-overview={!!overview} id={id}>
+    <section className="psds-hero" data-tone={variant === "gradient" ? undefined : tone} data-variant={variant} data-overview={!!overview} data-illustration-gradient={visualGradient} id={id}>
       {variant === "gradient" ? (
         <div className="psds-shell">
           <div className="psds-gradient-panel psds-split" data-tone={tone} data-single={single}>
@@ -266,6 +269,7 @@ export type ShowcaseTab = {
   image?: ImageAsset;
   illustration?: IllustrationScene;
   photo?: ImageAsset;
+  gradient?: IllustrationGradient;
   actions?: Action[];
 };
 export function TabbedShowcase({
@@ -279,7 +283,7 @@ export function TabbedShowcase({
 }: SectionBase & {
   tabs: ShowcaseTab[];
   variant?: "standard" | "pill" | "context";
-  visualBackground?: "soft" | "vivid";
+  visualBackground?: "soft" | "vivid" | "varied";
 }) {
   const [selected, setSelected] = useState(0);
   const uid = useId();
@@ -346,7 +350,7 @@ export function TabbedShowcase({
                 <Actions actions={tab.actions} />
               </div>
               {(tab.illustration || tab.image) && (
-                <div className="psds-tab-visual" data-background={visualBackground}>
+                <div className="psds-tab-visual" data-background={visualBackground} data-illustration-gradient={visualBackground === "varied" ? tab.gradient : undefined}>
                   {tab.illustration ? (
                     <ProductIllustration scene={tab.illustration} photo={tab.photo} />
                   ) : tab.image && (

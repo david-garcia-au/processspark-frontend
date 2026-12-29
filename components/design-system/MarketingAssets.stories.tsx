@@ -21,7 +21,7 @@ type MarketingArgs = {
   subheading?: string;
   showSubheading?: boolean;
   backgroundPreset?: BackgroundPreset;
-  visualBackground?: "soft" | "vivid";
+  visualBackground?: "soft" | "vivid" | "varied";
   heroTone?: "light" | "dark";
   artwork?: SceneKey | "none";
   cardBackground?: BackgroundPreset | "mixed";
@@ -54,8 +54,8 @@ function subheading(args: Partial<MarketingArgs>, localized: string) {
 const invoiceIcons = [ScanLine, ClipboardCheck, FileSearch, Workflow];
 
 export const BusinessAreaTabs: Story = {
-  args: { visualBackground: "soft" },
-  argTypes: { visualBackground: { control: "inline-radio", options: ["soft", "vivid"] } },
+  args: { visualBackground: "varied" },
+  argTypes: { visualBackground: { control: "inline-radio", options: ["soft", "varied", "vivid"] } },
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return <TabbedShowcase title={c.tabsTitle} description={subheading(args, c.tabsDescription)} tabs={c.tabs} variant="pill" visualBackground={args.visualBackground} />;

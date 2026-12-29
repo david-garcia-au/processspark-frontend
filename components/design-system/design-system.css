@@ -1392,3 +1392,34 @@
 
 /* Industry visuals fill the original photo slot without resizing the body. */
 .psds-grid[data-variant="image-first"] .psds-industry-art { align-self: stretch; }
+
+/* Brand-derived illustration gradients. The visual chooses a preset independently
+   of its fragment/status palette. The existing closing CTA remains untouched. */
+.psds [data-illustration-gradient="blue"] {
+  --ds-illustration-surface: linear-gradient(135deg,
+    color-mix(in srgb, var(--ds-brand) 44%, white), #fff 100%);
+}
+.psds [data-illustration-gradient="mint"] {
+  --ds-illustration-surface: linear-gradient(35deg,
+    color-mix(in srgb, var(--ds-card-accent-end) 88%, white), #fff 100%);
+}
+.psds [data-illustration-gradient="peach"] {
+  --ds-illustration-surface: linear-gradient(260deg,
+    color-mix(in srgb, var(--ds-accent) 43%, white), #fff 100%);
+}
+.psds [data-illustration-gradient="blue-mint"] {
+  --ds-illustration-surface: linear-gradient(145deg,
+    color-mix(in srgb, var(--ds-brand) 39%, white),
+    color-mix(in srgb, var(--ds-bg) 90%, var(--ds-brand)) 48%,
+    color-mix(in srgb, var(--ds-card-accent-end) 72%, white));
+}
+.psds [data-illustration-gradient="peach-blue"] {
+  --ds-illustration-surface: linear-gradient(115deg,
+    color-mix(in srgb, var(--ds-accent) 34%, white),
+    #fff 48%, color-mix(in srgb, var(--ds-brand) 31%, white));
+}
+.psds [data-illustration-gradient="mint-blue"] {
+  --ds-illustration-surface: linear-gradient(215deg,
+    color-mix(in srgb, var(--ds-card-accent-end) 79%, white),
+    #fff 48%, color-mix(in srgb, var(--ds-brand) 32%, white));
+}
