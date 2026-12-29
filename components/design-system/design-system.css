@@ -1260,7 +1260,7 @@
   opacity: .55;
 }
 .psds-homepage > .psds-hero .psds-illustration-stage {
-  background: var(--ds-surface-gradient);
+  background: var(--pi-gradient, var(--ds-surface-gradient));
   border: 1px solid var(--ds-line);
   border-radius: var(--ds-radius);
   padding: clamp(20px, 4vw, 52px);
@@ -1307,4 +1307,11 @@
   .psds-homepage .psds-cta-artwork-composition > :not(:nth-child(2)) {
     display: none;
   }
+}
+
+/* The illustration owns its workflow-specific colour; the page keeps the
+   incumbent navy/white brand surfaces. Avoid a second frame in tab showcases. */
+.psds-tab-visual > .psds-illustration[data-presentation="framed"] { border: 0; }
+.psds-tab-visual[data-background="vivid"] > .psds-illustration:not([data-photo="true"]) .psds-illustration-stage {
+  background: var(--ds-surface-vivid);
 }

@@ -1,4 +1,4 @@
-import type { IllustrationScene } from "./product-illustration";
+import type { IllustrationScene, IllustrationPalette, IllustrationRowTone } from "./product-illustration";
 import type { Lang } from "./examples";
 import { visuals } from "./examples";
 
@@ -227,8 +227,28 @@ export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
     quality: visuals.quality,
     paperwork: visuals.forms,
   };
+  const palettes: Record<SceneKey, IllustrationPalette> = {
+    quotation: "blue", invoice: "peach", production: "aqua", quality: "violet", paperwork: "mint",
+  };
+  const rowTones: Record<SceneKey, (IllustrationRowTone | undefined)[]> = {
+    quotation: [undefined, "info", "info"],
+    invoice: [undefined, undefined, "attention"],
+    production: [undefined, "info", undefined],
+    quality: ["attention", "info", undefined],
+    paperwork: [undefined, undefined, "success"],
+  };
+  const scene = (lang === "es" ? spanish : english)[key];
+  // Existing contextual demo photography, not customer or employee identities.
+  const portrait = key === "quotation" ? {
+    src: "/images/demo-matt.webp", alt: "", position: "center", crop: "inset(5% 19% 50% 52%)",
+  } : key === "quality" ? {
+    src: "/images/demo-maria.webp", alt: "", position: "44% 25%",
+  } : undefined;
   return {
-    ...(lang === "es" ? spanish : english)[key],
+    ...scene,
+    palette: palettes[key],
+    panel: { ...scene.panel, tone: palettes[key], rows: scene.panel.rows.map((row, i) => ({ ...row, tone: rowTones[key][i] })) },
+    outcome: { ...scene.outcome, portrait },
     reference: references[key],
   };
 }

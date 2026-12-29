@@ -35,11 +35,11 @@ export function marketingContent(lang: Lang) {
   };
   const quote = {
     title: es
-      ? "Prepara ofertas más rápido y gana más oportunidades."
-      : "Send quotations faster and win more business.",
+      ? "Convierte correos de clientes en ofertas listas para revisar."
+      : "Turn customer emails into ready-to-review quotations.",
     description: es
-      ? "Convierte las solicitudes de tus clientes en ofertas listas para revisar. La IA identifica productos, comprueba precios y prepara el borrador para que tu equipo se centre en vender."
-      : "Turn incoming customer enquiries into ready-to-review quotations. AI identifies products, checks prices and prepares the quote, so your team can focus on selling.",
+      ? "La IA extrae productos y cantidades de las solicitudes, utiliza los precios de tu catálogo y prepara el borrador. Tu equipo lo revisa antes de enviarlo."
+      : "AI extracts products and quantities from incoming requests, uses your catalogue prices and prepares the draft. Your sales team reviews it before sending.",
     illustration: illustration("quotation", lang),
     actions: [explore],
   };
@@ -152,8 +152,9 @@ export function marketingContent(lang: Lang) {
     const m = modeRows[i];
     const scene: IllustrationScene = {
       title: mode.title,
+      palette: (["blue", "aqua", "violet"] as const)[i],
       source: { label: "", value: "", icon: "workflow" },
-      panel: { title: m.heading, rows: m.rows },
+      panel: { title: m.heading, rows: m.rows, tone: (["blue", "aqua", "violet"] as const)[i] },
       outcome: { title: m.outcome, description: m.detail, status: "neutral" },
     };
     return { ...mode, illustration: scene };

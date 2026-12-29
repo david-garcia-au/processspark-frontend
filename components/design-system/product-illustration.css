@@ -226,3 +226,66 @@
   .psds-illustration-overview > :nth-child(2),
   .psds-illustration-overview > :last-child { width: 100%; }
 }
+
+/* Marketing illustration palettes: stronger colour lives inside the product
+   visuals, not on the surrounding page. Semantic row/status colours are separate. */
+.psds-illustration,
+.psds-illustration-panel {
+  --pi-hue: #3456cb;
+  --pi-wash: #e8eeff;
+  --pi-gradient: radial-gradient(ellipse at 8% 10%, #b8dff7 0%, transparent 58%),
+    radial-gradient(ellipse at 100% 100%, #f8c9a9 0%, transparent 65%),
+    linear-gradient(145deg, #d6e2ff 15%, #a5b9ef 100%);
+}
+.psds-illustration[data-palette="peach"], .psds-illustration-panel[data-palette="peach"] {
+  --pi-hue: #a64f1b; --pi-wash: #fff0de;
+  --pi-gradient: radial-gradient(ellipse at 96% 2%, #eed1f8 0%, transparent 57%),
+    linear-gradient(135deg, #ffe7c5 0%, #f7b6a0 100%);
+}
+.psds-illustration[data-palette="aqua"], .psds-illustration-panel[data-palette="aqua"] {
+  --pi-hue: #12617a; --pi-wash: #e0f4f8;
+  --pi-gradient: radial-gradient(ellipse at 94% 4%, #cbd4ff 0%, transparent 60%),
+    linear-gradient(145deg, #d3f0f3, #81c9da);
+}
+.psds-illustration[data-palette="violet"], .psds-illustration-panel[data-palette="violet"] {
+  --pi-hue: #6942a4; --pi-wash: #f2eaff;
+  --pi-gradient: radial-gradient(ellipse at 95% 4%, #f9c9cd 0%, transparent 55%),
+    linear-gradient(135deg, #e9ddff, #bfb0ed);
+}
+.psds-illustration[data-palette="mint"], .psds-illustration-panel[data-palette="mint"] {
+  --pi-hue: #186651; --pi-wash: #e2f6ed;
+  --pi-gradient: radial-gradient(ellipse at 4% 0%, #f9e6bd 0%, transparent 60%),
+    linear-gradient(150deg, #e1f6e9, #96d5c9);
+}
+.psds-illustration[data-presentation="framed"]:not([data-photo="true"]) .psds-illustration-stage {
+  background: var(--pi-gradient);
+}
+.psds-illustration[data-presentation="framed"]:not([data-photo="true"]) {
+  border-color: transparent;
+}
+.psds-illustration-source[data-icon="document"] .psds-illustration-icon { color: #6942a4; background: #f2eaff; }
+.psds-illustration-source[data-icon="layers"] .psds-illustration-icon { color: #12617a; background: #e0f4f8; }
+.psds-illustration-source[data-icon="workflow"] .psds-illustration-icon { color: #186651; background: #e2f6ed; }
+.psds-illustration-panel-heading { background: var(--pi-wash); }
+.psds-illustration-dot { background: var(--pi-hue); }
+.psds-illustration-panel dd[data-value-tone] {
+  border-radius: 5px;
+  padding: 2px 6px;
+  max-width: 15ch;
+}
+.psds-illustration-panel dd[data-value-tone="info"] { background: #e8eeff; color: #263f9b; }
+.psds-illustration-panel dd[data-value-tone="attention"] { background: #fff0de; color: #923b13; }
+.psds-illustration-panel dd[data-value-tone="success"] { background: #e2f6ed; color: #126044; }
+.psds-illustration-outcome[data-status="neutral"] { border-left-color: #157b89; }
+.psds-illustration-outcome[data-status="neutral"] .psds-illustration-icon { color: #12617a; background: #e0f4f8; }
+.psds-illustration-outcome[data-status="success"] { border-left-color: #23835d; }
+.psds-illustration-reviewer {
+  width: 58px; height: 58px; flex: none;
+  border-radius: 13px; object-fit: cover;
+  border: 2px solid #fff;
+  background: #e0f4f8;
+  box-shadow: 0 0 0 1px #c7dce2;
+}
+.psds-illustration[data-presentation="framed"] .psds-illustration-fragment {
+  box-shadow: 0 9px 24px #182c5620, 0 2px 5px #182c5610;
+}
