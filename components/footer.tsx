@@ -30,6 +30,8 @@ type FooterProps = {
   page?: PageId;
   /** Locale-less path of this exact page, when it is not the page's root. */
   path?: string;
+  /** Optional review-only navigation labels and destinations. */
+  previewLinks?: { explore: { label: string; href: string }[]; solutions: { id: string; href: string; label: string }[] };
 };
 
 export function Footer({
@@ -39,6 +41,7 @@ export function Footer({
   brandLabel,
   page = "home",
   path,
+  previewLinks,
 }: FooterProps) {
   const here = path ?? pagePath(page);
   const current = (href: string) =>
@@ -80,6 +83,7 @@ export function Footer({
           <div>
             <h2 className="site-footer-title">{copy.exploreHeading}</h2>
             <ul className="site-footer-links">
+              {previewLinks?.explore.map(item => <li key={item.href}><SiteLink href={item.href}>{item.label}</SiteLink></li>)}
               <li>
                 <SiteLink
                   href={localePath(lang, "/demos")}
@@ -153,10 +157,10 @@ export function Footer({
               </SiteLink>
             </h2>
             <ul className="site-footer-links site-footer-solutions">
-              {footerProducts(lang).map((item) => (
+              {(previewLinks?.solutions ?? footerProducts(lang).map(item => ({ ...item, label: item.shortName }))).map((item) => (
                 <li key={item.id}>
                   <SiteLink href={item.href} aria-current={current(item.href)}>
-                    {item.shortName}
+                    {item.label}
                   </SiteLink>
                 </li>
               ))}

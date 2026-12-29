@@ -1,4 +1,6 @@
-import { Header } from "@/components/header";
+import { HeaderBar } from "@/components/header-bar";
+import { architectureMenus } from "./architecture";
+import { localePath } from "@/lib/i18n";
 import { Footer } from "@/components/footer";
 import { ConsentBanner } from "@/components/consent-banner";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -13,26 +15,37 @@ export function SiteNavigation({
   hasContact,
 }: ChromeProps & { hasContact?: boolean }) {
   const dict = getDictionary(lang);
+  const here = path ?? (page === "home" ? "/" : `/${page}`);
+  const contactHref = hasContact || page === "home" ? "#contact" : `${localePath(lang)}#contact`;
   return (
-    <Header
+    <HeaderBar
       lang={lang}
       copy={dict.header}
       switcherCopy={dict.languageSwitcher}
       brandLabel={dict.common.brandLabel}
-      mediaCopy={dict.media}
       page={page}
-      path={path}
-      hasContact={hasContact}
+      path={here}
+      menus={architectureMenus(lang, here, contactHref)}
+      cards={{}}
+      contactHref={contactHref}
+      architecturePreview
     />
   );
 }
 
 export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
   const dict = getDictionary(lang);
+  const here = path ?? (page === "home" ? "/" : `/${page}`);
+  const data = architectureMenus(lang, here, page === "home" || here === "/platform" ? "#contact" : `${localePath(lang)}#contact`);
+  const previewLinks = {
+    explore: data.filter(menu => menu.id === "platform" || menu.id === "services").map(({ label, href }) => ({ label, href })),
+    solutions: data.find(menu => menu.id === "solutions")!.columns.slice(0, 5).flatMap(column => column.items).map(({ id, label, href }) => ({ id, label, href })),
+  };
   return (
     <Footer
       lang={lang}
       copy={dict.footer}
+      previewLinks={previewLinks}
       switcherCopy={dict.languageSwitcher}
       brandLabel={dict.common.brandLabel}
       page={page}

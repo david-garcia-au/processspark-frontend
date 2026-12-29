@@ -113,6 +113,8 @@ type HeaderProps = {
   cards: Partial<Record<MenuId, ReactNode>>;
   /** Where the primary button goes. */
   contactHref: string;
+  /** Review-only information architecture; production callers keep the existing chrome. */
+  architecturePreview?: boolean;
 };
 
 export function HeaderBar({
@@ -125,6 +127,7 @@ export function HeaderBar({
   menus,
   cards,
   contactHref,
+  architecturePreview = false,
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
@@ -272,7 +275,7 @@ export function HeaderBar({
   };
 
   return (
-    <header className="header">
+    <header className="header" data-architecture-preview={architecturePreview || undefined}>
       <div className="shell nav">
         <Brand
           label={brandLabel}

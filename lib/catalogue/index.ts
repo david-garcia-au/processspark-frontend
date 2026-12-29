@@ -376,7 +376,7 @@ export type MenuColumn = {
   more?: { href: string; label: string };
 };
 export type Menu = {
-  id: "solve" | "solutions" | "resources";
+  id: "solve" | "solutions" | "resources" | "platform" | "services";
   label: string;
   href: string;
   toggleLabel: string;

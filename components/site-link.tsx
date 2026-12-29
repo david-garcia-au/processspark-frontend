@@ -30,7 +30,8 @@ export function SiteLink({
   href,
   ...props
 }: ComponentProps<"a"> & { href: string }) {
-  if (href.startsWith("#")) return <a href={href} {...props} />;
+  // Storybook review-only iframe destinations are real documents, not Next routes.
+  if (href.startsWith("#") || href.startsWith("/iframe.html?")) return <a href={href} {...props} />;
   return <Link href={href} {...props} />;
 }
 

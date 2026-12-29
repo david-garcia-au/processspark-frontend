@@ -22,6 +22,7 @@ export type IllustrationGradient = "blue" | "navy" | "peach" | "blue-navy" | "pe
 export type Action = { label: string; href: string };
 export type ImageAsset = { src: string; alt: string; caption?: string; fit?: "cover" | "contain"; background?: "illustration"; gradient?: IllustrationGradient };
 export type CardItem = {
+  id?: string;
   title: string;
   description?: string;
   link?: Action;
@@ -388,7 +389,7 @@ export function ContentGrid({
     <Section title={title} description={description} tone={tone} id={id}>
       <div className="psds-grid" data-columns={columns} data-variant={variant} data-card-accent={cardAccent}>
         {items.map((i) => (
-          <article className="psds-card" key={i.title}>
+          <article className="psds-card" id={i.id} key={i.title}>
             {i.icon && <span className="psds-icon">{i.icon}</span>}
             <h3>{i.title}</h3>
             {i.description && <p>{i.description}</p>}
