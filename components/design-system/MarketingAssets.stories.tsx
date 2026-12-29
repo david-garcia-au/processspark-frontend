@@ -84,7 +84,8 @@ export const ImplementationOptions: Story = {
         title={c.implementationTitle}
         description={subheading(args, c.implementationDescription)}
         items={c.modes}
-        variant="copy-first"
+        tone="tint"
+        variant="service-options"
         cardAccent={args.cardAccent}
         actions={[c.contact]}
       />

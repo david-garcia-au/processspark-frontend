@@ -55,7 +55,7 @@
   --ds-gutter: clamp(20px, 5vw, 64px);
   /* Marketing typography; product UI fragments have their own compact scale. */
   --ds-h1: clamp(2.25rem, 4vw, 3.5rem);
-  --ds-h2: clamp(1.75rem, 2.78vw, 2.5rem);
+  --ds-h2: clamp(1.875rem, 1.15rem + 2.1vw, 3rem);
   --ds-h3: clamp(1.25rem, 1.53vw, 1.375rem);
   --ds-feature-heading: clamp(1.5rem, 2.23vw, 2rem);
   --ds-subheading: clamp(1rem, 1.25vw, 1.125rem);
@@ -715,6 +715,60 @@
   padding: 24px;
   gap: var(--ds-card-gap);
 }
+/* Service options are a comparison, not a simulated workflow. The ownership
+   rows are part of the outer card, with no inner panels or ornamental UI. */
+.psds-grid[data-variant="service-options"] > .psds-card {
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-line);
+  background: var(--ds-bg);
+  overflow: hidden;
+}
+.psds-grid[data-variant="service-options"] .psds-card-body {
+  width: 100%;
+  flex: 1;
+  align-content: start;
+}
+.psds-responsibilities {
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--ds-card-padding) var(--ds-card-padding);
+}
+.psds-responsibilities > div {
+  min-width: 0;
+  padding-block: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--ds-line);
+}
+.psds-responsibilities > div:last-child { padding-bottom: 0; }
+.psds-responsibilities dt {
+  color: var(--ds-muted);
+  font-size: var(--ds-small);
+  overflow-wrap: anywhere;
+}
+.psds-responsibilities dd {
+  margin: 0;
+  max-width: 100%;
+  color: var(--ds-brand-ink);
+  background: color-mix(in srgb, var(--ds-brand) 9%, white);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: var(--ds-small);
+  font-weight: var(--ds-label-weight);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.psds-responsibilities dd[data-owner="processspark"] {
+  color: #126354;
+  background: #e4f4ee;
+}
+@media (max-width: 360px) {
+  .psds-responsibilities > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .psds-responsibilities dd { justify-self: start; }
+}
+
 .psds-cta-illustrated {
   padding: var(--ds-panel-padding);
   border-radius: var(--ds-radius);
@@ -1290,15 +1344,20 @@
     mask-image: none;
   }
   .psds-homepage .psds-cta-artwork-composition {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
     width: 100%;
     max-width: 340px;
     margin-inline: auto;
     transform: none;
     opacity: 1;
   }
-  .psds-homepage .psds-cta-artwork-composition > :not(:nth-child(2)) {
-    display: none;
+  .psds-homepage .psds-cta-artwork-composition > :first-child { display: none; }
+  .psds-homepage .psds-cta-artwork-composition > :nth-child(2),
+  .psds-homepage .psds-cta-artwork-composition > :last-child {
+    grid-area: auto;
+    width: 100%;
   }
 }
 

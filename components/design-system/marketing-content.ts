@@ -1,7 +1,7 @@
 /** Candidate marketing content, independent of Storybook. Reuse these objects on
  * the real website after approval. Links are preview anchors for now. */
 import { illustration } from "./illustration-content";
-import type { IllustrationScene, IllustrationOverviewData } from "./product-illustration";
+import type { IllustrationOverviewData } from "./product-illustration";
 import { copy, type Lang } from "./examples";
 import type { Action, CardItem, ShowcaseTab } from "./sections";
 
@@ -98,74 +98,23 @@ export function marketingContent(lang: Lang) {
   ];
   const modeRows = es
     ? [
-        {
-          heading: "Tu equipo configura",
-          rows: [
-            { label: "Formularios", value: "Tu equipo" },
-            { label: "Reglas y flujos", value: "Tu equipo" },
-          ],
-          outcome: "Tú marcas el ritmo",
-          detail: "Control de la configuración.",
-        },
-        {
-          heading: "Configuración compartida",
-          rows: [
-            { label: "Tu proceso", value: "Tu equipo" },
-            { label: "Orientación", value: "ProcessSpark" },
-          ],
-          outcome: "Avanzamos juntos",
-          detail: "Apoyo durante la configuración.",
-        },
-        {
-          heading: "Implantación gestionada",
-          rows: [
-            { label: "Diseño y configuración", value: "ProcessSpark" },
-            { label: "Validación", value: "Tu equipo" },
-          ],
-          outcome: "Nos ocupamos de la técnica",
-          detail: "Con tu participación en la validación.",
-        },
+        [{ label: "Formularios", value: "Tu equipo" }, { label: "Reglas y flujos", value: "Tu equipo" }],
+        [{ label: "Tu proceso", value: "Tu equipo" }, { label: "Orientación", value: "ProcessSpark" }],
+        [{ label: "Diseño y configuración", value: "ProcessSpark" }, { label: "Validación", value: "Tu equipo" }],
       ]
     : [
-        {
-          heading: "Your team configures",
-          rows: [
-            { label: "Forms", value: "Your team" },
-            { label: "Rules and workflows", value: "Your team" },
-          ],
-          outcome: "Work at your own pace",
-          detail: "You control the configuration.",
-        },
-        {
-          heading: "Configure together",
-          rows: [
-            { label: "Your process", value: "Your team" },
-            { label: "Guidance", value: "ProcessSpark" },
-          ],
-          outcome: "Build with our support",
-          detail: "Guidance as you configure.",
-        },
-        {
-          heading: "Managed implementation",
-          rows: [
-            { label: "Design and setup", value: "ProcessSpark" },
-            { label: "Validation", value: "Your team" },
-          ],
-          outcome: "We handle the technical work",
-          detail: "Your team validates the result.",
-        },
+        [{ label: "Forms", value: "Your team" }, { label: "Rules and workflows", value: "Your team" }],
+        [{ label: "Your process", value: "Your team" }, { label: "Guidance", value: "ProcessSpark" }],
+        [{ label: "Design and setup", value: "ProcessSpark" }, { label: "Validation", value: "Your team" }],
       ];
-  const modes = c.implementation.map((mode, i): CardItem => {
-    const m = modeRows[i];
-    const scene: IllustrationScene = {
-      title: mode.title,
-      palette: (["blue", "aqua", "violet"] as const)[i],
-      source: { label: "", value: "", icon: "workflow" },
-      panel: { title: m.heading, rows: m.rows, tone: (["blue", "aqua", "violet"] as const)[i] },
-      outcome: { title: m.outcome, description: m.detail, status: "neutral" },
-    };
-    return { ...mode, illustration: scene };
-  });
+  const modes = c.implementation.map((mode, i): CardItem => ({
+    ...mode,
+    responsibilities: modeRows[i].map(row => ({
+      label: row.label,
+      owner: row.value,
+      tone: row.value === "ProcessSpark" ? "processspark" : "team",
+    })),
+  }));
   return {
     quote,
     contact,

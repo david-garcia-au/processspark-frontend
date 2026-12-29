@@ -206,7 +206,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Cuéntanos dónde pierde tiempo tu equipo. Exploramos qué se puede automatizar y qué decisiones deben seguir en manos de las personas."
         : "Show us where your team loses time. We’ll explore what can be automated and which decisions should stay with your people.",
-      illustration: illustration("paperwork", lang),
+      illustration: illustration("quotation", lang),
       actions: [
         contact,
         {

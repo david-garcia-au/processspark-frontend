@@ -60,11 +60,11 @@ export function HomepageTemplate({
           <VisualCards
             {...c.implementation}
             id="approach"
-            variant="copy-first"
+            variant="service-options"
             tone="tint"
           />
           <FAQSection {...c.faq} id="faq" layout="centered" tone="light" />
-          <CTABanner {...c.cta} variant="background" backgroundPreset="brand" tone="dark" />
+          <CTABanner {...c.cta} variant="background" backgroundPreset="brand" tone="light" />
           <ContactSection
             title={c.contact.title}
             description={c.contact.description}

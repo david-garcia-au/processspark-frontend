@@ -12,7 +12,7 @@ export function FoundationPreview({ lang = "en" }: { lang?: Lang }) {
           <h1>{es ? "Título de página" : "Page heading"}</h1>
         </div>
         <div className="psds-type-specimen">
-          <p className="psds-small-label">H2 · 28–40 px · 650</p>
+          <p className="psds-small-label">H2 · 30–48 px · 650</p>
           <h2>{es ? "Título de sección" : "Section heading"}</h2>
         </div>
         <div className="psds-type-specimen">

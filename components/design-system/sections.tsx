@@ -28,6 +28,7 @@ export type CardItem = {
   icon?: ReactNode;
   illustration?: IllustrationScene;
   industryIllustration?: IndustryIllustrationData;
+  responsibilities?: { label: string; owner: string; tone?: "team" | "processspark" }[];
   backgroundPreset?: BackgroundPreset;
   subtitle?: string;
   photoPosition?: string;
@@ -445,7 +446,7 @@ export function VisualCards({
 }: SectionBase & {
   items: CardItem[];
   columns?: 2 | 3 | 4;
-  variant?: "image-first" | "copy-first" | "illustrated" | "editorial" | "media-first" | "photo-overlay";
+  variant?: "image-first" | "copy-first" | "illustrated" | "editorial" | "media-first" | "photo-overlay" | "service-options";
   cardAccent?: "gradient" | "none";
   actions?: Action[];
   introParagraphs?: string[];
@@ -497,7 +498,17 @@ export function VisualCards({
                 )
               )}
             </div>
-            {variant !== "image-first" && variant !== "media-first" && (i.illustration || i.image) && (
+            {variant === "service-options" && i.responsibilities?.length ? (
+              <dl className="psds-responsibilities">
+                {i.responsibilities.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd data-owner={row.tone ?? "team"}>{row.owner}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {variant !== "image-first" && variant !== "media-first" && variant !== "service-options" && (i.illustration || i.image) && (
               <div className="psds-card-visual">
                 {i.illustration ? (
                   variant === "editorial" ? (
