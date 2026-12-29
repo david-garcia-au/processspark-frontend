@@ -11,6 +11,7 @@ import {
   FAQSection,
 } from "./sections";
 import { marketingContent } from "./marketing-content";
+import { homepageContent } from "./homepage-content";
 import type { Lang } from "./examples";
 import { illustration, type SceneKey } from "./illustration-content";
 
@@ -230,6 +231,13 @@ export const RelatedSolutionCards: Story = {
         cardAccent={args.cardAccent}
       />
     );
+  },
+};
+
+export const IndustryOutlineCards: Story = {
+  render: (args, ctx) => {
+    const c = homepageContent(locale(args, ctx.globals)).industries;
+    return <VisualCards {...c} description={subheading(args, c.description)} variant="image-first" />;
   },
 };
 

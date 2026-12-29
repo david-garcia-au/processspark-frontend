@@ -96,24 +96,17 @@ export function marketingContent(lang: Lang) {
       },
     },
   ];
-  const modeRows = es
-    ? [
-        [{ label: "Formularios", value: "Tu equipo" }, { label: "Reglas y flujos", value: "Tu equipo" }],
-        [{ label: "Tu proceso", value: "Tu equipo" }, { label: "Orientación", value: "ProcessSpark" }],
-        [{ label: "Diseño y configuración", value: "ProcessSpark" }, { label: "Validación", value: "Tu equipo" }],
-      ]
-    : [
-        [{ label: "Forms", value: "Your team" }, { label: "Rules and workflows", value: "Your team" }],
-        [{ label: "Your process", value: "Your team" }, { label: "Guidance", value: "ProcessSpark" }],
-        [{ label: "Design and setup", value: "ProcessSpark" }, { label: "Validation", value: "Your team" }],
-      ];
+  const responsibilityLabels = es
+    ? ["Configuración de la plataforma", "Migración de datos", "Puesta en marcha y orientación"]
+    : ["Platform configuration", "Data migration", "Rollout & guidance"];
+  const ownership = [
+    { owner: es ? "Tu equipo" : "Your team", tone: "team" },
+    { owner: es ? "Ambos equipos" : "Together", tone: "shared" },
+    { owner: "ProcessSpark", tone: "processspark" },
+  ] as const;
   const modes = c.implementation.map((mode, i): CardItem => ({
     ...mode,
-    responsibilities: modeRows[i].map(row => ({
-      label: row.label,
-      owner: row.value,
-      tone: row.value === "ProcessSpark" ? "processspark" : "team",
-    })),
+    responsibilities: responsibilityLabels.map(label => ({ label, ...ownership[i] })),
   }));
   return {
     quote,
@@ -262,8 +255,8 @@ export function marketingContent(lang: Lang) {
       ? "Información y procesos más claros para las personas que los gestionan."
       : "Give the people managing your business clearer information and processes.",
     implementationDescription: es
-      ? "Configura la solución por tu cuenta, con nuestro apoyo o con una implantación gestionada."
-      : "Choose the level of support that suits your team, from self-service to fully managed implementation.",
+      ? "Elige quién lidera la implantación: tu equipo, ambos equipos o ProcessSpark."
+      : "Choose who leads the implementation: your team, both teams together or ProcessSpark.",
     connected: {
       title: es
         ? "Conecta los procesos que hacen funcionar tu empresa."

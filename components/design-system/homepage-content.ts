@@ -1,7 +1,7 @@
 // Proposed homepage content. Keep copy independent of Storybook and layout.
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
-import { illustration, industryIllustration } from "./illustration-content";
+import { illustration } from "./illustration-content";
 import type { Action, CardItem } from "./sections";
 
 type LocalizedText = [en: string, es: string];
@@ -118,7 +118,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Conecta ofertas, órdenes de producción, controles de calidad y registros del taller."
         : "Connect quotations, production jobs, quality checks and shop floor records.",
-      industryIllustration: industryIllustration("manufacturing", lang),
+      image: { src: "/images/industry-icons/manufacturing-adrian.webp", alt: es ? "Icono de fábrica y retrato de Adrián, operario de producción" : "Factory outline icon and portrait of Adrian, a production worker", fit: "contain" },
       link: {
         label: es ? "Explorar fabricación" : "Explore manufacturing",
         href: route("/industries/manufacturing"),
@@ -129,7 +129,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Digitaliza inspecciones, registra averías y facilita el seguimiento de las intervenciones."
         : "Digitise inspections, capture defects and simplify maintenance follow-up.",
-      industryIllustration: industryIllustration("maintenance", lang),
+      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain" },
       link: {
         label: es ? "Explorar mantenimiento" : "Explore maintenance",
         href: route("/industries/equipment-maintenance"),
@@ -140,7 +140,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Reduce la recopilación manual de documentos y la revisión repetitiva de facturas."
         : "Reduce manual document collection and repetitive invoice checks.",
-      industryIllustration: industryIllustration("accounting", lang),
+      image: { src: "/images/industry-icons/accounting-anna.webp", alt: es ? "Icono de factura y calculadora, con retrato de Anna, contable" : "Invoice and calculator outline icon and portrait of Anna, an accountant", fit: "contain" },
       link: {
         label: es ? "Explorar contabilidad" : "Explore accounting",
         href: route("/industries/accounting-firms"),
@@ -153,8 +153,8 @@ export function homepageContent(lang: Lang) {
         ? "Automatiza ofertas, revisión de facturas y papeleo con IA."
         : "Automate quotes, invoice checks and paperwork with AI.",
       description: es
-        ? "Automatización de procesos para pymes: convierte solicitudes en borradores de oferta, detecta errores en facturas y digitaliza inspecciones. Tu equipo mantiene el control."
-        : "Business process automation for SMEs. Turn customer emails into quotation drafts, flag invoice errors and capture inspections digitally. Your team stays in control.",
+        ? "Una plataforma de automatización de procesos para pymes. Convierte solicitudes en borradores de oferta, detecta errores en facturas y digitaliza inspecciones. Tu equipo mantiene el control."
+        : "One business process automation platform for SMEs. Turn customer emails into quotation drafts, flag invoice errors and capture inspections digitally. Your team stays in control.",
       illustration: illustration("quotation", lang),
       actions: [
         contact,
@@ -179,8 +179,8 @@ export function homepageContent(lang: Lang) {
     },
     statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#teams" }] },
     showcase: {
-      title: es ? "Así funciona en tu empresa." : "See what automation does for your team.",
-      description: es ? "De la solicitud del cliente al control de producción: descubre cada flujo." : "From customer enquiries to shop floor records, explore each workflow.",
+      title: es ? "Tus procesos de negocio, en un solo lugar." : "Your business processes, all in one place.",
+      description: es ? "Una plataforma para ventas, compras y operaciones. Descubre cómo funciona cada proceso." : "One platform for sales, purchasing and operations. Explore how each workflow works.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
         actions: [explore(tabPaths[i].path, t(tabPaths[i].linkLabel))],

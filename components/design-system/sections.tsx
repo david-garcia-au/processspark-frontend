@@ -19,7 +19,7 @@ export type Theme = "processspark" | "industrial" | "services";
 export type Tone = "light" | "tint" | "wash" | "dark";
 export type BackgroundPreset = "brand" | "cool" | "warm" | "neutral";
 export type Action = { label: string; href: string };
-export type ImageAsset = { src: string; alt: string; caption?: string };
+export type ImageAsset = { src: string; alt: string; caption?: string; fit?: "cover" | "contain" };
 export type CardItem = {
   title: string;
   description?: string;
@@ -28,7 +28,7 @@ export type CardItem = {
   icon?: ReactNode;
   illustration?: IllustrationScene;
   industryIllustration?: IndustryIllustrationData;
-  responsibilities?: { label: string; owner: string; tone?: "team" | "processspark" }[];
+  responsibilities?: { label: string; owner: string; tone?: "team" | "processspark" | "shared" }[];
   backgroundPreset?: BackgroundPreset;
   subtitle?: string;
   photoPosition?: string;
@@ -126,7 +126,7 @@ function Section({
 
 export function ProductVisual({ image }: { image: ImageAsset }) {
   return (
-    <figure className="psds-visual">
+    <figure className="psds-visual" data-fit={image.fit ?? "cover"}>
       {/* A regular image keeps reusable components independent of Next.js. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

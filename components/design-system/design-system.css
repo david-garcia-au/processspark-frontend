@@ -479,6 +479,14 @@
   border-radius: 0;
   box-shadow: none;
 }
+.psds-image-card .psds-visual[data-fit="contain"] {
+  background: white;
+  border-bottom: 1px solid var(--ds-line);
+}
+.psds-image-card .psds-visual[data-fit="contain"] img {
+  object-fit: contain;
+  padding: 6px;
+}
 .psds-card-body {
   display: grid;
   gap: var(--ds-card-gap);
@@ -759,6 +767,10 @@
   font-weight: var(--ds-label-weight);
   text-align: center;
   overflow-wrap: anywhere;
+}
+.psds-responsibilities dd[data-owner="shared"] {
+  color: #62439b;
+  background: #f0eafa;
 }
 .psds-responsibilities dd[data-owner="processspark"] {
   color: #126354;
