@@ -1,21 +1,23 @@
-import { menus, type Menu, type MenuItem, type MenuColumn } from "@/lib/catalogue";
+import { menus, type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 type Text = [en: string, es: string];
-type Entry = { id: string; name: Text; description?: Text; path?: string };
+type Entry = { id: string; name: Text; description?: Text; path?: string; icon?: IconName };
 const entry = (id: string, name: Text, path: string): Entry => ({ id, name, path });
 const solution = (id: string, name: Text): Entry => entry(id, name, "/solutions/" + id);
 export const platformModules: Entry[] = [
-  { id: "ai", name: ["AI Automations", "Automatizaciones con IA"], description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/talk-to-your-documents" },
-  { id: "sales", name: ["Sales & Orders", "Ventas y pedidos"], description: ["Prepare quotations from RFQs, manage customer orders and use your catalogue prices.", "Prepara ofertas a partir de solicitudes, gestiona pedidos de clientes y utiliza los precios de tu catálogo."], path: "/solutions/quotes-rfqs" },
-  { id: "procurement", name: ["Procurement", "Compras"], description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/invoice-bookkeeping" },
-  { id: "manufacturing", name: ["Manufacturing", "Fabricación"], description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/industries/manufacturing" },
-  { id: "quality", name: ["Quality Management", "Gestión de calidad"], description: ["Record non-conformances, assign corrective actions and follow issues to resolution.", "Registra no conformidades, asigna acciones correctivas y sigue las incidencias hasta su resolución."], path: "/solutions/quality-management" },
-  { id: "maintenance", name: ["Equipment Maintenance", "Mantenimiento de equipos"], description: ["Digitise inspections, capture defects and manage maintenance follow-up.", "Digitaliza inspecciones, registra averías y gestiona su seguimiento."], path: "/industries/equipment-maintenance" },
-  { id: "workforce", name: ["Workforce", "Personal"], description: ["Manage employee requests, skills, training, time and attendance.", "Gestiona solicitudes de empleados, competencias, formación y control horario."], path: "/solutions/employee-service-desk" },
-  { id: "projects", name: ["Projects", "Proyectos"], description: ["Organise project work and track progress.", "Organiza el trabajo de los proyectos y controla su avance."] },
-  { id: "knowledge", name: ["Documents & Knowledge", "Documentos y conocimiento"], description: ["Find answers in manuals, contracts and business records without searching multiple folders.", "Encuentra respuestas en manuales, contratos y registros sin buscar en múltiples carpetas."], path: "/solutions/talk-to-your-documents" },
-  { id: "forms", name: ["Digital Forms & Workflows", "Formularios y flujos digitales"], description: ["Replace paper forms with digital records and configure approvals and follow-up.", "Sustituye formularios en papel por registros digitales y configura aprobaciones y seguimiento."], path: "/solutions/digitise-paperwork" },
+  { id: "ai", name: ["AI automations", "Automatizaciones con IA"], icon: "lightbulb", description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/talk-to-your-documents" },
+  { id: "sales", name: ["Sales and orders", "Ventas y pedidos"], icon: "chart-column", description: ["Prepare quotations from RFQs, manage customer orders and use your catalogue prices.", "Prepara ofertas a partir de solicitudes, gestiona pedidos de clientes y utiliza los precios de tu catálogo."], path: "/solutions/quotes-rfqs" },
+  { id: "procurement", name: ["Procurement", "Compras"], icon: "package", description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/invoice-bookkeeping" },
+  { id: "manufacturing", name: ["Manufacturing execution", "Ejecución de la producción"], icon: "factory", description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/industries/manufacturing" },
+  { id: "quality", name: ["Quality management", "Gestión de calidad"], icon: "shield-check", description: ["Record non-conformances, assign corrective actions and follow issues to resolution.", "Registra no conformidades, asigna acciones correctivas y sigue las incidencias hasta su resolución."], path: "/solutions/quality-management" },
+  { id: "maintenance", name: ["Equipment maintenance", "Mantenimiento de equipos"], icon: "wrench", description: ["Digitise inspections, capture defects and manage maintenance follow-up.", "Digitaliza inspecciones, registra averías y gestiona su seguimiento."], path: "/industries/equipment-maintenance" },
+  { id: "workforce", name: ["Employee portal", "Portal del empleado"], icon: "users-round", description: ["Give employees a place to submit requests and follow their progress.", "Ofrece a los empleados un lugar para registrar solicitudes y consultar su estado."], path: "/solutions/employee-service-desk" },
+  { id: "training", name: ["Training and skills", "Formación y competencias"], icon: "id-card", description: ["Record training and skills, and check operator competencies against the requirements of each operation.", "Registra la formación y las competencias, y comprueba las cualificaciones necesarias para cada operación."], path: "/industries/manufacturing#competency" },
+  { id: "time-attendance", name: ["Time and attendance", "Control horario y asistencia"], icon: "hourglass", description: ["Manage working time and attendance records.", "Gestiona los registros de jornada laboral y asistencia."] },
+  { id: "projects", name: ["Project management", "Gestión de proyectos"], icon: "clipboard-list", description: ["Organise project work and track progress.", "Organiza el trabajo de los proyectos y controla su avance."] },
+  { id: "knowledge", name: ["Documents and knowledge", "Documentos y conocimiento"], icon: "book-open", description: ["Find answers in manuals, contracts and business records without searching multiple folders.", "Encuentra respuestas en manuales, contratos y registros sin buscar en múltiples carpetas."], path: "/solutions/talk-to-your-documents" },
+  { id: "forms", name: ["Digital forms and workflows", "Formularios y flujos digitales"], icon: "clipboard-pen", description: ["Replace paper forms with digital records and configure approvals and follow-up.", "Sustituye formularios en papel por registros digitales y configura aprobaciones y seguimiento."], path: "/solutions/digitise-paperwork" },
 ];
 
 const solutionGroups: { heading: Text; entries: Entry[] }[] = [
@@ -51,6 +53,16 @@ const solutionGroups: { heading: Text; entries: Entry[] }[] = [
   ] },
 ];
 
+const menuIcons: Record<string, IconName> = {
+  "quotes-rfqs": "file-text", "estimating-bids": "ruler", email: "mail", "customer-portal": "users-round",
+  "invoice-bookkeeping": "receipt-text", "supplier-portal": "package", "contractor-portal": "hard-hat",
+  production: "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "sensors-iot": "activity",
+  "employee-service-desk": "headset", training: "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
+  "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
+  "process-automation": "repeat", "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "database",
+  problems: "book-open",
+};
+
 export function localized(lang: Locale, text: Text) { return text[lang === "es" ? 1 : 0]; }
 // Storybook review destinations only. Production migration uses /[lang]/platform.
 export const previewPage = (lang: Locale, page: "homepage" | "platform", hash = "") =>
@@ -63,7 +75,7 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
   const homeAnchor = (hash: string) => path === "/" ? hash : previewPage(lang, "homepage", hash);
   const platformHref = path === "/platform" ? "#modules" : previewPage(lang, "platform");
   const item = (e: Entry, href: string = route(e.path!)): MenuItem => ({
-    id: e.id, label: t(e.name), href, current: !!e.path && e.path === path,
+    id: e.id, label: t(e.name), href, icon: e.icon ?? menuIcons[e.id], current: !!e.path && e.path === path,
   });
   const column = (heading: Text, items: MenuItem[]): MenuColumn => ({ heading: t(heading), items });
   const menu = (id: Menu["id"], name: Text, href: string, columns: MenuColumn[], links: Menu["links"] = []): Menu => ({
@@ -72,8 +84,8 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
     columns, links,
   });
   const platform = menu("platform", ["Platform", "Plataforma"], platformHref, [
-    column(["Business & Operations", "Negocio y operaciones"], platformModules.slice(0, 5).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
-    column(["People, Data & Workflows", "Personas, datos y flujos"], platformModules.slice(5).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
+    column(["Business & Operations", "Negocio y operaciones"], platformModules.slice(0, 6).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
+    column(["People, Data & Workflows", "Personas, datos y flujos"], platformModules.slice(6).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
   ], [{ href: platformHref, label: t(["Explore the platform", "Explorar la plataforma"]) }]);
   const solutions = menu("solutions", ["Solutions", "Soluciones"], route("/solutions"), solutionGroups.map(g => column(g.heading, g.entries.map(e => item(e)))), [
     { href: route("/solutions"), label: t(["All solutions", "Todas las soluciones"]) },

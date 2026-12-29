@@ -31,3 +31,13 @@ html body .header[data-architecture-preview] .nav-mega[data-menu="services"] ul.
   html body .header[data-architecture-preview] .mobile-toggle { display: block; }
 }
 .psds-card[id] { scroll-margin-top: 110px; }
+.header[data-architecture-preview] .nav-mega .nav-menu-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  align-self: flex-start;
+}
+.header[data-architecture-preview] .nav-mega .nav-menu-icon svg { width: 20px; height: 20px; }
+html body .header[data-architecture-preview] .nav-mega ul.nav-mega-list a { gap: 9px; white-space: normal; }
+.header[data-architecture-preview] .nav-mega .nav-menu-text { min-width: 0; }
