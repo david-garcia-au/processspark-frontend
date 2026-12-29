@@ -13,12 +13,14 @@
   --ds-on-dark: #f7f9fd;
   --ds-on-dark-muted: #d6def0;
   --ds-accent: #ed643b;
-  --ds-card-accent-end: #83d3c2;
+  --ds-card-accent-end: #8aa4ff; /* Approved ProcessSpark accent-bright; no decorative green. */
   --ds-card-gradient: linear-gradient(90deg,
     color-mix(in srgb, var(--ds-accent) 48%, white),
     color-mix(in srgb, var(--ds-brand) 45%, white) 54%,
     var(--ds-card-accent-end));
   --ds-card-accent-height: 3px;
+  --ds-card-shadow: 0 3px 9px rgb(13 27 51 / .07), 0 12px 28px rgb(13 27 51 / .10);
+  --ds-card-shadow-hover: 0 8px 18px rgb(13 27 51 / .11), 0 20px 38px rgb(13 27 51 / .15);
   /* Shared product illustration background: brand blue + cool-neutral surface,
      independent of colours used for individual UI fragments. */
   --ds-illustration-surface: linear-gradient(145deg,
@@ -779,12 +781,12 @@
   overflow-wrap: anywhere;
 }
 .psds-responsibilities dd[data-owner="shared"] {
-  color: #62439b;
-  background: #f0eafa;
+  color: var(--ds-ink);
+  background: var(--ds-tint);
 }
 .psds-responsibilities dd[data-owner="processspark"] {
-  color: #126354;
-  background: #e4f4ee;
+  color: var(--ds-brand-ink);
+  background: color-mix(in srgb, var(--ds-brand) 19%, white);
 }
 @media (max-width: 360px) {
   .psds-responsibilities > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -1394,32 +1396,57 @@
 .psds-grid[data-variant="image-first"] .psds-industry-art { align-self: stretch; }
 
 /* Brand-derived illustration gradients. The visual chooses a preset independently
-   of its fragment/status palette. The existing closing CTA remains untouched. */
+   of its fragment/status palette. Use only navy, blue, spark orange and neutrals. */
 .psds [data-illustration-gradient="blue"] {
   --ds-illustration-surface: linear-gradient(135deg,
     color-mix(in srgb, var(--ds-brand) 44%, white), #fff 100%);
 }
-.psds [data-illustration-gradient="mint"] {
+.psds [data-illustration-gradient="navy"] {
   --ds-illustration-surface: linear-gradient(35deg,
-    color-mix(in srgb, var(--ds-card-accent-end) 88%, white), #fff 100%);
+    color-mix(in srgb, var(--ds-dark) 39%, white), #fff 100%);
 }
 .psds [data-illustration-gradient="peach"] {
   --ds-illustration-surface: linear-gradient(260deg,
     color-mix(in srgb, var(--ds-accent) 43%, white), #fff 100%);
 }
-.psds [data-illustration-gradient="blue-mint"] {
+.psds [data-illustration-gradient="blue-navy"] {
   --ds-illustration-surface: linear-gradient(145deg,
     color-mix(in srgb, var(--ds-brand) 39%, white),
     color-mix(in srgb, var(--ds-bg) 90%, var(--ds-brand)) 48%,
-    color-mix(in srgb, var(--ds-card-accent-end) 72%, white));
+    color-mix(in srgb, var(--ds-dark) 25%, white));
 }
 .psds [data-illustration-gradient="peach-blue"] {
   --ds-illustration-surface: linear-gradient(115deg,
     color-mix(in srgb, var(--ds-accent) 34%, white),
     #fff 48%, color-mix(in srgb, var(--ds-brand) 31%, white));
 }
-.psds [data-illustration-gradient="mint-blue"] {
+.psds [data-illustration-gradient="navy-blue"] {
   --ds-illustration-surface: linear-gradient(215deg,
-    color-mix(in srgb, var(--ds-card-accent-end) 79%, white),
+    color-mix(in srgb, var(--ds-dark) 32%, white),
     #fff 48%, color-mix(in srgb, var(--ds-brand) 32%, white));
+}
+
+
+/* Consistent elevation for the three approved marketing card families. */
+.psds-grid:is([data-variant="compact"], [data-variant="image-first"], [data-variant="service-options"]) > .psds-card {
+  box-shadow: var(--ds-card-shadow);
+}
+.psds-grid[data-variant="compact"] > .psds-card {
+  position: relative;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.psds-grid[data-variant="compact"] > .psds-card:focus-within {
+  z-index: 1;
+  box-shadow: var(--ds-card-shadow-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+  .psds-grid[data-variant="compact"] > .psds-card:hover {
+    z-index: 1;
+    box-shadow: var(--ds-card-shadow-hover);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .psds-grid[data-variant="compact"] > .psds-card:hover {
+    transform: scale(1.025);
+  }
 }

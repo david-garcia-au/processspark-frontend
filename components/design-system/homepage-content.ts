@@ -129,7 +129,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Digitaliza inspecciones, registra averías y facilita el seguimiento de las intervenciones."
         : "Digitise inspections, capture defects and simplify maintenance follow-up.",
-      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration", gradient: "mint" },
+      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration", gradient: "navy" },
       link: {
         label: es ? "Explorar mantenimiento" : "Explore maintenance",
         href: route("/industries/equipment-maintenance"),
@@ -156,7 +156,7 @@ export function homepageContent(lang: Lang) {
         ? "Una plataforma de automatización de procesos para pymes. Convierte solicitudes en borradores de oferta, detecta errores en facturas y digitaliza inspecciones. Tu equipo mantiene el control."
         : "One business process automation platform for SMEs. Turn customer emails into quotation drafts, flag invoice errors and capture inspections digitally. Your team stays in control.",
       illustration: illustration("quotation", lang),
-      visualGradient: "blue-mint" as const,
+      visualGradient: "blue-navy" as const,
       actions: [
         contact,
         {
