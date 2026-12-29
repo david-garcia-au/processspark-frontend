@@ -61,12 +61,12 @@ const menuIcons: Record<string, IconName> = {
   "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
   "process-automation": "repeat", "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "database",
   "data-analytics": "chart-column", "cloud-infrastructure": "database", "web-development": "file-text",
-  problems: "book-open",
+  problems: "book-open", cybersecurity: "shield-check",
 };
 
 export function localized(lang: Locale, text: Text) { return text[lang === "es" ? 1 : 0]; }
 // Storybook review destinations only. Production migration uses /[lang]/platform.
-export const previewPage = (lang: Locale, page: "homepage" | "platform", hash = "") =>
+export const previewPage = (lang: Locale, page: "homepage" | "platform" | "cybersecurity", hash = "") =>
   `/iframe.html?id=page-templates-${page}--${lang === "es" ? "spanish" : "english"}&viewMode=story${hash}`;
 
 export function architectureMenus(lang: Locale, path: string, contactHref: string): Menu[] {
@@ -122,6 +122,10 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
   resources.columns[0].items.push({
     ...item(entry("problems", ["Business Automation Guides", "Guías de automatización"], "/problems")),
     hint: t(["Explore common business problems and practical automation examples.", "Explora problemas empresariales habituales y ejemplos prácticos de automatización."]),
+  });
+  resources.columns[0].items.push({
+    ...item(entry("cybersecurity", ["Cybersecurity", "Ciberseguridad"], "/resources/cybersecurity"), previewPage(lang, "cybersecurity")),
+    hint: t(["How we approach cybersecurity risk, data protection and recovery.", "Cómo abordamos el riesgo de ciberseguridad, la protección de datos y la recuperación."]),
   });
   return [platform, solutions, services, resources];
 }

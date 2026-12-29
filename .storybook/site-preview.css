@@ -54,3 +54,6 @@ html body .header[data-architecture-preview] .nav-mega[data-menu="services"] ul.
 .header[data-architecture-preview] .nav-mega .nav-menu-icon svg { width: 20px; height: 20px; }
 html body .header[data-architecture-preview] .nav-mega ul.nav-mega-list a { gap: 9px; white-space: normal; }
 .header[data-architecture-preview] .nav-mega .nav-menu-text { min-width: 0; }
+
+/* Keep every resource accessible on shorter laptop viewports. */
+.header[data-architecture-preview] .nav-mega[data-menu="resources"] { max-height: calc(100dvh - 100px); overflow-y: auto; }
