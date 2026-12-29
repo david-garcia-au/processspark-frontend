@@ -121,7 +121,7 @@ export const IllustratedHero: Story = {
       <Hero
         {...c.quote}
         description={subheading(args, c.quote.description)}
-        actions={[c.contact, ...c.quote.actions]}
+        actions={c.ctaActions}
         tone="light"
         variant="contained"
       />

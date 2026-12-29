@@ -95,10 +95,7 @@ export function homepageContent(lang: Lang) {
   const t = (pair: LocalizedText) => pair[es ? 1 : 0];
   const c = copy(lang);
   const m = marketingContent(lang);
-  const contact: Action = {
-    label: es ? "Cuéntanos tu proceso" : "Tell us about your process",
-    href: "#contact",
-  };
+  const [contact, demo] = c.actions;
   const route = (path: string) => `/${lang}${path}`;
   const explore = (path: string, label: string): Action => ({
     label,
@@ -161,7 +158,7 @@ export function homepageContent(lang: Lang) {
       actions: [
         contact,
         {
-          label: es ? "Ver cómo funciona" : "See how it works",
+          ...demo,
           href: "#teams",
         },
       ],
@@ -212,7 +209,7 @@ export function homepageContent(lang: Lang) {
       actions: [
         contact,
         {
-          label: es ? "Ver demostraciones" : "Watch demonstrations",
+          ...demo,
           href: route("/demos"),
         },
       ],

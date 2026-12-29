@@ -117,3 +117,5 @@ The compact solution grid, image-first cards and service-option comparison cards
 The ProcessSpark implementation comparison uses the existing spark wash/deep tokens for Your team, neutral for Together and blue for ProcessSpark. On desktop (1001px and above), the homepage hero gains viewport-relative top and bottom padding only; illustration dimensions, typography and the mobile layout remain unchanged.
 
 Business-area tabs reuse only the approved industry-card blue, light navy-grey and blue-to-grey backgrounds. The optional gradientDirection reverses or vertically rotates the same colour stops. Training uses a modular competency-check illustration grounded in the existing manufacturing workstation training gate and links to the manufacturing competency section. All tabs retain the same panel height and the tab bar wraps when necessary.
+
+General marketing CTAs use the shared localized action labels Book a free discovery call / See it in action (Reserva una llamada gratuita / Ver cómo funciona). Preserve each section’s existing destination, button hierarchy and styles; specific product/industry navigation and the header retain their own functional labels.

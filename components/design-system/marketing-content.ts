@@ -23,10 +23,8 @@ export function homeOverview(lang: Lang): IllustrationOverviewData {
 export function marketingContent(lang: Lang) {
   const es = lang === "es";
   const c = copy(lang);
-  const contact: Action = {
-    label: es ? "Cuéntanos tu caso" : "Tell us about your process",
-    href: "#contact",
-  };
+  const contact = c.actions[0];
+  const ctaActions = c.actions;
   const explore: Action = {
     label: es
       ? "Explorar automatización de ofertas"
@@ -127,16 +125,14 @@ export function marketingContent(lang: Lang) {
   return {
     quote,
     contact,
+    ctaActions,
     statement: {
       title: es ? "Has construido tu empresa." : "You’ve built the business.",
       accent: es ? "Hagamos más fácil el trabajo del día a día." : "Let’s make the everyday work easier.",
       description: es
         ? "Nuestra experiencia abarca la fabricación, la ingeniería de procesos y la tecnología. Partimos de tu problema de negocio para identificar dónde puede aportar valor la automatización."
         : "Our experience spans manufacturing, process engineering and IT. We start with your business problem, then identify where automation can make a practical difference.",
-      actions: [
-        { label: es ? "Reserva una llamada gratuita" : "Book a free discovery call", href: "#contact" },
-        { label: es ? "Ver cómo funciona" : "See it in action", href: "#demo" },
-      ],
+      actions: ctaActions,
     },
     gradientHero: {
       title: es
@@ -146,7 +142,7 @@ export function marketingContent(lang: Lang) {
         ? "Convierte formularios en papel en registros digitales, extrae datos de documentos y simplifica las tareas repetitivas de tu equipo."
         : "Turn paper forms into digital records, extract information from documents and simplify repetitive tasks for your team.",
       illustration: illustration("paperwork", lang),
-      actions: [contact, { label: es ? "Ver demostración" : "Explore a demo", href: "#demo" }],
+      actions: ctaActions,
     },
     faqs: {
       general: {
@@ -359,7 +355,7 @@ export function marketingContent(lang: Lang) {
         ? "Muéstranos dónde pierde tiempo tu equipo. Identificamos qué pasos se pueden simplificar y cuáles deben seguir bajo control humano."
         : "Show us where your team loses time. We’ll help identify what can be simplified and what should remain under human control.",
       illustration: illustration("paperwork", lang),
-      actions: [contact],
+      actions: ctaActions,
     },
     grid: {
       title: es ? "¿Qué podemos automatizar?" : "What can we automate?",
