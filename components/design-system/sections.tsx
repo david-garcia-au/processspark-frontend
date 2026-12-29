@@ -18,7 +18,7 @@ import {
 export type Theme = "processspark" | "industrial" | "services";
 export type Tone = "light" | "tint" | "wash" | "dark";
 export type BackgroundPreset = "brand" | "cool" | "warm" | "neutral";
-export type IllustrationGradient = "blue" | "navy" | "peach" | "blue-navy" | "peach-blue" | "navy-blue";
+export type IllustrationGradient = "blue" | "navy" | "peach" | "blue-navy" | "peach-blue" | "navy-blue" | "soft-navy" | "blue-grey";
 export type Action = { label: string; href: string };
 export type ImageAsset = { src: string; alt: string; caption?: string; fit?: "cover" | "contain"; background?: "illustration"; gradient?: IllustrationGradient };
 export type CardItem = {

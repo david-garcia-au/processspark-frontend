@@ -129,7 +129,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Digitaliza inspecciones, registra averías y facilita el seguimiento de las intervenciones."
         : "Digitise inspections, capture defects and simplify maintenance follow-up.",
-      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration", gradient: "navy" },
+      image: { src: "/images/industry-icons/maintenance-olivia.webp", alt: es ? "Icono de bomba y llave, con retrato de Olivia, técnica de mantenimiento" : "Pump and spanner outline icon and portrait of Olivia, a service technician", fit: "contain", background: "illustration", gradient: "soft-navy" },
       link: {
         label: es ? "Explorar mantenimiento" : "Explore maintenance",
         href: route("/industries/equipment-maintenance"),
@@ -140,7 +140,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Reduce la recopilación manual de documentos y la revisión repetitiva de facturas."
         : "Reduce manual document collection and repetitive invoice checks.",
-      image: { src: "/images/industry-icons/accounting-anna.webp", alt: es ? "Icono de factura y calculadora, con retrato de Anna, contable" : "Invoice and calculator outline icon and portrait of Anna, an accountant", fit: "contain", background: "illustration", gradient: "peach" },
+      image: { src: "/images/industry-icons/accounting-anna.webp", alt: es ? "Icono de factura y calculadora, con retrato de Anna, contable" : "Invoice and calculator outline icon and portrait of Anna, an accountant", fit: "contain", background: "illustration", gradient: "blue-grey" },
       link: {
         label: es ? "Explorar contabilidad" : "Explore accounting",
         href: route("/industries/accounting-firms"),
