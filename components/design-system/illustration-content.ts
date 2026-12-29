@@ -3,9 +3,18 @@ import type { Lang } from "./examples";
 import { visuals } from "./examples";
 
 export type SceneKey =
-  "quotation" | "invoice" | "production" | "quality" | "paperwork" | "email";
+  "quotation" | "invoice" | "production" | "quality" | "paperwork" | "email" | "training";
 type SceneData = Omit<IllustrationScene, "reference">;
 const english: Record<SceneKey, SceneData> = {
+  training: {
+    title: "Training and competency",
+    source: { label: "Workstation operation", value: "Assemble", icon: "layers" },
+    panel: { title: "Required competencies", rows: [
+      { label: "Site induction", value: "Level 1 required" },
+      { label: "Torque tightening", value: "Level 4 required" },
+    ] },
+    outcome: { title: "Operation blocked", description: "Required competency is missing.", status: "attention" },
+  },
   email: {
     title: "AI email automation",
     source: { label: "Incoming email", value: "When will my order arrive?", icon: "mail" },
@@ -127,6 +136,15 @@ const english: Record<SceneKey, SceneData> = {
   },
 };
 const spanish: Record<SceneKey, SceneData> = {
+  training: {
+    title: "Formación y competencias",
+    source: { label: "Operación del puesto", value: "Montaje", icon: "layers" },
+    panel: { title: "Competencias requeridas", rows: [
+      { label: "Inducción en planta", value: "Nivel 1 requerido" },
+      { label: "Apriete con par", value: "Nivel 4 requerido" },
+    ] },
+    outcome: { title: "Operación bloqueada", description: "Falta la competencia requerida.", status: "attention" },
+  },
   email: {
     title: "Automatización del correo con IA",
     source: { label: "Correo recibido", value: "¿Cuándo llegará mi pedido?", icon: "mail" },
@@ -250,27 +268,29 @@ const spanish: Record<SceneKey, SceneData> = {
 export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
   const references = {
     quotation: visuals.quote, email: visuals.quote,
+    training: { src: "/images/manufacturing/ProcessSpark_workstation_training_gate.webp", alt: "ProcessSpark workstation training requirement check" },
     invoice: visuals.invoice,
     production: visuals.production,
     quality: visuals.quality,
     paperwork: visuals.forms,
   };
   const palettes: Record<SceneKey, IllustrationPalette> = {
-    quotation: "blue", invoice: "peach", production: "aqua", quality: "violet", paperwork: "mint", email: "violet",
+    quotation: "blue", invoice: "peach", production: "aqua", quality: "violet", paperwork: "mint", email: "violet", training: "blue",
   };
   const rowTones: Record<SceneKey, (IllustrationRowTone | undefined)[]> = {
     quotation: ["violet", "teal", "info"],
     email: ["violet", "teal"],
+    training: ["info", "attention"],
     invoice: ["info", "teal", "attention"],
     production: ["success", "attention", "info"],
     quality: ["attention", "violet", "teal"],
     paperwork: ["violet", "info", "success"],
   };
   const panelTones: Record<SceneKey, IllustrationPalette> = {
-    quotation: "aqua", invoice: "blue", production: "violet", quality: "aqua", paperwork: "blue", email: "aqua",
+    quotation: "aqua", invoice: "blue", production: "violet", quality: "aqua", paperwork: "blue", email: "aqua", training: "blue",
   };
   const sourceTones: Record<SceneKey, IllustrationPalette> = {
-    quotation: "blue", invoice: "violet", production: "blue", quality: "violet", paperwork: "mint", email: "violet",
+    quotation: "blue", invoice: "violet", production: "blue", quality: "violet", paperwork: "mint", email: "violet", training: "blue",
   };
   const scene = (lang === "es" ? spanish : english)[key];
   // Existing contextual demo photography, not customer or employee identities.

@@ -115,3 +115,5 @@ Use an explicit illustration gradient preset (blue, navy, peach, blue-navy, peac
 The compact solution grid, image-first cards and service-option comparison cards share the same navy-tinted elevation. Compact solution cards scale to 1.025 on fine-pointer hover, without reflow; reduced-motion users receive the shadow only.
 
 The ProcessSpark implementation comparison uses the existing spark wash/deep tokens for Your team, neutral for Together and blue for ProcessSpark. On desktop (1001px and above), the homepage hero gains viewport-relative top and bottom padding only; illustration dimensions, typography and the mobile layout remain unchanged.
+
+Business-area tabs reuse only the approved industry-card blue, light navy-grey and blue-to-grey backgrounds. The optional gradientDirection reverses or vertically rotates the same colour stops. Training uses a modular competency-check illustration grounded in the existing manufacturing workstation training gate and links to the manufacturing competency section. All tabs retain the same panel height and the tab bar wraps when necessary.

@@ -1410,7 +1410,7 @@
 /* Brand-derived illustration gradients. The visual chooses a preset independently
    of its fragment/status palette. Use only navy, blue, spark orange and neutrals. */
 .psds [data-illustration-gradient="blue"] {
-  --ds-illustration-surface: linear-gradient(135deg,
+  --ds-illustration-surface: linear-gradient(var(--ds-illustration-angle, 135deg),
     color-mix(in srgb, var(--ds-brand) 44%, white), #fff 100%);
 }
 .psds [data-illustration-gradient="navy"] {
@@ -1442,11 +1442,11 @@
 /* Industry card variants: lighter neutral and blue-to-grey, without changing
    the other illustration presets used by the homepage and Marketing Assets. */
 .psds [data-illustration-gradient="soft-navy"] {
-  --ds-illustration-surface: linear-gradient(35deg,
+  --ds-illustration-surface: linear-gradient(var(--ds-illustration-angle, 35deg),
     color-mix(in srgb, var(--ds-dark) 17%, white), #fff 100%);
 }
 .psds [data-illustration-gradient="blue-grey"] {
-  --ds-illustration-surface: linear-gradient(260deg,
+  --ds-illustration-surface: linear-gradient(var(--ds-illustration-angle, 260deg),
     color-mix(in srgb, var(--ds-brand) 37%, white),
     color-mix(in srgb, var(--ds-dark) 12%, white));
 }
@@ -1473,4 +1473,16 @@
   .psds-grid[data-variant="compact"] > .psds-card:hover {
     transform: scale(1.025);
   }
+}
+
+
+/* Rotate the approved industry gradients without introducing new colours. */
+.psds [data-illustration-gradient="blue"][data-illustration-direction="reverse"] { --ds-illustration-angle: 315deg; }
+.psds [data-illustration-gradient="soft-navy"][data-illustration-direction="reverse"] { --ds-illustration-angle: 215deg; }
+.psds [data-illustration-gradient="blue-grey"][data-illustration-direction="reverse"] { --ds-illustration-angle: 80deg; }
+.psds [data-illustration-direction="vertical"] { --ds-illustration-angle: 180deg; }
+.psds-tabs[data-variant="pill"] {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
 }

@@ -29,6 +29,7 @@ export const Production = story("production");
 export const NonConformance = story("quality");
 export const DigitalPaperwork = story("paperwork");
 export const EmailAutomation = story("email");
+export const SkillsAndTraining = story("training");
 export const IndustryVignettes: Story = {
   render: (_args, ctx) => {
     const lang: Lang = ctx.globals.locale === "es" ? "es" : "en";

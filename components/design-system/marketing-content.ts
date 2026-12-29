@@ -48,7 +48,8 @@ export function marketingContent(lang: Lang) {
     ...c.tabs.slice(1).map((tab, i) => ({
       ...tab,
       image: undefined,
-      gradient: (["navy", "peach-blue", "navy-blue", "peach"] as const)[i],
+      gradient: (["soft-navy", "blue-grey", "blue", "soft-navy"] as const)[i],
+      gradientDirection: i >= 2 ? "reverse" as const : undefined,
       illustration: illustration(
         (["invoice", "quality", "production", "paperwork"] as const)[i],
         lang,
@@ -62,8 +63,20 @@ export function marketingContent(lang: Lang) {
       title: es ? "Clasifica correos, prepara respuestas y controla las solicitudes." : "Route emails, draft replies and track unanswered requests.",
       description: es ? "La IA identifica el motivo, asigna el correo al equipo adecuado y prepara una respuesta con el conocimiento interno. Consulta qué solicitudes están respondidas o pendientes." : "AI identifies each enquiry, routes it to the right team and prepares a draft using your internal knowledge base. See which requests have been answered and which still need action.",
       illustration: illustration("email", lang),
-      gradient: "blue-navy",
+      gradient: "blue-grey",
+      gradientDirection: "reverse",
       actions: [{ label: es ? "Ver solución" : "Explore solution", href: "#demo" }],
+    },
+    {
+      label: es ? "Formación" : "Training",
+      title: es ? "Asegúrate de que cada operario tiene la formación necesaria." : "Ensure operators have the right skills before work begins.",
+      description: es
+        ? "Registra la formación y las competencias, define los niveles requeridos por operación y bloquea el inicio de tareas cuando falte una cualificación."
+        : "Track training and competencies, define the skills required for each operation and prevent work from starting when a qualification is missing.",
+      illustration: illustration("training", lang),
+      gradient: "blue-grey",
+      gradientDirection: "vertical",
+      actions: [{ label: es ? "Ver control de competencias" : "Explore skills and training", href: "#demo" }],
     },
   ];
   const contextualTabs: ShowcaseTab[] = [

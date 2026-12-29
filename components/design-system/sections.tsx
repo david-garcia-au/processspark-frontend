@@ -270,6 +270,7 @@ export type ShowcaseTab = {
   illustration?: IllustrationScene;
   photo?: ImageAsset;
   gradient?: IllustrationGradient;
+  gradientDirection?: "reverse" | "vertical";
   actions?: Action[];
 };
 export function TabbedShowcase({
@@ -350,7 +351,7 @@ export function TabbedShowcase({
                 <Actions actions={tab.actions} />
               </div>
               {(tab.illustration || tab.image) && (
-                <div className="psds-tab-visual" data-background={visualBackground} data-illustration-gradient={visualBackground === "varied" ? tab.gradient : undefined}>
+                <div className="psds-tab-visual" data-background={visualBackground} data-illustration-gradient={visualBackground === "varied" ? tab.gradient : undefined} data-illustration-direction={visualBackground === "varied" ? tab.gradientDirection : undefined}>
                   {tab.illustration ? (
                     <ProductIllustration scene={tab.illustration} photo={tab.photo} />
                   ) : tab.image && (

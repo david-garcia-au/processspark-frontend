@@ -104,13 +104,14 @@ export function homepageContent(lang: Lang) {
     label,
     href: path.startsWith("#") ? path : route(path),
   });
-  const tabPaths = [
+  const tabPaths: Pick<SolutionEntry, "path" | "linkLabel">[] = [
     solutions[0],
     solutions[1],
     solutions[3],
     solutions[5],
     solutions[2],
     solutions[7],
+    { path: "/industries/manufacturing#competency", linkLabel: ["Explore skills and training", "Ver formación y competencias"] },
   ];
   const industryItems: CardItem[] = [
     {
