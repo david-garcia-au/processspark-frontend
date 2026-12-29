@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
-import { DesignTheme, Hero, FeatureShowcase, ContentGrid, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
+import { DesignTheme, Hero, FeatureShowcase, VisualCards, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
 import { homepageContent } from "./homepage-content";
 import { ImpactSplit } from "./ImpactSplit";
 import { DemoShowcase } from "./demo-showcase";
@@ -10,7 +10,7 @@ import { demosFor } from "./demo-placement";
 type Section =
   | { kind: "impact"; props: ComponentProps<typeof ImpactSplit> & { id?: string } }
   | { kind: "feature"; props: ComponentProps<typeof FeatureShowcase> }
-  | { kind: "grid"; props: ComponentProps<typeof ContentGrid> }
+  | { kind: "visual"; props: ComponentProps<typeof VisualCards> }
   | { kind: "editorial"; props: ComponentProps<typeof EditorialList> }
   | { kind: "tabs"; props: ComponentProps<typeof TabbedShowcase> }
   | { kind: "steps"; props: ComponentProps<typeof ProcessSteps> };
@@ -53,7 +53,7 @@ function Sections({ sections }: { sections: Section[] }) {
     switch (section.kind) {
       case "impact": return <ImpactSplit key={key} {...section.props} />;
       case "feature": return <FeatureShowcase key={key} {...section.props} />;
-      case "grid": return <ContentGrid key={key} variant="compact" {...section.props} />;
+      case "visual": return <VisualCards key={key} {...section.props} />;
       case "editorial": return <EditorialList key={key} {...section.props} />;
       case "tabs": return <TabbedShowcase key={key} {...section.props} />;
       case "steps": return <ProcessSteps key={key} {...section.props} />;

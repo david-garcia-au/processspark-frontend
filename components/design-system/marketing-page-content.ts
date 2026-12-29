@@ -1,10 +1,11 @@
 import { createElement } from "react";
-import { Factory, GraduationCap, ScanLine, ShieldCheck } from "lucide-react";
+import { ClipboardCheck, FileSearch, ScanLine, Workflow } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { controlPattern, industriesForProduct, product, productsByGroup, problemsForProduct } from "@/lib/catalogue";
 import { manufacturingPageCopy } from "@/lib/i18n/manufacturing-page";
 import { productFaq } from "@/lib/faq";
 import { illustration } from "./illustration-content";
+import { marketingContent } from "./marketing-content";
 import { visuals } from "./examples";
 import { previewPage, previewRoute } from "./architecture";
 import type { ImageAsset, ShowcaseTab } from "./sections";
@@ -57,12 +58,13 @@ export function quotationContent(lang: Locale): MarketingPageData {
       visualGradient: "blue-navy",
     },
     beforeDemo: [{
-      kind: "steps", props: {
+      kind: "visual", props: {
+        variant: "editorial", cardAccent: "gradient", tone: "light",
         title: t("From incoming enquiries to priced quotations.", "De la solicitud a la oferta valorada."),
         items: [
-          { title: t("Read the RFQ", "Lee la solicitud"), description: t("Extract the requested products and quantities from incoming customer emails.", "Extrae los productos y cantidades solicitados de los correos de clientes.") },
-          { title: t("Prepare the quotation", "Prepara la oferta"), description: t("Apply your catalogue prices and customer discounts.", "Aplica los precios de tu catálogo y los descuentos del cliente.") },
-          { title: t("Review and send", "Revisa y envía"), description: t("Your team checks the draft before sending the quotation.", "Tu equipo revisa el borrador antes de enviar la oferta.") },
+          { title: t("Identify incoming RFQs and route them to sales.", "Identifica las solicitudes de oferta y envíalas a ventas."), illustration: illustration("email", lang) },
+          { title: t("Price the requested items using your catalogue.", "Aplica los precios de tu catálogo a los artículos solicitados."), illustration: illustration("quotation", lang) },
+          { title: t("Check prices before accepting the order.", "Comprueba los precios antes de aceptar el pedido."), image: { ...visuals.order, alt: t("Customer order price checks", "Comprobación de precios del pedido") } },
         ],
       },
     }],
@@ -74,13 +76,17 @@ export function quotationContent(lang: Locale): MarketingPageData {
         tone: "light",
       } },
       { kind: "impact", props: quotationImpact(lang) },
-      { kind: "editorial", props: { title: copy.familiarHeading, tone: "light", layout: "rows", items: problemsForProduct(lang, item.id).map(p => ({ title: p.statement, description: p.change })) } },
-      { kind: "editorial", props: { title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."), layout: "columns", columns: 2, tone: "light", items: [
-        { title: copy.controlHeading, description: pattern.title.replace(/[.!?]$/, "") + ". " + item.controlText },
-        { title: copy.whoForHeading, description: item.whoFor },
-        { title: copy.firstStepHeading, description: item.firstStep },
-        { title: copy.goodToKnowHeading, bullets: item.goodToKnow },
-      ] } },
+      { kind: "feature", props: {
+        title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."),
+        description: problemsForProduct(lang, item.id).map(p => p.statement + " " + p.change).join(" "),
+        illustration: illustration("quotation", lang),
+        items: [
+          { title: copy.controlHeading, description: pattern.title.replace(/[.!?]$/, "") + ". " + item.controlText },
+          { title: copy.whoForHeading, description: item.whoFor },
+          { title: copy.firstStepHeading, description: item.firstStep },
+          { title: copy.goodToKnowHeading, description: item.goodToKnow.join(" ") },
+        ].map((entry, i) => ({ ...entry, icon: createElement([ClipboardCheck, Workflow, ScanLine, FileSearch][i], { size: 22, "aria-hidden": true }) })),
+      } },
       ...industriesForProduct(lang, item.id).filter(({industry}) => industry.id === "manufacturing").map(({ industry, example }): MarketingPageData["sections"][number] => ({
         kind: "feature", props: {
           title: t("Quotation automation for manufacturing.", "Automatización de ofertas para fabricación."),
@@ -90,10 +96,16 @@ export function quotationContent(lang: Locale): MarketingPageData {
           tone: "tint", reverse: true,
         },
       })),
-      { kind: "editorial", props: { title: copy.worksWithHeading, description: item.worksWith, tone: "light", layout: "rows", items: [
-        ...related.map(p => ({ title: p.shortName, description: p.oneLine, link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, p.href) } })),
-        { title: t("RFQ automation guide", "Guía de automatización de ofertas"), description: t("Explore how to simplify the preparation of quotations from incoming RFQs.", "Descubre cómo simplificar la preparación de ofertas a partir de las solicitudes recibidas."), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/automate-rfqs") } },
-      ] } },
+      { kind: "visual", props: {
+        title: copy.worksWithHeading, description: item.worksWith, variant: "media-first", cardAccent: "none",
+        items: related.map(p => ({
+          title: p.shortName, description: p.oneLine,
+          illustration: illustration(p.id === "invoice-bookkeeping" ? "invoice" : p.id === "customer-portal" ? "email" : "quotation", lang),
+          backgroundPreset: p.id === "invoice-bookkeeping" ? "warm" : p.id === "customer-portal" ? "cool" : "brand",
+          link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, p.href) },
+        })),
+        actions: [{ label: t("Read the RFQ automation guide", "Leer la guía de automatización de ofertas"), href: destination(lang, "/resources/articles/automate-rfqs") }],
+      } },
     ],
     faq: { title: copy.faq.heading, items: productFaq(copy.faq, item) },
     cta: { title: t("Spend less time preparing quotations.", "Dedica menos tiempo a preparar ofertas."), description: copy.contactText },
@@ -117,12 +129,16 @@ export function manufacturingContent(lang: Locale): MarketingPageData {
     path,
     hero: { title: c.hero.title, description: c.hero.lead, illustration: illustration("production", lang), visualGradient: "navy-blue" },
     beforeDemo: [
-      { kind: "editorial", props: { title: c.overview.title, description: c.overview.text, tone: "light", layout: "navigation", columns: 4, items: [
-        { title: c.production.eyebrow, icon: createElement(Factory), link: { label: c.production.link, href: "#production" } },
-        { title: c.competency.eyebrow, icon: createElement(GraduationCap), link: { label: c.competency.link, href: "#competency" } },
-        { title: c.traceability.eyebrow, icon: createElement(ScanLine), link: { label: c.traceability.link, href: "#traceability" } },
-        { title: c.quality.eyebrow, icon: createElement(ShieldCheck), link: { label: c.quality.link, href: "#quality" } },
-      ] } },
+      { kind: "visual", props: {
+        ...marketingContent(lang).industryPeople, variant: "photo-overlay", tone: "tint", cardAccent: "none",
+        items: marketingContent(lang).industryPeople.items.map((item, i) => ({
+          ...item, link: [
+            { label: c.production.link, href: "#production" },
+            { label: c.quality.link, href: "#quality" },
+            { label: c.digitise.link, href: "#digitise" },
+          ][i],
+        })),
+      } },
     ],
     sections: [
       feature("production", screenshot("ProcessSpark_production_job.jpg", c.production.alt, c.production.capture)),
@@ -142,8 +158,8 @@ export function manufacturingContent(lang: Locale): MarketingPageData {
           tab("supplier", t("Supplier control", "Control de proveedores"), "/solutions/supplier-portal", screenshot("ProcessSpark_supplier_expiry.jpg", c.supplier.alt, c.supplier.capture), "blue-navy"),
         ],
       } },
-      { kind: "editorial", props: { title: c.connections.title, description: c.connections.text, tone: "light", layout: "columns", columns: 3, items: c.connections.cards.map((entry, i) => ({
-        title: entry.title, description: entry.text, link: { label: entry.link, href: destination(lang, ["/solutions", "#competency", "/solutions/digitise-paperwork"][i]) },
+      { kind: "visual", props: { title: c.connections.title, description: c.connections.text, tone: "light", variant: "illustrated", cardAccent: "gradient", columns: 3, items: c.connections.cards.map((entry, i) => ({
+        title: entry.title, description: entry.text, illustration: illustration((["production", "training", "paperwork"] as const)[i], lang), link: { label: entry.link, href: destination(lang, ["/solutions", "#competency", "/solutions/digitise-paperwork"][i]) },
       })) } },
       { kind: "editorial", props: { title: t("Explore manufacturing resources.", "Explora los recursos de fabricación."), tone: "tint", layout: "rows", items: [
         { title: t("Manufacturing processes to automate", "Procesos de fabricación que puedes automatizar"), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/manufacturing-processes-to-automate") } },

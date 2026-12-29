@@ -1,3 +1,6 @@
+import { ImpactSplit } from "./ImpactSplit";
+import { quotationImpact, manufacturingImpact } from "./marketing-page-content";
+import { previewPage } from "./architecture";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ClipboardCheck, FileSearch, ScanLine, Workflow } from "lucide-react";
 import {
@@ -283,5 +286,18 @@ export const StatementCallToAction: Story = {
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return <CTABanner {...c.statement} description={subheading(args, c.statement.description)} variant="statement" tone="light" />;
+  },
+};
+
+export const SavingsCalculator: Story = {
+  render: (args, ctx) => {
+    const lang = locale(args, ctx.globals);
+    return <ImpactSplit {...quotationImpact(lang)} href={previewPage(lang, "solution", "#contact")} />;
+  },
+};
+export const TwoSidedText: Story = {
+  render: (args, ctx) => {
+    const lang = locale(args, ctx.globals);
+    return <ImpactSplit {...manufacturingImpact(lang)} href={previewPage(lang, "industry", "#contact")} />;
   },
 };
