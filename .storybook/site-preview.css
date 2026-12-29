@@ -14,7 +14,20 @@ html body .header[data-architecture-preview] .nav { gap: 18px; }
 }
 .header[data-architecture-preview] .nav-mega-columns[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html body .header[data-architecture-preview] .nav-mega[data-menu="platform"] { width: min(720px, calc(100% - 2 * var(--nav-pad))); }
-html body .header[data-architecture-preview] .nav-mega[data-menu="services"] { width: min(440px, calc(100% - 2 * var(--nav-pad))); right: var(--nav-pad); left: auto; }
+/* The narrower Services menu opens directly beneath its own trigger, not the shell edge. */
+html body .header[data-architecture-preview] .nav-dropdown[data-menu="services"] { position: relative; }
+html body .header[data-architecture-preview] .nav-mega[data-menu="services"] {
+  width: min(440px, calc(100vw - 40px));
+  left: -12px;
+  right: auto;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+.header[data-architecture-preview] .nav-mega[data-menu="services"] .nav-mega-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 24px 16px;
+}
 .header[data-architecture-preview] .nav-mega-heading { text-transform: none; letter-spacing: 0; font-size: 0.92rem; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 0 10px 2px; color: var(--ink); }
 html body .header[data-architecture-preview] .nav-mega[data-menu="solutions"] ul.nav-mega-list a,
 html body .header[data-architecture-preview] .nav-mega[data-menu="platform"] ul.nav-mega-list a,

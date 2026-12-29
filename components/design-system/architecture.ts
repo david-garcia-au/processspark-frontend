@@ -60,6 +60,7 @@ const menuIcons: Record<string, IconName> = {
   "employee-service-desk": "headset", training: "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
   "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
   "process-automation": "repeat", "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "database",
+  "data-analytics": "chart-column", "cloud-infrastructure": "database", "web-development": "file-text",
   problems: "book-open",
 };
 
@@ -93,11 +94,16 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
     { href: route("/problems"), label: t(["Problems we solve", "Problemas que resolvemos"]) },
   ]);
   const services = menu("services", ["Services", "Servicios"], homeAnchor("#approach"), [
-    column(["How we help", "Cómo te ayudamos"], [
+    column(["Core services", "Servicios principales"], [
       item(entry("process-automation", ["Business Process Automation", "Automatización de procesos"], "#contact")),
       item(entry("ai-consulting", ["AI Consulting & Custom Solutions", "Consultoría IA y soluciones a medida"], "#contact")),
       item(entry("implementation", ["Platform Implementation", "Implantación de la plataforma"], "#contact"), homeAnchor("#approach")),
       item(entry("integration", ["Systems Integration", "Integración de sistemas"], "#contact")),
+    ]),
+    column(["Supporting services", "Servicios complementarios"], [
+      item(entry("data-analytics", ["Data & Analytics", "Datos y analítica"], "#contact")),
+      item(entry("cloud-infrastructure", ["Cloud Infrastructure", "Infraestructura cloud"], "#contact")),
+      item(entry("web-development", ["Web Development", "Desarrollo web"], "#contact")),
     ]),
   ], [{ href: homeAnchor("#approach"), label: t(["Implementation options", "Opciones de implantación"]) }, { href: contactHref, label: t(["Discuss your project", "Hablemos de tu proyecto"]) }]);
   const resources = menus(lang, path, { ...dict.header.menu, solutions: dict.header.solutions }, contactHref).find(m => m.id === "resources")!;
