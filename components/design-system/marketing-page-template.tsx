@@ -3,10 +3,12 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { DesignTheme, Hero, FeatureShowcase, ContentGrid, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
 import { homepageContent } from "./homepage-content";
+import { ImpactSplit } from "./ImpactSplit";
 import { DemoShowcase } from "./demo-showcase";
 import { demosFor } from "./demo-placement";
 
 type Section =
+  | { kind: "impact"; props: ComponentProps<typeof ImpactSplit> & { id?: string } }
   | { kind: "feature"; props: ComponentProps<typeof FeatureShowcase> }
   | { kind: "grid"; props: ComponentProps<typeof ContentGrid> }
   | { kind: "editorial"; props: ComponentProps<typeof EditorialList> }
@@ -49,6 +51,7 @@ function Sections({ sections }: { sections: Section[] }) {
   return <>{sections.map((section, i) => {
     const key = section.props.id ?? i;
     switch (section.kind) {
+      case "impact": return <ImpactSplit key={key} {...section.props} />;
       case "feature": return <FeatureShowcase key={key} {...section.props} />;
       case "grid": return <ContentGrid key={key} variant="compact" {...section.props} />;
       case "editorial": return <EditorialList key={key} {...section.props} />;

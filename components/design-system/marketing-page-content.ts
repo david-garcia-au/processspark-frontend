@@ -17,6 +17,28 @@ function destination(lang: Locale, path: string) {
   return href.startsWith("/iframe.html") ? href : "https://www.processspark.com" + href;
 }
 
+export function quotationImpact(lang: Locale) {
+  return { variant: "calculator" as const, lang, href: "#contact", activity: lang === "es"
+    ? "Estima el valor del tiempo que tu equipo podría dedicar a los clientes al automatizar la preparación de ofertas. Ajusta los valores de ejemplo."
+    : "Estimate the value of time your team could spend with customers by automating quote preparation. Adjust the example figures to match your team." };
+}
+
+export function manufacturingImpact(lang: Locale) {
+  return { variant: "text" as const, lang, href: "#contact", copy: lang === "es" ? {
+    leftTitle: "Un proveedor avisa de un lote defectuoso.",
+    leftBody: "¿Qué unidades llevan esas piezas? ¿Quién las montó y qué controles pasaron?",
+    rightTitle: "Localiza las unidades afectadas",
+    highlight: "desde el lote de origen.",
+    rightBody: "Consulta los números de serie, los operarios y las inspecciones vinculadas a cada unidad para decidir qué revisar."
+  } : {
+    leftTitle: "A supplier flags a faulty batch.",
+    leftBody: "Which finished units contain those parts? Who assembled them, and which checks did they pass?",
+    rightTitle: "Trace the batch to",
+    highlight: "every affected unit.",
+    rightBody: "See the serial numbers, operators and inspection records linked to each unit so your team can decide what needs checking."
+  } };
+}
+
 export function quotationContent(lang: Locale): MarketingPageData {
   const es = lang === "es";
   const t = (en: string, spanish: string) => es ? spanish : en;
@@ -51,7 +73,8 @@ export function quotationContent(lang: Locale): MarketingPageData {
         image: { ...visuals.quote, alt: t("Actual ProcessSpark email classification workflow", "Flujo real de clasificación de correos en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" },
         tone: "light",
       } },
-      { kind: "editorial", props: { title: copy.familiarHeading, tone: "tint", layout: "rows", items: problemsForProduct(lang, item.id).map(p => ({ title: p.statement, description: p.change })) } },
+      { kind: "impact", props: quotationImpact(lang) },
+      { kind: "editorial", props: { title: copy.familiarHeading, tone: "light", layout: "rows", items: problemsForProduct(lang, item.id).map(p => ({ title: p.statement, description: p.change })) } },
       { kind: "editorial", props: { title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."), layout: "columns", columns: 2, tone: "light", items: [
         { title: copy.controlHeading, description: pattern.title.replace(/[.!?]$/, "") + ". " + item.controlText },
         { title: copy.whoForHeading, description: item.whoFor },
@@ -104,6 +127,7 @@ export function manufacturingContent(lang: Locale): MarketingPageData {
     sections: [
       feature("production", screenshot("ProcessSpark_production_job.jpg", c.production.alt, c.production.capture)),
       feature("competency", screenshot("ProcessSpark_workstation_training_gate.webp", c.competency.alt, c.competency.capture), true),
+      { kind: "impact", props: manufacturingImpact(lang) },
       feature("traceability", screenshot("traceability-pump.webp", c.traceability.alt, c.traceability.caption)),
       feature("quality", { ...visuals.quality, alt: t("Actual ProcessSpark non-conformance record", "Registro real de no conformidad en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, true),
       { kind: "tabs", props: {

@@ -1,0 +1,33 @@
+.psds .psds-impact {
+  background: radial-gradient(ellipse at 94% 100%, color-mix(in srgb,var(--ds-brand) 24%,white),transparent 58%),linear-gradient(115deg,var(--ds-tint),color-mix(in srgb,var(--ds-brand) 8%,white));
+}
+.psds-impact .psds-shell { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
+.psds-impact .impact-inputs,.psds-impact .impact-result {
+  padding:var(--ds-panel-padding); border-radius:var(--ds-radius); display:grid; gap:20px;
+  grid-template-columns:minmax(0,1fr); background:var(--ds-bg);
+}
+.psds-impact .impact-inputs { margin-right:-28px; padding-right:calc(var(--ds-panel-padding) + 28px); background:color-mix(in srgb,var(--ds-bg) 72%,transparent); }
+.psds-impact .impact-result { position:relative; box-shadow:var(--ds-card-shadow); padding-block:calc(var(--ds-panel-padding) + 12px); }
+.psds-impact .impact-result > svg,.psds-impact .impact-inputs > svg { color:var(--ds-brand); width:34px; height:34px; stroke-width:1.65; }
+.psds .psds-impact h3 { font-size:var(--ds-h2); letter-spacing:-.035em; }
+.psds-impact h3 span {color:var(--ds-statement-accent)}
+.psds-impact[data-mode="text"] .impact-inputs {background:var(--ds-hero-dark);color:var(--ds-on-dark)}
+.psds .psds-impact[data-mode="text"] .impact-inputs p,.psds-impact[data-mode="text"] .impact-inputs > svg {color:var(--ds-on-dark-muted)}
+.psds-impact label {display:grid;gap:8px;font-weight:var(--ds-label-weight);font-size:var(--ds-small)}
+.psds-impact .impact-count {grid-template-columns:1fr auto;align-items:center;font-size:var(--ds-body)}
+.psds-impact output {font-size:var(--ds-h3);color:var(--ds-brand-ink)}
+.psds-impact input {width:100%;min-width:0;accent-color:var(--ds-brand);font:inherit}
+.psds-impact input[type="range"] {grid-column:1/-1;margin:0;cursor:pointer;height:24px}
+.psds-impact input[type="number"] {background:var(--ds-bg);border:1px solid color-mix(in srgb,var(--ds-muted) 48%,white);color:var(--ds-ink);border-radius:12px;padding:12px 16px;font-size:1.125rem}
+.psds-impact .impact-scale {display:flex;justify-content:space-between;font-size:var(--ds-small);color:var(--ds-muted);margin-top:-18px}
+.psds-impact .impact-value {color:var(--ds-brand-ink);font-size:var(--ds-h2);font-weight:var(--ds-heading-weight);letter-spacing:-.04em;line-height:1.15;overflow-wrap:anywhere}
+.psds-impact small {font-size:var(--ds-body);color:var(--ds-muted);letter-spacing:0}
+.psds-impact summary {cursor:pointer;color:var(--ds-brand-ink);font-weight:var(--ds-label-weight);font-size:var(--ds-small)}
+.psds .psds-impact details p {font-size:var(--ds-small);margin-top:10px}
+.psds-impact .psds-actions {margin-top:0}
+@media(max-width:850px){
+  .psds-impact .psds-shell {grid-template-columns:minmax(0,1fr)}
+  .psds-impact .impact-inputs {margin:0 0 -20px;padding:var(--ds-panel-padding);padding-bottom:calc(var(--ds-panel-padding) + 20px)}
+  .psds-impact .impact-result {padding:var(--ds-panel-padding)}
+  .psds-impact[data-mode="text"] .impact-result > svg {transform:rotate(90deg)}
+}
