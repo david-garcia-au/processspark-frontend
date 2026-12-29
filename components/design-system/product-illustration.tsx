@@ -16,14 +16,15 @@ import "./product-illustration.css";
 export type IllustrationIcon = "mail" | "document" | "workflow" | "layers";
 export type IllustrationStatus = "success" | "attention" | "neutral";
 export type IllustrationPalette = "blue" | "peach" | "mint" | "violet" | "aqua";
-export type IllustrationRowTone = "success" | "attention" | "info";
-type ReviewerPortrait = ImageAsset & { position?: string; crop?: string };
+export type IllustrationRowTone = "success" | "attention" | "info" | "violet" | "teal";
+export type ReviewerPortrait = ImageAsset & { position?: string; crop?: string };
 export type IllustrationScene = {
   title: string;
   palette?: IllustrationPalette;
-  source: { label: string; value: string; icon: IllustrationIcon };
+  source: { label: string; value: string; icon: IllustrationIcon; tone?: IllustrationPalette };
   panel: { title: string; tone?: IllustrationPalette; rows: { label: string; value: string; tone?: IllustrationRowTone }[] };
   outcome: { title: string; description: string; status: IllustrationStatus; portrait?: ReviewerPortrait };
+  metrics?: IllustrationMetricsData;
   /** Evidence for the marketing illustration; not rendered on the customer-facing card. */
   reference?: ImageAsset;
 };
@@ -35,10 +36,10 @@ const icons: Record<IllustrationIcon, LucideIcon> = {
 };
 
 /** Independent, content-sized marketing UI fragments (not application controls). */
-export function IllustrationSourceCard({ label, value, icon }: IllustrationScene["source"]) {
+export function IllustrationSourceCard({ label, value, icon, tone = "blue" }: IllustrationScene["source"]) {
   const Icon = icons[icon];
   return (
-    <div className="psds-illustration-source psds-illustration-fragment" data-icon={icon}>
+    <div className="psds-illustration-source psds-illustration-fragment" data-icon={icon} data-palette={tone}>
       <span className="psds-illustration-icon">
         <Icon size={18} aria-hidden="true" />
       </span>
@@ -87,6 +88,14 @@ export function IllustrationOutcomeCard({ title, description, status, portrait }
       </div>
     </div>
   );
+}
+
+export type IllustrationMetricsData = { title: string; items: { label: string; value: string; tone: IllustrationRowTone }[] };
+export function IllustrationMetrics({ title, items }: IllustrationMetricsData) {
+  return <div className="psds-illustration-metrics psds-illustration-fragment">
+    <strong>{title}</strong>
+    <dl>{items.map(item => <div key={item.label} data-value-tone={item.tone}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+  </div>;
 }
 
 export function IllustrationConnector() {
@@ -138,6 +147,7 @@ export function ProductIllustration({
         {!compact && <IllustrationConnector />}
         <IllustrationDetailCard {...scene.panel} />
         <IllustrationOutcomeCard {...scene.outcome} portrait={compact || photo ? undefined : scene.outcome.portrait} />
+        {!compact && scene.metrics && <IllustrationMetrics {...scene.metrics} />}
       </div>
     </IllustrationCanvas>
   );
@@ -158,4 +168,29 @@ export function IllustrationOverview({ panels, outcome }: IllustrationOverviewDa
       </div>
     </IllustrationCanvas>
   );
+}
+
+/** Compact people-led product vignette for industry marketing cards. */
+export type IndustryIllustrationData = {
+  palette: IllustrationPalette;
+  role: string;
+  portrait: ReviewerPortrait;
+  panel: IllustrationScene["panel"];
+  outcome: IllustrationScene["outcome"];
+};
+export function IndustryIllustration({ palette, role, portrait, panel, outcome }: IndustryIllustrationData) {
+  return <div className="psds-industry-art">
+    <IllustrationCanvas palette={palette} presentation="framed">
+      <div className="psds-industry-scene">
+        <div className="psds-industry-person">
+          {/* Existing contextual demo photography; not a customer testimonial. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={portrait.src} alt={portrait.alt} loading="lazy" style={{ objectPosition: portrait.position, objectViewBox: portrait.crop }} />
+          <span>{role}</span>
+        </div>
+        <IllustrationDetailCard {...panel} />
+        <IllustrationOutcomeCard {...outcome} />
+      </div>
+    </IllustrationCanvas>
+  </div>;
 }

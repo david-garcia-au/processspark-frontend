@@ -56,6 +56,13 @@ export function marketingContent(lang: Lang) {
         { label: es ? "Ver solución" : "Explore solution", href: "#demo" },
       ],
     })),
+    {
+      label: es ? "Atención al cliente" : "Customer service",
+      title: es ? "Clasifica correos, prepara respuestas y controla las solicitudes." : "Route emails, draft replies and track unanswered requests.",
+      description: es ? "La IA identifica el motivo, asigna el correo al equipo adecuado y prepara una respuesta con el conocimiento interno. Consulta qué solicitudes están respondidas o pendientes." : "AI identifies each enquiry, routes it to the right team and prepares a draft using your internal knowledge base. See which requests have been answered and which still need action.",
+      illustration: illustration("email", lang),
+      actions: [{ label: es ? "Ver solución" : "Explore solution", href: "#demo" }],
+    },
   ];
   const contextualTabs: ShowcaseTab[] = [
     {

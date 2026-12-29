@@ -5,6 +5,8 @@ import { ArrowUpRight, ArrowRight, Check, ChevronDown, Plus, Minus } from "lucid
 import "./design-system.css";
 import {
   ProductIllustration,
+  IndustryIllustration,
+  type IndustryIllustrationData,
   IllustrationOverview,
   IllustrationDetailCard,
   IllustrationSourceCard,
@@ -25,6 +27,7 @@ export type CardItem = {
   image?: ImageAsset;
   icon?: ReactNode;
   illustration?: IllustrationScene;
+  industryIllustration?: IndustryIllustrationData;
   backgroundPreset?: BackgroundPreset;
   subtitle?: string;
   photoPosition?: string;
@@ -463,7 +466,7 @@ export function VisualCards({
         ) : (
           <article className="psds-card psds-image-card" key={i.title}>
             {variant === "image-first" &&
-              (i.illustration ? (
+              (i.industryIllustration ? <IndustryIllustration {...i.industryIllustration} /> : i.illustration ? (
                 <ProductIllustration scene={i.illustration} compact />
               ) : (
                 i.image && <ProductVisual image={i.image} />

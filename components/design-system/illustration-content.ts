@@ -1,11 +1,25 @@
-import type { IllustrationScene, IllustrationPalette, IllustrationRowTone } from "./product-illustration";
+import type { IllustrationScene, IllustrationPalette, IllustrationRowTone, IndustryIllustrationData } from "./product-illustration";
 import type { Lang } from "./examples";
 import { visuals } from "./examples";
 
 export type SceneKey =
-  "quotation" | "invoice" | "production" | "quality" | "paperwork";
+  "quotation" | "invoice" | "production" | "quality" | "paperwork" | "email";
 type SceneData = Omit<IllustrationScene, "reference">;
 const english: Record<SceneKey, SceneData> = {
+  email: {
+    title: "AI email automation",
+    source: { label: "Incoming email", value: "When will my order arrive?", icon: "mail" },
+    panel: { title: "AI classification & routing", rows: [
+      { label: "Intent", value: "Order enquiry" },
+      { label: "Assigned to", value: "Customer service" },
+    ] },
+    outcome: { title: "Draft reply ready for review", description: "Based on internal knowledge.", status: "neutral" },
+    metrics: { title: "Request dashboard", items: [
+      { label: "Answered", value: "42", tone: "success" },
+      { label: "Pending", value: "8", tone: "info" },
+      { label: "Overdue", value: "3", tone: "attention" },
+    ] },
+  },
   quotation: {
     title: "Quotation automation",
     source: {
@@ -113,6 +127,20 @@ const english: Record<SceneKey, SceneData> = {
   },
 };
 const spanish: Record<SceneKey, SceneData> = {
+  email: {
+    title: "Automatización del correo con IA",
+    source: { label: "Correo recibido", value: "¿Cuándo llegará mi pedido?", icon: "mail" },
+    panel: { title: "Clasificación y asignación con IA", rows: [
+      { label: "Motivo", value: "Consulta de pedido" },
+      { label: "Asignado a", value: "Atención al cliente" },
+    ] },
+    outcome: { title: "Borrador listo para revisar", description: "Basado en el conocimiento interno.", status: "neutral" },
+    metrics: { title: "Panel de solicitudes", items: [
+      { label: "Respondidas", value: "42", tone: "success" },
+      { label: "Pendientes", value: "8", tone: "info" },
+      { label: "Vencidas", value: "3", tone: "attention" },
+    ] },
+  },
   quotation: {
     title: "Automatización de ofertas",
     source: {
@@ -221,34 +249,76 @@ const spanish: Record<SceneKey, SceneData> = {
 };
 export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
   const references = {
-    quotation: visuals.quote,
+    quotation: visuals.quote, email: visuals.quote,
     invoice: visuals.invoice,
     production: visuals.production,
     quality: visuals.quality,
     paperwork: visuals.forms,
   };
   const palettes: Record<SceneKey, IllustrationPalette> = {
-    quotation: "blue", invoice: "peach", production: "aqua", quality: "violet", paperwork: "mint",
+    quotation: "blue", invoice: "peach", production: "aqua", quality: "violet", paperwork: "mint", email: "violet",
   };
   const rowTones: Record<SceneKey, (IllustrationRowTone | undefined)[]> = {
-    quotation: [undefined, "info", "info"],
-    invoice: [undefined, undefined, "attention"],
-    production: [undefined, "info", undefined],
-    quality: ["attention", "info", undefined],
-    paperwork: [undefined, undefined, "success"],
+    quotation: ["violet", "teal", "info"],
+    email: ["violet", "teal"],
+    invoice: ["info", "teal", "attention"],
+    production: ["success", "attention", "info"],
+    quality: ["attention", "violet", "teal"],
+    paperwork: ["violet", "info", "success"],
+  };
+  const panelTones: Record<SceneKey, IllustrationPalette> = {
+    quotation: "aqua", invoice: "blue", production: "violet", quality: "aqua", paperwork: "blue", email: "aqua",
+  };
+  const sourceTones: Record<SceneKey, IllustrationPalette> = {
+    quotation: "blue", invoice: "violet", production: "blue", quality: "violet", paperwork: "mint", email: "violet",
   };
   const scene = (lang === "es" ? spanish : english)[key];
   // Existing contextual demo photography, not customer or employee identities.
   const portrait = key === "quotation" ? {
     src: "/images/demo-matt.webp", alt: "", position: "center", crop: "inset(5% 19% 50% 52%)",
+  } : key === "email" ? {
+    src: "/images/demo-anna.webp", alt: "", position: "center", crop: "inset(1% 49% 50% 12%)",
   } : key === "quality" ? {
     src: "/images/demo-maria.webp", alt: "", position: "44% 25%",
   } : undefined;
   return {
     ...scene,
     palette: palettes[key],
-    panel: { ...scene.panel, tone: palettes[key], rows: scene.panel.rows.map((row, i) => ({ ...row, tone: rowTones[key][i] })) },
+    source: { ...scene.source, tone: sourceTones[key] },
+    panel: { ...scene.panel, tone: panelTones[key], rows: scene.panel.rows.map((row, i) => ({ ...row, tone: rowTones[key][i] })) },
     outcome: { ...scene.outcome, portrait },
     reference: references[key],
+  };
+}
+
+/** Industry vignettes use sample workflow fields, not customer performance claims. */
+export function industryIllustration(key: "manufacturing" | "maintenance" | "accounting", lang: Lang): IndustryIllustrationData {
+  const es = lang === "es";
+  if (key === "manufacturing") return {
+    palette: "blue", role: es ? "Producción" : "Production",
+    portrait: { src: "/images/demo-john.webp", alt: "", crop: "inset(0% 51% 48% 14%)" },
+    panel: { title: es ? "Orden de fabricación" : "Production job", tone: "aqua", rows: [
+      { label: es ? "Avance" : "Progress", value: es ? "1 de 4" : "1 of 4", tone: "teal" },
+      { label: es ? "Estado" : "Status", value: es ? "En curso" : "In progress", tone: "violet" },
+    ] },
+    outcome: { title: es ? "Seguimiento de producción" : "Work in progress", description: es ? "Consulta el avance de las órdenes." : "Track jobs on the shop floor.", status: "neutral" },
+  };
+  if (key === "maintenance") return {
+    palette: "aqua", role: es ? "Técnico" : "Technician",
+    portrait: { src: "/images/boiler-room.webp", alt: "", crop: "inset(0% 15% 50% 49%)" },
+    panel: { title: es ? "Inspección de equipos" : "Equipment inspection", tone: "blue", rows: [
+      { label: es ? "Equipo" : "Asset", value: es ? "Bomba 03" : "Pump 03", tone: "info" },
+      { label: es ? "Revisión" : "Check", value: es ? "Incidencia" : "Defect found", tone: "attention" },
+    ] },
+    outcome: { title: es ? "Incidencia registrada" : "Defect recorded", description: es ? "Asigna el seguimiento." : "Assign maintenance follow-up.", status: "attention" },
+  };
+  return {
+    palette: "peach", role: es ? "Contabilidad" : "Accounts",
+    portrait: { src: "/images/demo-marta-done.webp", alt: "", crop: "inset(0% 17% 46% 47%)" },
+    panel: { title: es ? "Factura de proveedor" : "Supplier invoice", tone: "violet", rows: [
+      { label: es ? "Total" : "Invoice total", value: es ? "46,43 €" : "€46.43", tone: "teal" },
+      { label: es ? "Diferencia" : "Difference", value: es ? "1,95 €" : "€1.95", tone: "attention" },
+    ] },
+    outcome: { title: es ? "Revisión antes de pagar" : "Review before payment", description: es ? "Detecta diferencias de importe." : "Flag invoice discrepancies.", status: "attention" },
   };
 }

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   ProductIllustration, IllustrationCanvas, IllustrationSourceCard,
-  IllustrationDetailCard, IllustrationOutcomeCard,
+  IllustrationDetailCard, IllustrationOutcomeCard, IndustryIllustration,
 } from "./product-illustration";
 import { ProductVisual } from "./sections";
-import { illustration, type SceneKey } from "./illustration-content";
+import { illustration, industryIllustration, type SceneKey } from "./illustration-content";
 import type { Lang } from "./examples";
 const meta = {
   title: "Marketing assets/Product illustrations",
@@ -28,6 +28,17 @@ export const Invoices = story("invoice");
 export const Production = story("production");
 export const NonConformance = story("quality");
 export const DigitalPaperwork = story("paperwork");
+export const EmailAutomation = story("email");
+export const IndustryVignettes: Story = {
+  render: (_args, ctx) => {
+    const lang: Lang = ctx.globals.locale === "es" ? "es" : "en";
+    return <div className="psds-shell psds-section"><div className="psds-grid" data-columns="3">
+      {(["manufacturing", "maintenance", "accounting"] as const).map(key =>
+        <IndustryIllustration key={key} {...industryIllustration(key, lang)} />
+      )}
+    </div></div>;
+  },
+};
 export const EditableInvoice: Story = {
   args: { scene: illustration("invoice", "en") },
   render: (args) => (

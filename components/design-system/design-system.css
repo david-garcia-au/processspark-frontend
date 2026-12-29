@@ -1315,3 +1315,6 @@
 .psds-tab-visual[data-background="vivid"] > .psds-illustration:not([data-photo="true"]) .psds-illustration-stage {
   background: var(--ds-surface-vivid);
 }
+
+/* Industry visuals fill the original photo slot without resizing the body. */
+.psds-grid[data-variant="image-first"] .psds-industry-art { align-self: stretch; }

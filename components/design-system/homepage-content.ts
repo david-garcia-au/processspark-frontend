@@ -1,7 +1,7 @@
 // Proposed homepage content. Keep copy independent of Storybook and layout.
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
-import { illustration } from "./illustration-content";
+import { illustration, industryIllustration } from "./illustration-content";
 import type { Action, CardItem } from "./sections";
 
 type LocalizedText = [en: string, es: string];
@@ -51,11 +51,11 @@ const solutions: SolutionEntry[] = [
   },
   {
     path: "/solutions/talk-to-your-documents",
-    linkLabel: ["Explore document search", "Ver búsqueda documental"],
-    title: ["Find answers in manuals and contracts", "Encuentra respuestas en manuales y contratos"],
+    linkLabel: ["Explore AI knowledge search", "Ver consultas con IA"],
+    title: ["Find answers in your documents and data", "Encuentra respuestas en tus documentos y datos"],
     description: [
-      "Ask questions about manuals, procedures and contracts without searching every folder.",
-      "Consulta manuales, procedimientos y contratos sin rebuscar en cada carpeta.",
+      "Ask AI about manuals, contracts and business data without searching folders or spreadsheets.",
+      "Pregunta a la IA sobre manuales, contratos y datos sin buscar en carpetas ni hojas de cálculo.",
     ],
   },
   {
@@ -80,12 +80,12 @@ const solutions: SolutionEntry[] = [
     ],
   },
   {
-    path: "/solutions/talk-to-your-data",
-    linkLabel: ["Explore data tools", "Ver análisis de datos"],
-    title: ["Ask questions about your business data", "Consulta los datos de tu empresa"],
+    path: "#contact",
+    linkLabel: ["Discuss email automation", "Hablemos de correo con IA"],
+    title: ["Route emails and draft replies with AI", "Asigna correos y prepara respuestas con IA"],
     description: [
-      "Explore business information and prepare reports without repetitive spreadsheet work.",
-      "Consulta información empresarial y prepara informes sin repetir tareas en hojas de cálculo.",
+      "Identify incoming requests, assign them to the right team, prepare replies and track what is pending.",
+      "Identifica las consultas, asígnalas al equipo adecuado, prepara respuestas y controla las pendientes.",
     ],
   },
 ];
@@ -102,7 +102,7 @@ export function homepageContent(lang: Lang) {
   const route = (path: string) => `/${lang}${path}`;
   const explore = (path: string, label: string): Action => ({
     label,
-    href: route(path),
+    href: path.startsWith("#") ? path : route(path),
   });
   const tabPaths = [
     solutions[0],
@@ -110,6 +110,7 @@ export function homepageContent(lang: Lang) {
     solutions[3],
     solutions[5],
     solutions[2],
+    solutions[7],
   ];
   const industryItems: CardItem[] = [
     {
@@ -117,10 +118,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Conecta ofertas, órdenes de producción, controles de calidad y registros del taller."
         : "Connect quotations, production jobs, quality checks and shop floor records.",
-      image: {
-        src: "/images/manufacturing/hero-production.webp",
-        alt: es ? "Taller de fabricación" : "Manufacturing workshop",
-      },
+      industryIllustration: industryIllustration("manufacturing", lang),
       link: {
         label: es ? "Explorar fabricación" : "Explore manufacturing",
         href: route("/industries/manufacturing"),
@@ -131,10 +129,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Digitaliza inspecciones, registra averías y facilita el seguimiento de las intervenciones."
         : "Digitise inspections, capture defects and simplify maintenance follow-up.",
-      image: {
-        src: "/images/boiler-room.webp",
-        alt: es ? "Sala de equipos industriales" : "Industrial equipment room",
-      },
+      industryIllustration: industryIllustration("maintenance", lang),
       link: {
         label: es ? "Explorar mantenimiento" : "Explore maintenance",
         href: route("/industries/equipment-maintenance"),
@@ -145,12 +140,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Reduce la recopilación manual de documentos y la revisión repetitiva de facturas."
         : "Reduce manual document collection and repetitive invoice checks.",
-      image: {
-        src: "/images/marta-finds-wrong-invoice.webp",
-        alt: es
-          ? "Personas revisando una factura"
-          : "People reviewing an invoice",
-      },
+      industryIllustration: industryIllustration("accounting", lang),
       link: {
         label: es ? "Explorar contabilidad" : "Explore accounting",
         href: route("/industries/accounting-firms"),
@@ -181,7 +171,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Empieza por las tareas que más tiempo quitan a tu equipo."
         : "Start with the tasks that consume the most time in your business.",
-      items: solutions.map((entry) => ({
+      items: [solutions[0], solutions[7], ...solutions.slice(1, 7)].map((entry) => ({
         title: t(entry.title),
         description: t(entry.description),
         link: explore(entry.path, t(entry.linkLabel)),
