@@ -153,3 +153,20 @@ Give each section a different illustration and keep it consistent with the claim
 
 ### Editorial rhythm and early discovery CTA
 Keep the illustrated discovery CTA directly after the relevant demo on the solution and industry page templates; the contact section and FAQ still close the page. Use elevated cards for actual selectable collections, not repeated text blocks. The new `EditorialList` pattern has three reviewable variants (flat linked rows, unboxed columns and icon jump navigation). All inherit typography, line colours and spacing from the established theme. The manufacturing template uses a four-link capability index, real screenshot features, and a five-tab workflow showcase rather than text-card grids. The tab panels retain their existing capability anchors and content; they can include checklists and real screenshots. Quotation automation uses open editorial blocks and a manufacturing spotlight with the approved Adrian artwork. Keep the homepage, deployed routes, CTA labels, demo catalogue and SEO metadata unchanged during this review.
+
+## Story illustrations and the eight new solution pages (30 December 2026)
+
+Stories: **Page templates / Solution pages**, English and Spanish. Content and drawings live in `components/design-system/solution-pages/`, one file per page. `kit.tsx` assembles the page, `paths.ts` maps menu links to stories.
+
+David singled out the quotation and homepage hero illustrations as the standard to follow. What makes them work, and what every new illustration needs:
+
+1. **One real event.** A named person, a customer, a figure. Not a generic screen.
+2. **The words that matter are highlighted** in what someone said or wrote.
+3. **The outcome is the largest thing** in the picture. Orange marks only what needs attention.
+4. **A person decides at the end.** Show who, with their portrait.
+
+Use `scene()` for this pattern in tabs and feature sections: source, panel, outcome, person, then their words with `*asterisks*` around the parts to highlight. Do not use `ProductIllustration` for new pages. Each page also has one exhibit of its own (batch trace, skills matrix, carried facts, supplier slips, method statement, week of hours, five emails, week plan). Do not reuse an exhibit on another page.
+
+People, companies and figures match the demo on the same page (`lib/flow-demo.ts`, `lib/quotes-demo.ts`). Capabilities were checked against the platform's help articles. Say plainly what a product does not do.
+
+On phones, redraw an exhibit so its point is visible without scrolling sideways. Avoid the older images with green panels or invented product screens.

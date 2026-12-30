@@ -63,7 +63,7 @@ const solutions: SolutionEntry[] = [
     ],
   },
   {
-    path: "/industries/manufacturing",
+    path: "/solutions/production-tracking",
     linkLabel: ["Explore production", "Ver producción"],
     title: ["Track work orders on the shop floor", "Controla las órdenes de producción"],
     description: [
@@ -84,8 +84,8 @@ const solutions: SolutionEntry[] = [
     ],
   },
   {
-    path: "#contact",
-    linkLabel: ["Discuss email automation", "Hablemos de correo con IA"],
+    path: "/solutions/email-automation",
+    linkLabel: ["Explore email automation", "Ver correo con IA"],
     title: ["Route emails and draft replies with AI", "Asigna correos y prepara respuestas con IA"],
     description: [
       "Identify incoming requests, assign them to the right team, prepare replies and track what is pending.",
@@ -128,7 +128,7 @@ export function homepageContent(lang: Lang) {
     solutions[5],
     solutions[2],
     solutions[7],
-    { path: "/industries/manufacturing#competency", linkLabel: ["Explore skills and training", "Ver formación y competencias"] },
+    { path: "/solutions/training-skills", linkLabel: ["Explore skills and training", "Ver formación y competencias"] },
   ];
   const industryItems: CardItem[] = [
     {

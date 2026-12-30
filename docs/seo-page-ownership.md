@@ -123,3 +123,22 @@ Sources, all through TREG: SE Ranking (189 English phrases checked in both the U
 **Result-page notes.** "RFQ software" returns tools for buyers who send RFQs, so it belongs to a purchasing page, not the quoting page. "Quoting software for manufacturing" is led by tools for machine shops that price from drawings; keep our page explicit that it suits price-list selling. "Programa para hacer presupuestos" returns personal and trade budgeting tools, so do not target it. "SWMS template" results mix state regulators with small specialist sites: useful for visits, slower to convert. "CAE", "customer portal software" and "supplier portal" look attractive but need the matching product capability confirmed first.
 
 **Before publishing any new page,** confirm the capability in the platform, give it a unique title and description in each language, and link it from the related solution, industry and resource pages.
+
+## New solution pages and menu labels — 30 December 2026
+
+Storybook candidates only. Each file in `components/design-system/solution-pages/` holds the proposed `seo.title` and `seo.description` for migration. Volumes are SE Ranking monthly estimates, with difficulty in brackets.
+
+| Path | English primary phrase | Spanish primary phrase |
+|---|---|---|
+| /solutions/production-tracking | production tracking software: US 170 (6) | sistema MES: 590 (7) |
+| /solutions/training-skills | training matrix software: US 90 (11) | matriz de competencias: 110 (9) |
+| /solutions/crm-manufacturers | crm for manufacturing: US 480 (21); crm for manufacturers: US 390 (9) | crm para pymes: 110 (5) |
+| /solutions/purchasing | purchase order software: AU 110 (17), US 20 (33) | homologación de proveedores: 140 (6); gestión de proveedores: 140 (10) |
+| /solutions/health-safety | safety management software: US 320 (30), AU 90 (25); whs software: AU 70 (6) | software PRL: 70 (8) |
+| /solutions/time-attendance | time and attendance software: US 660 (40), AU 110 (12) | software control horario: 480 (10) |
+| /solutions/email-automation | ai email automation: US 170 (47) | low |
+| /solutions/job-management | job management software: AU 320 (22), US 260 (22) | no volume reported |
+
+Production traceability and training move from `/industries/manufacturing` to their own pages. The industry page keeps sector intent and links to them. Menu labels now use the searched term where it is also the clearest name; URLs of existing pages are unchanged.
+
+**Confirm before publishing:** the time and attendance page does not claim to meet Spain's working-time record rules. Services still has no pages of its own.

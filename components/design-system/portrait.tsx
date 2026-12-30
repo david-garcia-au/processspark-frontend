@@ -7,6 +7,8 @@ const crops = {
   matt: { file: "demo-matt", size: "340%", position: "73% 8%" },
   marta: { file: "demo-marta-done", size: "360%", position: "84% 14%" },
   john: { file: "demo-john", size: "330%", position: "24% 0%" },
+  zoe: { file: "demo-maria", size: "400%", position: "24% 6%" },
+  sarah: { file: "demo-anna", size: "260%", position: "30% 6%" },
 } as const;
 export type PortraitName = keyof typeof crops;
 

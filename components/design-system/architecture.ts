@@ -1,5 +1,6 @@
 import { menus, type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { solutionPageStory } from "./solution-pages/paths";
 
 type Text = [en: string, es: string];
 type Entry = { id: string; name: Text; description?: Text; path?: string; icon?: IconName };
@@ -7,43 +8,50 @@ const entry = (id: string, name: Text, path: string): Entry => ({ id, name, path
 const solution = (id: string, name: Text): Entry => entry(id, name, "/solutions/" + id);
 export const platformModules: Entry[] = [
   { id: "ai", name: ["AI automations", "Automatizaciones con IA"], icon: "lightbulb", description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/talk-to-your-documents" },
+  { id: "crm", name: ["CRM", "CRM"], icon: "phone", description: ["Keep each customer’s emails, quotes and projects together, and follow up on time.", "Reúne los correos, las ofertas y los proyectos de cada cliente y haz seguimiento a tiempo."], path: "/solutions/crm-manufacturers" },
   { id: "sales", name: ["Sales and orders", "Ventas y pedidos"], icon: "chart-column", description: ["Prepare quotations from RFQs, manage customer orders and use your catalogue prices.", "Prepara ofertas a partir de solicitudes, gestiona pedidos de clientes y utiliza los precios de tu catálogo."], path: "/solutions/quotes-rfqs" },
-  { id: "procurement", name: ["Procurement", "Compras"], icon: "package", description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/invoice-bookkeeping" },
-  { id: "manufacturing", name: ["Manufacturing execution", "Ejecución de la producción"], icon: "factory", description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/industries/manufacturing" },
+  { id: "procurement", name: ["Procurement", "Compras"], icon: "package", description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/purchasing" },
+  { id: "manufacturing", name: ["Manufacturing execution", "Ejecución de la producción"], icon: "factory", description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/solutions/production-tracking" },
   { id: "quality", name: ["Quality management", "Gestión de calidad"], icon: "shield-check", description: ["Record non-conformances, assign corrective actions and follow issues to resolution.", "Registra no conformidades, asigna acciones correctivas y sigue las incidencias hasta su resolución."], path: "/solutions/quality-management" },
   { id: "maintenance", name: ["Equipment maintenance", "Mantenimiento de equipos"], icon: "wrench", description: ["Digitise inspections, capture defects and manage maintenance follow-up.", "Digitaliza inspecciones, registra averías y gestiona su seguimiento."], path: "/industries/equipment-maintenance" },
   { id: "workforce", name: ["Employee portal", "Portal del empleado"], icon: "users-round", description: ["Give employees a place to submit requests and follow their progress.", "Ofrece a los empleados un lugar para registrar solicitudes y consultar su estado."], path: "/solutions/employee-service-desk" },
-  { id: "training", name: ["Training and skills", "Formación y competencias"], icon: "id-card", description: ["Record training and skills, and check operator competencies against the requirements of each operation.", "Registra la formación y las competencias, y comprueba las cualificaciones necesarias para cada operación."], path: "/industries/manufacturing#competency" },
-  { id: "time-attendance", name: ["Time and attendance", "Control horario y asistencia"], icon: "hourglass", description: ["Manage working time and attendance records.", "Gestiona los registros de jornada laboral y asistencia."] },
-  { id: "projects", name: ["Project management", "Gestión de proyectos"], icon: "clipboard-list", description: ["Organise project work and track progress.", "Organiza el trabajo de los proyectos y controla su avance."] },
+  { id: "training", name: ["Training and skills", "Formación y competencias"], icon: "id-card", description: ["Record training and skills, and check operator competencies against the requirements of each operation.", "Registra la formación y las competencias, y comprueba las cualificaciones necesarias para cada operación."], path: "/solutions/training-skills" },
+  { id: "time-attendance", name: ["Time and attendance", "Control horario y asistencia"], icon: "hourglass", description: ["Manage working time and attendance records.", "Gestiona los registros de jornada laboral y asistencia."], path: "/solutions/time-attendance" },
+  { id: "safety", name: ["Health and safety", "Seguridad laboral"], icon: "hard-hat", description: ["Report hazards, prepare method statements and keep signed safety records with each job.", "Avisa de riesgos, prepara procedimientos y guarda los registros firmados de cada trabajo."], path: "/solutions/health-safety" },
+  { id: "projects", name: ["Project management", "Gestión de proyectos"], icon: "clipboard-list", description: ["Organise project work and track progress.", "Organiza el trabajo de los proyectos y controla su avance."], path: "/solutions/job-management" },
   { id: "knowledge", name: ["Documents and knowledge", "Documentos y conocimiento"], icon: "book-open", description: ["Find answers in manuals, contracts and business records without searching multiple folders.", "Encuentra respuestas en manuales, contratos y registros sin buscar en múltiples carpetas."], path: "/solutions/talk-to-your-documents" },
   { id: "forms", name: ["Digital forms and workflows", "Formularios y flujos digitales"], icon: "clipboard-pen", description: ["Replace paper forms with digital records and configure approvals and follow-up.", "Sustituye formularios en papel por registros digitales y configura aprobaciones y seguimiento."], path: "/solutions/digitise-paperwork" },
 ];
 
 const solutionGroups: { heading: Text; entries: Entry[] }[] = [
   { heading: ["Sales & Customer Service", "Ventas y atención al cliente"], entries: [
-    solution("quotes-rfqs", ["Automate Your Quotes", "Automatiza tus ofertas"]),
+    solution("quotes-rfqs", ["Quoting Software", "Ofertas y presupuestos"]),
     solution("estimating-bids", ["Estimating & Bid Automation", "Presupuestos a medida y licitaciones"]),
-    entry("email", ["AI Email Automation", "Automatización de correos con IA"], "#contact"),
+    solution("crm-manufacturers", ["CRM for Manufacturers", "CRM para pymes industriales"]),
+    solution("email-automation", ["AI Email Automation", "Automatización de correos con IA"]),
     solution("customer-portal", ["Customer Portal", "Portal del cliente"]),
   ] },
   { heading: ["Finance & Procurement", "Finanzas y compras"], entries: [
-    solution("invoice-bookkeeping", ["Automated Invoice Verification", "Verificación automática de facturas"]),
+    solution("invoice-bookkeeping", ["Invoice Matching", "Conciliación de facturas"]),
+    solution("purchasing", ["Purchase Orders & Suppliers", "Compras y proveedores"]),
     solution("supplier-portal", ["Supplier Portal", "Portal de proveedores"]),
-    solution("contractor-portal", ["Contractor Portal", "Portal de contratistas"]),
+    solution("contractor-portal", ["Contractor Management", "CAE y contratistas"]),
   ] },
   { heading: ["Manufacturing & Operations", "Fabricación y operaciones"], entries: [
-    entry("production", ["Production Traceability", "Trazabilidad de producción"], "/industries/manufacturing"),
-    solution("digitise-paperwork", ["Digitise Your Paperwork", "Digitaliza tu papeleo"]),
-    solution("quality-management", ["Non-conformance Management", "Gestión de no conformidades"]),
-    solution("sensors-iot", ["Equipment Monitoring", "Monitorización de equipos"]),
+    solution("production-tracking", ["Production Tracking", "Sistema MES y trazabilidad"]),
+    solution("quality-management", ["Non-conformance Reports (NCR)", "No conformidades"]),
+    solution("digitise-paperwork", ["Digital Forms", "Formularios digitales"]),
+    solution("job-management", ["Job Management", "Gestión de trabajos"]),
+    solution("sensors-iot", ["Machine Monitoring", "Monitorización de equipos"]),
   ] },
-  { heading: ["People & Skills", "Personas y competencias"], entries: [
-    solution("employee-service-desk", ["Employee Service Desk", "Portal del empleado"]),
-    entry("training", ["Training & Competency Management", "Formación y gestión de competencias"], "/industries/manufacturing#competency"),
+  { heading: ["People & Safety", "Personas y seguridad"], entries: [
+    solution("training-skills", ["Training & Skills Matrix", "Formación y competencias"]),
+    solution("time-attendance", ["Time & Attendance", "Control horario"]),
+    solution("health-safety", ["Health & Safety", "Seguridad laboral"]),
+    solution("employee-service-desk", ["HR Help Desk", "Portal del empleado"]),
   ] },
   { heading: ["Data & Business Knowledge", "Datos y conocimiento empresarial"], entries: [
-    solution("talk-to-your-documents", ["Talk to Your Documents", "Habla con tus documentos"]),
+    solution("talk-to-your-documents", ["AI Knowledge Base", "Base de conocimiento con IA"]),
     solution("talk-to-your-data", ["Talk to Your Data", "Habla con tus datos"]),
   ] },
   { heading: ["By Industry", "Por sector"], entries: [
@@ -54,10 +62,10 @@ const solutionGroups: { heading: Text; entries: Entry[] }[] = [
 ];
 
 const menuIcons: Record<string, IconName> = {
-  "quotes-rfqs": "file-text", "estimating-bids": "ruler", email: "mail", "customer-portal": "users-round",
+  "quotes-rfqs": "file-text", "estimating-bids": "ruler", "email-automation": "mail", "crm-manufacturers": "phone", purchasing: "truck", "health-safety": "triangle-alert", "time-attendance": "hourglass", "job-management": "clipboard-list", "customer-portal": "users-round",
   "invoice-bookkeeping": "receipt-text", "supplier-portal": "package", "contractor-portal": "hard-hat",
-  production: "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "sensors-iot": "activity",
-  "employee-service-desk": "headset", training: "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
+  "production-tracking": "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "sensors-iot": "activity",
+  "employee-service-desk": "headset", "training-skills": "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
   "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
   "process-automation": "repeat", "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "database",
   "data-analytics": "chart-column", "cloud-infrastructure": "database", "web-development": "file-text",
@@ -69,11 +77,13 @@ export function localized(lang: Locale, text: Text) { return text[lang === "es" 
 export const previewPage = (lang: Locale, page: "homepage" | "platform" | "cybersecurity" | "solution" | "industry", hash = "") =>
   `/iframe.html?id=page-templates-${page}--${lang === "es" ? "spanish" : "english"}&viewMode=story${hash}`;
 
-/** Route only the two reviewed page candidates into Storybook. */
+/** Route the reviewed page candidates into Storybook. */
 export function previewRoute(lang: Locale, path: string) {
   const [pathname, hash] = path.split("#");
   const anchor = hash ? "#" + hash : "";
   if (pathname === "/solutions/quotes-rfqs") return previewPage(lang, "solution", anchor);
+  const story = solutionPageStory(pathname, lang === "es");
+  if (story) return `/iframe.html?id=${story}&viewMode=story${anchor}`;
   if (pathname === "/industries/manufacturing") return previewPage(lang, "industry", anchor);
   return localePath(lang, path);
 }
@@ -94,8 +104,8 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
     columns, links,
   });
   const platform = menu("platform", ["Platform", "Plataforma"], platformHref, [
-    column(["Business & Operations", "Negocio y operaciones"], platformModules.slice(0, 6).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
-    column(["People, Data & Workflows", "Personas, datos y flujos"], platformModules.slice(6).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
+    column(["Business & Operations", "Negocio y operaciones"], platformModules.slice(0, 7).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
+    column(["People, Data & Workflows", "Personas, datos y flujos"], platformModules.slice(7).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
   ], [{ href: platformHref, label: t(["Explore the platform", "Explorar la plataforma"]) }]);
   const solutions = menu("solutions", ["Solutions", "Soluciones"], route("/solutions"), solutionGroups.map(g => column(g.heading, g.entries.map(e => item(e)))), [
     { href: route("/solutions"), label: t(["All solutions", "Todas las soluciones"]) },
@@ -129,7 +139,7 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
   ], [{ href: homeAnchor("#approach"), label: t(["Implementation options", "Opciones de implantación"]) }, { href: contactHref, label: t(["Discuss your project", "Hablemos de tu proyecto"]) }]);
   const resources = menus(lang, path, { ...dict.header.menu, solutions: dict.header.solutions }, contactHref).find(m => m.id === "resources")!;
   resources.columns[0].items.push({
-    ...item(entry("problems", ["Business Automation Guides", "Guías de automatización"], "/problems")),
+    ...item(entry("problems", ["Problems we solve", "Problemas que resolvemos"], "/problems")),
     hint: t(["Explore common business problems and practical automation examples.", "Explora problemas empresariales habituales y ejemplos prácticos de automatización."]),
   });
   resources.columns[0].items.push({

@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { DesignTheme, Hero, FeatureShowcase, VisualCards, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
@@ -9,6 +9,7 @@ import { DemoShowcase } from "./demo-showcase";
 import { demosFor } from "./demo-placement";
 
 type Section =
+  | { kind: "custom"; props: { id: string; node: ReactNode } }
   | { kind: "trace"; props: ComponentProps<typeof QuoteTrace> }
   | { kind: "impact"; props: ComponentProps<typeof ImpactSplit> & { id?: string } }
   | { kind: "feature"; props: ComponentProps<typeof FeatureShowcase> }
@@ -56,6 +57,7 @@ function Sections({ sections }: { sections: Section[] }) {
   return <>{sections.map((section, i) => {
     const key = section.props.id ?? i;
     switch (section.kind) {
+      case "custom": return <Fragment key={key}>{section.props.node}</Fragment>;
       case "trace": return <QuoteTrace key={key} {...section.props} />;
       case "impact": return <ImpactSplit key={key} {...section.props} />;
       case "feature": return <FeatureShowcase key={key} {...section.props} />;

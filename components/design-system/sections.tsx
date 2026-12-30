@@ -277,6 +277,8 @@ export type ShowcaseTab = {
   description: string;
   image?: ImageAsset;
   illustration?: IllustrationScene;
+  /** Page-specific composition, used instead of an image or preset scene. */
+  visual?: ReactNode;
   photo?: ImageAsset;
   gradient?: IllustrationGradient;
   gradientDirection?: "reverse" | "vertical";
@@ -370,9 +372,9 @@ export function TabbedShowcase({
                 {!!tab.bullets?.length && <ul className="psds-checks">{tab.bullets.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul>}
                 <Actions actions={tab.actions} />
               </div>
-              {(tab.illustration || tab.image) && (
+              {(tab.visual || tab.illustration || tab.image) && (
                 <div className="psds-tab-visual" data-background={visualBackground} data-illustration-gradient={visualBackground === "varied" ? tab.gradient : undefined} data-illustration-direction={visualBackground === "varied" ? tab.gradientDirection : undefined}>
-                  {tab.illustration ? (
+                  {tab.visual ? tab.visual : tab.illustration ? (
                     <ProductIllustration scene={tab.illustration} photo={tab.photo} />
                   ) : tab.image && (
                     <ProductVisual image={tab.image} />
