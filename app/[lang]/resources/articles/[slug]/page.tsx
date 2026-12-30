@@ -12,7 +12,8 @@ export const generateStaticParams = () => localeParams().flatMap(({ lang }) => a
 
 export async function generateMetadata({ params }: Props) {
   const { lang, slug } = await params;
-  return pageMetadata(lang, `/resources/articles/${slug}`, publicationDate);
+  if (!isArticleId(slug)) notFound();
+  return pageMetadata(lang, `/resources/articles/${slug}`, publicationDate(slug));
 }
 
 export default async function Page({ params }: Props) {

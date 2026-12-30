@@ -46,6 +46,7 @@ export const demoPlacements = {
   "/solutions/talk-to-your-documents": ["manuals", "contracts"],
   "/solutions/talk-to-your-data": ["maintenance-data"],
   "/solutions/quality-management": ["non-conformance", "crm-workstation-traceability"],
+  "/solutions/iso-9001": ["crm-training-qualified", "non-conformance", "crm-workstation-traceability"],
   "/solutions/digitise-paperwork": ["non-conformance", "inspection-form", "crm-risk-notice"],
   "/solutions/employee-service-desk": ["service-desk", "crm-leave"],
   "/solutions/production-tracking": ["crm-workstation-traceability"],
@@ -68,6 +69,7 @@ export const demoPlacements = {
   "/resources/articles/digital-production-traceability": ["crm-workstation-traceability"],
   "/resources/articles/digital-maintenance-inspections": ["inspection-form"],
   "/resources/articles/ai-business-process-automation-guide": ["quotes", "invoices"],
+  "/resources/articles/iso-9001-2026-changes": ["crm-training-qualified"],
   // Use in dedicated social-management content if/when approved; not AI email automation.
   "topic:social-media": ["crm-social"],
 } as const satisfies Record<string, readonly DemoId[]>;

@@ -189,3 +189,20 @@ These are estimates of demand, not forecasts of traffic. Check Search Console by
 ### Who the site is for
 
 Small and mid-sized businesses. English pages say "SMBs" (spelled out on the home page), Spanish pages say "pymes". Do not publish headcounts, and do not lead titles with "small business": those searches bring companies that an off-the-shelf product serves better. Portals, estimating and machine monitoring are built for each customer; never describe them as ready-made.
+
+## ISO 9001 pages and llms.txt — 31 December 2026
+
+| Path | EN | ES | Intent / boundary |
+|---|---|---|---|
+| /solutions/iso-9001 | iso 9001 software (US 50, AU 10) | software iso 9001 (10) | Commercial support page. Very low search volume: it is for sales conversations and consultants |
+| /resources/articles/iso-9001-2026-changes | iso 9001 2026 (US 30) | iso 9001 2026 (480, difficulty 15) | What changes and by when. Links to the page above |
+
+Searches per month from SE Ranking, 30 December 2026.
+
+Rules for ISO content:
+- Say "supports ISO 9001". Never say the software is certified, or that it certifies or guarantees compliance.
+- Never quote the standard: it is copyrighted. Explain in our own words and link to public official documents (`sources` in `lib/resources/articles.ts`).
+- The page says internal audits, management review and the list of risks and opportunities are not covered. Check the platform before changing that, and change `lib/llms.ts` too.
+- The history of changes is kept for 1 to 5 years, chosen by the customer. The platform default is 1 year.
+
+`lib/llms.ts` holds the text that tells AI assistants who we are. Pages, modules and guides are added by themselves; review the `about`, `goodFit` and `limits` lists whenever the offer changes.

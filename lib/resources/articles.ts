@@ -4,7 +4,8 @@ import { englishArticles } from "./articles-en";
 import { spanishArticles } from "./articles-es";
 import { usArticles } from "./articles-us";
 
-export const publicationDate = "2026-12-26";
+/** Guides without their own date were published together. */
+const firstPublished = "2026-12-26";
 
 export const articleIds = [
   "automate-rfqs",
@@ -14,6 +15,7 @@ export const articleIds = [
   "digital-production-traceability",
   "digital-maintenance-inspections",
   "ai-business-process-automation-guide",
+  "iso-9001-2026-changes",
 ] as const;
 export type ArticleId = (typeof articleIds)[number];
 export type ArticleSection = {
@@ -37,6 +39,7 @@ export type ArticleCopy = {
   cta: string;
 };
 export type ArticleCatalogue = Record<ArticleId, ArticleCopy>;
+type Source = { label: [en: string, es: string]; url: string; only?: "es" };
 
 const evidence: Record<
   ArticleId,
@@ -45,6 +48,8 @@ const evidence: Record<
     solution: string;
     demo: string;
     related: ArticleId[];
+    published?: string;
+    sources?: Source[];
   }
 > = {
   "automate-rfqs": {
@@ -104,9 +109,27 @@ const evidence: Record<
     demo: "/demos",
     related: ["automate-rfqs", "automate-supplier-invoice-verification"],
   },
+  "iso-9001-2026-changes": {
+    image: "/images/homepage-redesign/non-conformance.jpg",
+    solution: "/solutions/iso-9001",
+    demo: "/demos#crm-training-qualified",
+    related: ["digitise-non-conformance-management", "digital-production-traceability"],
+    published: "2026-12-31",
+    sources: [
+      { label: ["ISO/TC 176, the committee that writes ISO 9001: publication and transition dates", "ISO/TC 176, el comité que redacta la ISO 9001: publicación y plazos (en inglés)"],
+        url: "https://committee.iso.org/sites/tc176/home/news/content-left-area/news-and-updates/news.html" },
+      { label: ["Global Accreditation Cooperation: transition requirements and summary of changes (PDF)", "Global Accreditation Cooperation: requisitos de transición y resumen de cambios (PDF, en inglés)"],
+        url: "https://sys.global-aci.org/uploads/documents/TECH-3-TR_2029-09-30_(M)_ISO_9001_2026_Transition_v1_12.pdf" },
+      { label: ["", "ENAC: plan de transición a UNE-EN ISO 9001:2026 (PDF)"], only: "es",
+        url: "https://www.enac.es/documents/7020/b906262a-74d1-4633-a01f-92af398a92ef" },
+      { label: ["AFNOR: overview of ISO 9001:2026 and ISO 14001:2026", "AFNOR: resumen de la ISO 9001:2026 y la ISO 14001:2026 (en inglés)"],
+        url: "https://www.afnor.org/en/decryptions/environmental-protection/iso-9001-and-iso-14001-an-overview-of-the-latest-version/" },
+    ],
+  },
 };
 
 export const articlePath = (id: ArticleId) => `/resources/articles/${id}`;
+export const publicationDate = (id: ArticleId) => evidence[id].published ?? firstPublished;
 export const isArticleId = (value: string): value is ArticleId =>
   (articleIds as readonly string[]).includes(value);
 
@@ -123,6 +146,8 @@ export function article(lang: Locale, id: ArticleId) {
   return {
     ...copy,
     ...evidence[id],
+    sources: evidence[id].sources?.filter((source) => !source.only || source.only === lang)
+      .map((source) => ({ label: source.label[lang === "es" ? 1 : 0], url: source.url })),
     id,
     path: articlePath(id),
     minutes: Math.max(3, Math.ceil(words / 190)),

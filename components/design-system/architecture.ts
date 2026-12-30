@@ -42,6 +42,7 @@ export const solutionGroups: { heading: Text; entries: Entry[] }[] = [
   { heading: ["Manufacturing & Operations", "Fabricación y operaciones"], entries: [
     solution("production-tracking", ["Production Tracking", "Sistema MES y trazabilidad"]),
     solution("quality-management", ["Non-conformance Reports (NCR)", "No conformidades"]),
+    solution("iso-9001", ["ISO 9001 Records", "Registros ISO 9001"]),
     solution("digitise-paperwork", ["Digital Forms", "Formularios digitales"]),
     solution("job-management", ["Job Management", "Gestión de trabajos"]),
     solution("sensors-iot", ["Machine Monitoring", "Monitorización de equipos"]),
@@ -62,6 +63,9 @@ export const solutionGroups: { heading: Text; entries: Entry[] }[] = [
     entry("accounting-industry", ["Accounting Firms", "Despachos contables"], "/industries/accounting-firms"),
   ] },
 ];
+
+/** Built for each customer rather than switched on. The site and llms.txt say so. */
+export const tailoredSolutions = new Set(["estimating-bids", "customer-portal", "supplier-portal", "contractor-portal", "sensors-iot"]);
 
 export const serviceEntries: Entry[] = [
   { id: "ai-consulting", name: ["AI Consulting & Automation", "Consultoría de IA y automatización"], path: "/services/ai-consulting",
@@ -87,7 +91,7 @@ export const resourceEntries: Entry[] = [
 const menuIcons: Record<string, IconName> = {
   "quotes-rfqs": "file-text", "estimating-bids": "ruler", "email-automation": "mail", "crm-manufacturers": "phone", purchasing: "truck", "health-safety": "triangle-alert", "time-attendance": "hourglass", "job-management": "clipboard-list", "customer-portal": "users-round",
   "invoice-bookkeeping": "receipt-text", "supplier-portal": "package", "contractor-portal": "hard-hat",
-  "production-tracking": "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "sensors-iot": "activity",
+  "production-tracking": "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "iso-9001": "clipboard-check", "sensors-iot": "activity",
   "employee-service-desk": "headset", "training-skills": "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
   "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
   "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "repeat", "custom-software": "file-spreadsheet",

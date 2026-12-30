@@ -16,6 +16,7 @@ export const solutionPageSlugs = [
   "contractor-portal",
   "digitise-paperwork",
   "quality-management",
+  "iso-9001",
   "sensors-iot",
   "employee-service-desk",
   "talk-to-your-documents",
@@ -36,7 +37,7 @@ export const isIndustrySlug = within(industryPageSlugs);
 
 // Named here rather than imported, so the menu does not load the catalogue.
 const problemSlugs = ["retyping-paper", "spreadsheet-few-people", "know-how-in-heads", "forms-not-filled", "invoice-mismatch", "chasing-suppliers", "slow-quotes", "machine-stops"] as const;
-const guideSlugs = ["automate-rfqs", "automate-supplier-invoice-verification", "manufacturing-processes-to-automate", "digitise-non-conformance-management", "digital-production-traceability", "digital-maintenance-inspections", "ai-business-process-automation-guide"] as const;
+const guideSlugs = ["automate-rfqs", "automate-supplier-invoice-verification", "manufacturing-processes-to-automate", "digitise-non-conformance-management", "digital-production-traceability", "digital-maintenance-inspections", "ai-business-process-automation-guide", "iso-9001-2026-changes"] as const;
 
 const groups = [
   { base: "/problems/", story: "problem-pages", slugs: problemSlugs },

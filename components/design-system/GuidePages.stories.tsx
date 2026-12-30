@@ -28,3 +28,5 @@ export const DigitalMaintenanceInspectionsEnglish = story("digital-maintenance-i
 export const DigitalMaintenanceInspectionsSpanish = story("digital-maintenance-inspections", "es");
 export const AiBusinessProcessAutomationGuideEnglish = story("ai-business-process-automation-guide", "en");
 export const AiBusinessProcessAutomationGuideSpanish = story("ai-business-process-automation-guide", "es");
+export const Iso_9001_2026_ChangesEnglish = story("iso-9001-2026-changes", "en");
+export const Iso_9001_2026_ChangesSpanish = story("iso-9001-2026-changes", "es");

@@ -19,6 +19,7 @@ import { customerPortal } from "./customer-portal";
 import { supplierPortal } from "./supplier-portal";
 import { contractorPortal } from "./contractor-portal";
 import { digitisePaperwork } from "./digitise-paperwork";
+import { iso9001 } from "./iso-9001";
 import { qualityManagement } from "./quality-management";
 import { sensorsIot } from "./sensors-iot";
 import { employeeServiceDesk } from "./employee-service-desk";
@@ -44,6 +45,7 @@ export const solutionPageSpecs: Record<SolutionPageSlug, (lang: Locale) => Solut
   "contractor-portal": contractorPortal,
   "digitise-paperwork": digitisePaperwork,
   "quality-management": qualityManagement,
+  "iso-9001": iso9001,
   "sensors-iot": sensorsIot,
   "employee-service-desk": employeeServiceDesk,
   "talk-to-your-documents": talkToYourDocuments,

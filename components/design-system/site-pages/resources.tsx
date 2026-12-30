@@ -63,7 +63,7 @@ export function ResourcesHub({ lang = "en", theme }: PageProps) {
         </ul>
       </PageSection>
       <PageSection tone="tint" title={t("Three good ones to begin with.", "Tres buenas para empezar.")}>
-        <GuideList lang={lang} ids={["ai-business-process-automation-guide", "automate-rfqs", "digitise-non-conformance-management"]} />
+        <GuideList lang={lang} ids={["ai-business-process-automation-guide", "automate-rfqs", "iso-9001-2026-changes"]} />
       </PageSection>
       {close(lang)}
     </PageFrame>
@@ -75,7 +75,7 @@ export function ArticlesPage({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="resources" path="/resources/articles">
       <Hero variant="compact" tone="dark" title={t("How to stop doing it by hand.", "Cómo dejar de hacerlo a mano.")} description={pageSeo(lang, "/resources/articles").description} />
-      <PageSection title={t("Seven guides, one job each.", "Siete guías, un trabajo en cada una.")}>
+      <PageSection title={t("Eight guides. Read the one you need.", "Ocho guías. Lee la que necesites.")}>
         <GuideList lang={lang} ids={articles(lang).map((item) => item.id)} />
       </PageSection>
       {close(lang)}
@@ -88,7 +88,8 @@ export function ArticlePage({ lang = "en", theme, id }: PageProps & { id: Articl
   const item = article(lang, id);
   const path = `/resources/articles/${id}` as const;
   const { lead, story } = articleOpening(lang)[id];
-  const date = new Date(publicationDate + "T00:00:00Z").toLocaleDateString(lang === "es" ? "es-ES" : isUS(lang) ? "en-US" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const published = publicationDate(id);
+  const date = new Date(published + "T00:00:00Z").toLocaleDateString(lang === "es" ? "es-ES" : isUS(lang) ? "en-US" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <PageFrame lang={lang} theme={theme} page="resources" path={path}>
       <Hero variant="wide" tone="dark" title={pageSeo(lang, path).title} description={lead} visual={<StoryScene large story={story} />} />
@@ -102,7 +103,7 @@ export function ArticlePage({ lang = "en", theme, id }: PageProps & { id: Articl
                 <li><a href="#checklist">{t("Checklist", "Lista de comprobación")}</a></li>
               </ol>
             </nav>
-            <p>{t("ProcessSpark team", "Equipo de ProcessSpark")}<br /><time dateTime={publicationDate}>{date}</time>, {item.minutes} {t("min read", "min de lectura")}</p>
+            <p>{t("ProcessSpark team", "Equipo de ProcessSpark")}<br /><time dateTime={published}>{date}</time>, {item.minutes} {t("min read", "min de lectura")}</p>
           </aside>
           <div className="pg-prose">
             <p>{item.intro}</p>
@@ -118,6 +119,12 @@ export function ArticlePage({ lang = "en", theme, id }: PageProps & { id: Articl
               <h2>{t("Before you start", "Antes de empezar")}</h2>
               <ul>{item.checklist.map((point) => <li key={point}><Check size={20} aria-hidden="true" /><span>{point}</span></li>)}</ul>
             </section>
+            {!!item.sources?.length && (
+              <section id="sources">
+                <h2>{t("Sources", "Fuentes")}</h2>
+                <ul>{item.sources.map((source) => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
+              </section>
+            )}
             <p><a className="psds-text-link" href={siteRoute(lang, item.solution)}>{item.solutionLabel}<ArrowRight size={16} aria-hidden="true" /></a></p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { getDictionary, hreflang, localePath, socialImagePath, type Locale } from "@/lib/i18n";
 import { pageSeo, type SeoPath } from "@/lib/seo-pages";
 import { breadcrumbTrail, pagesUnder } from "@/lib/site-pages";
-import { publicationDate } from "@/lib/resources/articles";
+import { isArticleId, publicationDate } from "@/lib/resources/articles";
 import { absoluteUrl, defaultPhone, readyPhones, site, socialLinks } from "@/lib/site";
 
 type Question = { question: string; answer: string };
@@ -37,7 +37,8 @@ export function PageStructuredData({ lang, path, type = "WebPage", faq }: { lang
   const { title, description } = pageSeo(lang, path);
   const url = pageUrl(lang, path);
   const offered = /^\/(solutions|services)\/./.test(path);
-  const article = path.startsWith("/resources/articles/");
+  const slug = path.replace("/resources/articles/", "");
+  const published = isArticleId(slug) ? publicationDate(slug) : undefined;
   const provider = { "@type": "Organization", "@id": organizationId, name: site.name, url: absoluteUrl("/") };
   const children = type === "CollectionPage" ? pagesUnder(path) : [];
   return <JsonLd graph={[
@@ -49,10 +50,10 @@ export function PageStructuredData({ lang, path, type = "WebPage", faq }: { lang
     },
     { "@type": "BreadcrumbList", itemListElement: breadcrumbTrail(lang, path).map((entry, i) => ({ "@type": "ListItem", position: i + 1, name: entry.name, item: pageUrl(lang, entry.path) })) },
     ...(offered ? [{ "@type": "Service", "@id": `${url}#service`, url, name: title, description, provider }] : []),
-    ...(article ? [{
+    ...(published ? [{
       "@type": "Article", "@id": `${url}#article`, mainEntityOfPage: { "@id": `${url}#webpage` }, headline: title, description,
       image: [pageUrl(lang, `/social-image${path}`)], author: provider, publisher: provider, inLanguage: hreflang[lang],
-      datePublished: publicationDate, dateModified: publicationDate,
+      datePublished: published, dateModified: published,
     }] : []),
     ...(faq?.length ? [faqNode(lang, url, faq)] : []),
   ]} />;

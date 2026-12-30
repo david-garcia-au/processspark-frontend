@@ -462,4 +462,94 @@ export const englishArticles: ArticleCatalogue = {
     demoLabel: "Explore ProcessSpark product demonstrations",
     cta: "Tell us about one recurring process that consumes your team's time. We can assess the opportunity and design a practical pilot around your existing systems.",
   },
+  "iso-9001-2026-changes": {
+    title: "ISO 9001:2026 changes and what to do about them",
+    seoTitle: "ISO 9001:2026 changes and what to do about them",
+    description: "What changes in ISO 9001:2026, what stays the same, the deadlines and the first steps for a small manufacturer.",
+    category: "Quality",
+    intro:
+      "ISO 9001:2026 was published on 16 September 2026 and replaces the 2015 edition. If your last big revision was a year of rewriting procedures, breathe out. The body that coordinates accreditation around the world describes the overall changes as minimal and expects companies to meet them with reasonable effort. There is still work to do, and it’s easier spread over two audits than squeezed into the last month.",
+    takeaway:
+      "The structure stays. What’s new is mostly about people and follow-up: a quality culture that leaders promote, risks and opportunities handled separately, and changes that somebody checks afterwards. Certified companies have until 30 September 2029.",
+    imageAlt: "A non-conformance record with its cause and corrective action",
+    imageCaption: "A non-conformance record in ProcessSpark, with its cause and corrective action.",
+    sections: [
+      {
+        heading: "The dates that matter",
+        paragraphs: [
+          "Your certificate doesn’t stop being valid overnight. The transition lasts three years, and these are the dates to write down.",
+        ],
+        points: [
+          "16 September 2026: the new edition is published.",
+          "30 September 2027: the last date for certification bodies to be approved for the new edition. Until yours is, it can’t certify you to it.",
+          "31 March 2028: from here on, first-time certificates are only issued to the 2026 edition.",
+          "30 September 2029: accredited certificates to the 2015 edition stop being valid, even if the date printed on yours is later.",
+        ],
+      },
+      {
+        heading: "What changes, clause by clause",
+        paragraphs: [
+          "This list follows the official summary of key changes. The explanations are ours, in plain words. Buy the standard and work from its text, because the exact wording is what you’ll be audited against.",
+        ],
+        points: [
+          "5.1.1, leadership: top management now has to promote a quality culture and ethical behaviour. The improvement it promotes is now continual improvement.",
+          "5.2.1, quality policy: taking your context into account and supporting your strategic direction is now a point of its own.",
+          "6.1, risks and opportunities: determining them comes first, then there’s one part for acting on risks and another for acting on opportunities.",
+          "6.3, planning changes: you also plan how you’ll communicate a change, how you’ll check that it worked and how you’ll review the results.",
+          "7.3, awareness: people need to know about the quality culture and ethical behaviour you expect, as well as the policy and objectives.",
+          "9.3.2, management review: the inputs are now things the review must include. There’s a new one: changes in what your interested parties need and expect.",
+          "Documented information: the wording is clearer about what “available” means. Annex A now explains the requirements, and Annex B is gone.",
+        ],
+      },
+      {
+        heading: "What stays the same",
+        paragraphs: [
+          "It’s still a standard about what you have to control, not how. It doesn’t give you compulsory forms and it doesn’t ask you to buy software. If your records are clear and people use them, keep them.",
+          "The question about climate change isn’t new either. It was added to the 2015 edition by an amendment in 2024, and now it’s part of the main text. If you skipped it then, that gap exists today, whichever edition you’re audited against.",
+        ],
+      },
+      {
+        heading: "What this looks like in a small factory",
+        paragraphs: [
+          "Take Maria, who looks after quality in a company of made-up valves and very real problems. These are our examples of evidence she could show. Your auditor may accept others.",
+        ],
+        points: [
+          "Quality culture: a report from the day an operator stopped the line, what the company did next, and the fact that nobody told them off for it.",
+          "Opportunities: a short list with an owner and a date for each, next to the list of risks instead of at the bottom of it.",
+          "Changes: when a supplier is replaced, a date three months later to check returns and delivery times. Somebody’s name is beside it.",
+          "Awareness: the welder can say in their own words what happens if they see something wrong. No poster needed.",
+          "Management review: one more line on the agenda, “what do our customers expect now that they didn’t a year ago?”",
+        ],
+      },
+      {
+        heading: "What to do and when",
+        paragraphs: [
+          "You’ll need a transition audit. It can be done together with your yearly surveillance audit or with your recertification, so ask before booking a separate one. Your certification body may need extra time for it, and extra time can mean extra cost.",
+        ],
+        points: [
+          "This quarter: buy the standard, read Annex A and mark the clauses above in your own procedures.",
+          "Next: ask your certification body when it expects to be approved for the 2026 edition, and which of your audits would suit the move.",
+          "Before that audit: make the changes, use them for a few months and include them in your internal audit.",
+          "Not certified yet? If your first audit is planned for early 2028, ask which edition it will use. You don’t want to go through a transition a year after getting your certificate.",
+        ],
+      },
+      {
+        heading: "Where software helps, and where it doesn’t",
+        paragraphs: [
+          "No program will give you a quality culture. That comes from what happens when somebody brings bad news. Software does help with the records underneath: who was trained and when, which revision was in use, what was done about a defect and whether it worked.",
+          "If those records already exist and take five minutes to find, spend your time on the people part. If finding them takes the week before the audit, start there.",
+        ],
+      },
+    ],
+    checklist: [
+      "Get your own copy of ISO 9001:2026.",
+      "Check that the climate question from 2024 has an answer.",
+      "Give opportunities their own list, owners and dates.",
+      "Add “did it work?” to the way you plan changes.",
+      "Agree the date of your transition audit well before September 2029.",
+    ],
+    solutionLabel: "See how ProcessSpark supports ISO 9001",
+    demoLabel: "Follow a new starter from training to qualified",
+    cta: "Bring your last audit report. We’ll tell you which findings software can help with and which it can’t.",
+  },
 };

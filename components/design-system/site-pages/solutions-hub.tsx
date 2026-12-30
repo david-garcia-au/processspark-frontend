@@ -1,5 +1,5 @@
 import { translator } from "../solution-pages/kit";
-import { siteRoute, solutionGroups } from "../architecture";
+import { siteRoute, solutionGroups, tailoredSolutions } from "../architecture";
 import { homepageContent } from "../homepage-content";
 import { PageFrame } from "../page-frame";
 import { FAQSection, Hero, VisualCards } from "../sections";
@@ -20,6 +20,7 @@ const sayings: Record<string, [en: string, es: string]> = {
   "contractor-portal": ["He’s at the gate and his insurance ran out in March.", "Está en la puerta y su seguro caducó en marzo."],
   "production-tracking": ["Which machine is job 4471 on?", "¿En qué máquina está el trabajo 4471?"],
   "quality-management": ["Didn’t we fix this in January?", "¿Esto no lo arreglamos en enero?"],
+  "iso-9001": ["The auditor’s coming on Thursday.", "La auditora viene el jueves."],
   "digitise-paperwork": ["I can’t read what he wrote.", "No entiendo lo que ha escrito."],
   "job-management": ["We finished three weeks ago and still haven’t invoiced.", "Acabamos hace tres semanas y sigue sin facturar."],
   "sensors-iot": ["It was fine until it stopped.", "Iba bien hasta que se paró."],
@@ -30,9 +31,6 @@ const sayings: Record<string, [en: string, es: string]> = {
   "talk-to-your-documents": ["Ask Dave. Dave’s on holiday.", "Pregúntale a Paco. Paco está de vacaciones."],
   "talk-to-your-data": ["Can someone pull that report for me by lunch?", "¿Alguien me saca ese informe antes de comer?"],
 };
-
-/** Built for each customer rather than switched on. The page says so beside them. */
-const tailored = new Set(["estimating-bids", "customer-portal", "supplier-portal", "contractor-portal", "sensors-iot"]);
 
 export function solutionsFaq(lang: Locale): Question[] {
   const t = translator(lang);
@@ -50,15 +48,15 @@ export function SolutionsHub({ lang = "en", theme }: PageProps) {
   const text = (pair: [string, string]) => pair[lang === "es" ? 1 : 0];
   const groups = solutionGroups.slice(0, 5).map((group) => ({
     title: text(group.heading),
-    rows: group.entries.map((entry) => ({ say: text(sayings[entry.id]), name: text(entry.name), path: entry.path!, note: tailored.has(entry.id) ? t("Built for your company", "Hecho para tu empresa") : undefined })),
+    rows: group.entries.map((entry) => ({ say: text(sayings[entry.id]), name: text(entry.name), path: entry.path!, note: tailoredSolutions.has(entry.id) ? t("Built for your company", "Hecho para tu empresa") : undefined })),
   }));
   return (
     <PageFrame lang={lang} theme={theme} page="solutions" path="/solutions">
       <Hero variant="wide" tone="dark"
         title={t("Which of these did you hear this week?", "¿Cuál de estas has oído esta semana?")}
         description={t(
-          "Business operations software for SMBs: twenty practical solutions for sales, finance, production, people and data. You only need one to begin.",
-          "Software de gestión empresarial para pymes: veinte soluciones prácticas para ventas, finanzas, producción, personas y datos. Para empezar basta con una.")}
+          "Business operations software for SMBs: practical solutions for sales, finance, production, people and data. You only need one to begin.",
+          "Software de gestión empresarial para pymes: soluciones prácticas para ventas, finanzas, producción, personas y datos. Para empezar basta con una.")}
         actions={heroActions(lang, { label: t("Find your sentence", "Encuentra tu frase"), href: "#all" })}
         visual={<StoryScene large story={scene(
           ["Ben", t("Monday, 8:05 am", "lunes, 8:05"), "workflow"],

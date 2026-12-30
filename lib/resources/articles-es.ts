@@ -468,4 +468,94 @@ export const spanishArticles: ArticleCatalogue = {
     demoLabel: "Explora las demostraciones de ProcessSpark",
     cta: "Cuéntanos un proceso recurrente que consume tiempo de tu equipo. Podemos evaluar la oportunidad y diseñar un piloto práctico alrededor de tus sistemas actuales.",
   },
+  "iso-9001-2026-changes": {
+    title: "ISO 9001:2026: qué cambia y qué hacer",
+    seoTitle: "ISO 9001:2026: qué cambia y qué hacer",
+    description: "Qué cambia en la ISO 9001:2026, qué sigue igual, los plazos y los primeros pasos para una pyme industrial.",
+    category: "Calidad",
+    intro:
+      "La ISO 9001:2026 se publicó el 16 de septiembre de 2026 y sustituye a la edición de 2015. Si recuerdas la última revisión como un año entero reescribiendo procedimientos, respira. El organismo que coordina la acreditación en todo el mundo califica los cambios de mínimos y espera que las empresas los cumplan con un esfuerzo razonable. Hay trabajo, sí, y se lleva mejor repartido entre dos auditorías que concentrado en el último mes.",
+    takeaway:
+      "La estructura se mantiene. Lo nuevo trata sobre todo de personas y de seguimiento: una cultura de la calidad que impulsa la dirección, riesgos y oportunidades por separado, y cambios que alguien comprueba después. Las empresas certificadas tienen hasta el 30 de septiembre de 2029.",
+    imageAlt: "Registro de una no conformidad con su causa y su acción correctiva",
+    imageCaption: "Una no conformidad en ProcessSpark, con su causa y su acción correctiva.",
+    sections: [
+      {
+        heading: "Las fechas que importan",
+        paragraphs: [
+          "Tu certificado no deja de valer de un día para otro. La transición dura tres años y estas son las fechas que conviene apuntar.",
+        ],
+        points: [
+          "16 de septiembre de 2026: se publica la nueva edición.",
+          "30 de septiembre de 2027: fecha límite para que ENAC actualice la acreditación de las entidades de certificación. Hasta que la tuya la tenga, no puede emitir certificados acreditados con la nueva edición.",
+          "31 de marzo de 2028: a partir de aquí, en España solo se audita y se certifica con la edición de 2026.",
+          "30 de septiembre de 2029: los certificados de la edición de 2015 dejan de estar acreditados, aunque en el tuyo figure una fecha posterior.",
+        ],
+      },
+      {
+        heading: "Qué cambia, apartado por apartado",
+        paragraphs: [
+          "Esta lista sigue el resumen oficial de cambios principales. Las explicaciones son nuestras y sin tecnicismos. Compra la norma y trabaja con su texto, porque te auditarán con sus palabras exactas y no con las nuestras.",
+        ],
+        points: [
+          "5.1.1, liderazgo: la alta dirección tiene que promover la cultura de la calidad y el comportamiento ético. Y la mejora que promueve pasa a ser mejora continua.",
+          "5.2.1, política de la calidad: tener en cuenta el contexto y apoyar la dirección estratégica pasa a ser un punto propio.",
+          "6.1, riesgos y oportunidades: primero se determinan y después hay una parte para actuar sobre los riesgos y otra para actuar sobre las oportunidades.",
+          "6.3, planificación de los cambios: también se planifica cómo se comunica un cambio, cómo se comprueba que ha funcionado y cómo se revisan los resultados.",
+          "7.3, toma de conciencia: además de la política y los objetivos, las personas deben conocer la cultura de la calidad y el comportamiento ético que se espera.",
+          "9.3.2, revisión por la dirección: las entradas pasan a ser cosas que la revisión debe incluir. Hay una nueva: los cambios en lo que necesitan y esperan tus partes interesadas.",
+          "Información documentada: se aclara qué significa que esté «disponible». El anexo A explica ahora los requisitos y el anexo B desaparece.",
+        ],
+      },
+      {
+        heading: "Qué sigue igual",
+        paragraphs: [
+          "Sigue siendo una norma que dice qué tienes que controlar, no cómo. No trae formularios obligatorios ni te pide que compres un programa. Si tus registros son claros y la gente los usa, consérvalos.",
+          "La pregunta sobre el cambio climático tampoco es nueva. Se añadió a la edición de 2015 con una modificación de 2024 y ahora forma parte del texto. Si entonces la pasaste por alto, esa carencia ya existe hoy, te auditen con la edición que te auditen.",
+        ],
+      },
+      {
+        heading: "Cómo se ve en una fábrica pequeña",
+        paragraphs: [
+          "Piensa en Maria, que lleva la calidad en una empresa de válvulas inventadas y problemas muy reales. Estos son ejemplos nuestros de evidencias que podría enseñar. Tu auditor puede aceptar otras.",
+        ],
+        points: [
+          "Cultura de la calidad: el informe del día en que un operario paró la línea, qué hizo la empresa después y que nadie le echó la bronca.",
+          "Oportunidades: una lista corta, cada una con responsable y fecha, al lado de la de riesgos y no al final de ella.",
+          "Cambios: cuando se cambia de proveedor, una fecha tres meses después para mirar devoluciones y plazos. Con un nombre al lado.",
+          "Toma de conciencia: el soldador sabe explicar con sus palabras qué hace si ve algo mal. No hace falta un cartel.",
+          "Revisión por la dirección: una línea más en el orden del día, «¿qué esperan ahora nuestros clientes que no esperaban hace un año?».",
+        ],
+      },
+      {
+        heading: "Qué hacer y cuándo",
+        paragraphs: [
+          "Necesitarás una auditoría de transición. Puede hacerse junto con la de seguimiento anual o con la renovación, así que pregunta antes de reservar una aparte. Es posible que tu entidad necesite más tiempo de auditoría, y más tiempo puede significar más coste.",
+        ],
+        points: [
+          "Este trimestre: compra la norma, lee el anexo A y marca en tus procedimientos los apartados de arriba.",
+          "Después: pregunta a tu entidad de certificación cuándo prevé estar acreditada para la edición de 2026 y en cuál de tus auditorías conviene dar el paso.",
+          "Antes de esa auditoría: haz los cambios, úsalos unos meses e inclúyelos en tu auditoría interna.",
+          "¿Aún no tienes el certificado? Si tu primera auditoría va a ser a principios de 2028, pregunta con qué edición se hará. No te interesa pasar una transición al año de certificarte.",
+        ],
+      },
+      {
+        heading: "Dónde ayuda el software y dónde no",
+        paragraphs: [
+          "Ningún programa te va a dar una cultura de la calidad. Eso depende de lo que pasa cuando alguien trae una mala noticia. El software ayuda con los registros que hay debajo: quién estaba formado y cuándo, qué revisión se usaba, qué se hizo con un defecto y si funcionó.",
+          "Si esos registros ya existen y se encuentran en cinco minutos, dedica el tiempo a las personas. Si encontrarlos te cuesta la semana anterior a la auditoría, empieza por ahí.",
+        ],
+      },
+    ],
+    checklist: [
+      "Consigue tu propio ejemplar de la ISO 9001:2026.",
+      "Comprueba que la pregunta sobre el clima de 2024 tiene respuesta.",
+      "Dale a las oportunidades su lista, sus responsables y sus fechas.",
+      "Añade «¿ha funcionado?» a la forma de planificar los cambios.",
+      "Acuerda la fecha de la auditoría de transición mucho antes de septiembre de 2029.",
+    ],
+    solutionLabel: "Mira cómo apoya ProcessSpark la ISO 9001",
+    demoLabel: "Sigue a una persona nueva hasta que está formada",
+    cta: "Trae tu último informe de auditoría. Te diremos en qué hallazgos puede ayudar el software y en cuáles no.",
+  },
 };

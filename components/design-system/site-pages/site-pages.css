@@ -76,7 +76,7 @@
 .pg-prose h2 { margin-bottom: 16px; font-size: clamp(1.5rem, 2.5vw, 2.125rem); letter-spacing: -.035em; line-height: 1.22; }
 .pg-prose section > ul { list-style: disc; margin: 1.1em 0 0; padding-left: 1.2em; }
 .pg-prose section > ul li + li { margin-top: .5em; }
-.pg-prose p a, .pg-prose dd a { color: var(--ds-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
+.pg-prose p a, .pg-prose dd a, .pg-prose #sources a { color: var(--ds-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
 .psds .pg-prose .pg-takeaway { margin-top: 32px; padding: 26px 30px; border-radius: var(--ds-card-radius); background: color-mix(in srgb, var(--ds-accent) 17%, white); color: var(--ds-ink); }
 .pg-takeaway strong { display: block; margin-bottom: 6px; font-size: var(--ds-h3); letter-spacing: -.02em; }
 .pg-prose .pg-checklist { padding: clamp(24px, 3vw, 36px); border-radius: var(--ds-radius); background: var(--ds-tint); }

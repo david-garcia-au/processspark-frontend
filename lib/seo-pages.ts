@@ -78,6 +78,9 @@ export const seoPages = {
   "/solutions/quality-management": e(
     ["Non-Conformance Report (NCR) Software", "Non-conformance report software for manufacturers. Record defects with photos, hold affected parts, find the cause and follow each corrective action to close."],
     ["Software de no conformidades", "Software de no conformidades para fabricantes. Registra el defecto con fotos, retén las piezas, busca la causa y sigue las acciones correctivas."]),
+  "/solutions/iso-9001": e(
+    ["ISO 9001 Software for Small Manufacturers", "Software that supports ISO 9001 in small manufacturers. Training, suppliers, calibration and defects leave their own evidence, ready when the auditor asks."],
+    ["Software ISO 9001 para pymes industriales", "Software para apoyar la ISO 9001 en pymes industriales. Formación, proveedores, calibración y no conformidades, con la evidencia lista para la auditoría."]),
   "/solutions/sensors-iot": e(
     ["Machine Monitoring System and Alerts", "Machine monitoring built around your equipment. See pressure, temperature and vibration in one view and alert someone when a reading leaves its range."],
     ["IoT industrial: monitorización de máquinas", "IoT industrial a medida de tus equipos. Consulta presión, temperatura y vibración en una vista y avisa a alguien cuando una lectura se sale de rango."]),
@@ -110,8 +113,8 @@ export const seoPages = {
     ["Business Management Software Platform", "One business management platform for SMBs: CRM, quotes, purchasing, production, quality, training, time and projects. Use only what you need."],
     ["Plataforma de gestión para pymes", "Una plataforma de gestión para pymes: CRM, ofertas, compras, producción, calidad, formación, control horario y proyectos. Usa solo lo que necesitas."]),
   "/solutions": e(
-    ["Business Operations Software Solutions", "Business operations software for SMBs. Twenty practical solutions for sales, finance, production, people and data. Start with one."],
-    ["Software de gestión empresarial para pymes", "Software de gestión empresarial para pymes. Veinte soluciones prácticas para ventas, finanzas, producción, personas y datos. Empieza por una."]),
+    ["Business Operations Software Solutions", "Business operations software for SMBs. Practical solutions for sales, finance, production, people and data. Start with one."],
+    ["Software de gestión empresarial para pymes", "Software de gestión empresarial para pymes. Soluciones prácticas para ventas, finanzas, producción, personas y datos. Empieza por una."]),
   "/services": e(
     ["AI Automation and Integration Services", "AI automation services for SMBs: consulting, implementation, systems integration and custom software. Start small and measure the result."],
     ["Servicios de automatización con IA", "Servicios de automatización con IA para pymes: consultoría, implantación, integración de sistemas y software a medida. Empieza por algo pequeño."]),
@@ -185,6 +188,9 @@ export const seoPages = {
   "/resources/articles/digital-maintenance-inspections": e(
     ["Digital Maintenance Checklists: A Guide", "How to turn a preventive maintenance checklist into a digital inspection that reports defects on the spot and makes sure someone follows them up."],
     ["Mantenimiento preventivo: listas digitales", "Cómo convertir una lista de mantenimiento preventivo en una inspección digital que avisa de los defectos al momento y asigna el seguimiento."]),
+  "/resources/articles/iso-9001-2026-changes": e(
+    ["ISO 9001:2026 Changes and What to Do", "What changes in ISO 9001:2026, clause by clause and in plain words, what stays the same, the deadlines to 2029 and what a small company should do first."],
+    ["ISO 9001 2026: cambios y qué hacer", "Qué cambia en la ISO 9001:2026, apartado por apartado y sin tecnicismos, qué sigue igual, los plazos hasta 2029 y qué hacer primero en una pyme."]),
   "/resources/articles/ai-business-process-automation-guide": e(
     ["AI Process Automation: Where to Start", "A practical guide to AI process automation. Choose one process, measure it, run a small pilot and decide with real numbers."],
     ["IA para pymes: por dónde empezar", "Guía práctica de inteligencia artificial para empresas pequeñas. Elige un proceso, mídelo, haz un piloto pequeño y decide con datos reales."]),
