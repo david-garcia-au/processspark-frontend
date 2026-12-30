@@ -200,6 +200,7 @@ export default async function RootLayout({
         <ConsentBanner
           lang={lang}
           copy={dict.consent}
+          brandLabel={dict.common.brandLabel}
         />
         {children}
         <RumScript />

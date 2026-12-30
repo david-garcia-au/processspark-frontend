@@ -1137,13 +1137,24 @@ export const en = {
   // Cookie and privacy banner (components/consent-banner.tsx). Optional
   // cookies are CloudWatch RUM only; see lib/consent.ts.
   consent: {
-    regionLabel: "Cookie choice",
-    text: "We’d like to use Amazon (AWS) cookies to count visits and find errors. They stay off unless you accept.",
-    detailsLink: "Cookie details",
-    currentAccepted: "You accepted them.",
-    currentRejected: "You rejected them.",
-    accept: "Accept",
-    reject: "Reject",
+    regionLabel: "Privacy information banner",
+    heading: "Privacy Information",
+    textBefore:
+      "We use necessary cookies to make this site work and, only with your consent, optional cookies to understand how it is used. You can consent to all cookies or decline the optional ones, and you can change your preferences at any time. For details, see More Information or our ",
+    policyLinkLabel: "Privacy Policy",
+    textAfter: ".",
+    moreInfo: "More Information",
+    moreInfoClose: "Less Information",
+    detailsNecessaryHeading: "Necessary",
+    detailsNecessary:
+      "NEXT_LOCALE remembers the language you choose. ps_consent remembers this choice. They are always on.",
+    detailsOptionalHeading: "Optional",
+    detailsOptional:
+      "AWS CloudWatch RUM sets cwr_s and cwr_u to measure how the site performs and where errors happen. It stays off unless you accept all.",
+    currentAccepted: "Your current choice: all cookies accepted.",
+    currentRejected: "Your current choice: optional cookies declined.",
+    accept: "Accept all",
+    reject: "Reject optional",
   },
   // Privacy Policy page (app/[lang]/privacy). Draft from the site's actual
   // behaviour. Not legal advice. Have the final text reviewed before relying on it.

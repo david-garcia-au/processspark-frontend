@@ -1146,13 +1146,24 @@ export const es: Dictionary = {
     },
   },
   consent: {
-    regionLabel: "Elección de cookies",
-    text: "Nos gustaría usar cookies de Amazon (AWS) para contar visitas y detectar errores. Solo se activan si las aceptas.",
-    detailsLink: "Ver cookies",
-    currentAccepted: "Las has aceptado.",
-    currentRejected: "Las has rechazado.",
-    accept: "Aceptar",
-    reject: "Rechazar",
+    regionLabel: "Banner de información de privacidad",
+    heading: "Información de privacidad",
+    textBefore:
+      "Usamos cookies necesarias para que este sitio funcione y, solo si nos das tu consentimiento, cookies opcionales para entender cómo se usa. Puedes aceptar todas las cookies o rechazar las opcionales, y puedes cambiar tus preferencias en cualquier momento. Para más detalles, consulta Más información o nuestra ",
+    policyLinkLabel: "Política de privacidad",
+    textAfter: ".",
+    moreInfo: "Más información",
+    moreInfoClose: "Menos información",
+    detailsNecessaryHeading: "Necesarias",
+    detailsNecessary:
+      "NEXT_LOCALE recuerda el idioma que eliges. ps_consent recuerda esta elección. Siempre están activas.",
+    detailsOptionalHeading: "Opcionales",
+    detailsOptional:
+      "AWS CloudWatch RUM crea cwr_s y cwr_u para medir el rendimiento del sitio y detectar errores. Permanece desactivado salvo que aceptes todo.",
+    currentAccepted: "Tu elección actual: todas las cookies aceptadas.",
+    currentRejected: "Tu elección actual: cookies opcionales rechazadas.",
+    accept: "Aceptar todo",
+    reject: "Rechazar opcionales",
   },
   privacyPage: {
     title: "Política de privacidad",
