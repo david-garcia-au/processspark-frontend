@@ -1,6 +1,8 @@
-import type { Locale } from "@/lib/i18n/config";
+import { isUS, type Locale } from "@/lib/i18n/config";
+import { toUS } from "@/lib/i18n/us";
 import { englishArticles } from "./articles-en";
 import { spanishArticles } from "./articles-es";
+import { usArticles } from "./articles-us";
 
 export const publicationDate = "2026-12-26";
 
@@ -109,7 +111,7 @@ export const isArticleId = (value: string): value is ArticleId =>
   (articleIds as readonly string[]).includes(value);
 
 export function article(lang: Locale, id: ArticleId) {
-  const copy = (lang === "en" ? englishArticles : spanishArticles)[id];
+  const copy = lang === "es" ? spanishArticles[id] : isUS(lang) ? (usArticles[id] ?? toUS(englishArticles[id])) : englishArticles[id];
   const words = [
     copy.intro,
     copy.takeaway,

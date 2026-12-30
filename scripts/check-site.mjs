@@ -22,14 +22,16 @@ async function load(path) {
   return page;
 }
 
-for (const lang of ["en", "es"]) {
+const languages = ["en", "en-us", "es"];
+const homes = languages.map((lang) => `/${lang}`);
+for (const lang of languages) {
   const { html } = await load(`/${lang}`);
   const header = html.slice(html.indexOf("data-site-nav"), html.indexOf("</header>"));
   const seen = new Map();
   for (const [, href, label] of header.matchAll(/<a[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)) {
     const text = decode(label.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
     const path = normal(href.split("#")[0] || `/${lang}`);
-    if (!path || ["/en", "/es"].includes(path)) continue; // logo, language and contact button
+    if (!path || homes.includes(path)) continue; // logo, language and contact button
     if (href.includes("#")) problems.push(`Menu (${lang}): "${text}" only jumps to a section: ${href}`);
     // The phone menu repeats the desktop one, so compare names, not copies.
     if (!seen.has(path)) seen.set(path, new Set());
@@ -44,7 +46,7 @@ for (const lang of ["en", "es"]) {
   }
 }
 
-const queue = ["/en", "/es"];
+const queue = [...homes];
 const visited = new Set();
 const ids = new Map();
 const anchors = [];
@@ -73,6 +75,7 @@ for (const [from, to, hash] of anchors) {
 const sitemap = all(await (await fetch(`${base}/sitemap.xml`)).text(), /<loc>([^<]+)<\/loc>/g).map(normal);
 const titles = new Map();
 const descriptions = new Map();
+const pairs = new Map();
 for (const path of sitemap) {
   const { status, html } = await load(path);
   if (status !== 200) { problems.push(`Sitemap: ${path} answers ${status}`); continue; }
@@ -85,13 +88,40 @@ for (const path of sitemap) {
   if (description.length < 70 || description.length > 160) problems.push(`${path}: description has ${description.length} characters`);
   if (h1 !== 1) problems.push(`${path}: ${h1} main headings`);
   if (normal(canonical) !== path) problems.push(`${path}: canonical is ${canonical}`);
-  if (all(html, /hrefLang="([^"]+)"/gi).length < 3) problems.push(`${path}: language versions missing`);
+  const versions = new Map([...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((match) => [match[1], normal(match[2])]));
+  if (versions.size < 3) problems.push(`${path}: language versions missing`);
+  if (![...versions.values()].includes(path)) problems.push(`${path}: does not list itself as a version`);
+  pairs.set(path, versions);
   for (const [map, value, name] of [[titles, title, "title"], [descriptions, description, "description"]]) {
     if (map.has(value)) problems.push(`${path} and ${map.get(value)} share a ${name}`);
     map.set(value, path);
   }
   for (const json of [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]) JSON.parse(json[1]);
 }
+
+// Versions must point at each other, or search engines ignore them.
+for (const [path, versions] of pairs) for (const [code, target] of versions) {
+  if (code !== "x-default" && ![...(pairs.get(target)?.values() ?? [])].includes(path)) problems.push(`${path} and ${target} do not point at each other`);
+}
+
+// US pages: only those with their own copy compete in search, and none may
+// keep wording Americans do not use.
+const foreign = /A\$|\bGST\b|\bVAT\b|SWMS|\b\w*(?:igit|rgan|ptim|ecogn|riorit|tandard|ustom)is(?:e|ed|es|ing|ation)\b|\b(?:labour|colour|favour|catalogue|centre|metre|licence|cheque|enquir\w+|payslips?|judgement|cancelled|labelled|spanner|tyres?|lorry|fortnight|whilst|mum|tenders?|aluminium)\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/gi;
+const listed = new Set(sitemap);
+let usPages = 0;
+for (const path of visited) {
+  if (path !== "/en-us" && !path.startsWith("/en-us/")) continue;
+  const { status, html } = await load(path);
+  if (status !== 200 || !html || path.endsWith("/privacy")) continue;
+  usPages++;
+  const [canonical = ""] = all(html, /<link rel="canonical" href="([^"]+)"/g);
+  const expected = listed.has(path) ? path : path.replace("/en-us", "/en");
+  if (normal(canonical) !== expected) problems.push(`${path}: search engines should use ${expected}, not ${canonical}`);
+  const text = html.replace(/<(script|style)[^>]*>.*?<\/\1>/gs, " ").replace(/<[^>]+>/g, " ") + all(html, /<meta name="description" content="([^"]*)"/g).join(" ");
+  const found = [...new Set((text.match(foreign) ?? []).map((word) => word.toLowerCase()))];
+  if (found.length) problems.push(`${path}: not American: ${found.join(", ")}`);
+}
+console.log(`\nUS pages: ${usPages}, of which ${sitemap.filter((path) => path.startsWith("/en-us")).length} are offered to search engines.`);
 
 console.log(`\nPages in sitemap: ${sitemap.length}. Addresses crawled: ${visited.size}.`);
 console.log(problems.length ? `\n${problems.length} problems:\n- ${[...new Set(problems)].join("\n- ")}` : "\nNo problems found.");

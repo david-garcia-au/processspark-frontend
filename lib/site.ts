@@ -75,7 +75,7 @@ export type Phone = {
 export const phones: readonly Phone[] = [
   {
     region: "AU",
-    label: { en: "Australia", es: "Australia" },
+    label: { en: "Australia", "en-us": "Australia", es: "Australia" },
     display: "+61 2 9102 2410",
     tel: "+61291022410",
     e164Dashed: "+61-2-9102-2410",
@@ -83,7 +83,7 @@ export const phones: readonly Phone[] = [
   },
   {
     region: "ES",
-    label: { en: "Spain", es: "España" },
+    label: { en: "Spain", "en-us": "Spain", es: "España" },
     display: "+34 918 24 95 23",
     tel: "+34918249523",
     e164Dashed: "+34-918-24-95-23",

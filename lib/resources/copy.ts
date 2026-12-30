@@ -1,4 +1,5 @@
-export const resourceCopy = {
+import { withUS } from "@/lib/i18n/us";
+export const resourceCopy = withUS({
   en: {
     title: "Resources",
     heading: "Make your next process improvement practical.",
@@ -69,4 +70,4 @@ export const resourceCopy = {
     ctaHeading: "Cuéntanos un problema recurrente.",
     imageCredit: "Pantalla de demostración de ProcessSpark",
   },
-} as const;
+} as const);

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { languageAlternates } from "@/lib/alternates";
-import { localePath, locales } from "@/lib/i18n";
+import { indexedLocales, languageAlternates } from "@/lib/alternates";
+import { localePath } from "@/lib/i18n";
 import { seoPaths } from "@/lib/seo-pages";
 import { absoluteUrl } from "@/lib/site";
 
@@ -12,7 +12,7 @@ const priority = (path: string) => path === "/" ? 1 : path === "/privacy" ? 0.3 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ["/", ...seoPaths].flatMap((path) =>
-    locales.map((locale) => ({
+    indexedLocales(path).map((locale) => ({
       url: absoluteUrl(localePath(locale, path)),
       lastModified,
       changeFrequency: path === "/privacy" ? ("yearly" as const) : ("monthly" as const),

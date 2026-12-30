@@ -1,16 +1,18 @@
 import { createElement, useId, type ComponentType, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, isUS, type Locale } from "@/lib/i18n";
+import { toUS, us } from "@/lib/i18n/us";
 import { siteRoute } from "../architecture";
 import { StoryScene, type Story } from "../story-scene";
 import type { ImageAsset, Tone } from "../sections";
 import type { MarketingPageData } from "../marketing-page-template";
+import { withUsCopy } from "./us-copy";
 import "./solution-pages.css";
 
 export { scene } from "../story-scene";
 
 export type Translate = (en: string, es: string) => string;
-export const translator = (lang: Locale): Translate => (en, es) => (lang === "es" ? es : en);
+export const translator = (lang: Locale): Translate => (en, es) => (lang === "es" ? es : isUS(lang) ? us(en) : en);
 
 export type VisualProps = { lang: Locale };
 
@@ -48,7 +50,8 @@ export type SolutionPageSpec = {
 
 const gradients = ["blue", "soft-navy", "blue-grey", "blue"] as const;
 
-export function buildPage(lang: Locale, spec: SolutionPageSpec): MarketingPageData {
+export function buildPage(lang: Locale, shared: SolutionPageSpec): MarketingPageData {
+  const spec = isUS(lang) ? withUsCopy(toUS(shared)) : shared;
   const t = translator(lang);
   const copy = getDictionary(lang).productPage;
   return {

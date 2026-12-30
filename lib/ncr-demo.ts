@@ -9,6 +9,7 @@
  */
 import type { Person } from "@/lib/crm-demo";
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 type Brief = { label: string; text: string };
 type Intro = { photo: string; alt: string; line: string };
@@ -69,7 +70,7 @@ export type NcrDemo = {
   };
 };
 
-export const ncrDemo: Record<Locale, NcrDemo> = {
+export const ncrDemo: Record<Locale, NcrDemo> = withUS({
   en: {
     heading: "Raise a non-conformance on the line, track it until it's closed",
     headingAccent: "track it until it's closed",
@@ -337,4 +338,4 @@ export const ncrDemo: Record<Locale, NcrDemo> = {
       },
     },
   },
-};
+});

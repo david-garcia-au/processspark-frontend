@@ -1,5 +1,6 @@
 import type { ProblemPageId } from "@/lib/catalogue/structure";
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 type Guide = {
   seoTitle: string;
@@ -17,7 +18,7 @@ type Guide = {
 
 // Problem intent is diagnostic/educational. Commercial software queries belong
 // to the linked solution pages; the examples are illustrative, not case studies.
-export const problemGuides: Record<Locale, Record<ProblemPageId, Guide>> = {
+export const problemGuides: Record<Locale, Record<ProblemPageId, Guide>> = withUS({
   en: {
     "retyping-paper": {
       seoTitle: "How to automate manual data entry from PDFs",
@@ -338,4 +339,4 @@ export const problemGuides: Record<Locale, Record<ProblemPageId, Guide>> = {
       ],
     },
   },
-};
+});

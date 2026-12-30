@@ -4,7 +4,7 @@ import { Portrait } from "../portrait";
 import { Exhibit, scene, translator, type SolutionPageSpec, type VisualProps } from "./kit";
 
 /** The Westline story and its figures come from the lead-to-project demo. */
-const value = (lang: Locale) => (lang === "es" ? "85.000 €" : "A$85,000");
+const value = (lang: Locale) => (translator(lang)("A$85,000", "85.000 €"));
 
 function Hero({ lang }: VisualProps) {
   const t = translator(lang);

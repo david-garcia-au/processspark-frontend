@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { languageAlternates } from "@/lib/alternates";
-import { hasLocale, localePath, locales, ogLocale } from "@/lib/i18n";
-import { isSeoPath, pageSeo } from "@/lib/seo-pages";
+import { defaultLocale, hasLocale, isUS, localePath, locales, ogLocale } from "@/lib/i18n";
+import { isSeoPath, isUsPage, pageSeo } from "@/lib/seo-pages";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const localeParams = () => locales.map((lang) => ({ lang }));
@@ -23,7 +23,11 @@ export function pageMetadata(lang: string, path: string, publishedTime?: string)
   return {
     title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    // A US page that only differs in spelling names the English page as the
+    // original, so the two never compete in search.
+    alternates: isUS(lang) && !isUsPage(path)
+      ? { canonical: localePath(defaultLocale, path) }
+      : { canonical: url, languages: languageAlternates(path) },
     openGraph: publishedTime
       ? { ...share, type: "article", publishedTime, modifiedTime: publishedTime, authors: [site.url] }
       : { ...share, type: "website" },

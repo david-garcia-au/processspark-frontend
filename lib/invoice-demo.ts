@@ -9,6 +9,7 @@
  */
 import type { Person } from "@/lib/crm-demo";
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 type Brief = { label: string; text: string };
 type Intro = { photo: string; alt: string; line: string };
@@ -72,7 +73,7 @@ export type InvoiceDemo = {
   };
 };
 
-export const invoiceDemo: Record<Locale, InvoiceDemo> = {
+export const invoiceDemo: Record<Locale, InvoiceDemo> = withUS({
   en: {
     heading: "Check every invoice against the order, pay only what's approved",
     headingAccent: "pay only what's approved",
@@ -339,4 +340,4 @@ export const invoiceDemo: Record<Locale, InvoiceDemo> = {
       },
     },
   },
-};
+});

@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Download } from "lucide-react";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, isUS } from "@/lib/i18n";
 import { article, articles, publicationDate, type ArticleId } from "@/lib/resources/articles";
 import { pageSeo } from "@/lib/seo-pages";
 import { translator } from "../solution-pages/kit";
@@ -88,7 +88,7 @@ export function ArticlePage({ lang = "en", theme, id }: PageProps & { id: Articl
   const item = article(lang, id);
   const path = `/resources/articles/${id}` as const;
   const { lead, story } = articleOpening(lang)[id];
-  const date = new Date(publicationDate + "T00:00:00Z").toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const date = new Date(publicationDate + "T00:00:00Z").toLocaleDateString(lang === "es" ? "es-ES" : isUS(lang) ? "en-US" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <PageFrame lang={lang} theme={theme} page="resources" path={path}>
       <Hero variant="wide" tone="dark" title={pageSeo(lang, path).title} description={lead} visual={<StoryScene large story={story} />} />

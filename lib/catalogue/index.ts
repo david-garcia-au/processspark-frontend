@@ -27,6 +27,7 @@ import { validateCatalogue } from "@/lib/catalogue/validate";
 import type { MediaSlot } from "@/lib/media";
 import { qualityCopy, qualityPath } from "@/lib/i18n/quality-management";
 import { resourceCopy } from "@/lib/resources/copy";
+import { withUS } from "@/lib/i18n/us";
 
 export {
   controlPatterns,
@@ -51,10 +52,10 @@ export type {
 } from "@/lib/catalogue/structure";
 export type { CatalogueCopy } from "@/lib/catalogue/copy-types";
 
-const copies: Record<Locale, CatalogueCopy> = {
+const copies: Record<Locale, CatalogueCopy> = withUS({
   en: enCatalogue,
   es: esCatalogue,
-};
+});
 
 const pageSeo = Object.fromEntries(
   locales.map((lang) => {

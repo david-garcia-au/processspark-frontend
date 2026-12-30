@@ -4,10 +4,11 @@ import type { Locale } from "@/lib/i18n";
 import { quotesDemo } from "@/lib/quotes-demo";
 import { Portrait } from "./portrait";
 import "./quote-visuals.css";
+import { withUS } from "@/lib/i18n/us";
 
 /** Both visuals tell the same story as the interactive quotation demo, so
  * every company, figure and answer comes from lib/quotes-demo.ts. */
-const words = {
+const words = withUS({
   en: {
     from: "Tandrel Packaging",
     marks: ["40 stainless ball valves, DN50", "by 12 December", "pressure rating", "lead time", "best price"],
@@ -42,7 +43,7 @@ const words = {
     approval: "No se envía nada hasta que Matt lo aprueba.",
     figure: "Ejemplo de cálculo de un precio de oferta rastreable",
   },
-} as const;
+} as const);
 
 function highlight(text: string, marks: readonly string[]): ReactNode {
   const found = marks.filter((mark) => text.includes(mark));

@@ -91,6 +91,7 @@ export const es: Dictionary = {
   languageSwitcher: {
     label: "Idioma",
     en: "English",
+    "en-us": "English (Estados Unidos)",
     es: "Español",
   },
   header: {

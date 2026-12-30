@@ -1,6 +1,7 @@
+import { withUS } from "@/lib/i18n/us";
 export const qualityPath = "/solutions/quality-management";
 
-export const qualityCopy = {
+export const qualityCopy = withUS({
   en: {
     menuLabel: "Quality management",
     menuHint: "Non-conformances and corrective actions",
@@ -63,4 +64,4 @@ export const qualityCopy = {
     cta:"Tráenos un problema recurrente de calidad.",
     ctaText:"Cuéntanos cómo registráis y resolvéis los defectos hoy. Buscaremos un primer flujo de trabajo práctico.",
   },
-};
+});

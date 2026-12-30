@@ -1,4 +1,6 @@
 import type { IllustrationScene, IllustrationPalette, IllustrationRowTone, IndustryIllustrationData } from "./product-illustration";
+import { isUS } from "@/lib/i18n/config";
+import { toUS } from "@/lib/i18n/us";
 import type { Lang } from "./examples";
 import { visuals } from "./examples";
 
@@ -292,7 +294,7 @@ export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
   const sourceTones: Record<SceneKey, IllustrationPalette> = {
     quotation: "blue", invoice: "violet", production: "blue", quality: "violet", paperwork: "mint", email: "violet", training: "blue",
   };
-  const scene = (lang === "es" ? spanish : english)[key];
+  const scene = lang === "es" ? spanish[key] : isUS(lang) ? toUS(english[key]) : english[key];
   // Existing contextual demo photography, not customer or employee identities.
   const portrait = key === "quotation" ? {
     src: "/images/demo-matt.webp", alt: "", position: "center", crop: "inset(5% 19% 50% 52%)",

@@ -56,7 +56,7 @@ const labels = {
  * the scene is off screen, and has a visible pause control (WCAG 2.2.2).
  */
 export function TeamExplorer({ teams, lang }: { teams: HomeTeam[]; lang: Locale }) {
-  const copy = labels[lang];
+  const copy = labels[lang === "es" ? "es" : "en"];
   const [index, setIndex] = useState(0);
   // null until the visitor presses pause/play or picks a department.
   const [userChoice, setUserChoice] = useState<boolean | null>(null);

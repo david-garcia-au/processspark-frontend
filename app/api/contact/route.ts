@@ -104,7 +104,7 @@ function notificationEmail(
     ["Email", b.email],
     ["Company", b.company],
     ["Topic", b.category],
-    ["Language", locale === "es" ? "Spanish" : "English"],
+    ["Language", { en: "English", "en-us": "English (US)", es: "Spanish" }[locale]],
   ];
   const text = [
     "New enquiry",

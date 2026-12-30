@@ -48,10 +48,10 @@ export function articleOpening(lang: Locale): Record<ArticleId, { lead: string; 
         t("We’ve found *a fault in batch B-2611*. *Have you used it*?", "Hemos encontrado *un fallo en el lote B-2611*. *¿Lo habéis usado*?")),
     },
     "digital-maintenance-inspections": {
-      lead: t("A preventive maintenance checklist only prevents something if a “no” reaches the person who can fix it. This guide shows how to build a digital one that does.",
-        "Una lista de mantenimiento preventivo solo previene algo si un «no» llega a quien puede arreglarlo. Esta guía explica cómo crear una lista digital que lo consiga."),
+      lead: t("A preventive maintenance checklist only prevents something if the problem reaches the person who can fix it. This guide shows how to build a digital one that does.",
+        "Una lista de mantenimiento preventivo solo previene algo si el problema llega a quien puede arreglarlo. Esta guía explica cómo crear una lista digital que lo consiga."),
       story: scene(["John", t("monthly check, pump 3", "revisión mensual, bomba 3"), "document"],
-        [t("Eleven yes, one no", "Once síes y un no"), [t("Oil level", "Nivel de aceite"), "OK", "success"], [t("Guards", "Protecciones"), "OK", "success"], [t("Any leaks?", "¿Alguna fuga?"), t("Yes, photo", "Sí, con foto"), "attention"]],
+        [t("Eleven fine, one problem", "Once bien y un problema"), [t("Oil level", "Nivel de aceite"), "OK", "success"], [t("Guards", "Protecciones"), "OK", "success"], [t("Any leaks?", "¿Alguna fuga?"), t("Yes, photo", "Sí, con foto"), "attention"]],
         [t("The repair is booked for Thursday", "La reparación es el jueves"), t("John hasn’t left the pump room yet.", "John aún no ha salido de la sala."), "success"], "john",
         t("*Small leak* at the seal. *Not urgent yet*.", "*Pequeña fuga* en la junta. *Aún no es urgente*.")),
     },

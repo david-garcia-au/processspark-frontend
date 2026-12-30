@@ -6,7 +6,8 @@
  * behaviour the CRM has is shown. Names, dates and figures are invented.
  * Every string is written once as L(en, es) and resolved per language below.
  */
-import type { Locale } from "@/lib/i18n/config";
+import type { ContentLocale, Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 export type FlowTone = "blue" | "amber" | "green" | "gray" | "red";
 export type FlowBrief = { label: string; text: string };
@@ -83,7 +84,7 @@ const row = (cells: string[], pill?: [string, FlowTone], id?: string, flash?: bo
 const btn = (id: string, label: string, kind?: "primary" | "ghost" | "danger") => ({ id, label, kind });
 const card = (label: string, text: string): FlowBrief => ({ label, text });
 
-function resolve<T>(v: T, lang: Locale): T {
+function resolve<T>(v: T, lang: ContentLocale): T {
   if (Array.isArray(v)) return v.map((x) => resolve(x, lang)) as unknown as T;
   if (v && typeof v === "object") {
     const o = v as Record<string, unknown>;
@@ -469,9 +470,9 @@ const demos = [leadDemo, leaveDemo, buyDemo, trainDemo, wsDemo, safetyDemo, soci
 export const flowDemoIds = demos.map((d) => d.id);
 export type FlowDemoId = (typeof flowDemoIds)[number];
 
-export const flowDemos: Record<Locale, Record<string, FlowDemo>> = {
+export const flowDemos: Record<Locale, Record<string, FlowDemo>> = withUS({
   en: Object.fromEntries(demos.map((d) => [d.id, resolve(d, "en")])),
   es: Object.fromEntries(demos.map((d) => [d.id, resolve(d, "es")])),
-};
+});
 
 /** Teams and card icons are chosen in demo-gallery.ts; the cast is in each script. */

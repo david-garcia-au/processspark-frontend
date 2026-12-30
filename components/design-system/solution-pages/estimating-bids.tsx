@@ -5,7 +5,7 @@ import { Portrait } from "../portrait";
 import { Exhibit, scene, translator, type SolutionPageSpec, type VisualProps } from "./kit";
 import "./core-pages.css";
 
-const m = (lang: Locale, n: number) => lang === "es" ? `${n.toLocaleString("de-DE")} €` : `A$${n.toLocaleString("en-US")}`;
+const m = (lang: Locale, n: number) => translator(lang)(`A$${n.toLocaleString("en-US")}`, `${n.toLocaleString("de-DE")} €`);
 
 function Hero({ lang }: VisualProps) {
   const t = translator(lang);

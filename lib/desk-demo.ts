@@ -7,6 +7,7 @@
  */
 import type { Person } from "@/lib/crm-demo";
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 type Brief = { label: string; text: string };
 type Intro = { photo: string; alt: string; line: string };
@@ -83,7 +84,7 @@ export type DeskDemo = {
   };
 };
 
-export const deskDemo: Record<Locale, DeskDemo> = {
+export const deskDemo: Record<Locale, DeskDemo> = withUS({
   en: {
     heading: "Ask a question, send a request, get it approved",
     headingAccent: "get it approved",
@@ -377,4 +378,4 @@ export const deskDemo: Record<Locale, DeskDemo> = {
       },
     },
   },
-};
+});

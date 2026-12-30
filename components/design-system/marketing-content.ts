@@ -2,6 +2,8 @@
  * the real website after approval. Links are preview anchors for now. */
 import { illustration } from "./illustration-content";
 import type { IllustrationOverviewData } from "./product-illustration";
+import { isUS } from "@/lib/i18n/config";
+import { toUS } from "@/lib/i18n/us";
 import { copy, type Lang } from "./examples";
 import type { Action, CardItem, ShowcaseTab } from "./sections";
 
@@ -21,6 +23,11 @@ export function homeOverview(lang: Lang): IllustrationOverviewData {
 }
 
 export function marketingContent(lang: Lang) {
+  const content = sharedContent(lang);
+  return isUS(lang) ? toUS(content) : content;
+}
+
+function sharedContent(lang: Lang) {
   const es = lang === "es";
   const c = copy(lang);
   const contact = c.actions[0];

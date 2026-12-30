@@ -1,6 +1,6 @@
 import type { CategoryId } from "@/lib/content";
 import type { ProductId } from "@/lib/catalogue";
-import type { Locale } from "@/lib/i18n";
+import type { ContentLocale } from "@/lib/i18n";
 
 /**
  * Strings of the ad landing pages (/[lang]/lp/[product]). Product wording
@@ -41,7 +41,7 @@ export const landingCopy = {
     contactText: "Tráenos un ejemplo y te sugeriremos un primer paso práctico.",
     privacy: "Política de privacidad",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies Record<ContentLocale, Record<string, string>>;
 
 /** Contact form category preselected for each product. */
 export const landingCategory: Record<ProductId, CategoryId> = {
@@ -78,7 +78,7 @@ export type LandingHero = {
 };
 
 export const landingHero: Partial<
-  Record<ProductId, Record<Locale, LandingHero>>
+  Record<ProductId, Record<ContentLocale, LandingHero>>
 > = {
   "talk-to-your-documents": {
     en: {

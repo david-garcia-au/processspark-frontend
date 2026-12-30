@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import { Portrait } from "../portrait";
 import { Exhibit, scene, translator, type SolutionPageSpec, type VisualProps } from "./kit";
 
-const contract = (lang: Locale) => (lang === "es" ? "85.000 €" : "A$85,000");
+const contract = (lang: Locale) => (translator(lang)("A$85,000", "85.000 €"));
 
 function Hero({ lang }: VisualProps) {
   const t = translator(lang);
@@ -109,7 +109,7 @@ export function jobManagement(lang: Locale): SolutionPageSpec {
           description: t("The contract value, the invoices sent and the payments received sit together on the job, along with the supplier invoices charged to it.", "El valor del contrato, las facturas enviadas y los cobros están juntos en el trabajo, con las facturas de proveedor asociadas."),
           illustration: scene(
             [t("Westline", "Westline"), t(`Contract ${contract(lang)}`, `Contrato ${contract(lang)}`), "document"],
-            [t("Billing", "Facturación"), [t("Invoiced", "Facturado"), lang === "es" ? "34.000 €" : "A$34,000", "info"], [t("Paid", "Cobrado"), lang === "es" ? "34.000 €" : "A$34,000", "success"], [t("Left to invoice", "Por facturar"), lang === "es" ? "51.000 €" : "A$51,000", "attention"]],
+            [t("Billing", "Facturación"), [t("Invoiced", "Facturado"), translator(lang)("A$34,000", "34.000 €"), "info"], [t("Paid", "Cobrado"), translator(lang)("A$34,000", "34.000 €"), "success"], [t("Left to invoice", "Por facturar"), translator(lang)("A$51,000", "51.000 €"), "attention"]],
             [t("Next invoice on delivery", "Próxima factura a la entrega"), t("Sarah can see it’s due.", "Sarah ve que toca emitirla."), "neutral"],
             "sarah", t("40% on order, *60% on delivery*.", "40 % con el pedido, *60 % a la entrega*.")),
         },

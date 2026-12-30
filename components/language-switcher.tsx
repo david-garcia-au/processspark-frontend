@@ -18,10 +18,12 @@ type LanguageSwitcherProps = {
   /** Locale-less path of the current page. The site is a single page, so "/". */
   path?: string;
   className?: string;
+  /** Versions this page exists in. */
+  versions?: readonly Locale[];
 };
 
 /**
- * EN | ES switch. Each link points at the same page in the other locale.
+ * EN | US | ES switch. Each link points at the same page in the other locale.
  * Hook-free on purpose. Imports the locale config only, never the
  * dictionaries. Client component only so a click can save the choice in the
  * NEXT_LOCALE cookie, which proxy.ts reads before Accept-Language.
@@ -31,6 +33,7 @@ export function LanguageSwitcher({
   copy,
   path = "/",
   className,
+  versions = locales,
 }: LanguageSwitcherProps) {
   return (
     <div
@@ -38,7 +41,7 @@ export function LanguageSwitcher({
       aria-label={copy.label}
       className={cn("lang-switch", className)}
     >
-      {locales.map((locale) =>
+      {versions.map((locale) =>
         locale === lang ? (
           <span
             key={locale}

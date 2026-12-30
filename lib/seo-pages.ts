@@ -1,4 +1,5 @@
-import type { Locale } from "@/lib/i18n/config";
+import { isUS, type Locale } from "@/lib/i18n/config";
+import { us } from "@/lib/i18n/us";
 
 /**
  * Title and description of every indexed page, in one place. Pages, share
@@ -189,17 +190,63 @@ export const seoPages = {
     ["IA para pymes: por dónde empezar", "Guía práctica de inteligencia artificial para empresas pequeñas. Elige un proceso, mídelo, haz un piloto pequeño y decide con datos reales."]),
 } satisfies Record<string, Entry>;
 
+/** Pages with their own US copy. Only these are offered to Google as /en-us;
+ * every other US page names the English one as the original. */
+export const usSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
+  "/industries/equipment-maintenance": [
+    "Work Order Software for Maintenance Teams",
+    "Work order software for equipment service companies. Send the right tech, see the full history of every machine and invoice the job the day it’s done."],
+  "/resources/articles/digital-maintenance-inspections": [
+    "Preventive Maintenance Checklist with Example",
+    "A preventive maintenance checklist you can copy, with a worked pump example, how often to check each item, and how to make sure every problem gets fixed."],
+  "/industries/accounting-firms": [
+    "Accounting Automation Software for CPA Firms",
+    "Accounting automation software for CPA firms and bookkeepers. Collect client documents without chasing, read invoices and check them before they hit the books."],
+  "/services/ai-consulting": [
+    "AI Automation Consultants for Industrial SMBs",
+    "AI automation consultants who know the shop floor. Test one job on your own examples, measure the result and decide with real numbers. The first call is free."],
+  "/solutions/invoice-bookkeeping": [
+    "3-Way Match Software for Vendor Invoices",
+    "3-way match software for AP teams. Compare every vendor invoice with the PO and the receiving record, and see what doesn’t agree before you pay."],
+  "/solutions/supplier-portal": [
+    "Supplier Portal Software for AP Teams",
+    "Supplier portal software built around your AP process. Vendors check invoice status, upload W-9s and insurance certificates, and stop filling your inbox."],
+  "/solutions/customer-portal": [
+    "Customer Portal Software for B2B Companies",
+    "Customer portal software for B2B companies. Customers look up orders, invoices and documents on their own, any time of day, and your phone rings less."],
+  "/solutions/crm-manufacturers": [
+    "CRM for Manufacturing Companies",
+    "A CRM for manufacturing companies that quote before they sell. Keep emails, quote revisions, purchase orders and jobs together for every customer."],
+  "/solutions/employee-service-desk": [
+    "HR Help Desk Software for Hourly Teams",
+    "HR help desk software for shift, field and plant employees. They ask about PTO, pay or IT on a phone and get an answer from your own policies."],
+  "/solutions/health-safety": [
+    "Job Hazard Analysis (JHA) Software",
+    "Job hazard analysis software for contractors and plants. Prepare JHAs, report hazards, record toolbox talks and keep every signature with the job."],
+  "/solutions/quotes-rfqs": [
+    "Manufacturing Quoting Software for RFQs",
+    "Manufacturing quoting software that reads each RFQ, prices it from your own price list and drafts the reply. Your team approves every quote."],
+  "/solutions/production-tracking": [
+    "Production Tracking Software for Job Shops",
+    "Production tracking software for job shops and small-batch assembly. See where each job is, what went into it and which checks it passed. Keep your ERP."],
+};
+export const isUsPage = (path: string) => path === "/" || path in usSeo;
+
 export type SeoPath = keyof typeof seoPages;
 export const seoPaths = Object.keys(seoPages) as SeoPath[];
 export const isSeoPath = (path: string): path is SeoPath => path in seoPages;
 
 export function pageSeo(lang: Locale, path: SeoPath) {
-  const [title, description] = seoPages[path][lang];
+  if (isUS(lang)) {
+    const [title, description] = usSeo[path] ?? seoPages[path].en.map(us);
+    return { title, description };
+  }
+  const [title, description] = seoPages[path][lang === "es" ? "es" : "en"];
   return { title, description };
 }
 
 for (const [path, entry] of Object.entries(seoPages)) {
-  for (const [title, description] of [entry.en, entry.es]) {
+  for (const [title, description] of [entry.en, entry.es, ...(usSeo[path as SeoPath] ? [usSeo[path as SeoPath]!] : [])]) {
     if (title.length > 45 || description.length < 70 || description.length > 160) {
       throw new Error(`SEO length out of range on ${path}: title ${title.length}, description ${description.length}`);
     }

@@ -1,4 +1,4 @@
-/* EN | ES language switch. Loaded last; every rule is scoped under .lang-switch. */
+/* EN | US | ES language switch. Loaded last; every rule is scoped under .lang-switch. */
 .lang-switch {
   display: inline-flex;
   align-items: center;

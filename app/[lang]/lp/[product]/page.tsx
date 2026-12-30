@@ -25,7 +25,7 @@ import {
 import { crmDemoUi, docsDemo } from "@/lib/crm-demo";
 import { dataDemo } from "@/lib/data-demo";
 import { deskDemo } from "@/lib/desk-demo";
-import { getDictionary, hasLocale, localePath, locales } from "@/lib/i18n";
+import { contentLocale, getDictionary, hasLocale, localePath } from "@/lib/i18n";
 import { invoiceDemo } from "@/lib/invoice-demo";
 import { landingCategory, landingCopy, landingHero } from "@/lib/landing-copy";
 import { ncrDemo } from "@/lib/ncr-demo";
@@ -42,7 +42,8 @@ import { site } from "@/lib/site";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) =>
+  // Adverts exist in the languages they are written in; there is no US set yet.
+  return (["en", "es"] as const).flatMap((lang) =>
     productIds.map((product) => ({ lang, product })),
   );
 }
@@ -133,11 +134,11 @@ export default async function LandingPage({
   const { lang, product: id } = await params;
   if (!hasLocale(lang) || !isProductId(id)) notFound();
   const dict = getDictionary(lang);
-  const copy = landingCopy[lang];
+  const copy = landingCopy[contentLocale(lang)];
   const item = getProduct(lang, id);
   const main = mainProblem(lang, id);
-  const demo = landingDemo(lang, id);
-  const hero = landingHero[id]?.[lang];
+  const demo = landingDemo(contentLocale(lang), id);
+  const hero = landingHero[id]?.[contentLocale(lang)];
   const path = `/lp/${id}`;
 
   return (
@@ -153,6 +154,7 @@ export default async function LandingPage({
               lang={lang}
               copy={dict.languageSwitcher}
               path={path}
+              versions={["en", "es"]}
             />
             <SiteLink className="nav-cta lp-bar-cta" href="#book">
               {copy.ctaShort}
@@ -251,7 +253,7 @@ export default async function LandingPage({
                 <h2 id="demo-title">
                   <AccentHeading
                     text={demo.heading}
-                    accent={demoAccent(lang, id)}
+                    accent={demoAccent(contentLocale(lang), id)}
                   />
                 </h2>
               </div>

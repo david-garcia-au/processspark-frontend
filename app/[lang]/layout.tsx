@@ -9,13 +9,13 @@ import {
   defaultLocale,
   getDictionary,
   hasLocale,
-  hreflang,
   htmlLang,
   localePath,
   locales,
   ogLocale,
   socialImagePath,
 } from "@/lib/i18n";
+import { languageAlternates } from "@/lib/alternates";
 import { absoluteUrl, site, siteUrl } from "@/lib/site";
 import { palette } from "@/lib/theme";
 import "../globals.css";
@@ -126,12 +126,7 @@ export async function generateMetadata(
     alternates: {
       canonical: localePath(lang),
       // Every page lists all its language versions, itself included.
-      languages: {
-        ...Object.fromEntries(
-          locales.map((l) => [hreflang[l], absoluteUrl(localePath(l))]),
-        ),
-        "x-default": absoluteUrl(localePath(defaultLocale)),
-      },
+      languages: languageAlternates("/"),
     },
     openGraph: {
       title: seo.socialTitle,

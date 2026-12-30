@@ -7,6 +7,7 @@
  */
 import type { ProductId } from "@/lib/catalogue";
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 export const demoTeamIds = ["service", "quality", "contracts", "projects", "finance", "people", "sales", "training", "manufacturing", "safety", "procurement", "marketing"] as const;
 export type DemoTeamId = (typeof demoTeamIds)[number];
@@ -138,7 +139,7 @@ export type DemoGalleryCopy = {
   teams: Record<DemoTeamId, string>;
 };
 
-export const demoGalleryCopy: Record<Locale, DemoGalleryCopy> = {
+export const demoGalleryCopy: Record<Locale, DemoGalleryCopy> = withUS({
   en: {
     title: "See it in action: interactive demos",
     description:
@@ -193,4 +194,4 @@ export const demoGalleryCopy: Record<Locale, DemoGalleryCopy> = {
       sales: "Ventas",
     },
   },
-};
+});

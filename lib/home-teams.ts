@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 /**
  * The home page "Where does your team need help?" scene (components/team-
  * explorer.tsx). Text is the production copy, unchanged. The team pages are
@@ -20,7 +21,7 @@ export const homeTeamLinks: Record<HomeTeam["id"], string> = {
   people: "/solutions/employee-service-desk",
   leadership: "/solutions/talk-to-your-data",
 };
-export const homeTeams: Record<Locale, HomeTeam[]> = {
+export const homeTeams: Record<Locale, HomeTeam[]> = withUS({
   en: [
     {
       id: "sales",
@@ -145,4 +146,4 @@ export const homeTeams: Record<Locale, HomeTeam[]> = {
       },
     },
   ],
-};
+});

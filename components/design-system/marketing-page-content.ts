@@ -1,10 +1,12 @@
 import { createElement } from "react";
 import { ClipboardCheck, Mail, Tags, UserRoundCheck } from "lucide-react";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, isUS, type Locale } from "@/lib/i18n";
 import { product } from "@/lib/catalogue";
 import { productFaq } from "@/lib/faq";
 import { quotesDemo } from "@/lib/quotes-demo";
 import { siteRoute } from "./architecture";
+import { translator } from "./solution-pages/kit";
+import { withUsQuoting } from "./us-pages";
 import { scene, StoryScene } from "./story-scene";
 import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
 import type { MarketingPageData } from "./marketing-page-template";
@@ -43,7 +45,7 @@ export function quotationTrace(lang: Locale) {
 
 /** Tab and first-step stories for the quotation page, from lib/quotes-demo.ts. */
 function quotationStories(lang: Locale) {
-  const t = (en: string, spanish: string) => lang === "es" ? spanish : en;
+  const t = translator(lang);
   const { company, line, statuses, rows } = { ...quotesDemo[lang], line: quotesDemo[lang].draft.line };
   return {
     sorting: scene([company, t("to sales@", "a ventas@"), "mail"],
@@ -78,8 +80,12 @@ function quotationStories(lang: Locale) {
 }
 
 export function quotationContent(lang: Locale): MarketingPageData {
-  const es = lang === "es";
-  const t = (en: string, spanish: string) => es ? spanish : en;
+  const page = sharedQuotation(lang);
+  return isUS(lang) ? withUsQuoting(page) : page;
+}
+
+function sharedQuotation(lang: Locale): MarketingPageData {
+  const t = translator(lang);
   const path = "/solutions/quotes-rfqs";
   const item = product(lang, "quotes-rfqs");
   const copy = getDictionary(lang).productPage;

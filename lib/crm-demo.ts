@@ -9,6 +9,7 @@
  * same way, keyed by product id, in both languages.
  */
 import type { Locale } from "@/lib/i18n/config";
+import { withUS } from "@/lib/i18n/us";
 
 export type Person = { name: string; role: string; initials: string; tint: string };
 
@@ -119,7 +120,7 @@ export type CrmDemoUi = {
   regionLabel: string;
 };
 
-export const crmDemoUi: Record<Locale, CrmDemoUi> = {
+export const crmDemoUi: Record<Locale, CrmDemoUi> = withUS({
   en: {
     run: "Run the demo",
     replay: "Run it again",
@@ -144,9 +145,9 @@ export const crmDemoUi: Record<Locale, CrmDemoUi> = {
     forward: "Paso adelante",
     regionLabel: "Demo interactiva",
   },
-};
+});
 
-export const docsDemo: Record<Locale, DocsDemo> = {
+export const docsDemo: Record<Locale, DocsDemo> = withUS({
   en: {
     heading: "Upload a manual, define permissions, get the answers",
     headingAccent: "get the answers",
@@ -399,14 +400,14 @@ export const docsDemo: Record<Locale, DocsDemo> = {
         "Las respuestas salen solo de documentos que la persona puede consultar, con la fuente a la vista.",
     },
   },
-};
+});
 
 /**
  * Talk to Your Documents for contract managers. Same player and screens as the
  * manuals story; Anna is a contracts manager, Matt a project manager, and Anna
  * asks the documents on his behalf. No fault photo; it closes on Matt.
  */
-export const contractsDemo: Record<Locale, DocsDemo> = {
+export const contractsDemo: Record<Locale, DocsDemo> = withUS({
   en: {
     heading: "Upload a contract, set access, get the answers",
     headingAccent: "get the answers",
@@ -661,4 +662,4 @@ export const contractsDemo: Record<Locale, DocsDemo> = {
         "Las respuestas salen solo de documentos que la persona puede consultar, con la fuente a la vista.",
     },
   },
-};
+});

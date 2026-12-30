@@ -10,11 +10,15 @@ const config: NextConfig = {
   // The six team pages were retired. Each old address goes to the product that
   // replaced it, keeping the language. Config redirects run before the proxy.
   async redirects() {
-    return Object.entries(teamRedirects).map(([team, productId]) => ({
-      source: `/:lang(${locales.join("|")})/solutions/${team}`,
-      destination: `/:lang/solutions/${productId}`,
-      permanent: true,
-    }));
+    return [
+      ...Object.entries(teamRedirects).map(([team, productId]) => ({
+        source: `/:lang(${locales.join("|")})/solutions/${team}`,
+        destination: `/:lang/solutions/${productId}`,
+        permanent: true,
+      })),
+      // There is no US set of advert pages yet, so US visitors get the English one.
+      { source: "/en-us/lp/:product", destination: "/en/lp/:product", permanent: false },
+    ];
   },
 };
 export default config;

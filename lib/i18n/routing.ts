@@ -1,4 +1,4 @@
-import { defaultLocale, hasLocale, type Locale } from "./config";
+import { defaultLocale, hasLocale, isUS, type Locale } from "./config";
 
 export type RoutingDecision =
   | { action: "next" }
@@ -30,24 +30,30 @@ export function negotiateLocale(header: string | null): Locale | undefined {
 
 /**
  * Locale for a visitor on an unprefixed URL. A saved choice (cookie) beats the
- * browser preference, which beats the default.
+ * browser preference, which beats the default. English readers get the US
+ * version only when they are in the US: many computers in Australia are set to
+ * US English, so the browser alone cannot tell.
  */
 export function preferredLocale(
   cookieValue: string | undefined,
   acceptLanguage: string | null,
+  country: string | null = null,
 ): Locale {
   if (cookieValue && hasLocale(cookieValue)) return cookieValue;
-  return negotiateLocale(acceptLanguage) ?? defaultLocale;
+  const preferred = negotiateLocale(acceptLanguage);
+  if (preferred === "en" && country?.toUpperCase() === "US") return "en-us";
+  return preferred ?? defaultLocale;
 }
 
 /**
  * Pure routing rules used by proxy.ts (no Next imports).
  *
- * - /en/..., /es/...  -> pass through. Each URL is one language.
- * - Any other path    -> redirect to the visitor's locale (/about -> /es/about).
- *   Permanent (308) when that locale is the default, because it is the same
- *   answer for crawlers and for most visitors, so old English URLs transfer.
- *   Temporary (307) otherwise, since the answer depends on the visitor.
+ * - /en/..., /en-us/..., /es/...  -> pass through. Each URL is one version and
+ *   never redirects, so search engines can read all of them.
+ * - Any other path -> redirect to the visitor's version (/about -> /es/about).
+ *   The bare address is temporary (307): the answer depends on the visitor.
+ *   Old addresses without a language (/about) are permanent (308) when they
+ *   lead to the default, so what they earned in search carries over.
  */
 export function resolveRequest(
   pathname: string,
@@ -55,9 +61,13 @@ export function resolveRequest(
 ): RoutingDecision {
   const first = pathname.split("/")[1] ?? "";
   if (hasLocale(first)) return { action: "next" };
+  // /en-US/about, typed the way browsers write it.
+  if (isUS(first.toLowerCase() as Locale)) {
+    return { action: "redirect", pathname: pathname.replace(first, first.toLowerCase()), permanent: true };
+  }
   return {
     action: "redirect",
     pathname: `/${preferred}${pathname === "/" ? "" : pathname}`,
-    permanent: preferred === defaultLocale,
+    permanent: pathname !== "/" && preferred === defaultLocale,
   };
 }

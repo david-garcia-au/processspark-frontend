@@ -1,3 +1,5 @@
+import { isUS, type Locale } from "@/lib/i18n/config";
+import { toUS } from "@/lib/i18n/us";
 import type {
   Action,
   ImageAsset,
@@ -5,7 +7,7 @@ import type {
   ShowcaseTab,
   ContactLabels,
 } from "./sections";
-export type Lang = "en" | "es";
+export type Lang = Locale;
 const asset = (name: string, alt: string, caption?: string): ImageAsset => ({
   src: "/images/homepage-redesign/" + name + ".jpg",
   alt,
@@ -577,4 +579,4 @@ export const spanish: typeof english = {
     people: "Personas y conocimiento",
   },
 };
-export const copy = (lang: Lang) => (lang === "es" ? spanish : english);
+export const copy = (lang: Lang) => (lang === "es" ? spanish : isUS(lang) ? toUS(english) : english);

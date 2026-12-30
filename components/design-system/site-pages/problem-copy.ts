@@ -1,5 +1,6 @@
 import type { ProblemPageId } from "@/lib/catalogue";
 import type { Locale } from "@/lib/i18n";
+import { withUS } from "@/lib/i18n/us";
 
 type Step = [title: string, text: string];
 export type ProblemCopy = {
@@ -10,7 +11,7 @@ export type ProblemCopy = {
   measure: { title: string; text: string };
 };
 
-export const problemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = {
+export const problemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = withUS({
   en: {
     "retyping-paper": {
       heading: "Stop typing what someone already typed.",
@@ -127,4 +128,4 @@ export const problemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = {
       measure: { title: "Cuenta las paradas que viste venir.", text: "Apunta cada parada, cuánto duró y si hubo aviso. A los tres meses, mira cuántas alertas sirvieron y cuántas eran ruido." },
     },
   },
-};
+});

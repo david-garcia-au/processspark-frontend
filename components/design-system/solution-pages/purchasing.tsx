@@ -4,7 +4,7 @@ import { Portrait, type PortraitName } from "../portrait";
 import { Exhibit, scene, translator, type SolutionPageSpec, type VisualProps } from "./kit";
 
 /** The pump seals, prices and people come from the purchase-to-invoice demo. */
-const money = (lang: Locale, amount: number) => lang === "es" ? `${amount.toLocaleString("de-DE")} €` : `A$${amount.toLocaleString("en-US")}`;
+const money = (lang: Locale, amount: number) => translator(lang)(`A$${amount.toLocaleString("en-US")}`, `${amount.toLocaleString("de-DE")} €`);
 
 function Hero({ lang }: VisualProps) {
   const t = translator(lang);

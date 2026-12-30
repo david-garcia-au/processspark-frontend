@@ -4,7 +4,11 @@ import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
 import { quotesDemo } from "@/lib/quotes-demo";
 import { scene, StoryScene, type Story } from "./story-scene";
+import { isUS } from "@/lib/i18n/config";
+import { toUS } from "@/lib/i18n/us";
 import { siteRoute } from "./architecture";
+import { translator } from "./solution-pages/kit";
+import { withUsHome } from "./us-pages";
 import { HomeHeroVisual } from "./homepage-visuals";
 import type { Action, CardItem } from "./sections";
 
@@ -97,8 +101,7 @@ const solutions: SolutionEntry[] = [
 /** One story per team, in tab order. Quote, inspection, quality and shop-floor
  * details match the interactive demos. */
 function teamStories(lang: Lang): Story[] {
-  const es = lang === "es";
-  const t = (en: string, spanish: string) => es ? spanish : en;
+  const t = translator(lang);
   const { draft, company } = quotesDemo[lang];
   const total = draft.totals[draft.totals.length - 1].value;
   return [
@@ -133,7 +136,14 @@ function teamStories(lang: Lang): Story[] {
   ];
 }
 
-export function homepageContent(lang: Lang) {
+export type HomepageContent = ReturnType<typeof sharedHomepage>;
+
+export function homepageContent(lang: Lang): HomepageContent {
+  const page = sharedHomepage(lang);
+  return isUS(lang) ? withUsHome(toUS(page)) : page;
+}
+
+function sharedHomepage(lang: Lang) {
   const es = lang === "es";
   const t = (pair: LocalizedText) => pair[es ? 1 : 0];
   const c = copy(lang);
