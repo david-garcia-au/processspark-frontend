@@ -1169,7 +1169,7 @@ export const es: Dictionary = {
     title: "Política de privacidad",
     heading: "Política de privacidad",
     updatedLabel: "Última actualización",
-    updated: "20 de noviembre de 2026",
+    updated: "30 de diciembre de 2026",
     intro:
       "Esta política explica qué datos personales recoge ProcessSpark a través de este sitio web, para qué y cómo puedes controlarlos.",
     sections: [
@@ -1184,7 +1184,7 @@ export const es: Dictionary = {
         id: "collect",
         heading: "Qué datos recogemos",
         paragraphs: [
-          "Formulario de contacto. Cuando nos envías un mensaje recibimos tu nombre, tu correo electrónico, tu empresa, la categoría que eliges y el texto que escribes. El formulario nos lo envía por correo electrónico a través de AWS SES.",
+          "Formulario de contacto. Cuando nos envías un mensaje recibimos tu nombre, tu correo electrónico, tu empresa, la categoría que eliges, el texto que escribes y la página desde la que lo envías. El formulario nos lo envía por correo electrónico a través de AWS SES.",
           "Analítica, solo con tu consentimiento. Si aceptas todas las cookies usamos AWS CloudWatch RUM, alojado en la región ap-southeast-2, para medir el tráfico. Registra un identificador de sesión anónimo, un identificador de visitante anónimo, las páginas que ves y datos de rendimiento y de errores. Tu dirección IP llega a AWS como parte de cada petición. Si rechazas las cookies opcionales, este script no se carga y no se envía nada a AWS para analítica.",
         ],
       },

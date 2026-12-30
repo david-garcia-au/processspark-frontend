@@ -68,6 +68,8 @@ export function ProcessBrief({
           process: data.get("process"),
           website: data.get("website"),
           lang,
+          // Path only: no search terms or advert tracking codes.
+          page: window.location.pathname,
         }),
       });
       if (!response.ok) throw new Error(String(response.status));

@@ -1,5 +1,6 @@
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { contactConfig } from "@/lib/contact-config";
+import { formPage } from "@/lib/form-page";
 import {
   defaultLocale,
   hasLocale,
@@ -88,40 +89,51 @@ function logFailure(label: string, error: unknown) {
 
 const FONT = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif";
 const shell = (inner: string) =>
-  `<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"></head><body style="margin:0;padding:24px;background:#eef0e8;font-family:${FONT};"><div style="max-width:560px;margin:0 auto;background:#f9f8f3;color:#1f3a2d;border:1px solid #cfd5c6;border-radius:10px;padding:28px;">${inner}</div></body></html>`;
+  `<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"></head><body style="margin:0;padding:24px;background:#f4f6fa;font-family:${FONT};"><div style="max-width:560px;margin:0 auto;background:#ffffff;color:#0d1b33;border:1px solid #e3e8f0;border-top:4px solid #ed643b;border-radius:10px;padding:28px;">${inner}</div></body></html>`;
 
-function notificationEmail(b: Brief, locale: Locale) {
+function notificationEmail(
+  b: Brief,
+  locale: Locale,
+  page: ReturnType<typeof formPage>,
+) {
   const subject = oneLine(
-    `Home Contact Form received, Sender: ${b.name}`,
+    `New enquiry from ${b.name}, ${b.company} | ${page?.name ?? "page unknown"}`,
   ).slice(0, MAX_SUBJECT);
   const rows: [string, string][] = [
     ["Name", b.name],
     ["Email", b.email],
     ["Company", b.company],
-    ["Process category", b.category],
-    ["Language", locale],
+    ["Topic", b.category],
+    ["Language", locale === "es" ? "Spanish" : "English"],
   ];
   const text = [
-    "New process brief",
+    "New enquiry",
     "",
+    `Sent from: ${page ? `${page.name} (${page.url})` : "page unknown"}`,
     ...rows.map(([k, v]) => `${k}: ${v}`),
     "",
-    "What happens today:",
+    "Message:",
     b.process,
     "",
   ].join("\n");
+  const small = "margin:0 0 4px;font-size:13px;color:#4d5b72;";
   const html = shell(
-    `<p style="margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:#c2571a;">NEW PROCESS BRIEF</p>` +
-      `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:12px 0 18px;">` +
+    `<p style="${small}">Sent from</p>` +
+      `<p style="margin:0 0 20px;font-size:20px;font-weight:700;line-height:1.35;color:#0d1b33;">${escapeHtml(page?.name ?? "Page unknown")}` +
+      (page
+        ? `<br><a href="${escapeHtml(page.url)}" style="font-size:14px;font-weight:400;color:#2f5bff;">${escapeHtml(page.url.replace("https://", ""))}</a>`
+        : "") +
+      `</p>` +
+      `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-top:1px solid #e3e8f0;margin:0 0 18px;">` +
       rows
         .map(
           ([k, v]) =>
-            `<tr><td style="padding:6px 12px 6px 0;vertical-align:top;font-size:13px;color:#4b6154;white-space:nowrap;">${k}</td><td style="padding:6px 0;font-size:15px;color:#1f3a2d;">${escapeHtml(v)}</td></tr>`,
+            `<tr><td style="padding:9px 16px 9px 0;vertical-align:top;font-size:13px;color:#4d5b72;white-space:nowrap;border-bottom:1px solid #e3e8f0;">${k}</td><td style="padding:9px 0;font-size:15px;color:#0d1b33;width:100%;border-bottom:1px solid #e3e8f0;">${escapeHtml(v)}</td></tr>`,
         )
         .join("") +
       `</table>` +
-      `<p style="margin:0 0 6px;font-size:13px;color:#4b6154;">What happens today</p>` +
-      `<p style="margin:0;font-size:15px;line-height:1.6;color:#1f3a2d;white-space:pre-wrap;">${escapeHtml(b.process)}</p>`,
+      `<p style="${small}">Message</p>` +
+      `<p style="margin:0;font-size:15px;line-height:1.6;color:#0d1b33;white-space:pre-wrap;">${escapeHtml(b.process)}</p>`,
   );
   return { subject, text, html };
 }
@@ -206,7 +218,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    await send(contactConfig.to, brief.email, notificationEmail(brief, locale));
+    // An unknown page never blocks the message.
+    const mail = notificationEmail(brief, locale, formPage(input.page));
+    await send(contactConfig.to, brief.email, mail);
   } catch (error) {
     logFailure("notification failed", error);
     return json({ ok: false, error: "send-failed" }, 502);

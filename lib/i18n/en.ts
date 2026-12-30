@@ -1162,7 +1162,7 @@ export const en = {
     title: "Privacy Policy",
     heading: "Privacy Policy",
     updatedLabel: "Last updated",
-    updated: "20 November 2026",
+    updated: "30 December 2026",
     intro:
       "This policy explains what personal information ProcessSpark collects through this website, why, and how you can control it.",
     sections: [
@@ -1177,7 +1177,7 @@ export const en = {
         id: "collect",
         heading: "What we collect",
         paragraphs: [
-          "Contact form. When you send us a message we receive your name, email address, company, the category you choose and the text you write. The form sends this to us by email through AWS SES.",
+          "Contact form. When you send us a message we receive your name, email address, company, the category you choose, the text you write and the page you send it from. The form sends this to us by email through AWS SES.",
           "Analytics, only with your consent. If you accept all cookies we use AWS CloudWatch RUM, hosted in the ap-southeast-2 region, to measure traffic. It records an anonymous session ID and an anonymous visitor ID, the pages you view, and performance and error data. Your IP address reaches AWS as part of each request. If you reject optional cookies, this script is not loaded and nothing is sent to AWS for analytics.",
         ],
       },
