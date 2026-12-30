@@ -4,7 +4,7 @@ import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
 import { quotesDemo } from "@/lib/quotes-demo";
 import { scene, StoryScene, type Story } from "./story-scene";
-import { previewRoute } from "./architecture";
+import { siteRoute } from "./architecture";
 import { HomeHeroVisual } from "./homepage-visuals";
 import type { Action, CardItem } from "./sections";
 
@@ -140,7 +140,7 @@ export function homepageContent(lang: Lang) {
   const m = marketingContent(lang);
   const stories = teamStories(lang);
   const [contact, demo] = c.actions;
-  const route = (path: string) => previewRoute(lang, path);
+  const route = (path: string) => siteRoute(lang, path);
   const explore = (path: string, label: string): Action => ({
     label,
     href: path.startsWith("#") ? path : route(path),
@@ -277,14 +277,14 @@ export function homepageContent(lang: Lang) {
         ? "Empieza por un proceso. Mejora el resto a tu ritmo."
         : "Start with one process. Improve the rest at your pace.",
       description: es
-        ? "Ayudamos a pymes en España y Australia. Cuéntanos dónde pierde tiempo tu equipo. Exploramos qué se puede automatizar y qué decisiones deben seguir en manos de las personas."
-        : "We help SMEs in Australia and Spain. Show us where your team loses time. We’ll explore what can be automated and which decisions should stay with your people.",
+        ? "Trabajamos desde España y Australia. Cuéntanos dónde pierde tiempo tu equipo. Exploramos qué se puede automatizar y qué decisiones deben seguir en manos de las personas."
+        : "We work from Australia and Spain. Show us where your team loses time. We’ll explore what can be automated and which decisions should stay with your people.",
     },
     contact: {
       title: es ? "Hablemos de tu empresa." : "Let's talk about your business.",
       description: es
-        ? `Ayudamos a pymes en España y Australia. ${c.contactDescription}`
-        : `We help SMEs in Australia and Spain. ${c.contactDescription}`,
+        ? `Trabajamos desde España y Australia. ${c.contactDescription}`
+        : `We work from Australia and Spain. ${c.contactDescription}`,
       labels: c.contactLabels,
     },
   };

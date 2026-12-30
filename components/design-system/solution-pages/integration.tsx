@@ -52,12 +52,6 @@ export function integration(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/services/integration",
-    seo: {
-      title: t("Systems Integration Services", "Integración de sistemas para pymes"),
-      description: t(
-        "Systems integration services for small businesses. Connect your email, spreadsheets, accounting and production records so the same order isn’t typed four times.",
-        "Integración de sistemas para pymes. Conecta el correo, las hojas de cálculo, la contabilidad y la producción para no escribir cuatro veces el mismo pedido."),
-    },
     hero: {
       title: t("Stop being the link between your systems.", "Deja de ser el enlace entre tus programas."),
       description: t(

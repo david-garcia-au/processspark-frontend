@@ -1288,7 +1288,7 @@
 }
 
 /* Homepage composition: follow the live ProcessSpark navy system
-   (app/home.css, app/home-redesign.css, app/about-page.css).
+   (app/home.css).
    These rules are review-only and do not restyle the standalone asset stories. */
 .psds[data-theme="processspark"] .psds-homepage {
   --ds-bg: var(--paper);
@@ -1615,3 +1615,14 @@
   .psds-editorial-item { padding: 18px 0; }
 }
 .psds-tab-visual[data-background="varied"] > .psds-visual { background: transparent; }
+
+/* The site's contact form, in the design system's own form style. */
+.psds-contact-card .brief-form { padding: 0; border: 0; box-shadow: none; background: none; }
+.psds-contact-card .form-heading { display: none; }
+body .psds-contact-card .brief-form label { font-size: var(--ds-small); font-weight: var(--ds-label-weight); color: var(--ds-ink); }
+body .psds-contact-card .brief-form :is(input, select, textarea) { min-height: 48px; border-color: var(--ds-line); border-radius: 10px; background-color: var(--ds-tint); color: var(--ds-ink); font-size: 1rem; font-weight: var(--ds-body-weight); }
+body .psds-contact-card .brief-form ::placeholder { color: var(--ds-muted); font-weight: var(--ds-body-weight); }
+body .psds-contact-card .form-submit { height: 52px; justify-content: center; gap: 10px; border-radius: 999px; font-size: var(--ds-button); font-weight: var(--ds-label-weight); }
+.psds-contact-card .form-status:empty { display: none; }
+
+.psds[lang="es"] q { quotes: "«" "»"; }

@@ -77,12 +77,6 @@ export function timeAttendance(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/time-attendance",
-    seo: {
-      title: t("Time and Attendance Software", "Software de control horario"),
-      description: t(
-        "Time and attendance software for field and factory teams. Clock in, split hours by project, request leave and approve the whole team’s week in one place.",
-        "Software de control horario para pymes. Ficha la entrada y la salida, reparte las horas por proyecto, pide vacaciones y aprueba la semana del equipo."),
-    },
     hero: {
       title: t("Get the week’s hours without chasing them.", "Las horas de la semana, sin perseguir a nadie."),
       description: t(

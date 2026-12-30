@@ -2,24 +2,12 @@ import { createElement } from "react";
 import { ClipboardCheck, Mail, Tags, UserRoundCheck } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { product } from "@/lib/catalogue";
-import { manufacturingPageCopy } from "@/lib/i18n/manufacturing-page";
 import { productFaq } from "@/lib/faq";
 import { quotesDemo } from "@/lib/quotes-demo";
-import { illustration } from "./illustration-content";
-import { marketingContent } from "./marketing-content";
-import { visuals } from "./examples";
-import { previewPage, previewRoute } from "./architecture";
+import { siteRoute } from "./architecture";
 import { scene, StoryScene } from "./story-scene";
 import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
-import type { ImageAsset, ShowcaseTab } from "./sections";
 import type { MarketingPageData } from "./marketing-page-template";
-
-function destination(lang: Locale, path: string) {
-  if (path.startsWith("#")) return path;
-  if (path === "/platform") return previewPage(lang, "platform");
-  const href = previewRoute(lang, path.replace(/^\/(en|es)(?=\/)/, ""));
-  return href.startsWith("/iframe.html") ? href : "https://www.processspark.com" + href;
-}
 
 export function quotationImpact(lang: Locale) {
   return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: lang === "es"
@@ -105,7 +93,7 @@ export function quotationContent(lang: Locale): MarketingPageData {
     const related = product(lang, id);
     return {
       title: t(name[0], name[1]), description: related.oneLine, visual: story(scene), backgroundPreset,
-      link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, related.href) },
+      link: { label: t("Explore solution", "Explorar solución"), href: siteRoute(lang, `/solutions/${id}`) },
     };
   });
   return {
@@ -162,8 +150,8 @@ export function quotationContent(lang: Locale): MarketingPageData {
         description: t("A good fit if you quote from a price list with customer discounts, including wholesalers and industrial suppliers. Priced job by job? Our estimating solution is built for that.", "Encaja si ofertas con una tarifa y descuentos por cliente, también en mayoristas y proveedores industriales. ¿Calculas cada trabajo desde cero? Para eso está nuestra solución de presupuestos y licitaciones."),
         visual: createElement(QuoteDispatchPhoto, { lang }),
         actions: [
-          { label: t("Explore manufacturing", "Explorar fabricación"), href: destination(lang, "/industries/manufacturing") },
-          { label: t("Read the RFQ guide", "Leer la guía de ofertas"), href: destination(lang, "/resources/articles/automate-rfqs") },
+          { label: t("Explore manufacturing", "Explorar fabricación"), href: siteRoute(lang, "/industries/manufacturing") },
+          { label: t("Read the RFQ guide", "Leer la guía de ofertas"), href: siteRoute(lang, "/resources/articles/automate-rfqs") },
         ],
         reverse: true, tone: "tint",
       } },
@@ -179,66 +167,8 @@ export function quotationContent(lang: Locale): MarketingPageData {
           "It turns customer requests into priced quotes. ProcessSpark reads the RFQ email, finds the items in your catalogue, applies the customer’s discount and prepares a draft for your team to approve.",
           "Convierte las solicitudes de los clientes en ofertas con precio. ProcessSpark lee el correo, busca los artículos en tu catálogo, aplica el descuento del cliente y prepara un borrador para que tu equipo lo apruebe."),
       },
-      ...productFaq(copy.faq, item).slice(1),
+      { question: t("Is quoting software right for us?", "¿Nos encaja un software de presupuestos?"), answer: item.whoFor },
+      ...productFaq(copy.faq, item).slice(2),
     ] },
-  };
-}
-
-export function manufacturingContent(lang: Locale): MarketingPageData {
-  const es = lang === "es";
-  const t = (en: string, spanish: string) => es ? spanish : en;
-  const c = manufacturingPageCopy[lang];
-  const path = "/industries/manufacturing";
-  const screenshot = (file: string, alt: string, caption?: string) => ({ src: "/images/manufacturing/" + file, alt, caption, fit: "contain" as const });
-  const feature = (id: "production" | "competency" | "traceability" | "quality", image: NonNullable<Parameters<typeof import("./sections").FeatureShowcase>[0]["image"]>, reverse = false): MarketingPageData["sections"][number] => ({
-    kind: "feature", props: { id, title: c[id].title, description: c[id].text, bullets: c[id].benefits, image, reverse, tone: reverse ? "tint" : "light" },
-  });
-  const tab = (id: "automation" | "orders" | "invoices" | "digitise" | "supplier", label: string, href: string, image: ImageAsset, gradient: ShowcaseTab["gradient"]): ShowcaseTab => ({
-    id, label, title: c[id].title, description: c[id].text, bullets: c[id].benefits,
-    image, gradient, actions: [{ label: c[id].link, href: destination(lang, href) }],
-  });
-  return {
-    path,
-    hero: { title: c.hero.title, description: c.hero.lead, illustration: illustration("production", lang), visualGradient: "navy-blue" },
-    beforeDemo: [
-      { kind: "visual", props: {
-        ...marketingContent(lang).industryPeople, variant: "photo-overlay", tone: "tint", cardAccent: "none",
-        items: marketingContent(lang).industryPeople.items.map((item, i) => ({
-          ...item, link: [
-            { label: c.production.link, href: "#production" },
-            { label: c.quality.link, href: "#quality" },
-            { label: c.digitise.link, href: "#digitise" },
-          ][i],
-        })),
-      } },
-    ],
-    sections: [
-      feature("production", screenshot("ProcessSpark_production_job.jpg", c.production.alt, c.production.capture)),
-      feature("competency", screenshot("ProcessSpark_workstation_training_gate.webp", c.competency.alt, c.competency.capture), true),
-      { kind: "impact", props: manufacturingImpact(lang) },
-      feature("traceability", screenshot("traceability-pump.webp", c.traceability.alt, c.traceability.caption)),
-      feature("quality", { ...visuals.quality, alt: t("Actual ProcessSpark non-conformance record", "Registro real de no conformidad en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, true),
-      { kind: "tabs", props: {
-        id: "connected-workflows", title: t("Automate the work around production.", "Automatiza el trabajo que rodea a la producción."),
-        description: t("Connect sales, purchasing, digital records and suppliers to the same platform.", "Conecta ventas, compras, registros digitales y proveedores en la misma plataforma."),
-        tone: "tint", variant: "pill", visualBackground: "varied",
-        tabs: [
-          tab("automation", t("AI workflows", "Flujos con IA"), "/platform", screenshot("ProcessSpark_AI_workflow.jpg", c.automation.steps[0].alt, c.automation.capture), "blue"),
-          tab("orders", t("Sales & orders", "Ventas y pedidos"), "/solutions/quotes-rfqs", { ...visuals.order, alt: t("Actual customer order validation screen", "Pantalla real de validación de pedidos de clientes"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, "blue-grey"),
-          tab("invoices", t("Invoice checks", "Revisión de facturas"), "/solutions/invoice-bookkeeping", screenshot("ProcessSpark_invoice_discrepancy.jpg", c.invoices.alt, c.invoices.capture), "soft-navy"),
-          tab("digitise", t("Digital records", "Registros digitales"), "/solutions/digitise-paperwork", screenshot("ProcessSpark_digitise.jpg", c.digitise.alt, c.digitise.capture), "navy-blue"),
-          tab("supplier", t("Supplier control", "Control de proveedores"), "/solutions/supplier-portal", screenshot("ProcessSpark_supplier_expiry.jpg", c.supplier.alt, c.supplier.capture), "blue-navy"),
-        ],
-      } },
-      { kind: "visual", props: { title: c.connections.title, description: c.connections.text, tone: "light", variant: "illustrated", cardAccent: "gradient", columns: 3, items: c.connections.cards.map((entry, i) => ({
-        title: entry.title, description: entry.text, illustration: illustration((["production", "training", "paperwork"] as const)[i], lang), link: { label: entry.link, href: destination(lang, ["/solutions", "#competency", "/solutions/digitise-paperwork"][i]) },
-      })) } },
-      { kind: "editorial", props: { title: t("Explore manufacturing resources.", "Explora los recursos de fabricación."), tone: "tint", layout: "rows", items: [
-        { title: t("Manufacturing processes to automate", "Procesos de fabricación que puedes automatizar"), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/manufacturing-processes-to-automate") } },
-        { title: t("Digital production traceability", "Trazabilidad digital de producción"), link: { label: t("Read the article", "Leer el artículo"), href: destination(lang, "/resources/articles/digital-production-traceability") } },
-      ] } },
-    ],
-    faq: { title: c.faq.title, description: c.faq.intro, items: c.faq.items },
-    cta: { title: c.cta.title, description: c.cta.text },
   };
 }

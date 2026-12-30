@@ -57,12 +57,6 @@ export function customSoftware(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/services/custom-software",
-    seo: {
-      title: t("Custom Software for Small Business", "Desarrollo de software a medida"),
-      description: t(
-        "Custom software development for small businesses. Replace the spreadsheet only one person understands with a simple web application built around how you work.",
-        "Desarrollo de software a medida y aplicaciones web para pymes. Sustituye la hoja de cálculo que solo entiende una persona por un programa sencillo."),
-    },
     hero: {
       title: t("Replace the spreadsheet only one person understands.", "Sustituye la hoja de cálculo que solo entiende una persona."),
       description: t(

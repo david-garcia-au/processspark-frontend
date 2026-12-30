@@ -155,3 +155,30 @@ These replace the seven-item Services list in the 29 December information archit
 | /services/custom-software | custom software development: US 390 (35), AU 210 (13) | desarrollo de software a medida: 140 (5); desarrollo de aplicaciones web: 410 (5) |
 
 The homepage keeps "business process automation". **Confirm before publishing:** the 15-minute free call, the one-team, one-quarter pilot and the promise to agree price before work starts all come from existing site copy or are new commitments the owner must accept.
+
+## Current titles and descriptions — 31 December 2026
+
+`lib/seo-pages.ts` is now the only place for the title and description of every page except the home page (`lib/i18n/en.ts` and `es.ts`). Pages, share images, breadcrumbs, structured data, the sitemap and `llms.txt` all read it. Where a phrase differs from the tables above, the file wins.
+
+- Titles: at most 45 characters, because " | ProcessSpark" is added. Descriptions: 70 to 160. The build stops if either is out of range.
+- English titles and descriptions avoid words that the US and Australia spell differently, so one English page can serve both until there is a US version.
+- Solution pages answer "which software"; problem pages answer "how do I fix this"; guides answer "what is it and what are the steps". Keep a phrase in one of the three.
+- Visible questions and the FAQ data come from the same array.
+
+Phrases chosen from the lookups on 30 and 31 December 2026 (SE Ranking, monthly searches and difficulty):
+
+| Page | Phrase | Market | Searches / difficulty |
+|---|---|---|---|
+| /solutions/quality-management | no conformidades | Spain | 480 / 6 |
+| /solutions/contractor-portal | documentación CAE | Spain | 390 / 5 |
+| /resources/articles/digital-maintenance-inspections | mantenimiento preventivo | Spain | 720 / 20 |
+| /problems/forms-not-filled | partes de trabajo | Spain | 360 / 5 |
+| /resources/articles/automate-rfqs | rfq significado | Spain | 110 / 7 |
+| /solutions/customer-portal | customer portal software | US | 390 / 5 |
+| /solutions/employee-service-desk | HR help desk software | US | 390 / 7 |
+| /industries/equipment-maintenance | preventive maintenance checklist | US | 480 / 6 |
+| /problems/retyping-paper | extract data from PDF | US | 480 / 19 |
+| /industries/accounting-firms | accounting automation software | US | 590 / 15 |
+| /industries/manufacturing | software for small manufacturing business | US | 210 / 14 |
+
+These are estimates of demand, not forecasts of traffic. Check Search Console by country six to eight weeks after launch.

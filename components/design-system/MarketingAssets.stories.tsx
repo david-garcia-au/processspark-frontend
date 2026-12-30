@@ -1,7 +1,7 @@
 import { ImpactSplit } from "./ImpactSplit";
 import { quotationImpact, manufacturingImpact, quotationTrace } from "./marketing-page-content";
 import { QuoteTrace } from "./quote-visuals";
-import { previewPage } from "./architecture";
+import { siteRoute } from "./architecture";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ClipboardCheck, FileSearch, ScanLine, Workflow } from "lucide-react";
 import {
@@ -300,12 +300,12 @@ export const TraceablePrice: Story = {
 export const SavingsCalculator: Story = {
   render: (args, ctx) => {
     const lang = locale(args, ctx.globals);
-    return <ImpactSplit {...quotationImpact(lang)} href={previewPage(lang, "solution", "#contact")} />;
+    return <ImpactSplit {...quotationImpact(lang)} href={siteRoute(lang, "/solutions/quotes-rfqs#contact")} />;
   },
 };
 export const TwoSidedText: Story = {
   render: (args, ctx) => {
     const lang = locale(args, ctx.globals);
-    return <ImpactSplit {...manufacturingImpact(lang)} href={previewPage(lang, "industry", "#contact")} />;
+    return <ImpactSplit {...manufacturingImpact(lang)} href={siteRoute(lang, "/industries/manufacturing#contact")} />;
   },
 };

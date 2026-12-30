@@ -53,7 +53,7 @@
 .sp-grid thead th { color: var(--ds-muted); background: var(--ds-tint); font-weight: var(--ds-body-weight); text-align: center; }
 .sp-grid tbody th { width: 34px; color: var(--ds-muted); background: var(--ds-tint); font-weight: var(--ds-body-weight); text-align: center; }
 .sp-grid [data-col="q"] { background: color-mix(in srgb, var(--ds-accent) 20%, white); }
-.sp-grid [data-broken="true"] { color: #b93e18; font-weight: 700; }
+.sp-grid [data-broken="true"] { color: #a33412; font-weight: 700; }
 .psds .sp-grid-tabs { display: flex; gap: 4px; padding: 0 12px; background: var(--ds-tint); font-size: .75rem; color: var(--ds-muted); overflow: hidden; }
 .sp-grid-tabs span { padding: 8px 12px; white-space: nowrap; }
 .sp-grid-tabs span:first-child { background: var(--ds-bg); color: var(--ds-ink); font-weight: 700; }

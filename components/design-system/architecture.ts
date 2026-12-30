@@ -1,19 +1,20 @@
-import { menus, type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
+import { localePath, type Locale } from "@/lib/i18n";
+import { inStorybook } from "./link-mode";
 import { reviewPageStory } from "./solution-pages/paths";
 
 type Text = [en: string, es: string];
-type Entry = { id: string; name: Text; description?: Text; path?: string; icon?: IconName };
+export type Entry = { id: string; name: Text; description?: Text; path?: string; icon?: IconName };
 const entry = (id: string, name: Text, path: string): Entry => ({ id, name, path });
 const solution = (id: string, name: Text): Entry => entry(id, name, "/solutions/" + id);
 export const platformModules: Entry[] = [
-  { id: "ai", name: ["AI automations", "Automatizaciones con IA"], icon: "lightbulb", description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/talk-to-your-documents" },
+  { id: "ai", name: ["AI automations", "Automatizaciones con IA"], icon: "lightbulb", description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/email-automation" },
   { id: "crm", name: ["CRM", "CRM"], icon: "phone", description: ["Keep each customer’s emails, quotes and projects together, and follow up on time.", "Reúne los correos, las ofertas y los proyectos de cada cliente y haz seguimiento a tiempo."], path: "/solutions/crm-manufacturers" },
   { id: "sales", name: ["Sales and orders", "Ventas y pedidos"], icon: "chart-column", description: ["Prepare quotations from RFQs, manage customer orders and use your catalogue prices.", "Prepara ofertas a partir de solicitudes, gestiona pedidos de clientes y utiliza los precios de tu catálogo."], path: "/solutions/quotes-rfqs" },
   { id: "procurement", name: ["Procurement", "Compras"], icon: "package", description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/purchasing" },
   { id: "manufacturing", name: ["Manufacturing execution", "Ejecución de la producción"], icon: "factory", description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/solutions/production-tracking" },
   { id: "quality", name: ["Quality management", "Gestión de calidad"], icon: "shield-check", description: ["Record non-conformances, assign corrective actions and follow issues to resolution.", "Registra no conformidades, asigna acciones correctivas y sigue las incidencias hasta su resolución."], path: "/solutions/quality-management" },
-  { id: "maintenance", name: ["Equipment maintenance", "Mantenimiento de equipos"], icon: "wrench", description: ["Digitise inspections, capture defects and manage maintenance follow-up.", "Digitaliza inspecciones, registra averías y gestiona su seguimiento."], path: "/industries/equipment-maintenance" },
+  { id: "maintenance", name: ["Equipment maintenance", "Mantenimiento de equipos"], icon: "wrench", description: ["Record inspections, capture defects and manage maintenance follow-up.", "Digitaliza inspecciones, registra averías y gestiona su seguimiento."], path: "/industries/equipment-maintenance" },
   { id: "workforce", name: ["Employee portal", "Portal del empleado"], icon: "users-round", description: ["Give employees a place to submit requests and follow their progress.", "Ofrece a los empleados un lugar para registrar solicitudes y consultar su estado."], path: "/solutions/employee-service-desk" },
   { id: "training", name: ["Training and skills", "Formación y competencias"], icon: "id-card", description: ["Record training and skills, and check operator competencies against the requirements of each operation.", "Registra la formación y las competencias, y comprueba las cualificaciones necesarias para cada operación."], path: "/solutions/training-skills" },
   { id: "time-attendance", name: ["Time and attendance", "Control horario y asistencia"], icon: "hourglass", description: ["Manage working time and attendance records.", "Gestiona los registros de jornada laboral y asistencia."], path: "/solutions/time-attendance" },
@@ -23,7 +24,7 @@ export const platformModules: Entry[] = [
   { id: "forms", name: ["Digital forms and workflows", "Formularios y flujos digitales"], icon: "clipboard-pen", description: ["Replace paper forms with digital records and configure approvals and follow-up.", "Sustituye formularios en papel por registros digitales y configura aprobaciones y seguimiento."], path: "/solutions/digitise-paperwork" },
 ];
 
-const solutionGroups: { heading: Text; entries: Entry[] }[] = [
+export const solutionGroups: { heading: Text; entries: Entry[] }[] = [
   { heading: ["Sales & Customer Service", "Ventas y atención al cliente"], entries: [
     solution("quotes-rfqs", ["Quoting Software", "Ofertas y presupuestos"]),
     solution("estimating-bids", ["Estimating & Bid Automation", "Presupuestos a medida y licitaciones"]),
@@ -61,6 +62,27 @@ const solutionGroups: { heading: Text; entries: Entry[] }[] = [
   ] },
 ];
 
+export const serviceEntries: Entry[] = [
+  { id: "ai-consulting", name: ["AI Consulting & Automation", "Consultoría de IA y automatización"], path: "/services/ai-consulting",
+    description: ["Find out where AI helps, and where a simple rule is enough.", "Descubre dónde ayuda la IA y dónde basta con una regla sencilla."] },
+  { id: "implementation", name: ["Implementation", "Implantación"], path: "/services/implementation",
+    description: ["Start with one team and bring your data across.", "Empieza con un equipo y trae tus datos."] },
+  { id: "integration", name: ["Systems Integration", "Integración de sistemas"], path: "/services/integration",
+    description: ["Stop typing the same order into every system.", "Deja de escribir el mismo pedido en cada programa."] },
+  { id: "custom-software", name: ["Custom Software", "Software a medida"], path: "/services/custom-software",
+    description: ["Replace the spreadsheet your business depends on.", "Sustituye la hoja de cálculo de la que depende tu empresa."] },
+];
+export const resourceEntries: Entry[] = [
+  { id: "articles", icon: "book-open", name: ["Guides", "Guías"], path: "/resources/articles",
+    description: ["Step-by-step articles with worked examples.", "Artículos paso a paso con ejemplos."] },
+  { id: "demos", icon: "chart-column", name: ["Interactive demos", "Demos interactivas"], path: "/demos",
+    description: ["Try real tasks from start to finish.", "Prueba tareas reales de principio a fin."] },
+  { id: "downloads", icon: "file-text", name: ["Free downloads", "Descargas gratuitas"], path: "/resources/downloads",
+    description: ["Two-page PDF guides. No form to fill in.", "Guías PDF de dos páginas. Sin formularios."] },
+  { id: "cybersecurity", name: ["Security and your data", "Seguridad y tus datos"], path: "/resources/cybersecurity",
+    description: ["How we protect your data and get it back.", "Cómo protegemos y recuperamos tus datos."] },
+];
+
 const menuIcons: Record<string, IconName> = {
   "quotes-rfqs": "file-text", "estimating-bids": "ruler", "email-automation": "mail", "crm-manufacturers": "phone", purchasing: "truck", "health-safety": "triangle-alert", "time-attendance": "hourglass", "job-management": "clipboard-list", "customer-portal": "users-round",
   "invoice-bookkeeping": "receipt-text", "supplier-portal": "package", "contractor-portal": "hard-hat",
@@ -72,72 +94,42 @@ const menuIcons: Record<string, IconName> = {
 };
 
 export function localized(lang: Locale, text: Text) { return text[lang === "es" ? 1 : 0]; }
-// Storybook review destinations only. Production migration uses /[lang]/platform.
-export const previewPage = (lang: Locale, page: "homepage" | "platform" | "cybersecurity" | "solution" | "industry", hash = "") =>
-  `/iframe.html?id=page-templates-${page}--${lang === "es" ? "spanish" : "english"}&viewMode=story${hash}`;
 
-/** Route the reviewed page candidates into Storybook. */
-export function previewRoute(lang: Locale, path: string) {
+/** A page of the site. Storybook opens the matching story instead. */
+export function siteRoute(lang: Locale, path: string) {
+  if (path.startsWith("#")) return path;
   const [pathname, hash] = path.split("#");
   const anchor = hash ? "#" + hash : "";
-  if (pathname === "/solutions/quotes-rfqs") return previewPage(lang, "solution", anchor);
+  if (!inStorybook()) return localePath(lang, pathname) + anchor;
   const story = reviewPageStory(pathname, lang === "es");
-  if (story) return `/iframe.html?id=${story}&viewMode=story${anchor}`;
-  if (pathname === "/industries/manufacturing") return previewPage(lang, "industry", anchor);
-  return localePath(lang, path);
+  return story ? `/iframe.html?id=${story}&viewMode=story${anchor}` : `https://www.processspark.com${localePath(lang, pathname)}${anchor}`;
 }
 
-export function architectureMenus(lang: Locale, path: string, contactHref: string): Menu[] {
-  const dict = getDictionary(lang);
+/** Main menu. Every entry opens its own page: no page appears twice and no
+ * entry is only an anchor. scripts/check-menu.mjs verifies this on a build. */
+export function architectureMenus(lang: Locale, path: string): Menu[] {
   const t = (text: Text) => localized(lang, text);
-  const route = (p: string) => p === "#contact" ? contactHref : previewRoute(lang, p);
-  const homeAnchor = (hash: string) => path === "/" ? hash : previewPage(lang, "homepage", hash);
-  const platformHref = path === "/platform" ? "#modules" : previewPage(lang, "platform");
-  const item = (e: Entry, href: string = route(e.path!)): MenuItem => ({
-    id: e.id, label: t(e.name), href, icon: e.icon ?? menuIcons[e.id], current: !!e.path && e.path === path,
+  const item = (e: Entry): MenuItem => ({
+    id: e.id, label: t(e.name), href: siteRoute(lang, e.path!), icon: e.icon ?? menuIcons[e.id], current: e.path === path,
+    ...(e.description ? { hint: t(e.description) } : {}),
   });
-  const column = (heading: Text, items: MenuItem[]): MenuColumn => ({ heading: t(heading), items });
-  const menu = (id: Menu["id"], name: Text, href: string, columns: MenuColumn[], links: Menu["links"] = []): Menu => ({
-    id, label: t(name), href, toggleLabel: t(["Show " + name[0].toLowerCase(), "Ver " + name[1].toLowerCase()]),
-    current: id === "platform" ? path === "/platform" : id === "services" ? path.startsWith("/services") : id === "solutions" && (path.startsWith("/solutions") || path.startsWith("/industries")),
-    columns, links,
+  const column = (heading: Text, entries: Entry[]): MenuColumn => ({ heading: t(heading), items: entries.map(item) });
+  const under = (...roots: string[]) => roots.some((root) => path === root || path.startsWith(root + "/"));
+  const menu = (id: Menu["id"], name: Text, href: string, current: boolean, columns: MenuColumn[], links: [Text, string][] = []): Menu => ({
+    id, label: t(name), href: siteRoute(lang, href), toggleLabel: t(["Show " + name[0].toLowerCase(), "Ver " + name[1].toLowerCase()]),
+    current, columns, links: links.map(([label, to]) => ({ label: t(label), href: siteRoute(lang, to) })),
   });
-  const platform = menu("platform", ["Platform", "Plataforma"], platformHref, [
-    column(["Business & Operations", "Negocio y operaciones"], platformModules.slice(0, 7).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
-    column(["People, Data & Workflows", "Personas, datos y flujos"], platformModules.slice(7).map(e => item(e, path === "/platform" ? "#module-" + e.id : previewPage(lang, "platform", "#module-" + e.id)))),
-  ], [{ href: platformHref, label: t(["Explore the platform", "Explorar la plataforma"]) }]);
-  const solutions = menu("solutions", ["Solutions", "Soluciones"], route("/solutions"), solutionGroups.map(g => column(g.heading, g.entries.map(e => item(e)))), [
-    { href: route("/solutions"), label: t(["All solutions", "Todas las soluciones"]) },
-    { href: route("/industries"), label: t(["All industries", "Todos los sectores"]) },
-    { href: route("/problems"), label: t(["Problems we solve", "Problemas que resolvemos"]) },
-  ]);
-  // Concise service descriptions are specific to this menu; platform and solution
-  // links remain deliberately compact.
-  const serviceItem = (id: string, name: Text, hint: Text): MenuItem => ({
-    ...item(entry(id, name, "/services/" + id)), hint: t(hint),
-  });
-  const services = menu("services", ["Services", "Servicios"], homeAnchor("#approach"), [
-    column(["Plan and start", "Planificar y empezar"], [
-      serviceItem("ai-consulting", ["AI Consulting & Automation", "Consultoría de IA y automatización"],
-        ["Find out where AI helps, and where a simple rule is enough.", "Descubre dónde ayuda la IA y dónde basta con una regla sencilla."]),
-      serviceItem("implementation", ["Implementation", "Implantación"],
-        ["Start with one team and bring your data across.", "Empieza con un equipo y trae tus datos."]),
+  return [
+    menu("platform", ["Platform", "Plataforma"], "/platform", under("/platform"), []),
+    menu("solutions", ["Solutions", "Soluciones"], "/solutions", under("/solutions", "/industries", "/problems"),
+      solutionGroups.map((g) => column(g.heading, g.entries)),
+      [[["All industries", "Todos los sectores"], "/industries"], [["Problems we solve", "Problemas que resolvemos"], "/problems"]]),
+    menu("services", ["Services", "Servicios"], "/services", under("/services"), [
+      column(["Plan and start", "Planificar y empezar"], serviceEntries.slice(0, 2)),
+      column(["Connect and build", "Conectar y crear"], serviceEntries.slice(2)),
     ]),
-    column(["Connect and build", "Conectar y crear"], [
-      serviceItem("integration", ["Systems Integration", "Integración de sistemas"],
-        ["Stop typing the same order into every system.", "Deja de escribir el mismo pedido en cada programa."]),
-      serviceItem("custom-software", ["Custom Software", "Software a medida"],
-        ["Replace the spreadsheet your business depends on.", "Sustituye la hoja de cálculo de la que depende tu empresa."]),
+    menu("resources", ["Resources", "Recursos"], "/resources", under("/resources", "/demos"), [
+      column(["Learn and explore", "Aprende y explora"], resourceEntries),
     ]),
-  ], [{ href: homeAnchor("#approach"), label: t(["Implementation options", "Opciones de implantación"]) }, { href: contactHref, label: t(["Discuss your project", "Hablemos de tu proyecto"]) }]);
-  const resources = menus(lang, path, { ...dict.header.menu, solutions: dict.header.solutions }, contactHref).find(m => m.id === "resources")!;
-  resources.columns[0].items.push({
-    ...item(entry("problems", ["Problems we solve", "Problemas que resolvemos"], "/problems")),
-    hint: t(["Explore common business problems and practical automation examples.", "Explora problemas empresariales habituales y ejemplos prácticos de automatización."]),
-  });
-  resources.columns[0].items.push({
-    ...item(entry("cybersecurity", ["Cybersecurity", "Ciberseguridad"], "/resources/cybersecurity"), previewPage(lang, "cybersecurity")),
-    hint: t(["How we approach cybersecurity risk, data protection and recovery.", "Cómo abordamos el riesgo de ciberseguridad, la protección de datos y la recuperación."]),
-  });
-  return [platform, solutions, services, resources];
+  ];
 }

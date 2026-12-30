@@ -63,12 +63,6 @@ export function healthSafety(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/health-safety",
-    seo: {
-      title: t("Safety Management Software and SWMS", "Software PRL para pymes"),
-      description: t(
-        "Safety management software for site and factory teams. Report hazards, prepare SWMS, run toolbox talks and keep every signature, in one place and on any device.",
-        "Software PRL para pymes. Avisa de riesgos, prepara procedimientos de trabajo, registra charlas de seguridad y guarda cada firma desde cualquier dispositivo."),
-    },
     hero: {
       title: t("Spot it. Report\u00a0it. Fix it before anyone gets hurt.", "Lo ves. Avisas. Se arregla antes de que alguien se haga daño."),
       description: t(

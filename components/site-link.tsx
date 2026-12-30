@@ -5,6 +5,8 @@ import { localePath, type Locale } from "@/lib/i18n/config";
 /** Which page renders the header or footer. Decides where anchors point. */
 export type PageId =
   | "home"
+  | "platform"
+  | "services"
   | "about"
   | "resources"
   | "solutions"

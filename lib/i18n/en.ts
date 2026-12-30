@@ -9,7 +9,7 @@
  */
 export const en = {
   seo: {
-    title: "AI Business Process Automation for Small Business | ProcessSpark",
+    title: "AI Process Automation for Small Business | ProcessSpark",
     description:
       "Business process automation for small and mid-sized companies. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",

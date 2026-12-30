@@ -1,7 +1,10 @@
 import { Fragment, type ComponentProps, type ReactNode } from "react";
-import { getDictionary, type Locale } from "@/lib/i18n";
-import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
-import { DesignTheme, Hero, FeatureShowcase, VisualCards, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
+import type { PageId } from "@/components/site-link";
+import type { CategoryId } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { siteRoute } from "./architecture";
+import { PageFrame } from "./page-frame";
+import { Hero, FeatureShowcase, VisualCards, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, type Theme } from "./sections";
 import { homepageContent } from "./homepage-content";
 import { ImpactSplit } from "./ImpactSplit";
 import { QuoteTrace } from "./quote-visuals";
@@ -19,6 +22,8 @@ type Section =
   | { kind: "steps"; props: ComponentProps<typeof ProcessSteps> };
 export type MarketingPageData = {
   path: string;
+  /** Preselects the topic in the contact form. */
+  category?: CategoryId;
   hero: ComponentProps<typeof Hero>;
   beforeDemo?: Section[];
   sections: Section[];
@@ -30,30 +35,17 @@ export type MarketingPageData = {
 };
 type TemplateProps = { lang: Locale; theme?: Theme; data: MarketingPageData };
 
-function PageFrame({ lang, theme, data, page, children }: TemplateProps & { page: "solutions" | "industries"; children: ReactNode }) {
+function PageBody({ lang, theme, data, page, children }: TemplateProps & { page: PageId; children: ReactNode }) {
   const c = homepageContent(lang);
-  const dict = getDictionary(lang);
   const hasDemo = demosFor(data.path).length > 0;
   const actions = [c.hero.actions[0], hasDemo
     ? { ...c.hero.actions[1], href: "#demo" }
     : { label: lang === "es" ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
-  return <>
-    <div id="top" />
-    <SiteConsent lang={lang} />
-    <a className="skip-link" href="#main">{dict.common.skipLink}</a>
-    <SiteNavigation lang={lang} page={page} path={data.path} hasContact />
-    <DesignTheme lang={lang} theme={theme}>
-      <main id="main">
-        <Hero {...data.hero} actions={actions} variant="wide" tone="dark" />
-        {children}
-        <FAQSection {...data.faq} id="faq" layout="centered" tone="light" />
-        <ContactSection title={c.contact.title} description={c.contact.description} tone="tint">
-          <ContactPreview labels={c.contact.labels} />
-        </ContactSection>
-      </main>
-    </DesignTheme>
-    <SiteFooter lang={lang} page={page} path={data.path} />
-  </>;
+  return <PageFrame lang={lang} theme={theme} page={page} path={data.path} category={data.category}>
+    <Hero {...data.hero} actions={actions} variant="wide" tone="dark" />
+    {children}
+    <FAQSection {...data.faq} id="faq" layout="centered" tone="light" />
+  </PageFrame>;
 }
 
 function Sections({ sections }: { sections: Section[] }) {
@@ -73,7 +65,7 @@ function Sections({ sections }: { sections: Section[] }) {
 }
 
 function ContextDemo({ lang, data }: TemplateProps) {
-  return <DemoShowcase lang={lang} {...data.demo} ids={demosFor(data.path)} id="demo" libraryHref={`https://www.processspark.com/${lang}/demos`} />;
+  return <DemoShowcase lang={lang} {...data.demo} ids={demosFor(data.path)} id="demo" libraryHref={siteRoute(lang, "/demos")} />;
 }
 
 function EarlyCTA({ lang, data }: TemplateProps) {
@@ -83,21 +75,12 @@ function EarlyCTA({ lang, data }: TemplateProps) {
   return <CTABanner {...data.cta} id="discovery" actions={actions} variant="background" backgroundPreset="brand" tone="light" illustration={data.hero.illustration} />;
 }
 
-/** Shared page structures; content adapters supply existing catalogue and industry copy. */
-export function SolutionTemplate(props: TemplateProps) {
-  return <PageFrame {...props} page="solutions">
+/** One page structure for solutions, services and industries. */
+export function SolutionTemplate({ page = "solutions", ...props }: TemplateProps & { page?: PageId }) {
+  return <PageBody {...props} page={page}>
     <Sections sections={props.data.beforeDemo ?? []} />
     <ContextDemo {...props} />
     <EarlyCTA {...props} />
     <Sections sections={props.data.sections} />
-  </PageFrame>;
-}
-
-export function IndustryTemplate(props: TemplateProps) {
-  return <PageFrame {...props} page="industries">
-    <Sections sections={props.data.beforeDemo ?? []} />
-    <ContextDemo {...props} />
-    <EarlyCTA {...props} />
-    <Sections sections={props.data.sections} />
-  </PageFrame>;
+  </PageBody>;
 }

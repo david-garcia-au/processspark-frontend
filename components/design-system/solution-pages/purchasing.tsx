@@ -61,12 +61,6 @@ export function purchasing(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/purchasing",
-    seo: {
-      title: t("Purchase Order Software", "Gestión de proveedores y compras"),
-      description: t(
-        "Purchase order software for small businesses. Approve requests, compare supplier quotes, inspect deliveries and match each invoice to what actually arrived.",
-        "Software de compras y homologación de proveedores para pymes. Aprueba solicitudes, compara ofertas, inspecciona entregas y concilia cada factura."),
-    },
     hero: {
       title: t("Know what was bought, who approved it and why.", "Sabes qué se compró, quién lo aprobó y por qué."),
       description: t(

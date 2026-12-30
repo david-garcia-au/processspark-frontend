@@ -66,12 +66,6 @@ export function jobManagement(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/job-management",
-    seo: {
-      title: t("Job Management Software", "Gestión de proyectos para pymes"),
-      description: t(
-        "Job management software for installers, contractors and service teams. Plan people day by day and keep quotes, purchases, safety records and invoices together.",
-        "Software de gestión de proyectos para instaladores y equipos de servicio. Planifica a las personas y reúne ofertas, compras, seguridad y facturas."),
-    },
     hero: {
       title: t("One place for the whole job, from quote to final invoice.", "Todo el trabajo en un lugar, de la oferta a la última factura."),
       description: t(

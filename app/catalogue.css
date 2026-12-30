@@ -369,8 +369,17 @@ html body .mobile-nav .mobile-subnav a[aria-current="page"] {
 }
 .site-footer-nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
   gap: 40px;
+}
+.site-footer-solutions {
+  display: block;
+  columns: 2;
+  column-gap: 40px;
+}
+.site-footer-solutions li {
+  break-inside: avoid;
+  padding-bottom: 12px;
 }
 html body .site-footer .site-footer-title a {
   color: inherit;
@@ -400,6 +409,9 @@ html body .site-footer .site-footer-title a:hover {
   .site-footer-nav {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .site-footer-solutions {
+    columns: 1;
   }
 }
 

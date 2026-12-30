@@ -63,12 +63,6 @@ export function crmManufacturers(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/crm-manufacturers",
-    seo: {
-      title: t("CRM for Manufacturers", "CRM para pymes industriales"),
-      description: t(
-        "A CRM for manufacturers and industrial suppliers. Keep every customer’s emails, quotes, orders and projects together, and follow up before the deal goes quiet.",
-        "Un CRM para pymes industriales. Reúne los correos, las ofertas, los pedidos y los proyectos de cada cliente, y haz seguimiento antes de que se enfríe la venta."),
-    },
     hero: {
       title: t("The customer calls. Anyone can answer.", "Llama un cliente. Cualquiera puede responder."),
       description: t(

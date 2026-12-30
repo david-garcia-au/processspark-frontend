@@ -7,9 +7,10 @@ import {
   FAQSection,
   CTABanner,
   ContactSection,
-  ContactPreview,
   type Theme,
 } from "./sections";
+import { siteRoute } from "./architecture";
+import { ContactForm } from "./page-frame";
 import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { homepageContent } from "./homepage-content";
 import { ExceptionField, LeadScale, SolutionIndex } from "./homepage-visuals";
@@ -17,7 +18,6 @@ import { DemoShowcase } from "./demo-showcase";
 import { demoPlacements } from "./demo-placement";
 import type { Lang } from "./examples";
 
-/** Phase 3 candidate only. No production page imports this composition. */
 export function HomepageTemplate({
   lang = "en",
   theme = "processspark",
@@ -29,7 +29,6 @@ export function HomepageTemplate({
   const dict = getDictionary(lang);
   return (
     <>
-      <div id="top" />
       <SiteConsent lang={lang} />
       <a className="skip-link" href="#main">
         {dict.common.skipLink}
@@ -47,7 +46,7 @@ export function HomepageTemplate({
             tone="tint"
           />
           <CTABanner {...c.statement} variant="statement" tone="light" />
-          <DemoShowcase lang={lang} ids={demoPlacements.homepage} libraryHref={`https://www.processspark.com/${lang}/demos`} />
+          <DemoShowcase lang={lang} ids={demoPlacements.homepage} libraryHref={siteRoute(lang, "/demos")} />
           <SolutionIndex {...c.solutions} id="problems" />
           <VisualCards
             {...c.industries}
@@ -59,7 +58,7 @@ export function HomepageTemplate({
           <LeadScale {...c.implementation} id="approach" />
           <FAQSection {...c.faq} id="faq" layout="centered" tone="tint" />
           <ContactSection {...c.start} tone="dark">
-            <ContactPreview labels={c.contact.labels} />
+            <ContactForm lang={lang} />
           </ContactSection>
         </main>
       </DesignTheme>

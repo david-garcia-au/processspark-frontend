@@ -52,12 +52,6 @@ export function aiConsulting(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/services/ai-consulting",
-    seo: {
-      title: t("AI Consulting for Small Business", "Consultoría de IA para pymes"),
-      description: t(
-        "AI consulting and automation services for small businesses. Find out which jobs AI can help with, test one on your own examples and measure the result.",
-        "Consultoría de IA y automatización para pymes. Descubre qué tareas puede mejorar la IA, prueba una con tus propios ejemplos y mide el resultado."),
-    },
     hero: {
       title: t("Find out where AI helps before you pay for it.", "Descubre dónde ayuda la IA antes de pagarla."),
       description: t(

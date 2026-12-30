@@ -10,14 +10,9 @@ import "../app/about.css";
 import "../app/solutions.css";
 import "../app/focused.css";
 import "../app/home.css";
-import "../app/journey.css";
-import "../app/about-page.css";
 import "../app/solutions-page.css";
-import "../app/home-rhythm.css";
-import "../app/resources-page.css";
 import "../app/consent.css";
 import "../app/catalogue.css";
-import "../app/problem-explorer.css";
 import "../app/solution-demo.css";
 import "../app/crm-demo.css";
 import "../app/quotes-demo.css";
@@ -27,15 +22,16 @@ import "../app/invoice-demo.css";
 import "../app/forms-demo.css";
 import "../app/ncr-demo.css";
 import "../app/data-demo.css";
-import "../app/demo-gallery.css";
-import "../app/problems-hub.css";
 import "../app/home-type.css";
 import "../app/product-page.css";
 import "../app/landing.css";
-import "../app/home-redesign.css";
 import "../app/marketing-cta.css";
 import "../components/design-system/design-system.css";
+import "../app/site-nav.css";
 import "./site-preview.css";
+import { enableStorybookLinks } from "../components/design-system/link-mode";
+
+enableStorybookLinks();
 
 const preview: Preview = {
   globalTypes: {

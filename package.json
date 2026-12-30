@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "check:site": "node scripts/check-site.mjs",
     "format": "prettier --write app components lib *.json *.ts *.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

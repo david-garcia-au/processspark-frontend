@@ -78,12 +78,6 @@ export function productionTracking(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/production-tracking",
-    seo: {
-      title: t("Production Tracking Software", "Sistema MES para pymes industriales"),
-      description: t(
-        "Production tracking and traceability software for small manufacturers. See where every unit is, what went into it, who built it and which checks it passed.",
-        "Sistema MES para pymes: controla cada orden de fabricación y la trazabilidad de cada unidad, con sus piezas, sus controles y la persona que la montó."),
-    },
     hero: {
       title: t("Know where every unit is, and what went into it.", "Sabes dónde está cada unidad y qué lleva dentro."),
       description: t(

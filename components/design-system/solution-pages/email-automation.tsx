@@ -59,12 +59,6 @@ export function emailAutomation(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/email-automation",
-    seo: {
-      title: t("AI Email Automation for Business", "Automatización de correos con IA"),
-      description: t(
-        "AI email automation that sorts incoming messages, alerts the right person and prepares the next step, from a draft quote to a follow-up task. You decide.",
-        "Automatización de correos con IA: clasifica los mensajes, avisa a la persona adecuada y prepara el siguiente paso, desde una oferta hasta una tarea."),
-    },
     hero: {
       title: t("Open your inbox to finished work, not a pile of questions.", "Abre el correo y encuentra trabajo hecho, no un montón de dudas."),
       description: t(

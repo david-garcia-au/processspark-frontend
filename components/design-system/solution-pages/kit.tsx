@@ -1,7 +1,7 @@
 import { createElement, useId, type ComponentType, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { previewRoute } from "../architecture";
+import { siteRoute } from "../architecture";
 import { StoryScene, type Story } from "../story-scene";
 import type { ImageAsset, Tone } from "../sections";
 import type { MarketingPageData } from "../marketing-page-template";
@@ -34,8 +34,6 @@ export function Exhibit({ title, description, tone = "light", id = "capabilities
 
 export type SolutionPageSpec = {
   path: string;
-  /** For the live-site catalogue when the page is migrated. */
-  seo: { title: string; description: string };
   hero: { title: string; description: string; visual: ComponentType<VisualProps> };
   exhibit: ComponentType<VisualProps>;
   /** Omit when no existing demo shows this work. */
@@ -78,7 +76,7 @@ export function buildPage(lang: Locale, spec: SolutionPageSpec): MarketingPageDa
         id: "related", title: spec.related.title, description: spec.related.description, layout: "columns", columns: 3,
         items: spec.related.items.map((item) => ({
           title: item.title, description: item.description,
-          link: { label: item.path.startsWith("/services") ? t("Explore service", "Explorar servicio") : t("Explore solution", "Explorar solución"), href: previewRoute(lang, item.path) },
+          link: { label: item.path.startsWith("/services/") ? t("Explore service", "Explorar servicio") : item.path.startsWith("/industries/") ? t("Explore industry", "Explorar sector") : t("Explore solution", "Explorar solución"), href: siteRoute(lang, item.path) },
         })),
       } },
     ],

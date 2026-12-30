@@ -27,14 +27,9 @@ import "../about.css";
 import "../solutions.css";
 import "../focused.css";
 import "../home.css";
-import "../journey.css";
-import "../about-page.css";
 import "../solutions-page.css";
-import "../home-rhythm.css";
-import "../resources-page.css";
 import "../consent.css";
 import "../catalogue.css";
-import "../problem-explorer.css";
 import "../solution-demo.css";
 import "../crm-demo.css";
 import "../quotes-demo.css";
@@ -44,13 +39,12 @@ import "../invoice-demo.css";
 import "../forms-demo.css";
 import "../ncr-demo.css";
 import "../data-demo.css";
-import "../demo-gallery.css";
-import "../problems-hub.css";
 import "../home-type.css";
 import "../product-page.css";
 import "../landing.css";
-import "../home-redesign.css";
 import "../marketing-cta.css";
+import "@/components/design-system/design-system.css";
+import "../site-nav.css";
 
 // Self-hosted at build time by next/font, no runtime request to Google.
 const sans = Manrope({

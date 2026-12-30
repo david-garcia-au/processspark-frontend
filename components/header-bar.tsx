@@ -113,8 +113,6 @@ type HeaderProps = {
   cards: Partial<Record<MenuId, ReactNode>>;
   /** Where the primary button goes. */
   contactHref: string;
-  /** Review-only information architecture; production callers keep the existing chrome. */
-  architecturePreview?: boolean;
 };
 
 export function HeaderBar({
@@ -127,7 +125,6 @@ export function HeaderBar({
   menus,
   cards,
   contactHref,
-  architecturePreview = false,
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
@@ -275,7 +272,7 @@ export function HeaderBar({
   };
 
   return (
-    <header className="header" data-architecture-preview={architecturePreview || undefined}>
+    <header className="header" data-site-nav>
       <div className="shell nav">
         <Brand
           label={brandLabel}
@@ -289,6 +286,13 @@ export function HeaderBar({
           {menus.map((menu) => {
             const isOpen = openMenu === menu.id;
             const panelId = `menu-${menu.id}`;
+            if (!menu.columns.length) {
+              return (
+                <div className="nav-dropdown" data-plain="true" key={menu.id}>
+                  <SiteLink href={menu.href} aria-current={menu.current ? "page" : undefined}>{menu.label}</SiteLink>
+                </div>
+              );
+            }
             return (
               <div
                 key={menu.id}
@@ -341,6 +345,7 @@ export function HeaderBar({
                       renderColumn(menu, column, index),
                     )}
                   </div>
+                  {menu.links.length ? (
                   <div className="nav-mega-strip">
                     {menu.card?.placement === "strip" && cards[menu.id] ? (
                       <div className="nav-card-slot">{cards[menu.id]}</div>
@@ -359,6 +364,7 @@ export function HeaderBar({
                       ))}
                     </div>
                   </div>
+                  ) : null}
                 </div>
               </div>
             );
@@ -392,6 +398,14 @@ export function HeaderBar({
         >
           {menus.map((menu) => {
             const isExpanded = !!expanded[menu.id];
+            if (!menu.columns.length) {
+              return (
+                <SiteLink key={menu.id} href={menu.href} aria-current={menu.current ? "page" : undefined} onClick={() => setOpen(false)}>
+                  {menu.label}
+                  <ArrowUpRight size={16} />
+                </SiteLink>
+              );
+            }
             return (
               <div className="mobile-group" key={menu.id}>
                 <div className="mobile-group-head">

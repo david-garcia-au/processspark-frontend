@@ -1,0 +1,98 @@
+// Crawls a running build and fails if a menu entry is duplicated, a link is
+// broken, or a page is missing what search engines need.
+// Usage: npm run build && npm start, then: npm run check:site [http://localhost:3000]
+const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
+const problems = [];
+const pages = new Map();
+
+const decode = (text) => text.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const all = (html, pattern) => [...html.matchAll(pattern)].map((match) => decode(match[1]));
+const normal = (href) => {
+  const url = new URL(href, base);
+  if (url.hostname === "www.processspark.com") return url.pathname;
+  return url.origin === base ? url.pathname : undefined;
+};
+
+async function load(path) {
+  if (pages.has(path)) return pages.get(path);
+  const response = await fetch(base + path, { redirect: "manual" });
+  const type = response.headers.get("content-type") ?? "";
+  const page = { status: response.status, html: type.includes("html") ? await response.text() : undefined };
+  pages.set(path, page);
+  return page;
+}
+
+for (const lang of ["en", "es"]) {
+  const { html } = await load(`/${lang}`);
+  const header = html.slice(html.indexOf("data-site-nav"), html.indexOf("</header>"));
+  const seen = new Map();
+  for (const [, href, label] of header.matchAll(/<a[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)) {
+    const text = decode(label.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    const path = normal(href.split("#")[0] || `/${lang}`);
+    if (!path || ["/en", "/es"].includes(path)) continue; // logo, language and contact button
+    if (href.includes("#")) problems.push(`Menu (${lang}): "${text}" only jumps to a section: ${href}`);
+    // The phone menu repeats the desktop one, so compare names, not copies.
+    if (!seen.has(path)) seen.set(path, new Set());
+    seen.get(path).add(text);
+  }
+  console.log(`\nMenu (${lang}): ${seen.size} pages`);
+  for (const [path, names] of seen) {
+    const { status } = await load(path);
+    console.log(`  ${status}  ${path.padEnd(42)} ${[...names].join("  |  ")}`);
+    if (names.size > 1) problems.push(`Menu (${lang}): ${path} is listed twice, as ${[...names].join(" and ")}`);
+    if (status !== 200) problems.push(`Menu (${lang}): ${path} answers ${status}`);
+  }
+}
+
+const queue = ["/en", "/es"];
+const visited = new Set();
+const ids = new Map();
+const anchors = [];
+while (queue.length) {
+  const path = queue.shift();
+  if (visited.has(path)) continue;
+  visited.add(path);
+  const { status, html } = await load(path);
+  if (status !== 200) problems.push(`${path} answers ${status}`);
+  if (!html || status !== 200) continue;
+  ids.set(path, new Set(all(html, /\sid="([^"]+)"/g)));
+  for (const href of all(html, /<a[^>]*\shref="([^"]+)"/g)) {
+    if (/^(mailto|tel):/.test(href)) continue;
+    const target = href.startsWith("#") ? path : normal(href);
+    if (!target) continue;
+    const hash = href.split("#")[1];
+    if (hash) anchors.push([path, target, hash]);
+    queue.push(target);
+  }
+}
+for (const [from, to, hash] of anchors) {
+  if (hash === "top" || (to.endsWith("/demos") && to !== from)) continue; // demos open by name
+  if (ids.has(to) && !ids.get(to).has(hash)) problems.push(`${from} links to a missing section: ${to}#${hash}`);
+}
+
+const sitemap = all(await (await fetch(`${base}/sitemap.xml`)).text(), /<loc>([^<]+)<\/loc>/g).map(normal);
+const titles = new Map();
+const descriptions = new Map();
+for (const path of sitemap) {
+  const { status, html } = await load(path);
+  if (status !== 200) { problems.push(`Sitemap: ${path} answers ${status}`); continue; }
+  if (!visited.has(path)) problems.push(`${path} is in the sitemap but nothing links to it`);
+  const [title] = all(html, /<title>([^<]*)<\/title>/g);
+  const [description = ""] = all(html, /<meta name="description" content="([^"]*)"/g);
+  const [canonical = ""] = all(html, /<link rel="canonical" href="([^"]+)"/g);
+  const h1 = all(html, /<h1([^>]*)>/g).length;
+  if (title.length > 60) problems.push(`${path}: title has ${title.length} characters`);
+  if (description.length < 70 || description.length > 160) problems.push(`${path}: description has ${description.length} characters`);
+  if (h1 !== 1) problems.push(`${path}: ${h1} main headings`);
+  if (normal(canonical) !== path) problems.push(`${path}: canonical is ${canonical}`);
+  if (all(html, /hrefLang="([^"]+)"/gi).length < 3) problems.push(`${path}: language versions missing`);
+  for (const [map, value, name] of [[titles, title, "title"], [descriptions, description, "description"]]) {
+    if (map.has(value)) problems.push(`${path} and ${map.get(value)} share a ${name}`);
+    map.set(value, path);
+  }
+  for (const json of [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]) JSON.parse(json[1]);
+}
+
+console.log(`\nPages in sitemap: ${sitemap.length}. Addresses crawled: ${visited.size}.`);
+console.log(problems.length ? `\n${problems.length} problems:\n- ${[...new Set(problems)].join("\n- ")}` : "\nNo problems found.");
+process.exit(problems.length ? 1 : 0);

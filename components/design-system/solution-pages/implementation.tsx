@@ -45,12 +45,6 @@ export function implementation(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/services/implementation",
-    seo: {
-      title: t("Software Implementation Services", "Implantación de software para pymes"),
-      description: t(
-        "Software implementation for small businesses. Start with one team, bring your data across, train people on real work and measure the result before you expand.",
-        "Implantación de software para pymes. Empieza con un equipo, trae tus datos, forma a las personas con trabajo real y mide el resultado antes de ampliar."),
-    },
     hero: {
       title: t("Software your team still uses three months later.", "Un software que tu equipo sigue usando tres meses después."),
       description: t(

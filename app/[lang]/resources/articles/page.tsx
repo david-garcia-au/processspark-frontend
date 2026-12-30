@@ -1,51 +1,15 @@
-import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  ArticleGrid,
-  ResourceBreadcrumb,
-  ResourceLayout,
-} from "@/components/resource-articles";
-import { hasLocale, locales } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/page-metadata";
-import { resourceCopy } from "@/lib/resources/copy";
+import { ArticlesPage } from "@/components/design-system/site-pages/resources";
+import { PageStructuredData } from "@/components/structured-data";
+import { hasLocale } from "@/lib/i18n";
+import { localeParams, pageMetadata } from "@/lib/page-metadata";
 
 export const dynamicParams = false;
-const path = "/resources/articles";
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
-export async function generateMetadata(
-  { params }: PageProps<"/[lang]/resources/articles">,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export const generateStaticParams = localeParams;
+export const generateMetadata = async ({ params }: PageProps<"/[lang]/resources/articles">) => pageMetadata((await params).lang, "/resources/articles");
+
+export default async function Page({ params }: PageProps<"/[lang]/resources/articles">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const copy = resourceCopy[lang];
-  return pageMetadata(parent, {
-    lang,
-    path,
-    title: copy.articlesHeading,
-    description: copy.articlesDescription,
-  });
-}
-export default async function ArticlesPage({
-  params,
-}: PageProps<"/[lang]/resources/articles">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-  const copy = resourceCopy[lang];
-  return (
-    <ResourceLayout lang={lang} path={path}>
-      <section className="resource-hero">
-        <div className="shell">
-          <ResourceBreadcrumb lang={lang} items={[{ label: copy.articles }]} />
-          <div className="resource-hero-inner">
-            <h1>{copy.articlesHeading}</h1>
-            <p>{copy.articlesDescription}</p>
-          </div>
-        </div>
-      </section>
-      <ArticleGrid lang={lang} heading={copy.articles} />
-    </ResourceLayout>
-  );
+  return <><PageStructuredData lang={lang} path="/resources/articles" type="CollectionPage" /><ArticlesPage lang={lang} /></>;
 }

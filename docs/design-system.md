@@ -4,7 +4,7 @@
 
 From this branch run `npm ci`, then `npm run storybook` (http://localhost:6006).
 `npm run build-storybook` creates `storybook-static/`; no hosting is configured.
-Use `npm run dev` separately for the current website. This branch introduces no live routes or production redesign.
+Use `npm run dev` for the website. On this branch every page of the website uses this design system; the live site does not change until the branch is merged.
 
 ## Review workflow
 
@@ -174,3 +174,23 @@ On phones, redraw an exhibit so its point is visible without scrolling sideways.
 The homepage team tabs and every tab, first-step and related card on the quotation page now use the same illustration.
 
 **Service pages** (stories: Page templates / Service pages) use the same kit. Services has four items: AI consulting and automation, implementation, systems integration, and custom software. Data and analytics is a tab on custom software; cloud infrastructure and web development are no longer separate services. A page without a relevant demo omits the demo section, and its second hero button becomes "See an example".
+
+## The whole website in the new style (31 December 2026)
+
+Sections above that describe the Platform, Cybersecurity, Industry and contextual-demo candidates are history. This is the current structure.
+
+- `components/design-system/page-frame.tsx` gives every page its menu, main area, contact form and footer. The website shows the real form; Storybook shows a copy that sends nothing.
+- `solution-pages/` holds one file per solution, service and industry page. `site-pages/` holds everything else: hubs, problem pages, guides, demos, about, security and privacy.
+- `siteRoute(lang, path)` writes every internal link. It gives the real address on the website and the matching story in Storybook (`solution-pages/paths.ts`).
+- Each page has one main illustration of its own. Do not reuse it on another page.
+- **Menu rule:** every entry opens its own page. No page appears twice and no entry only jumps to a section. The entries live in `architecture.ts`.
+- The ad pages under `/lp/` keep their earlier design. They are `noindex` and not in the menu.
+
+### Check before publishing
+
+```
+npm run build && npm start
+npm run check:site
+```
+
+The check fails on a duplicated menu entry, a broken link or anchor, a repeated title or description, a title over 60 characters, a page without exactly one main heading, or a wrong canonical address.

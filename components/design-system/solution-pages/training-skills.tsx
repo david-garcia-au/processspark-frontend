@@ -86,12 +86,6 @@ export function trainingSkills(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
     path: "/solutions/training-skills",
-    seo: {
-      title: t("Training Matrix Software", "Matriz de competencias y formación"),
-      description: t(
-        "Training matrix software for manufacturers and field teams. See who is trained for each task, draft exams from your procedures and renew skills in time.",
-        "Software de formación con matriz de competencias. Consulta quién está formado para cada tarea, crea exámenes con tus procedimientos y renueva a tiempo."),
-    },
     hero: {
       title: t("The right training, before the job starts.", "La formación adecuada, antes de empezar el trabajo."),
       description: t(
