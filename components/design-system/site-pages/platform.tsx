@@ -58,7 +58,7 @@ export function PlatformPage({ lang = "en", theme }: PageProps) {
         </div>
       </PageSection>
 
-      <PageSection id="modules" tone="tint" title={t("Fourteen parts. Turn on the ones you need.", "Catorce partes. Activa las que necesites.")}
+      <PageSection id="modules" tone="tint" title={t("Fifteen parts. Turn on the ones you need.", "Quince partes. Activa las que necesites.")}
         description={t("They share customers, products, people and permissions, so the second one is quicker to start than the first.", "Comparten clientes, productos, personas y permisos. La segunda se pone en marcha antes que la primera.")}>
         <ul className="pg-modules">
           {platformModules.map((module) => (
