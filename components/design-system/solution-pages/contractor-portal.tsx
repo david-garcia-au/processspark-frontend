@@ -109,7 +109,7 @@ export function contractorPortal(lang: Locale): SolutionPageSpec {
       description: t("Plants, construction sites and property managers, and maintenance companies that keep their own technicians ready for client sites.", "Plantas, obras y gestores de edificios, y empresas de mantenimiento que preparan a sus técnicos para entrar en casa del cliente."),
       bullets: [
         t("Different requirements for each site and type of work.", "Requisitos distintos para cada centro y tipo de trabajo."),
-        t("We build it around your requirements, as a project with you.", "Lo adaptamos a tus requisitos, como un proyecto contigo."),
+        t("Built for your company, around the documents and rules at each site.", "Hecho para tu empresa, según los documentos y las reglas de cada centro."),
         t("It helps you check. The legal duty stays with you.", "Te ayuda a comprobar. La obligación legal sigue siendo tuya."),
       ],
       scene: scene(
@@ -129,6 +129,7 @@ export function contractorPortal(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("What does contractor management software do?", "¿Qué es la CAE?"), answer: t("It collects the documents you require from contractors, checks their dates and shows who is cleared to work. It replaces the spreadsheet and the folder of PDFs.", "La coordinación de actividades empresariales regula cómo se protege a los trabajadores cuando varias empresas comparten un centro de trabajo. En la práctica, implica pedir, revisar y mantener al día mucha documentación.") },
+      { question: t("Is this an off-the-shelf product?", "¿Es un producto estándar?"), answer: t("No. Every site asks for different documents and has its own rules, so we build it around yours. We agree what it will do and what it costs before we start.", "No. Cada centro pide documentos distintos y tiene sus propias reglas, así que lo creamos a partir de las tuyas. Acordamos qué hará y cuánto cuesta antes de empezar.") },
       { question: t("Does it certify that we comply?", "¿Garantiza que cumplimos la normativa?"), answer: t("No software can do that. It helps you ask for the right documents and notice when one is missing or out of date. Check the requirements for your location with an adviser.", "Ningún programa puede hacerlo. Te ayuda a pedir los documentos adecuados y a ver cuándo falta uno o ha caducado. Confirma los requisitos con tu servicio de prevención.") },
       { question: t("Who decides if a contractor is cleared?", "¿Quién decide si puede entrar?"), answer: t("A person on your team. The system prepares the information and points out what doesn’t meet your rules.", "Una persona de tu equipo. El sistema prepara la información y señala lo que no cumple tus reglas.") },
       { question: t("Can small contractors manage it?", "¿Pueden usarlo contratistas pequeños?"), answer: t("Yes. They open a link, see a short list and upload a photo or a PDF.", "Sí. Abren un enlace, ven una lista corta y suben una foto o un PDF.") },

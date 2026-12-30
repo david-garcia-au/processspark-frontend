@@ -31,12 +31,15 @@ const sayings: Record<string, [en: string, es: string]> = {
   "talk-to-your-data": ["Can someone pull that report for me by lunch?", "¿Alguien me saca ese informe antes de comer?"],
 };
 
+/** Built for each customer rather than switched on. The page says so beside them. */
+const tailored = new Set(["estimating-bids", "customer-portal", "supplier-portal", "contractor-portal", "sensors-iot"]);
+
 export function solutionsFaq(lang: Locale): Question[] {
   const t = translator(lang);
   return [
     { question: t("Where should we start?", "¿Por dónde empezamos?"), answer: t("With the sentence you hear most often. If two sound equally familiar, choose the one with more waiting in it.", "Por la frase que más oyes. Si dos te suenan igual, elige aquella en la que más se espera.") },
     { question: t("Can we buy just one?", "¿Podemos contratar solo una?"), answer: t("Yes. Each one works by itself. They share the same records if you add another later.", "Sí. Cada una funciona sola. Si más adelante añades otra, comparten los mismos datos.") },
-    { question: t("Are all of these ready to use today?", "¿Están todas listas para usar hoy?"), answer: t("Most are. The portals, estimating and machine monitoring are set up with you around your own documents and equipment, so we start those with a short project.", "La mayoría, sí. Los portales, los presupuestos a medida y la monitorización de equipos se preparan contigo a partir de tus documentos y máquinas, así que empezamos con un proyecto corto.") },
+    { question: t("Which ones are tailored to us?", "¿Cuáles se hacen a medida?"), answer: t("The customer, supplier and contractor portals, estimating, and machine monitoring. They depend on your systems, your rules and your equipment, so we build each one for you. The scope and the price are agreed before we start.", "Los portales de clientes, proveedores y contratistas, los presupuestos a medida y la monitorización de equipos. Dependen de tus programas, tus reglas y tus máquinas, así que creamos cada uno para ti. El alcance y el precio se acuerdan antes de empezar.") },
     { question: t("What if another product suits us better?", "¿Y si otro producto nos conviene más?"), answer: t("We’ll tell you, and tell you which one.", "Te lo diremos, y te diremos cuál.") },
   ];
 }
@@ -47,14 +50,14 @@ export function SolutionsHub({ lang = "en", theme }: PageProps) {
   const text = (pair: [string, string]) => pair[lang === "es" ? 1 : 0];
   const groups = solutionGroups.slice(0, 5).map((group) => ({
     title: text(group.heading),
-    rows: group.entries.map((entry) => ({ say: text(sayings[entry.id]), name: text(entry.name), path: entry.path! })),
+    rows: group.entries.map((entry) => ({ say: text(sayings[entry.id]), name: text(entry.name), path: entry.path!, note: tailored.has(entry.id) ? t("Built for your company", "Hecho para tu empresa") : undefined })),
   }));
   return (
     <PageFrame lang={lang} theme={theme} page="solutions" path="/solutions">
       <Hero variant="wide" tone="dark"
         title={t("Which of these did you hear this week?", "¿Cuál de estas has oído esta semana?")}
         description={t(
-          "Business operations software for small companies: twenty practical solutions for sales, finance, production, people and data. You only need one to begin.",
+          "Business operations software for SMBs: twenty practical solutions for sales, finance, production, people and data. You only need one to begin.",
           "Software de gestión empresarial para pymes: veinte soluciones prácticas para ventas, finanzas, producción, personas y datos. Para empezar basta con una.")}
         actions={heroActions(lang, { label: t("Find your sentence", "Encuentra tu frase"), href: "#all" })}
         visual={<StoryScene large story={scene(

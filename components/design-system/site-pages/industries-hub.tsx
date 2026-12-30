@@ -10,7 +10,7 @@ export function industriesFaq(lang: Locale): Question[] {
   const t = translator(lang);
   return [
     { question: t("We’re not in any of these. Can you still help?", "No somos de ninguno de estos sectores. ¿Podéis ayudarnos?"), answer: t("Probably. If your day runs on email, spreadsheets and paper, the problems are much the same. Tell us about one and we’ll be straight with you.", "Seguramente. Si tu día depende del correo, las hojas de cálculo y el papel, los problemas se parecen mucho. Cuéntanos uno y te responderemos con sinceridad.") },
-    { question: t("What size of company is this for?", "¿Para qué tamaño de empresa es?"), answer: t("Mostly between 20 and 250 people. Big enough for things to fall between teams, small enough to decide quickly.", "Sobre todo entre 20 y 250 personas. Lo bastante grande para que las cosas se pierdan entre equipos y lo bastante pequeña para decidir rápido.") },
+    { question: t("Is this for SMBs?", "¿Es para pymes?"), answer: t("Yes, especially when work passes between several teams, because that’s where things get lost. If an off-the-shelf product would cost you less and do enough, we’ll say so.", "Sí, sobre todo cuando el trabajo pasa por varios equipos, porque ahí es donde se pierden las cosas. Si un producto estándar te cuesta menos y es suficiente, te lo diremos.") },
   ];
 }
 
@@ -21,7 +21,7 @@ export function IndustriesHub({ lang = "en", theme }: PageProps) {
       <Hero variant="wide" tone="dark"
         title={t("We know what your Monday looks like.", "Sabemos cómo son tus lunes.")}
         description={t(
-          "Process automation by industry: software for small manufacturers, equipment maintenance companies and accounting firms.",
+          "Process automation by industry: software for manufacturers, equipment maintenance companies and accounting firms.",
           "Automatización de procesos por sector: software para fábricas, empresas de mantenimiento y asesorías.")}
         actions={heroActions(lang, { label: t("Find your industry", "Encuentra tu sector"), href: "#manufacturing" })}
         visual={<StoryScene large story={scene(

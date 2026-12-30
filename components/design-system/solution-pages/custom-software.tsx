@@ -60,7 +60,7 @@ export function customSoftware(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Replace the spreadsheet only one person understands.", "Sustituye la hoja de cálculo que solo entiende una persona."),
       description: t(
-        "Custom software development for small businesses. We build web applications around the way you work, and only when nothing off the shelf fits.",
+        "Custom software development for SMBs. We build web applications around the way you work, and only when nothing off the shelf fits.",
         "Desarrollo de software a medida para pymes. Creamos aplicaciones web adaptadas a tu forma de trabajar, solo cuando no existe algo que encaje."),
       visual: Hero,
     },

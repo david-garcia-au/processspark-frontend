@@ -53,5 +53,5 @@ export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
 export function SiteConsent({ lang = "en" }: { lang?: Locale }) {
   if (!inStorybook()) return null;
   const dict = getDictionary(lang);
-  return <ConsentBanner lang={lang} copy={dict.consent} brandLabel={dict.common.brandLabel} />;
+  return <ConsentBanner lang={lang} copy={dict.consent} />;
 }

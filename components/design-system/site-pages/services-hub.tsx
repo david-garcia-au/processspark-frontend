@@ -35,7 +35,7 @@ export function ServicesHub({ lang = "en", theme }: PageProps) {
       <Hero variant="wide" tone="dark"
         title={t("Bring us the job nobody wants to do.", "Tráenos el trabajo que nadie quiere hacer.")}
         description={t(
-          "AI automation services for small businesses: consulting, implementation, systems integration and custom software. We start small and measure what changed.",
+          "AI automation services for SMBs: consulting, implementation, systems integration and custom software. We start small and measure what changed.",
           "Servicios de automatización con IA para pymes: consultoría, implantación, integración de sistemas y software a medida. Empezamos por algo pequeño y medimos el cambio.")}
         actions={heroActions(lang, { label: t("See the four services", "Ver los cuatro servicios"), href: "#services" })}
         visual={<StoryScene large story={scene(

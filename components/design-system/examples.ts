@@ -36,7 +36,7 @@ export const english = {
     link("Book a free discovery call", "#contact"),
     link("See it in action", "#demo"),
   ],
-  homeTitle: "AI and business process automation for SMEs.",
+  homeTitle: "AI and business process automation for SMBs.",
   homeAccent: "Less manual work. Better decisions. More control.",
   homeDescription:
     "Free your team from repetitive work. We bring AI, automation, data, cloud and web applications together to simplify the way your business works.",

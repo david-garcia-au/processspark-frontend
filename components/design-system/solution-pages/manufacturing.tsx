@@ -46,7 +46,7 @@ export function manufacturing(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Run the factory without running around it.", "Dirige la fábrica sin dar vueltas por ella."),
       description: t(
-        "Software for small manufacturing businesses. Connect quotes, jobs, quality and purchasing, starting with the process that slows you down most.",
+        "Manufacturing software for SMBs. Connect quotes, jobs, quality and purchasing, starting with the process that slows you down most.",
         "Software para fábricas y pymes industriales. Conecta ofertas, órdenes, calidad y compras, empezando por el proceso que más te frena."),
       visual: Hero,
     },
@@ -109,8 +109,8 @@ export function manufacturing(lang: Locale): SolutionPageSpec {
       ],
     },
     fit: {
-      title: t("For factories of 20 to 250 people.", "Para fábricas de 20 a 250 personas."),
-      description: t("Big enough for things to get lost. Too small for a two-year software project.", "Lo bastante grandes para que se pierdan cosas. Demasiado pequeñas para un proyecto de dos años."),
+      title: t("For manufacturers that have outgrown the spreadsheet.", "Para fábricas a las que Excel se les queda corto."),
+      description: t("Big enough for things to get lost. Too busy for a two-year software project.", "Lo bastante grandes para que se pierdan cosas. Demasiado ocupadas para un proyecto de dos años."),
       bullets: [
         t("Machine shops, fabricators, assembly and process plants.", "Talleres de mecanizado, calderería, montaje y plantas de proceso."),
         t("It works beside your accounting system or ERP.", "Funciona junto a tu contabilidad o ERP."),
@@ -128,7 +128,7 @@ export function manufacturing(lang: Locale): SolutionPageSpec {
       ],
     },
     faq: [
-      { question: t("What software does a small manufacturer need?", "¿Qué software necesita una pyme industrial?"), answer: t("Usually less than people sell you. You need to know what was promised, where each job is, whether it passed inspection and what to buy. Start with whichever of those costs you most today.", "Normalmente, menos del que te venden. Necesitas saber qué has prometido, dónde está cada trabajo, si ha pasado la inspección y qué comprar. Empieza por lo que más te cuesta hoy.") },
+      { question: t("What software does an SMB manufacturer need?", "¿Qué software necesita una pyme industrial?"), answer: t("Usually less than people sell you. You need to know what was promised, where each job is, whether it passed inspection and what to buy. Start with whichever of those costs you most today.", "Normalmente, menos del que te venden. Necesitas saber qué has prometido, dónde está cada trabajo, si ha pasado la inspección y qué comprar. Empieza por lo que más te cuesta hoy.") },
       { question: t("Is this an ERP or an MES?", "¿Es un ERP o un MES?"), answer: t("It covers parts of both. Most customers keep their accounting or ERP and use this for the work around it.", "Cubre partes de los dos. Lo normal es mantener la contabilidad o el ERP y usar esto para el trabajo que hay alrededor.") },
       { question: t("Will operators use it?", "¿Lo usarán los operarios?"), answer: t("If it’s quicker than the paper. That’s why the pilot is with the people on the line, not with the office.", "Si es más rápido que el papel, sí. Por eso el piloto se hace con la gente de la línea, no con la oficina.") },
       { question: t("Do we need to stop production to start?", "¿Hay que parar la producción?"), answer: t("No. We start beside what you do today and only switch off the paper when the team is happy.", "No. Empezamos en paralelo y solo quitamos el papel cuando el equipo está conforme.") },

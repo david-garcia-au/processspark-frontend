@@ -49,7 +49,7 @@ export function customerPortal(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Your customer looks it up. Your phone stays quiet.", "Tu cliente lo consulta. Tu teléfono no suena."),
       description: t(
-        "Customer portal software for small businesses. Customers check orders, find documents and send you what you need, at any hour.",
+        "Customer portal software built around your own systems. Customers check orders, find documents and send you what you need, at any hour.",
         "Un portal del cliente para pymes. Tus clientes consultan pedidos, encuentran documentos y te envían lo que necesitas, a cualquier hora."),
       visual: Hero,
     },
@@ -107,7 +107,7 @@ export function customerPortal(lang: Locale): SolutionPageSpec {
       description: t("Manufacturers, distributors, maintenance companies and firms that collect documents from clients.", "Fabricantes, distribuidores, empresas de mantenimiento y despachos que recogen documentos de sus clientes."),
       bullets: [
         t("Customers can read their information. They can’t change your records.", "El cliente puede leer su información, pero no cambiar tus registros."),
-        t("We build it around your systems, as a project with you.", "Lo adaptamos a tus programas, como un proyecto contigo."),
+        t("Built for your company, around the systems you already use.", "Hecho para tu empresa, a partir de los programas que ya usas."),
         t("Each extra system you connect is a separate piece of work.", "Cada programa adicional que conectes es un trabajo aparte."),
       ],
       scene: scene(
@@ -127,6 +127,7 @@ export function customerPortal(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("What is a customer portal?", "¿Qué es un portal del cliente?"), answer: t("A private area of your website where customers sign in to see their own orders, invoices and documents, and to send you information.", "Es una zona privada donde cada cliente entra para ver sus pedidos, facturas y documentos, y para enviarte información.") },
+      { question: t("Is this an off-the-shelf product?", "¿Es un producto estándar?"), answer: t("No. We build each portal for one company, because your systems, your orders and what your customers ask are your own. We agree what it will do and what it costs before we start.", "No. Creamos cada portal para una empresa, porque tus programas, tus pedidos y lo que preguntan tus clientes son solo tuyos. Acordamos qué hará y cuánto cuesta antes de empezar.") },
       { question: t("Will customers actually use it?", "¿Lo usarán los clientes?"), answer: t("They will if it answers faster than calling you. That’s why we start with one question and a few customers. Some people will still phone, and that’s fine.", "Sí, si responde más rápido que una llamada. Por eso empezamos con una pregunta y pocos clientes. Habrá quien siga llamando, y no pasa nada.") },
       { question: t("Can one customer see another’s orders?", "¿Puede un cliente ver los pedidos de otro?"), answer: t("No. Each customer sees only their own records, and only the fields you choose.", "No. Cada cliente ve solo sus registros, y solo los campos que tú eliges.") },
       { question: t("Does it work with our current system?", "¿Funciona con nuestro sistema actual?"), answer: t("That depends on how your system shares information. We check it first and tell you what’s possible.", "Depende de cómo comparta los datos tu programa. Lo comprobamos primero y te decimos qué es posible.") },

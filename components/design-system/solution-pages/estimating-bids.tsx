@@ -122,7 +122,7 @@ export function estimatingBids(lang: Locale): SolutionPageSpec {
       description: t("Fabrication, construction, trades and engineering projects. If you sell from a price list, our quoting software is the better fit.", "Fabricación, construcción, oficios e ingeniería. Si vendes con tarifa, te encaja mejor nuestro software de ofertas."),
       bullets: [
         t("It needs past jobs with usable cost records.", "Necesita trabajos anteriores con costes registrados."),
-        t("We set it up around your kind of work, as a project with you.", "Lo configuramos contigo, como un proyecto, para tu tipo de trabajo."),
+        t("Built for your company, from your own past jobs and pricing rules.", "Hecho para tu empresa, con tus trabajos anteriores y tus reglas de precios."),
         t("It doesn’t measure drawings. Quantities come from you or from past jobs.", "No mide planos. Las cantidades salen de ti o de trabajos anteriores."),
       ],
       image: { src: "/images/measure-results.webp", alt: t("Printed figures being checked with a calculator", "Cifras impresas revisadas con una calculadora") },
@@ -138,6 +138,7 @@ export function estimatingBids(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("Can AI estimate a job on its own?", "¿Puede la IA presupuestar sola?"), answer: t("It can prepare a first draft from work you’ve done before. It doesn’t know your workload, the site or the customer, so your estimator has to finish it.", "Puede preparar un primer borrador a partir de trabajos anteriores. No conoce tu carga de trabajo, la obra ni al cliente, así que alguien de tu equipo debe terminarlo.") },
+      { question: t("Is this an off-the-shelf product?", "¿Es un producto estándar?"), answer: t("No. No two companies price work the same way. We set it up with your past jobs, your costs and your rules, and test it on estimates you’ve already sent. We agree the price before we start.", "No. Cada empresa calcula sus precios a su manera. Lo preparamos con tus trabajos anteriores, tus costes y tus reglas, y lo probamos con presupuestos que ya enviaste. Acordamos el precio antes de empezar.") },
       { question: t("What if our records are messy?", "¿Y si nuestros registros están desordenados?"), answer: t("Most are. We look at a sample first and tell you whether there is enough to start with.", "Suelen estarlo. Miramos primero una muestra y te decimos si hay suficiente para empezar.") },
       { question: t("How is this different from quoting software?", "¿En qué se diferencia del software de ofertas?"), answer: t("Quoting software looks prices up in a list. Estimating builds a price from hours, materials and experience.", "El software de ofertas busca precios en una tarifa. Presupuestar es construir un precio con horas, materiales y experiencia.") },
       { question: t("Will it help us respond to tenders?", "¿Sirve para licitaciones?"), answer: t("It can help with the price and with finding similar past work. The written response still needs your team.", "Ayuda con el precio y a encontrar trabajos parecidos. La memoria y la documentación siguen siendo cosa de tu equipo.") },

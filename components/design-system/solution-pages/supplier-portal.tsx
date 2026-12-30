@@ -111,7 +111,7 @@ export function supplierPortal(lang: Locale): SolutionPageSpec {
       description: t("Useful when you have many regular suppliers and a few of them write every day.", "Útil si tienes muchos proveedores habituales y algunos escriben a diario."),
       bullets: [
         t("Suppliers see their own invoices and nothing else.", "Cada proveedor ve sus facturas y nada más."),
-        t("We build it around your accounting system, as a project with you.", "Lo adaptamos a tu contabilidad, como un proyecto contigo."),
+        t("Built for your company, around your accounting system.", "Hecho para tu empresa, a partir de tu programa de contabilidad."),
         t("It doesn’t approve suppliers. That decision stays in purchasing.", "No homologa proveedores. Esa decisión sigue en compras."),
       ],
       scene: scene(
@@ -131,6 +131,7 @@ export function supplierPortal(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("What is a supplier portal?", "¿Qué es un portal de proveedores?"), answer: t("A private area where the companies that sell to you can check their invoices, see what you still need and upload documents. It’s also called a vendor portal.", "Es una zona privada donde las empresas que te venden consultan sus facturas, ven qué necesitas todavía y suben documentos.") },
+      { question: t("Is this an off-the-shelf product?", "¿Es un producto estándar?"), answer: t("No. We build it for you, around your accounting system and the documents you ask suppliers for. We agree what it will do and what it costs before we start.", "No. Lo creamos para ti, según tu programa de contabilidad y los documentos que pides a tus proveedores. Acordamos qué hará y cuánto cuesta antes de empezar.") },
       { question: t("Do we have to show payment dates?", "¿Hay que enseñar las fechas de pago?"), answer: t("No. You choose. Some companies show only “received” and “approved”.", "No. Tú eliges. Hay empresas que solo muestran «recibida» y «aprobada».") },
       { question: t("What if a supplier won’t use it?", "¿Y si un proveedor no lo usa?"), answer: t("They can keep emailing you. Even a few busy suppliers using it will clear a lot of messages.", "Puede seguir escribiendo. Basta con que lo usen unos pocos de los que más escriben para notar la diferencia.") },
       { question: t("Is it the same as contractor management?", "¿Es lo mismo que el portal de contratistas?"), answer: t("No. Suppliers sell you goods. Contractors work on your site, so you need to check safety documents before they arrive.", "No. Los proveedores te venden productos. Los contratistas trabajan en tus instalaciones, así que hay que revisar su documentación de seguridad antes de que lleguen.") },

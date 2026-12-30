@@ -81,7 +81,7 @@ export function productionTracking(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Know where every unit is, and what went into it.", "Sabes dónde está cada unidad y qué lleva dentro."),
       description: t(
-        "Production tracking software for small manufacturers. Your team scans units and parts at the bench, and faults stop there instead of reaching the customer.",
+        "Production tracking software for manufacturers. Your team scans units and parts at the bench, and faults stop there instead of reaching the customer.",
         "Un sistema MES para pymes industriales. Tu equipo escanea unidades y piezas en el puesto, y los fallos se quedan ahí en lugar de llegar al cliente."),
       visual: Hero,
     },
@@ -168,7 +168,7 @@ export function productionTracking(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("What is production tracking software?", "¿Qué es un sistema MES?"), answer: t("It records what happens to each job on the shop floor: which step it is at, who did the work, which parts were used and which checks passed. You see progress without asking around.", "Es el software que registra lo que ocurre en planta con cada orden: en qué paso está, quién hizo el trabajo, qué piezas se usaron y qué controles se superaron. Ves el avance sin preguntar.") },
-      { question: t("Is this the same as an MES?", "¿Sirve para una empresa pequeña?"), answer: t("It covers the part of a manufacturing execution system that small manufacturers use most: jobs, work instructions, checks and traceability. It doesn’t connect to machines or optimise schedules.", "Sí. Cubre lo que más usan las pymes de un sistema MES: órdenes, instrucciones, controles y trazabilidad. No se conecta a las máquinas ni optimiza la planificación.") },
+      { question: t("Is this the same as an MES?", "¿Es lo mismo que un sistema MES?"), answer: t("It covers the part of a manufacturing execution system that SMBs use most: jobs, work instructions, checks and traceability. It doesn’t connect to machines or optimise schedules.", "Cubre la parte de un sistema MES que más usan las pymes: órdenes, instrucciones, controles y trazabilidad. No se conecta a las máquinas ni optimiza la planificación.") },
       { question: t("Do operators need an email address?", "¿Los operarios necesitan un correo electrónico?"), answer: t("No. They choose their name and enter a PIN at the workstation. Every step they record carries their name.", "No. Eligen su nombre y escriben un PIN en el puesto. Cada paso que registran lleva su nombre.") },
       { question: t("Can we keep our ERP?", "¿Podemos mantener nuestro ERP?"), answer: t("Yes. Many teams start by tracking one product alongside the system they already have. We look at how the two should share data before you commit.", "Sí. Puedes empezar controlando un producto junto al sistema que ya tienes. Antes de decidir, vemos cómo deben compartir los datos.") },
     ],

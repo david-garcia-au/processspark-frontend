@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Brand } from "@/components/brand";
 import { SiteLink } from "@/components/site-link";
 import {
   clearRumCookies,
@@ -19,24 +18,23 @@ import type { Dictionary } from "@/lib/i18n";
 type ConsentBannerProps = {
   lang: Locale;
   copy: Dictionary["consent"];
-  brandLabel: string;
 };
 
 /**
- * Privacy banner fixed to the bottom of the viewport. Non-modal: the page stays
- * usable behind it. Shown until the visitor chooses, and again from the footer
- * "Cookie settings" button.
+ * One slim line at the bottom of the window. Non-modal: the page stays usable
+ * behind it. Shown until the visitor chooses, and again from the footer "Cookie
+ * settings" button. Accept and reject must stay equally prominent (AEPD cookie
+ * guide), and the full cookie list is one link away.
  */
-export function ConsentBanner({ lang, copy, brandLabel }: ConsentBannerProps) {
+export function ConsentBanner({ lang, copy }: ConsentBannerProps) {
   const consent = useSyncExternalStore(
     subscribeConsent,
     readConsent,
     serverConsent,
   );
   const [reopened, setReopened] = useState(false);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const bannerRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const visible = consent === "none" || (reopened && consent !== "unknown");
 
@@ -53,7 +51,7 @@ export function ConsentBanner({ lang, copy, brandLabel }: ConsentBannerProps) {
   }, []);
 
   useEffect(() => {
-    if (reopened) headingRef.current?.focus();
+    if (reopened) textRef.current?.focus();
   }, [reopened]);
 
   // Keep the page clear of the banner: body padding follows its height.
@@ -82,7 +80,6 @@ export function ConsentBanner({ lang, copy, brandLabel }: ConsentBannerProps) {
       return;
     }
     setReopened(false);
-    setDetailsOpen(false);
     const opener = openerRef.current;
     openerRef.current = null;
     if (opener?.isConnected) opener.focus();
@@ -97,62 +94,16 @@ export function ConsentBanner({ lang, copy, brandLabel }: ConsentBannerProps) {
       className="consent"
     >
       <div className="shell consent-inner">
-        <div className="consent-brand">
-          <Brand label={brandLabel} href={localePath(lang)} />
-        </div>
-        <div className="consent-body">
-          <h2 id="consent-title" ref={headingRef} tabIndex={-1}>
-            {copy.heading}
-          </h2>
-          <p>
-            {copy.textBefore}
-            <SiteLink href={localePath(lang, "/privacy")}>
-              {copy.policyLinkLabel}
-            </SiteLink>
-            {copy.textAfter}
-          </p>
+        <p ref={textRef} tabIndex={-1}>
           {reopened && consent !== "none" && (
-            <p className="consent-current">
-              {consent === "accepted"
-                ? copy.currentAccepted
-                : copy.currentRejected}
-            </p>
+            <strong>{consent === "accepted" ? copy.currentAccepted : copy.currentRejected} </strong>
           )}
-          <button
-            type="button"
-            className="consent-more"
-            aria-expanded={detailsOpen}
-            aria-controls="consent-details"
-            onClick={() => setDetailsOpen((open) => !open)}
-          >
-            {detailsOpen ? copy.moreInfoClose : copy.moreInfo}
-          </button>
-          <div
-            id="consent-details"
-            className="consent-details"
-            hidden={!detailsOpen}
-          >
-            <h3>{copy.detailsNecessaryHeading}</h3>
-            <p>{copy.detailsNecessary}</p>
-            <h3>{copy.detailsOptionalHeading}</h3>
-            <p>{copy.detailsOptional}</p>
-          </div>
-        </div>
+          {copy.text}{" "}
+          <SiteLink href={`${localePath(lang, "/privacy")}#privacy-cookies`}>{copy.detailsLink}</SiteLink>
+        </p>
         <div className="consent-actions">
-          <button
-            type="button"
-            className="button-primary consent-button"
-            onClick={() => choose("accepted")}
-          >
-            {copy.accept}
-          </button>
-          <button
-            type="button"
-            className="consent-button consent-reject"
-            onClick={() => choose("rejected")}
-          >
-            {copy.reject}
-          </button>
+          <button type="button" onClick={() => choose("rejected")}>{copy.reject}</button>
+          <button type="button" onClick={() => choose("accepted")}>{copy.accept}</button>
         </div>
       </div>
     </section>

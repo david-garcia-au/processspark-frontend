@@ -45,7 +45,7 @@ export function talkToYourData(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Ask the question. Skip the spreadsheet.", "Haz la pregunta. Sáltate la hoja de cálculo."),
       description: t(
-        "AI data analysis for small businesses. Ask about jobs, stock or sales in plain words, and see the records behind each answer.",
+        "AI data analysis for SMBs. Ask about jobs, stock or sales in plain words, and see the records behind each answer.",
         "Análisis de datos con IA para pymes. Pregunta por trabajos, stock o ventas con tus palabras y consulta los registros de cada respuesta."),
       visual: Hero,
     },
@@ -122,7 +122,7 @@ export function talkToYourData(lang: Locale): SolutionPageSpec {
       ],
     },
     faq: [
-      { question: t("How can a small business use AI for data analysis?", "¿Cómo puede una pyme usar IA para analizar datos?"), answer: t("Start with questions you already ask each week, such as which jobs ran late and why. The assistant looks in your records, answers and shows which ones it used.", "Empieza por las preguntas de cada semana, como qué trabajos se retrasaron y por qué. El asistente busca en tus registros, responde y muestra cuáles ha usado.") },
+      { question: t("How can an SMB use AI for data analysis?", "¿Cómo puede una pyme usar IA para analizar datos?"), answer: t("Start with questions you already ask each week, such as which jobs ran late and why. The assistant looks in your records, answers and shows which ones it used.", "Empieza por las preguntas de cada semana, como qué trabajos se retrasaron y por qué. El asistente busca en tus registros, responde y muestra cuáles ha usado.") },
       { question: t("How do I know the answer is right?", "¿Cómo sé que la respuesta es correcta?"), answer: t("Open the records behind it. We also compare the first answers with figures you already trust before anyone relies on them.", "Abre los registros en que se basa. Además, comparamos las primeras respuestas con cifras en las que ya confías.") },
       { question: t("Does it replace our dashboards?", "¿Sustituye nuestros cuadros de mando?"), answer: t("Not if they work. A dashboard is good for the numbers you always watch. This is for the question that came up this morning.", "No, si funcionan. Un cuadro de mando sirve para lo que miras siempre. Esto es para la pregunta que ha surgido esta mañana.") },
       { question: t("Can everyone ask about everything?", "¿Todos pueden preguntar por todo?"), answer: t("No. People only get answers from records they are allowed to see.", "No. Cada persona solo recibe respuestas de los registros que puede ver.") },

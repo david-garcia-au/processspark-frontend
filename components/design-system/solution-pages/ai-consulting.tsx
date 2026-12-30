@@ -7,7 +7,7 @@ import "./service-pages.css";
 function Hero({ lang }: VisualProps) {
   const t = translator(lang);
   return <StoryScene large story={scene(
-    [t("Owner", "Gerente"), t("small manufacturer", "pequeña empresa industrial"), "mail"],
+    [t("Owner", "Gerente"), t("manufacturer", "empresa industrial"), "mail"],
     [t("What we looked at together", "Lo que vimos juntos"),
       [t("Reading quote requests", "Leer solicitudes de oferta"), t("AI helps", "La IA ayuda"), "success"],
       [t("Certificate reminders", "Avisos de certificados"), t("A simple rule", "Una regla sencilla"), "info"],
@@ -55,7 +55,7 @@ export function aiConsulting(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Find out where AI helps before you pay for it.", "Descubre dónde ayuda la IA antes de pagarla."),
       description: t(
-        "AI consulting for small businesses, from people who have worked in manufacturing, process engineering and IT. If AI isn’t the right tool, we’ll tell you.",
+        "AI consulting for SMBs, from people who have worked in manufacturing, process engineering and IT. If AI isn’t the right tool, we’ll tell you.",
         "Consultoría de IA para pymes, con experiencia en fabricación, ingeniería de procesos y tecnología. Si la IA no es la herramienta adecuada, te lo diremos."),
       visual: Hero,
     },
@@ -136,7 +136,7 @@ export function aiConsulting(lang: Locale): SolutionPageSpec {
       ],
     },
     faq: [
-      { question: t("What does an AI consultant do for a small business?", "¿Qué hace una consultoría de IA para una pyme?"), answer: t("Looks at how work gets done today, finds the jobs where AI would help and tests one with your own examples. The aim is a decision you can trust, not a long report.", "Observa cómo se trabaja hoy, identifica las tareas en las que la IA ayudaría y prueba una con tus propios ejemplos. El objetivo es una decisión fiable, no un informe largo.") },
+      { question: t("What does an AI consultant do?", "¿Qué hace una consultoría de IA para una pyme?"), answer: t("Looks at how work gets done today, finds the jobs where AI would help and tests one with your own examples. The aim is a decision you can trust, not a long report.", "Observa cómo se trabaja hoy, identifica las tareas en las que la IA ayudaría y prueba una con tus propios ejemplos. El objetivo es una decisión fiable, no un informe largo.") },
       { question: t("Do we need clean data first?", "¿Necesitamos tener los datos ordenados?"), answer: t("Not always. Many useful jobs start from emails, PDFs and forms you already have. If your data does need work, we’ll say so before you commit.", "No siempre. Muchas tareas útiles parten de correos, PDF y formularios que ya tienes. Si hace falta ordenar algo, te lo diremos antes de que decidas.") },
       { question: t("How much does it cost?", "¿Cuánto cuesta?"), answer: t("The discovery call is free. After that it depends on the job and the systems involved, so we agree the scope and price with you before any work starts.", "La primera llamada es gratuita. Después depende de la tarea y de los sistemas, así que acordamos contigo el alcance y el precio antes de empezar.") },
       { question: t("Will AI replace our people?", "¿La IA sustituirá a nuestro equipo?"), answer: t("That isn’t what we look for. We look for repeated work that keeps skilled people from the job you hired them to do.", "No es lo que buscamos. Buscamos trabajo repetitivo que impide a tu equipo hacer aquello para lo que lo contrataste.") },

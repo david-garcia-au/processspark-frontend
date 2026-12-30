@@ -29,10 +29,10 @@ export const seoPages = {
     ["Job Management Software", "Job management software for installers, contractors and service teams. Plan people day by day and keep quotes, purchases, safety records and invoices together."],
     ["Gestión de proyectos para pymes", "Software de gestión de proyectos para instaladores y equipos de servicio. Planifica a las personas y reúne ofertas, compras, seguridad y facturas."]),
   "/solutions/production-tracking": e(
-    ["Production Tracking Software", "Production tracking and traceability software for small manufacturers. See where every unit is, what went into it, who built it and which checks it passed."],
+    ["Production Tracking Software", "Production tracking and traceability software for manufacturers. See where every unit is, what went into it, who built it and which checks it passed."],
     ["Sistema MES para pymes industriales", "Sistema MES para pymes: controla cada orden de fabricación y la trazabilidad de cada unidad, con sus piezas, sus controles y la persona que la montó."]),
   "/solutions/purchasing": e(
-    ["Purchase Order Software", "Purchase order software for small businesses. Approve requests, compare supplier quotes, inspect deliveries and match each invoice to what actually arrived."],
+    ["Purchase Order Software", "Purchase order software for SMBs. Approve requests, compare supplier quotes, inspect deliveries and match each invoice to what actually arrived."],
     ["Gestión de proveedores y compras", "Software de compras y homologación de proveedores para pymes. Aprueba solicitudes, compara ofertas, inspecciona entregas y concilia cada factura."]),
   "/solutions/time-attendance": e(
     ["Time and Attendance Software", "Time and attendance software for field and factory teams. Clock in, split hours by project, request leave and approve the whole team’s week in one place."],
@@ -41,36 +41,36 @@ export const seoPages = {
     ["Training Matrix Software", "Training matrix software for manufacturers and field teams. See who is trained for each task, draft exams from your procedures and renew skills in time."],
     ["Matriz de competencias y formación", "Software de formación con matriz de competencias. Consulta quién está formado para cada tarea, crea exámenes con tus procedimientos y renueva a tiempo."]),
   "/services/ai-consulting": e(
-    ["AI Consulting for Small Business", "AI consulting and automation services for small businesses. Find out which jobs AI can help with, test one on your own examples and measure the result."],
+    ["AI Consulting and Automation Services", "AI consulting and automation services for SMBs. Find out which jobs AI can help with, test one on your own examples and measure the result."],
     ["Consultoría de IA para pymes", "Consultoría de IA y automatización para pymes. Descubre qué tareas puede mejorar la IA, prueba una con tus propios ejemplos y mide el resultado."]),
   "/services/custom-software": e(
-    ["Custom Software for Small Business", "Custom software development for small businesses. Replace the spreadsheet only one person understands with a simple web application built around how you work."],
+    ["Custom Software Development Services", "Custom software development for SMBs. Replace the spreadsheet only one person understands with a simple web application built around how you work."],
     ["Desarrollo de software a medida", "Desarrollo de software a medida y aplicaciones web para pymes. Sustituye la hoja de cálculo que solo entiende una persona por un programa sencillo."]),
   "/services/implementation": e(
-    ["Software Implementation Services", "Software implementation for small businesses. Start with one team, bring your data across, train people on real work and measure the result before you expand."],
+    ["Software Implementation Services", "Software implementation for SMBs. Start with one team, bring your data across, train people on real work and measure the result before you expand."],
     ["Implantación de software para pymes", "Implantación de software para pymes. Empieza con un equipo, trae tus datos, forma a las personas con trabajo real y mide el resultado antes de ampliar."]),
   "/services/integration": e(
-    ["Systems Integration Services", "Systems integration services for small businesses. Connect your email, spreadsheets, accounting and production records so the same order isn’t typed four times."],
+    ["Systems Integration Services", "Systems integration services for SMBs. Connect your email, spreadsheets, accounting and production records so the same order isn’t typed four times."],
     ["Integración de sistemas para pymes", "Integración de sistemas para pymes. Conecta el correo, las hojas de cálculo, la contabilidad y la producción para no escribir cuatro veces el mismo pedido."]),
   // Solutions that already had a page
   "/solutions/quotes-rfqs": e(
     ["Manufacturing Quoting Software with AI", "Quoting software for manufacturers and distributors. AI reads each RFQ email and drafts a quote from your price list and customer discounts. You approve it."],
     ["Software de presupuestos comerciales", "Software de presupuestos para fabricantes y distribuidores. La IA lee cada solicitud y prepara la oferta con tu tarifa y tus descuentos. Tú la apruebas."]),
   "/solutions/invoice-bookkeeping": e(
-    ["3-Way Invoice Matching Software", "Invoice matching software for small businesses. Compare each supplier invoice with the order and the delivery, and see what doesn’t match before you pay."],
+    ["3-Way Invoice Matching Software", "Invoice matching software for SMBs. Compare each supplier invoice with the order and the delivery, and see what doesn’t match before you pay."],
     ["Automatización de facturas de proveedores", "Automatiza las facturas de proveedores: lectura OCR, conciliación con pedidos y albaranes, y aviso de diferencias antes de pagar. Tu equipo aprueba."]),
   "/solutions/estimating-bids": e(
-    ["AI Estimating Software for Custom Work", "AI estimating software for one-off jobs and bids. Find similar past work, draft the estimate and list every assumption. Your estimator makes the final call."],
+    ["AI Estimating Software for Custom Work", "AI estimating software set up around your past jobs. Find similar past work, draft the estimate and list every assumption. Your estimator makes the final call."],
     ["Presupuestos a medida y licitaciones con IA", "Prepara presupuestos a medida y licitaciones con IA. Encuentra trabajos parecidos, redacta un primer presupuesto y enumera los supuestos. Tú decides."]),
   "/solutions/customer-portal": e(
-    ["Customer Portal Software", "Customer portal software for small businesses. Let customers check orders, deliveries and invoices or send documents themselves, and answer fewer calls."],
-    ["Portal del cliente B2B para pymes", "Portal del cliente B2B: tus clientes consultan pedidos, entregas y facturas y suben documentos sin llamarte. Tú decides qué puede ver cada uno."]),
+    ["Customer Portal Software", "Customer portal software built around your own systems. Customers check orders, deliveries and invoices or send documents themselves, so you get fewer calls."],
+    ["Portal del cliente B2B para pymes", "Portal del cliente B2B a medida de tus sistemas. Tus clientes consultan pedidos, entregas y facturas y suben documentos sin tener que llamarte."]),
   "/solutions/supplier-portal": e(
-    ["Supplier Portal Software", "Supplier portal software that answers “has my invoice been paid?” for you. Vendors check invoice status, see what is missing and upload certificates."],
-    ["Portal de proveedores para pymes", "Portal de proveedores para pymes. Tus proveedores consultan sus facturas, ven qué falta y suben certificados. Menos correos y menos llamadas."]),
+    ["Supplier Portal Software", "Supplier portal software built around how you work. Vendors check invoice status, see what is missing and upload certificates without emailing you."],
+    ["Portal de proveedores para pymes", "Portal de proveedores a medida. Tus proveedores consultan sus facturas, ven qué falta y suben certificados. Menos correos y menos llamadas."]),
   "/solutions/contractor-portal": e(
-    ["Contractor Management and Compliance Software", "Contractor management software for plants and job sites. Collect insurance, permits and inductions, track expiry dates and see who is cleared to start work."],
-    ["Software CAE y gestión documental", "Software CAE para pymes. Reúne la documentación CAE de cada contratista, controla las caducidades y comprueba quién puede entrar antes de que llegue."]),
+    ["Contractor Management and Compliance Software", "Contractor management software built for your sites. Collect insurance, permits and inductions, track expiry dates and see who is cleared to start work."],
+    ["Software CAE y gestión documental", "Software CAE adaptado a tus centros. Reúne la documentación CAE de cada contratista, controla las caducidades y comprueba quién puede entrar."]),
   "/solutions/digitise-paperwork": e(
     ["Digital Forms Software for Field Teams", "Digital forms software for inspections, checklists and job sheets. Fill them in on a phone or tablet, turn paper forms into web forms and stop retyping."],
     ["Formularios digitales y partes de trabajo", "Formularios digitales para inspecciones y partes de trabajo. Rellénalos en el móvil o la tableta, convierte los de papel y deja de pasarlos a mano."]),
@@ -78,8 +78,8 @@ export const seoPages = {
     ["Non-Conformance Report (NCR) Software", "Non-conformance report software for manufacturers. Record defects with photos, hold affected parts, find the cause and follow each corrective action to close."],
     ["Software de no conformidades", "Software de no conformidades para fabricantes. Registra el defecto con fotos, retén las piezas, busca la causa y sigue las acciones correctivas."]),
   "/solutions/sensors-iot": e(
-    ["Machine Monitoring System and Alerts", "Machine monitoring for small plants. See pressure, temperature and vibration in one view and alert the right person when a reading leaves its normal range."],
-    ["IoT industrial: monitorización de máquinas", "IoT industrial para pymes. Consulta presión, temperatura y vibración en una sola vista y avisa a la persona adecuada cuando una lectura se sale de rango."]),
+    ["Machine Monitoring System and Alerts", "Machine monitoring built around your equipment. See pressure, temperature and vibration in one view and alert someone when a reading leaves its range."],
+    ["IoT industrial: monitorización de máquinas", "IoT industrial a medida de tus equipos. Consulta presión, temperatura y vibración en una vista y avisa a alguien cuando una lectura se sale de rango."]),
   "/solutions/employee-service-desk": e(
     ["HR Help Desk Software with AI", "HR help desk software that answers staff questions from your own policies and shows the source. Requests go to the right person, and so does anything unclear."],
     ["Portal del empleado con IA", "Portal del empleado con IA: responde las dudas del equipo con tus propias normas y muestra la fuente. Las solicitudes llegan a la persona adecuada."]),
@@ -95,7 +95,7 @@ export const seoPages = {
     ["Software for Manufacturing and Service Firms", "Practical software for manufacturers, equipment maintenance companies and accounting firms. See the everyday problems we solve in your industry."],
     ["Software por sector: industria y servicios", "Software para fabricantes, empresas de mantenimiento y despachos contables. Descubre qué problemas del día a día resolvemos en tu sector."]),
   "/industries/manufacturing": e(
-    ["Software for Small Manufacturing Business", "Software for small manufacturing businesses: quotes, production tracking, quality, purchasing and training in one place. Start with one process."],
+    ["Manufacturing Software for SMBs", "Manufacturing software for SMBs: quotes, production tracking, quality, purchasing and training in one place. Start with one process."],
     ["Software para fábricas y pymes industriales", "Software industrial para pymes: ofertas, órdenes de fabricación, calidad, compras y formación en un mismo sitio. Empieza por un solo proceso."]),
   "/industries/equipment-maintenance": e(
     ["Equipment Maintenance Software", "Equipment maintenance software for service companies. Digital job sheets, preventive maintenance checklists and a searchable history for every machine."],
@@ -106,13 +106,13 @@ export const seoPages = {
 
   // Main pages
   "/platform": e(
-    ["Business Management Software Platform", "One business management platform for small companies: CRM, quotes, purchasing, production, quality, training, time and projects. Use only what you need."],
+    ["Business Management Software Platform", "One business management platform for SMBs: CRM, quotes, purchasing, production, quality, training, time and projects. Use only what you need."],
     ["Plataforma de gestión para pymes", "Una plataforma de gestión para pymes: CRM, ofertas, compras, producción, calidad, formación, control horario y proyectos. Usa solo lo que necesitas."]),
   "/solutions": e(
-    ["Business Operations Software Solutions", "Business operations software for small companies. Twenty practical solutions for sales, finance, production, people and data. Start with one."],
+    ["Business Operations Software Solutions", "Business operations software for SMBs. Twenty practical solutions for sales, finance, production, people and data. Start with one."],
     ["Software de gestión empresarial para pymes", "Software de gestión empresarial para pymes. Veinte soluciones prácticas para ventas, finanzas, producción, personas y datos. Empieza por una."]),
   "/services": e(
-    ["AI Automation and Integration Services", "AI automation services for small businesses: consulting, implementation, systems integration and custom software. Start small and measure the result."],
+    ["AI Automation and Integration Services", "AI automation services for SMBs: consulting, implementation, systems integration and custom software. Start small and measure the result."],
     ["Servicios de automatización con IA", "Servicios de automatización con IA para pymes: consultoría, implantación, integración de sistemas y software a medida. Empieza por algo pequeño."]),
   "/about": e(
     ["About Us: Manufacturing and IT Experience", "Meet ProcessSpark: more than 40 years of combined experience in manufacturing, process engineering and IT, with teams in Australia and Spain."],
@@ -155,7 +155,7 @@ export const seoPages = {
 
   // Resources
   "/resources": e(
-    ["Process Automation Guides and Demos", "Free guides, worked examples and interactive demos on process automation for small manufacturers and service companies. No sign-up needed."],
+    ["Process Automation Guides and Demos", "Free guides, worked examples and interactive demos on process automation for manufacturers and service companies. No sign-up needed."],
     ["Guías y recursos de automatización", "Guías gratuitas, ejemplos y demos interactivas sobre automatización de procesos para pymes industriales y de servicios. Sin registro."]),
   "/resources/articles": e(
     ["How-To Guides for Process Automation", "Step-by-step guides to automating quotes, invoices, non-conformance reports, traceability and maintenance checks, with worked examples and checklists."],
@@ -185,7 +185,7 @@ export const seoPages = {
     ["Digital Maintenance Checklists: A Guide", "How to turn a preventive maintenance checklist into a digital inspection that reports defects on the spot and makes sure someone follows them up."],
     ["Mantenimiento preventivo: listas digitales", "Cómo convertir una lista de mantenimiento preventivo en una inspección digital que avisa de los defectos al momento y asigna el seguimiento."]),
   "/resources/articles/ai-business-process-automation-guide": e(
-    ["AI for Small Business: Where to Start", "A practical guide to using AI in a small business. Choose one process, measure it, run a small pilot and decide with real numbers."],
+    ["AI Process Automation: Where to Start", "A practical guide to AI process automation. Choose one process, measure it, run a small pilot and decide with real numbers."],
     ["IA para pymes: por dónde empezar", "Guía práctica de inteligencia artificial para empresas pequeñas. Elige un proceso, mídelo, haz un piloto pequeño y decide con datos reales."]),
 } satisfies Record<string, Entry>;
 

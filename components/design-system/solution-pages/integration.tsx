@@ -55,7 +55,7 @@ export function integration(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Stop being the link between your systems.", "Deja de ser el enlace entre tus programas."),
       description: t(
-        "Systems integration for small businesses. Information moves between the software you already use, so your team can stop copying it.",
+        "Systems integration for SMBs. Information moves between the software you already use, so your team can stop copying it.",
         "Integración de sistemas para pymes. Los datos pasan entre los programas que ya usas y tu equipo deja de copiarlos."),
       visual: Hero,
     },

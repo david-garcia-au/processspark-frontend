@@ -179,6 +179,13 @@ Phrases chosen from the lookups on 30 and 31 December 2026 (SE Ranking, monthly 
 | /industries/equipment-maintenance | preventive maintenance checklist | US | 480 / 6 |
 | /problems/retyping-paper | extract data from PDF | US | 480 / 19 |
 | /industries/accounting-firms | accounting automation software | US | 590 / 15 |
-| /industries/manufacturing | software for small manufacturing business | US | 210 / 14 |
+| /industries/manufacturing | manufacturing software | US | 590 / 26 |
+| /services/ai-consulting | AI consulting services | US | 1,300 / 58 |
+| /services/custom-software | custom software development | Australia | 210 / 13 |
+| / | business process automation | US | 810 / 41 |
 
 These are estimates of demand, not forecasts of traffic. Check Search Console by country six to eight weeks after launch.
+
+### Who the site is for
+
+Small and mid-sized businesses. English pages say "SMBs" (spelled out on the home page), Spanish pages say "pymes". Do not publish headcounts, and do not lead titles with "small business": those searches bring companies that an off-the-shelf product serves better. Portals, estimating and machine monitoring are built for each customer; never describe them as ready-made.

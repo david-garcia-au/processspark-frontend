@@ -34,7 +34,7 @@ export function PlatformPage({ lang = "en", theme }: PageProps) {
       <Hero variant="wide" tone="dark"
         title={t("Enter it once. Everyone works from it.", "Escríbelo una vez. Todos trabajan con ello.")}
         description={t(
-          "A business management platform for small companies. Sales, purchasing, production, quality and people share the same records, so nobody has to ask twice.",
+          "A business management platform for SMBs. Sales, purchasing, production, quality and people share the same records, so nobody has to ask twice.",
           "Una plataforma de gestión para pymes. Ventas, compras, producción, calidad y personas comparten los mismos datos, y nadie tiene que preguntar dos veces.")}
         actions={heroActions(lang, { label: t("See it in action", "Míralo en acción"), href: "#interactive-demos" })}
         visual={<StoryScene large story={scene(

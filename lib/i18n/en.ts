@@ -9,13 +9,13 @@
  */
 export const en = {
   seo: {
-    title: "AI Process Automation for Small Business | ProcessSpark",
+    title: "AI Business Process Automation Platform | ProcessSpark",
     description:
-      "Business process automation for small and mid-sized companies. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
+      "Business process automation for SMBs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
-    socialTitle: "AI automation for SMEs. Protect your margins.",
+    socialTitle: "AI automation for SMBs. Protect your margins.",
     socialDescription:
-      "Business process automation for small and mid-sized companies. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
+      "Business process automation for SMBs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     keywords: [
       "digital transformation",
       "business transformation",
@@ -34,15 +34,15 @@ export const en = {
       "quote and RFQ automation",
       "sensor monitoring and alerts",
       "document digitisation",
-      "digital transformation for SMEs",
-      "AI and process automation for SMEs",
+      "digital transformation for SMBs",
+      "AI and process automation for SMBs",
       "business process automation",
     ],
     socialImage: {
-      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for SMEs.",
+      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for SMBs.",
       line1: "Protect your margins.",
       line2: "Don’t let opportunities slip away.",
-      sub: "AI and process automation for SMEs.",
+      sub: "AI and process automation for SMBs.",
       tagline: "MANUFACTURING. MAINTENANCE. ACCOUNTING.",
     },
     jsonLd: {
@@ -51,7 +51,7 @@ export const en = {
     },
     llms: {
       intro:
-        "ProcessSpark provides AI and business process automation services for SMEs. We start from the customer's problem, identify a practical automation opportunity and build around their existing systems. Every project starts with one process as a pilot, with people reviewing uncertain outcomes.",
+        "ProcessSpark provides AI and business process automation services for small and mid-sized businesses (SMBs). We start from the customer's problem, identify a practical automation opportunity and build around their existing systems. Every project starts with one process as a pilot, with people reviewing uncertain outcomes.",
       whoFor: "Who it is for",
       problems: "Problems we solve",
       solutions: "Solutions",
@@ -109,7 +109,7 @@ export const en = {
     },
   },
   hero: {
-    title: "AI and business process automation for SMEs.",
+    title: "AI and business process automation for SMBs.",
     kicker: "Protect your margins. Don't let opportunities slip away.",
     subtitle: "Still losing time to manual work and disconnected systems?",
     description:
@@ -793,11 +793,11 @@ export const en = {
   },
   problemsPage: {
     seo: {
-      title: "Business process automation examples for SMEs",
+      title: "Business process automation examples for SMBs",
       description: "Explore 20 practical business process automation examples, from manual data entry and quotations to supplier invoices and equipment monitoring.",
     },
     heading: "What business problems can you automate?",
-    summary: "Explore 20 practical automation opportunities for SMEs. Start with the problem your team experiences, see what could change, and find the relevant solution for your industry.",
+    summary: "Explore 20 practical automation opportunities for SMBs. Start with the problem your team experiences, see what could change, and find the relevant solution for your industry.",
     filterLabel: "Show problems for",
     filterAll: "All industries",
     liveAll: "Showing all {count} problems",
@@ -1137,24 +1137,13 @@ export const en = {
   // Cookie and privacy banner (components/consent-banner.tsx). Optional
   // cookies are CloudWatch RUM only; see lib/consent.ts.
   consent: {
-    regionLabel: "Privacy information banner",
-    heading: "Privacy Information",
-    textBefore:
-      "We use necessary cookies to make this site work and, only with your consent, optional cookies to understand how it is used. You can consent to all cookies or decline the optional ones, and you can change your preferences at any time. For details, see More Information or our ",
-    policyLinkLabel: "Privacy Policy",
-    textAfter: ".",
-    moreInfo: "More Information",
-    moreInfoClose: "Less Information",
-    detailsNecessaryHeading: "Necessary",
-    detailsNecessary:
-      "NEXT_LOCALE remembers the language you choose. ps_consent remembers this choice. They are always on.",
-    detailsOptionalHeading: "Optional",
-    detailsOptional:
-      "AWS CloudWatch RUM sets cwr_s and cwr_u to measure how the site performs and where errors happen. It stays off unless you accept all.",
-    currentAccepted: "Your current choice: all cookies accepted.",
-    currentRejected: "Your current choice: optional cookies declined.",
-    accept: "Accept all",
-    reject: "Reject optional",
+    regionLabel: "Cookie choice",
+    text: "We’d like to use Amazon (AWS) cookies to count visits and find errors. They stay off unless you accept.",
+    detailsLink: "Cookie details",
+    currentAccepted: "You accepted them.",
+    currentRejected: "You rejected them.",
+    accept: "Accept",
+    reject: "Reject",
   },
   // Privacy Policy page (app/[lang]/privacy). Draft from the site's actual
   // behaviour. Not legal advice. Have the final text reviewed before relying on it.

@@ -48,7 +48,7 @@ export function employeeServiceDesk(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Stop answering the same question every day.", "Deja de responder la misma pregunta cada día."),
       description: t(
-        "HR help desk software for small teams. Staff get answers about leave, payroll and IT from your own policies, and a person when they need one.",
+        "HR help desk software for busy HR teams. Staff get answers about leave, payroll and IT from your own policies, and a person when they need one.",
         "Un asistente con IA para RR. HH. e informática. Tu equipo resuelve dudas de vacaciones, nóminas y contraseñas, y habla con alguien si lo necesita."),
       visual: Hero,
     },

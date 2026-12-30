@@ -51,8 +51,8 @@ export function sensorsIot(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Hear about it before the machine stops.", "Entérate antes de que se pare la máquina."),
       description: t(
-        "Machine monitoring for small plants. See your readings in one place and alert the right person when one leaves its normal range.",
-        "Monitorización de máquinas para pymes industriales. Consulta tus lecturas en un solo lugar y avisa a la persona adecuada cuando algo se sale de lo normal."),
+        "Machine monitoring built around your equipment. See your readings in one place and alert the right person when one leaves its normal range.",
+        "Monitorización de máquinas a medida de tus equipos. Consulta tus lecturas en un solo lugar y avisa a la persona adecuada cuando algo se sale de lo normal."),
       visual: Hero,
     },
     exhibit: PressureTrace,
@@ -108,7 +108,7 @@ export function sensorsIot(lang: Locale): SolutionPageSpec {
       title: t("For plants that find out when it’s too late.", "Para plantas que se enteran demasiado tarde."),
       description: t("Pumps, compressors, ovens, chillers and cold stores, on your own site or at your customers’.", "Bombas, compresores, hornos, enfriadoras y cámaras frías, en tu planta o en la de tus clientes."),
       bullets: [
-        t("We build each installation with you, around your equipment.", "Preparamos cada instalación contigo, según tus equipos."),
+        t("Designed for your plant, after we’ve looked at your equipment.", "Diseñado para tu planta, después de ver tus equipos."),
         t("A qualified electrician does the wiring. We agree in writing where our part starts.", "El cableado lo hace un electricista cualificado. Acordamos por escrito dónde empieza nuestra parte."),
         t("It doesn’t control your machines and isn’t a safety system.", "No controla tus máquinas ni es un sistema de seguridad."),
       ],
@@ -125,6 +125,7 @@ export function sensorsIot(lang: Locale): SolutionPageSpec {
     },
     faq: [
       { question: t("What is machine monitoring?", "¿Qué es el IoT industrial?"), answer: t("It collects readings such as pressure, temperature or vibration from equipment and shows them in one place. When a reading leaves its normal range, someone is told.", "Es conectar máquinas y sensores para recoger lecturas como presión, temperatura o vibración y verlas en un solo lugar. Si algo se sale de lo normal, se avisa a una persona.") },
+      { question: t("Is this an off-the-shelf product?", "¿Es un producto estándar?"), answer: t("No. Your machines, signals and limits are different from anyone else’s, so we design each installation after looking at the equipment. We agree the scope and the price before we start.", "No. Tus máquinas, señales y límites no son los de otra empresa, así que diseñamos cada instalación después de ver los equipos. Acordamos el alcance y el precio antes de empezar.") },
       { question: t("Does it predict breakdowns?", "¿Predice las averías?"), answer: t("Not at first. It starts by telling you when a reading is outside the range you agreed. With enough history, unusual patterns can be flagged, but nobody should promise you a date.", "Al principio no. Empieza avisando cuando una lectura sale del rango acordado. Con suficiente historial puede señalar patrones raros, pero nadie debería prometerte una fecha.") },
       { question: t("Do we have to buy new sensors?", "¿Hay que comprar sensores nuevos?"), answer: t("Maybe not. Many machines already have a signal we can read. We check that before suggesting anything new.", "Quizá no. Muchas máquinas ya tienen una señal que podemos leer. Lo comprobamos antes de proponer nada nuevo.") },
       { question: t("Will it work with our old equipment?", "¿Funciona con equipos antiguos?"), answer: t("Usually, if there is a signal or somewhere to fit a sensor. We look at the machine first.", "Normalmente sí, si hay una señal o sitio para un sensor. Primero miramos la máquina.") },

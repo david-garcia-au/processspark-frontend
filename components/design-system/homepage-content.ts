@@ -196,7 +196,7 @@ export function homepageContent(lang: Lang) {
         : "Automate quotes, invoice checks and paperwork with AI.",
       description: es
         ? "Una plataforma de automatización de procesos con IA para pymes. Automatiza tareas repetitivas, simplifica tus flujos de trabajo y mantén el control de tu negocio."
-        : "An AI business process automation platform for small and medium-sized businesses. Automate repetitive tasks and keep your team in control.",
+        : "An AI business process automation platform for small and mid-sized businesses (SMBs). Automate repetitive tasks and keep your team in control.",
       visual: createElement(HomeHeroVisual, { lang }),
       actions: [
         contact,
