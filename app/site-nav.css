@@ -1,6 +1,12 @@
 /* Main navigation: Platform, Solutions, Services, Resources, About. */
-html body .header[data-site-nav] .desktop-nav { gap: 18px; margin-left: 16px; }
+html body .header[data-site-nav] .desktop-nav { gap: 18px; margin-left: 46px; }
 html body .header[data-site-nav] .nav { gap: 18px; }
+/* The row is centred by box height. These lower the menu and EN/ES so their
+   letters stand on the same line as the logo's. */
+@media (min-width: 1101px) {
+  html body .header[data-site-nav] .desktop-nav { padding-top: 7.5px; }
+  html body .header[data-site-nav] .nav > .lang-switch { position: relative; top: 4.75px; }
+}
 .header[data-site-nav] .nav-mega-columns[data-count="6"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px 28px;
@@ -30,7 +36,7 @@ html body .header[data-site-nav] .nav-mega[data-menu="services"] ul.nav-mega-lis
 .header[data-site-nav] .nav-mega[data-menu="platform"] .nav-menu-text strong,
 .header[data-site-nav] .nav-mega[data-menu="services"] .nav-menu-text strong { font-weight: 500; }
 @media (min-width: 1031px) and (max-width: 1240px) {
-  html body .header[data-site-nav] .desktop-nav { gap: 10px; margin-left: 8px; }
+  html body .header[data-site-nav] .desktop-nav { gap: 10px; margin-left: 38px; }
   html body .header[data-site-nav] .nav { gap: 10px; }
 }
 @media (max-width: 1100px) {
