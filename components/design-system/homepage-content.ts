@@ -19,10 +19,10 @@ type SolutionEntry = {
 const solutions: SolutionEntry[] = [
   {
     path: "/solutions/quotes-rfqs",
-    linkLabel: ["Explore quotations", "Ver ofertas"],
-    title: ["Turn RFQs into quotations", "Convierte solicitudes en ofertas"],
+    linkLabel: ["Explore quoting software", "Ver ofertas"],
+    title: ["Turn RFQs into quotes", "Convierte solicitudes en ofertas"],
     description: [
-      "Extract products and quantities from customer emails and prepare quotes from your catalogue.",
+      "Quoting software that reads customer emails and prepares quotes from your catalogue prices.",
       "Extrae productos y cantidades de correos de clientes y prepara ofertas con tu catálogo.",
     ],
   },
@@ -31,8 +31,8 @@ const solutions: SolutionEntry[] = [
     linkLabel: ["Explore invoice checks", "Ver revisión de facturas"],
     title: ["Catch supplier invoice errors", "Detecta errores en facturas"],
     description: [
-      "Compare invoice amounts and flag discrepancies before approval.",
-      "Comprueba los importes y detecta discrepancias antes de aprobar los pagos.",
+      "Three-way matching checks each supplier invoice against its order and delivery before approval.",
+      "Conciliación de facturas con pedidos y albaranes para detectar discrepancias antes de aprobar.",
     ],
   },
   {
@@ -40,8 +40,8 @@ const solutions: SolutionEntry[] = [
     linkLabel: ["Explore digital forms", "Ver formularios digitales"],
     title: ["Turn paper forms into digital records", "Convierte formularios en registros digitales"],
     description: [
-      "Replace paper forms and inspections with digital records and workflows.",
-      "Sustituye formularios e inspecciones en papel por registros y flujos digitales.",
+      "Replace paper with digital forms for inspections, checklists and job records.",
+      "Sustituye el papel por formularios digitales para inspecciones, checklists y partes de trabajo.",
     ],
   },
   {
@@ -49,8 +49,8 @@ const solutions: SolutionEntry[] = [
     linkLabel: ["Explore quality", "Ver gestión de calidad"],
     title: ["Track non-conformances to resolution", "Controla las no conformidades"],
     description: [
-      "Capture non-conformances, assign actions and follow them through to resolution.",
-      "Registra incidencias de calidad, asigna acciones y haz seguimiento hasta resolverlas.",
+      "Raise a non-conformance report, assign corrective actions and follow it through to closure.",
+      "Registra cada no conformidad, asigna acciones correctivas y haz seguimiento hasta cerrarla.",
     ],
   },
   {
@@ -67,8 +67,8 @@ const solutions: SolutionEntry[] = [
     linkLabel: ["Explore production", "Ver producción"],
     title: ["Track work orders on the shop floor", "Controla las órdenes de producción"],
     description: [
-      "Make production jobs, work in progress and quality checks visible.",
-      "Consulta las órdenes de producción, el trabajo en curso y los controles de calidad.",
+      "Production tracking for every job, with work in progress, quality checks and part traceability.",
+      "Consulta las órdenes de fabricación, el trabajo en curso y la trazabilidad de cada pieza.",
     ],
   },
   {
@@ -79,8 +79,8 @@ const solutions: SolutionEntry[] = [
       "Recopila documentos de proveedores",
     ],
     description: [
-      "Collect supplier documents and keep track of information that needs attention.",
-      "Recopila documentación de proveedores y controla qué información requiere atención.",
+      "Keep supplier certificates and insurance in one place and see what is about to expire.",
+      "Reúne certificados y seguros de proveedores y controla cuáles están a punto de caducar.",
     ],
   },
   {
@@ -172,7 +172,7 @@ export function homepageContent(lang: Lang) {
         : "Automate quotes, invoice checks and paperwork with AI.",
       description: es
         ? "Una plataforma de automatización de procesos con IA para pymes. Automatiza tareas repetitivas, simplifica tus flujos de trabajo y mantén el control de tu negocio."
-        : "An AI-powered business process automation platform for SMEs. Automate repetitive tasks, streamline workflows and keep your team in control.",
+        : "An AI business process automation platform for small and medium-sized businesses. Automate repetitive tasks and keep your team in control.",
       visual: createElement(HomeHeroVisual, { lang }),
       actions: [
         contact,

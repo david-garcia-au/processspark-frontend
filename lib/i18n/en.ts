@@ -9,13 +9,13 @@
  */
 export const en = {
   seo: {
-    title: "AI and Business Process Automation for SMEs | ProcessSpark",
+    title: "AI Business Process Automation for Small Business | ProcessSpark",
     description:
-      "AI and business process automation for Australian SMEs. Automate quotations, invoice checks, paperwork and workflows. Book a free discovery call.",
+      "Business process automation for small and mid-sized companies. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
     socialTitle: "AI automation for SMEs. Protect your margins.",
     socialDescription:
-      "AI and business process automation for Australian SMEs. Automate quotations, invoice checks, paperwork and workflows. Book a free discovery call.",
+      "Business process automation for small and mid-sized companies. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     keywords: [
       "digital transformation",
       "business transformation",

@@ -58,7 +58,6 @@ function quotationScenes(lang: Locale) {
   const es = lang === "es";
   const t = (en: string, spanish: string) => es ? spanish : en;
   const demo = quotesDemo[lang];
-  const item = product(lang, "quotes-rfqs");
   const net = demo.draft.line.net;
   return {
     sorting: {
@@ -72,7 +71,7 @@ function quotationScenes(lang: Locale) {
     },
     waiting: {
       title: t("Open RFQs", "Solicitudes abiertas"), palette: "blue",
-      source: { label: t("Ask", "Pregunta"), value: item.prompt.question, icon: "document" },
+      source: { label: t("RFQ dashboard", "Panel de solicitudes"), value: t("3 requests logged", "3 solicitudes registradas"), icon: "document" },
       panel: { title: demo.inbox.title, rows: [
         { label: demo.company, value: demo.statuses.ready, tone: "attention" },
         { label: demo.rows[0].customer, value: demo.statuses.sent, tone: "info" },
@@ -134,9 +133,9 @@ export function quotationContent(lang: Locale): MarketingPageData {
   return {
     path,
     hero: {
-      title: t("Turn RFQs into quotations, ready for your review.", "Convierte solicitudes en ofertas listas para revisar."),
+      title: t("Turn RFQs into quotes, ready for your review.", "Convierte solicitudes en ofertas listas para revisar."),
       description: t(
-        "Our quotation software reads each request, prices it from your price list and customer discounts, and drafts the reply. Your team makes the final call.",
+        "Our quoting software reads each RFQ, prices it from your price list and customer discounts, and drafts the reply. Your team makes the final call.",
         "Nuestro software de presupuestos lee cada solicitud, calcula el precio con tu tarifa y los descuentos del cliente y redacta la respuesta. Tu equipo tiene la última palabra."),
       visual: createElement(QuoteHeroVisual, { lang }),
     },
@@ -160,10 +159,10 @@ export function quotationContent(lang: Locale): MarketingPageData {
             description: t("AI separates quote requests from the rest of the inbox, forwards them to sales and adds them to one dashboard.", "La IA separa las solicitudes de oferta del resto del correo, las envía a ventas y las añade a un único panel."),
             illustration: scenes.sorting, gradient: "blue" },
           { label: t("See what’s waiting", "Ver pendientes"), title: t("Know which customers still need an answer.", "Sabrás qué clientes esperan respuesta."),
-            description: t("Ask in plain English. See which drafts need approval, which quotes have gone out and which became orders.", "Pregunta con tus palabras. Consulta qué borradores faltan por aprobar, qué ofertas se han enviado y cuáles son ya pedidos."),
+            description: t("Every request is logged on one RFQ dashboard, so you can see which drafts are waiting and mark each one off once you have replied.", "Cada solicitud queda registrada en un panel, para que veas qué borradores esperan y marques cada una cuando hayas respondido."),
             illustration: scenes.waiting, gradient: "soft-navy" },
           { label: t("Check the order", "Comprobar el pedido"), title: t("Catch a price difference before you accept.", "Detecta diferencias de precio antes de aceptar."),
-            description: t("When the purchase order arrives, its prices are compared with your catalogue and the differences are marked for your team.", "Cuando llega el pedido, sus precios se comparan con tu catálogo y las diferencias quedan marcadas para tu equipo."),
+            description: t("When the customer’s purchase order arrives, its prices are checked against your quote and your catalogue. Any difference is marked for your team.", "Cuando llega el pedido del cliente, sus precios se comprueban con tu oferta y tu catálogo. Cualquier diferencia queda marcada para tu equipo."),
             image: { ...visuals.order, alt: t("ProcessSpark order check showing a purchase order price of €69.20 against a catalogue price of €191.74", "Comprobación de un pedido en ProcessSpark: 69,20 € en el pedido frente a 191,74 € en el catálogo"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, gradient: "blue-grey" },
         ],
       } },
@@ -181,8 +180,8 @@ export function quotationContent(lang: Locale): MarketingPageData {
       } },
       { kind: "impact", props: quotationImpact(lang) },
       { kind: "feature", props: {
-        title: t("Quotation software for manufacturers and distributors.", "Software de presupuestos para fabricantes y distribuidores."),
-        description: t("A good fit if you price from a tariff and customer discounts, including wholesalers and industrial suppliers.", "Encaja si calculas con una tarifa y descuentos por cliente, también en mayoristas y proveedores industriales."),
+        title: t("Quoting software for manufacturers and distributors.", "Software de presupuestos para fabricantes y distribuidores."),
+        description: t("A good fit if you quote from a price list with customer discounts, including wholesalers and industrial suppliers. Priced job by job? Our estimating solution is built for that.", "Encaja si ofertas con una tarifa y descuentos por cliente, también en mayoristas y proveedores industriales. ¿Calculas cada trabajo desde cero? Para eso está nuestra solución de presupuestos y licitaciones."),
         visual: createElement(QuoteDispatchPhoto, { lang }),
         actions: [
           { label: t("Explore manufacturing", "Explorar fabricación"), href: destination(lang, "/industries/manufacturing") },
@@ -195,7 +194,15 @@ export function quotationContent(lang: Locale): MarketingPageData {
         variant: "media-first", cardAccent: "none", tone: "light", items: relatedCards,
       } },
     ],
-    faq: { title: copy.faq.heading, items: productFaq(copy.faq, item) },
+    faq: { title: copy.faq.heading, items: [
+      {
+        question: t("What does quoting software for manufacturing do?", "¿Qué hace un software de presupuestos comerciales?"),
+        answer: t(
+          "It turns customer requests into priced quotes. ProcessSpark reads the RFQ email, finds the items in your catalogue, applies the customer’s discount and prepares a draft for your team to approve.",
+          "Convierte las solicitudes de los clientes en ofertas con precio. ProcessSpark lee el correo, busca los artículos en tu catálogo, aplica el descuento del cliente y prepara un borrador para que tu equipo lo apruebe."),
+      },
+      ...productFaq(copy.faq, item).slice(1),
+    ] },
   };
 }
 

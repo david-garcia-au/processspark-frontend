@@ -427,9 +427,9 @@ export const enCatalogue: CatalogueCopy = {
           "These requests have no quote yet. Draft quotes are ready for your staff to approve for the ones with a price list match.",
       },
       seo: {
-        title: "Quotation software and RFQ automation",
+        title: "Manufacturing Quoting Software with AI",
         description:
-          "Quotation software for industrial SMEs: automate RFQ processing and draft quotes from price lists and customer discounts, with human approval.",
+          "Quoting software for manufacturers and distributors. AI reads each RFQ email and drafts a quote from your price list and customer discounts. You approve it.",
       },
     },
     "sensors-iot": {

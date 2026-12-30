@@ -21,7 +21,7 @@ Paths below are locale-less; both /en and /es are indexable, self-canonical, rec
 | /solutions/talk-to-your-data | AI business data assistant | asistente de IA para datos empresariales | commercial |
 | /solutions/talk-to-your-documents | AI document search, AI knowledge management | búsqueda documental y gestión del conocimiento con IA | commercial; not full DMS |
 | /solutions/invoice-bookkeeping | supplier invoice automation, invoice matching software, AP invoice verification | automatización de facturas de proveedores | commercial; not full AP suite |
-| /solutions/quotes-rfqs | quotation software, manufacturing quoting software, RFQ automation | software de presupuestos comerciales | commercial; tariff and discount-based quoting |
+| /solutions/quotes-rfqs | manufacturing quoting software, quoting software, RFQ automation (secondary: quotation software) | software de presupuestos comerciales | commercial; tariff and discount-based quoting |
 | /solutions/estimating-bids | estimating and bid automation | automatización de presupuestos a medida y licitaciones | separate no-tariff estimating intent |
 | /solutions/supplier-portal | supplier portal software | portal de proveedores | commercial |
 | /solutions/sensors-iot | industrial IoT monitoring | monitorización industrial con sensores IoT | commercial, thresholds not validated predictive models |
@@ -98,3 +98,28 @@ The new review-only header reuses existing HeaderBar interactions. The Platform 
 **Demo distribution:** Preserve both localized demo-library URLs and anchors. The review-only homepage and platform candidates reuse the native player inline; `components/design-system/demo-placement.ts` maps every demo to relevant module/solution/industry/topic content. Use contextual demo sections and anchor CTAs on new marketing templates; replace existing native demo blocks rather than duplicate them. Preserve existing page-specific search intent and metadata; do not add new indexable pages solely to duplicate a demo or create misleading capability claims. After approval, track demo selection, start, completion and subsequent discovery-call conversion; validate page performance before publishing.
 
 **Contextual demo route integration (review branch):** existing solution `#demo` and article `#article-demo` anchors are preserved. Seven matching solution pages, all three industry pages, and all seven articles now use the reusable contextual player; retain the full bilingual gallery. Existing paths, canonical ownership and editorial content are unchanged. No demo is manufactured for a page that lacks a genuinely relevant existing script. These route components are changed only on the review branch, not published.
+
+
+## Keyword plan for the US, Australia and Spain — 30 December 2026
+
+Sources, all through TREG: SE Ranking (189 English phrases checked in both the US and Australia, 138 Spanish phrases in Spain), Serpstat (related phrases and a second opinion on the shortlist), 26 live Google result pages, and the site's own Search Console. Volumes are monthly estimates; KD is difficulty from 0 to 100. Providers disagree, sometimes widely, so treat a figure as a guide to order of magnitude and check the live results before building a page. Where two figures appear they are SE Ranking / Serpstat.
+
+**Starting point.** Search Console, October to 28 December: 572 impressions, 2 clicks, average position 35. The site is new, so target specific phrases with weak results first. Broad terms such as "business process automation" stay on the homepage as context and are not a short-term traffic source.
+
+**Wording.** Write "quote" and "quoting software" in English; "quotation" is secondary and mostly Australian. Write "small business" or "small and medium-sized businesses" in English rather than "SME", which US readers rarely use. "Pyme" is right for Spain. One `/en` page serves both the US and Australia, so avoid naming one country in shared metadata.
+
+| Priority | Page | US | Australia | Spain |
+|---|---|---|---|---|
+| Done in Storybook | Quoting (`/solutions/quotes-rfqs`) | quoting software for manufacturing (Serpstat 1,600, KD 11); manufacturing quoting software 170 / 320, KD 11 to 14 | quoting software 210 / 260; quotation software 170 / 260 | Little demand; keep software de presupuestos comerciales |
+| Done in Storybook | Homepage | business process automation 810 / 1,300; ai automation for small business 260 / 210 | business process automation 260 / 260 | automatización de procesos 480 / 480; automatización de procesos con IA 210 |
+| 1 | Invoice checks (existing) | 3 way invoice matching 170; invoice matching software 110, KD 4 to 6 | 3 way match 110, KD 19 | conciliación de facturas y albaranes (specialists rank, volume not reported); ocr facturas 70 / 90 |
+| 1 | Quality (existing), plus a free NCR template | non conformance report 590; template 110 / 170, KD 5 to 11 | non conformance report 260 / 210 | no conformidad 480, KD 4; no conformidades 480 / 70 |
+| 1 | Manufacturing (existing) | software for small manufacturing business 210, KD 8; production tracking software 170, KD 6 to 7; manufacturing traceability software 110, KD 8 | low | sistema MES 590, KD 7 to 12; software MES 210 / 170 |
+| 2 | Safety (new) | toolbox talk template 170 | swms template 1,600, KD 9; toolbox talk template 210, KD 4; swms app 40; whs software 70 | software PRL 70 |
+| 2 | Purchasing and suppliers (new) | purchase requisition software 210, KD 14; supplier management software 170, KD 19 | purchase order software 110 / 140, KD 12 to 17 | homologación de proveedores 140, KD 6; gestión de proveedores 140, KD 10 |
+| 2 | Training and skills (new) | training matrix software 90, KD 11; skills matrix template 320, KD 8 | skills matrix template 140 | matriz de competencias 110; matriz de polivalencia 90 |
+| 3 | CRM for manufacturers (new) | crm for manufacturers 390, KD 9 to 11 | low | crm para pymes 110, KD 1 to 5 |
+
+**Result-page notes.** "RFQ software" returns tools for buyers who send RFQs, so it belongs to a purchasing page, not the quoting page. "Quoting software for manufacturing" is led by tools for machine shops that price from drawings; keep our page explicit that it suits price-list selling. "Programa para hacer presupuestos" returns personal and trade budgeting tools, so do not target it. "SWMS template" results mix state regulators with small specialist sites: useful for visits, slower to convert. "CAE", "customer portal software" and "supplier portal" look attractive but need the matching product capability confirmed first.
+
+**Before publishing any new page,** confirm the capability in the platform, give it a unique title and description in each language, and link it from the related solution, industry and resource pages.
