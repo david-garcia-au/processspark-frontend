@@ -62,7 +62,7 @@ export function emailAutomation(lang: Locale): SolutionPageSpec {
     seo: {
       title: t("AI Email Automation for Business", "Automatización de correos con IA"),
       description: t(
-        "AI email automation that sorts incoming messages, alerts the right person and prepares the next step, from a draft quote to a follow-up task. You stay in control.",
+        "AI email automation that sorts incoming messages, alerts the right person and prepares the next step, from a draft quote to a follow-up task. You decide.",
         "Automatización de correos con IA: clasifica los mensajes, avisa a la persona adecuada y prepara el siguiente paso, desde una oferta hasta una tarea."),
     },
     hero: {

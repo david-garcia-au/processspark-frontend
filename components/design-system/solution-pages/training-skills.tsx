@@ -89,7 +89,7 @@ export function trainingSkills(lang: Locale): SolutionPageSpec {
     seo: {
       title: t("Training Matrix Software", "Matriz de competencias y formación"),
       description: t(
-        "Training matrix software for manufacturers and field teams. See who is trained for each task, draft exams from your own procedures and renew skills before they expire.",
+        "Training matrix software for manufacturers and field teams. See who is trained for each task, draft exams from your procedures and renew skills in time.",
         "Software de formación con matriz de competencias. Consulta quién está formado para cada tarea, crea exámenes con tus procedimientos y renueva a tiempo."),
     },
     hero: {
