@@ -33,11 +33,6 @@ export function proxy(request: NextRequest) {
   // one language even after they change browser language or cookie. Search
   // engines still read the status code, so keep it, but forbid caching.
   response.headers.set("Cache-Control", "no-store");
-  // Temporary test: does Amplify pass on the visitor's country? Remove after.
-  response.headers.set(
-    "X-Country-Test",
-    request.headers.get("cloudfront-viewer-country") ?? "none",
-  );
   return response;
 }
 
