@@ -1,10 +1,98 @@
-/* EN | US | ES language switch. Loaded last; every rule is scoped under .lang-switch. */
+/* Version picker. .lang-menu is the desktop header's button and list;
+   .lang-switch is the plain row of names on phones and in the footer. */
+.lang-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+.lang-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lang-menu button:hover,
+.lang-menu button[aria-expanded="true"] {
+  color: var(--orange-ink);
+}
+.lang-menu button:focus-visible,
+.lang-menu a:focus-visible {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: -3px;
+}
+.lang-menu button svg:last-child {
+  transition: transform 0.15s ease;
+}
+.lang-menu button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.lang-menu ul {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  z-index: 60;
+  min-width: 190px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.lang-menu ul[hidden] {
+  display: none;
+}
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.lang-menu a:hover {
+  background: var(--tint);
+}
+.lang-menu a[aria-current] {
+  font-weight: 700;
+}
+.lang-menu a svg {
+  color: var(--orange-ink);
+}
+/* Hidden where the phone menu takes over; that happens earlier in Spanish. */
+@media (max-width: 1100px) {
+  .lang-menu {
+    display: none;
+  }
+}
+@media (max-width: 1200px) {
+  html[lang="es"] .lang-menu {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-menu button svg:last-child {
+    transition: none;
+  }
+}
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1;
 }
 .lang-switch .lang-switch-item {
@@ -67,7 +155,13 @@
 }
 /* Footer: light text on the deep green background. */
 .site-footer .lang-switch {
-  font-size: 13px;
+  font-size: 14px;
+}
+/* Two-letter codes in the narrow bar of the advert pages. */
+.lang-switch[data-short] {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .site-footer .lang-switch .lang-switch-item {
   color: var(--on-dark-soft);

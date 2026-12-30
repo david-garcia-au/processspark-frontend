@@ -51,6 +51,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LanguageMenu } from "@/components/language-menu";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import type { Dictionary } from "@/lib/i18n";
 import { SiteLink, pagePath, type PageId } from "@/components/site-link";
@@ -373,7 +374,7 @@ export function HeaderBar({
             {copy.links.about}
           </SiteLink>
         </nav>
-        <LanguageSwitcher lang={lang} copy={switcherCopy} path={here} />
+        <LanguageMenu lang={lang} label={switcherCopy.label} path={here} />
         <Button asChild className="nav-cta">
           <SiteLink href={contactHref}>
             {copy.demo} <ArrowUpRight size={16} />

@@ -19,7 +19,7 @@ function Hero({ lang }: VisualProps) {
       <div>
         <p className="sv-owner"><Portrait name="john" />{t("Marcus is clocked in", "Marcus ha fichado")}</p>
         <dl>
-          <div><dt>Harbour Water</dt><dd>3:30</dd></div>
+          <div><dt>{t("Harbour Water", "Harbour Water")}</dt><dd>3:30</dd></div>
           <div><dt>Westline</dt><dd>1:45</dd></div>
           <div><dt>{t("Travel", "Desplazamiento")}</dt><dd>0:27</dd></div>
         </dl>

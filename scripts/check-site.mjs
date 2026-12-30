@@ -106,7 +106,7 @@ for (const [path, versions] of pairs) for (const [code, target] of versions) {
 
 // US pages: only those with their own copy compete in search, and none may
 // keep wording Americans do not use.
-const foreign = /A\$|\bGST\b|\bVAT\b|SWMS|\b\w*(?:igit|rgan|ptim|ecogn|riorit|tandard|ustom)is(?:e|ed|es|ing|ation)\b|\b(?:labour|colour|favour|catalogue|centre|metre|licence|cheque|enquir\w+|payslips?|judgement|cancelled|labelled|spanner|tyres?|lorry|fortnight|whilst|mum|tenders?|aluminium)\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/gi;
+const foreign = /A\$|\bGST\b|\bVAT\b|SWMS|\b\w*(?:igit|rgan|ptim|ecogn|riorit|tandard|ustom)is(?:e|ed|es|ing|ation)\b|\b(?:labour|colour|favour|catalogue|centre|metre|licence|cheque|enquir\w+|payslips?|judgement|harbour|cancelled|labelled|spanner|tyres?|lorry|fortnight|whilst|mum|tenders?|aluminium)\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/gi;
 const listed = new Set(sitemap);
 let usPages = 0;
 for (const path of visited) {

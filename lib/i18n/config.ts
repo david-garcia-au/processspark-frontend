@@ -31,7 +31,10 @@ export const ogLocale: Record<Locale, string | undefined> = {
   "en-us": "en_US",
   es: "es_ES",
 };
-/** Visible text of the language switcher. The full names live in the dictionary. */
+/** Names in the version picker, each in its own language. No flags: a flag is a
+ * country, not a language. */
+export const localeNames: Record<Locale, string> = { en: "English", "en-us": "English (US)", es: "Español" };
+/** Short form, for the narrow bar of the advert pages. */
 export const localeCodes: Record<Locale, string> = { en: "EN", "en-us": "US", es: "ES" };
 /** Public path for a site-relative path in the given locale. */
 export function localePath(locale: Locale, path = "/"): string {

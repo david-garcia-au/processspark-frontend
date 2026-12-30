@@ -76,9 +76,6 @@ export const en = {
   },
   languageSwitcher: {
     label: "Language",
-    en: "English",
-    "en-us": "English (United States)",
-    es: "Español",
   },
   header: {
     mainNavLabel: "Main navigation",

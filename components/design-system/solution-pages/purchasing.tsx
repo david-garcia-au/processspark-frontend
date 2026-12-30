@@ -18,7 +18,7 @@ function Hero({ lang }: VisualProps) {
     <div className="sv-ask">
       <div className="sv-ask-said">
         <p><strong>Marcus</strong>{t(", service technician", ", técnico de servicio")}</p>
-        <p>{t("I need ", "Necesito ")}<mark>{t("six sets of pump seals", "seis juegos de juntas")}</mark>{t(" for ", " para ")}<mark>Harbour Water</mark>{t(". We’ve run out.", ". No nos quedan.")}</p>
+        <p>{t("I need ", "Necesito ")}<mark>{t("six sets of pump seals", "seis juegos de juntas")}</mark>{t(" for ", " para ")}<mark>{t("Harbour Water", "Harbour Water")}</mark>{t(". We’ve run out.", ". No nos quedan.")}</p>
       </div>
       <div className="sv-chain">
       <p><strong>{t("Pump seals, 6 sets", "Juntas de bomba, 6 juegos")}</strong><span>{money(lang, 1860)}</span></p>

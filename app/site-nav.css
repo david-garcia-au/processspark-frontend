@@ -1,11 +1,11 @@
 /* Main navigation: Platform, Solutions, Services, Resources, About. */
 html body .header[data-site-nav] .desktop-nav { gap: 18px; margin-left: 46px; }
 html body .header[data-site-nav] .nav { gap: 18px; }
-/* The row is centred by box height. These lower the menu and EN/ES so their
+/* The row is centred by box height. These lower the menu and the version picker so their
    letters stand on the same line as the logo's. */
 @media (min-width: 1101px) {
   html body .header[data-site-nav] .desktop-nav { padding-top: 7.5px; }
-  html body .header[data-site-nav] .nav > .lang-switch { position: relative; top: 4.75px; }
+  html body .header[data-site-nav] .nav > .lang-menu { top: 3.75px; margin-left: auto; }
 }
 .header[data-site-nav] .nav-mega-columns[data-count="6"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
