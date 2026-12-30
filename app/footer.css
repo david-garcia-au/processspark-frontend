@@ -189,9 +189,6 @@ body .site-footer .site-footer-follow-title {
     grid-template-columns: 1fr 1fr;
     gap: 40px 48px;
   }
-  .site-footer-about {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 600px) {
   .site-footer {

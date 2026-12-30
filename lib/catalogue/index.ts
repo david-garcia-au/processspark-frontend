@@ -543,11 +543,6 @@ export function navCards(lang: Locale): NavCard[] {
   }));
 }
 
-/** Products in the footer's Solutions column. */
-export function footerProducts(lang: Locale): ProductView[] {
-  return products(lang).filter((p) => !hiddenFromMenus.includes(p.id));
-}
-
 /** The six decorative tags floating in the home hero. */
 export function heroTags(lang: Locale): { icon: IconName; text: string }[] {
   return structure.heroTagIcons.map((icon, i) => ({

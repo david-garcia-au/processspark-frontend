@@ -365,21 +365,12 @@ html body .mobile-nav .mobile-subnav a[aria-current="page"] {
 
 /* Footer columns ------------------------------------------------------------ */
 .site-footer-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.2fr) minmax(0, .9fr);
 }
 .site-footer-nav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
-}
-.site-footer-solutions {
-  display: block;
-  columns: 2;
-  column-gap: 40px;
-}
-.site-footer-solutions li {
-  break-inside: avoid;
-  padding-bottom: 12px;
 }
 html body .site-footer .site-footer-title a {
   color: inherit;
@@ -394,11 +385,8 @@ html body .site-footer .site-footer-title a:hover {
     grid-template-columns: 1fr 1fr;
     gap: 40px 48px;
   }
-  .site-footer-about,
   .site-footer-nav {
     grid-column: 1 / -1;
-  }
-  .site-footer-nav {
     order: 2;
   }
 }
@@ -409,9 +397,6 @@ html body .site-footer .site-footer-title a:hover {
   .site-footer-nav {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .site-footer-solutions {
-    columns: 1;
   }
 }
 

@@ -1,5 +1,5 @@
 import { HeaderBar } from "@/components/header-bar";
-import { architectureMenus, siteRoute, solutionGroups } from "./architecture";
+import { architectureMenus, localized, resourceEntries, siteRoute } from "./architecture";
 import { Footer } from "@/components/footer";
 import { ConsentBanner } from "@/components/consent-banner";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -30,17 +30,18 @@ export function SiteNavigation({ lang = "en", page = "home", path, hasContact }:
 
 export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
   const dict = getDictionary(lang);
-  const text = (pair: [string, string]) => pair[lang === "es" ? 1 : 0];
-  const explore = (["/platform", "/services"] as const).map((href, i) => ({
-    label: text(([["Platform", "Plataforma"], ["Services", "Servicios"]] as [string, string][])[i]), href: siteRoute(lang, href),
-  }));
-  const solutions = solutionGroups.slice(0, 5).flatMap((group) => group.entries)
-    .map((entry) => ({ id: entry.id, label: text(entry.name), href: siteRoute(lang, entry.path!) }));
+  const link = (name: [string, string], path: string) => ({ label: localized(lang, name), href: siteRoute(lang, path) });
+  const explore = [
+    link(["Platform", "Plataforma"], "/platform"),
+    link(["Solutions", "Soluciones"], "/solutions"),
+    link(["Services", "Servicios"], "/services"),
+  ];
+  const resources = resourceEntries.map((entry) => link(entry.name, entry.path!));
   return (
     <Footer
       lang={lang}
       copy={dict.footer}
-      navigation={{ explore, solutions }}
+      navigation={{ explore, resources }}
       switcherCopy={dict.languageSwitcher}
       brandLabel={dict.common.brandLabel}
       page={page}

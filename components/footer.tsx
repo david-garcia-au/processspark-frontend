@@ -11,9 +11,8 @@ import {
 import type { Dictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { PhoneCards } from "@/components/phone-cards";
-import { footerProducts, industries } from "@/lib/catalogue";
+import { industries } from "@/lib/catalogue";
 import { site, socialLinks } from "@/lib/site";
-import { resourceCopy } from "@/lib/resources/copy";
 
 const socialIcons = {
   linkedin: Linkedin,
@@ -30,7 +29,7 @@ type FooterProps = {
   page?: PageId;
   /** Locale-less path of this exact page, when it is not the page's root. */
   path?: string;
-  navigation?: { explore: { label: string; href: string }[]; solutions: { id: string; href: string; label: string }[] };
+  navigation: Record<"explore" | "resources", { label: string; href: string }[]>;
 };
 
 export function Footer({
@@ -82,15 +81,7 @@ export function Footer({
           <div>
             <h2 className="site-footer-title">{copy.exploreHeading}</h2>
             <ul className="site-footer-links">
-              {navigation?.explore.map(item => <li key={item.href}><SiteLink href={item.href}>{item.label}</SiteLink></li>)}
-              <li>
-                <SiteLink
-                  href={localePath(lang, "/demos")}
-                  aria-current={current(localePath(lang, "/demos"))}
-                >
-                  {copy.links.seeItInAction}
-                </SiteLink>
-              </li>
+              {navigation.explore.map((item) => <li key={item.href}><SiteLink href={item.href} aria-current={current(item.href)}>{item.label}</SiteLink></li>)}
               <li>
                 <SiteLink
                   href={localePath(lang, "/problems")}
@@ -110,19 +101,6 @@ export function Footer({
                   aria-current={current(localePath(lang, "/about"))}
                 >
                   {copy.links.about}
-                </SiteLink>
-              </li>
-              <li>
-                <SiteLink
-                  href={localePath(lang, "/resources")}
-                  aria-current={current(localePath(lang, "/resources"))}
-                >
-                  {copy.links.resources}
-                </SiteLink>
-              </li>
-              <li>
-                <SiteLink href={localePath(lang, "/resources/downloads")} aria-current={current(localePath(lang, "/resources/downloads"))}>
-                  {resourceCopy[lang].downloads}
                 </SiteLink>
               </li>
               <li>
@@ -151,13 +129,13 @@ export function Footer({
           </div>
           <div>
             <h2 className="site-footer-title">
-              <SiteLink href={localePath(lang, "/solutions")}>
-                {copy.solutionsHeading}
+              <SiteLink href={localePath(lang, "/resources")}>
+                {copy.resourcesHeading}
               </SiteLink>
             </h2>
-            <ul className="site-footer-links site-footer-solutions">
-              {(navigation?.solutions ?? footerProducts(lang).map(item => ({ ...item, label: item.shortName }))).map((item) => (
-                <li key={item.id}>
+            <ul className="site-footer-links">
+              {navigation.resources.map((item) => (
+                <li key={item.href}>
                   <SiteLink href={item.href} aria-current={current(item.href)}>
                     {item.label}
                   </SiteLink>
