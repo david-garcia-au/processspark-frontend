@@ -1,5 +1,6 @@
 import { ImpactSplit } from "./ImpactSplit";
-import { quotationImpact, manufacturingImpact } from "./marketing-page-content";
+import { quotationImpact, manufacturingImpact, quotationTrace } from "./marketing-page-content";
+import { QuoteTrace } from "./quote-visuals";
 import { previewPage } from "./architecture";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ClipboardCheck, FileSearch, ScanLine, Workflow } from "lucide-react";
@@ -286,6 +287,13 @@ export const StatementCallToAction: Story = {
   render: (args, ctx) => {
     const c = marketingContent(locale(args, ctx.globals));
     return <CTABanner {...c.statement} description={subheading(args, c.statement.description)} variant="statement" tone="light" />;
+  },
+};
+
+export const TraceablePrice: Story = {
+  render: (args, ctx) => {
+    const c = quotationTrace(locale(args, ctx.globals));
+    return <QuoteTrace {...c} description={subheading(args, c.description)} />;
   },
 };
 

@@ -152,6 +152,7 @@ export function Hero({
   image,
   illustration,
   overview,
+  visual,
   visualGradient,
   tone = "dark",
   variant = "wide",
@@ -162,6 +163,8 @@ export function Hero({
   image?: ImageAsset;
   illustration?: IllustrationScene;
   overview?: IllustrationOverviewData;
+  /** Page-specific composition, used instead of an image or preset scene. */
+  visual?: ReactNode;
   visualGradient?: IllustrationGradient;
   variant?: "wide" | "contained" | "compact" | "gradient";
 }) {
@@ -173,7 +176,7 @@ export function Hero({
         {description && <p className="psds-lead psds-subheading">{description}</p>}
         <Actions actions={actions} dark={tone === "dark"} />
       </div>
-      {overview ? (
+      {visual ? visual : overview ? (
         <IllustrationOverview {...overview} />
       ) : illustration ? (
         <ProductIllustration scene={illustration} />
@@ -182,7 +185,7 @@ export function Hero({
       )}
     </>
   );
-  const single = !image && !illustration && !overview;
+  const single = !image && !illustration && !overview && !visual;
   return (
     <section className="psds-hero" data-tone={variant === "gradient" ? undefined : tone} data-variant={variant} data-overview={!!overview} data-illustration-gradient={visualGradient} id={id}>
       {variant === "gradient" ? (
@@ -203,6 +206,7 @@ export function FeatureShowcase({
   description,
   image,
   illustration,
+  visual,
   bullets,
   items,
   actions,
@@ -212,6 +216,7 @@ export function FeatureShowcase({
 }: SectionBase & {
   image?: ImageAsset;
   illustration?: IllustrationScene;
+  visual?: ReactNode;
   bullets?: string[];
   items?: CardItem[];
   actions?: Action[];
@@ -254,7 +259,7 @@ export function FeatureShowcase({
           )}
           <Actions actions={actions} dark={tone === "dark"} />
         </div>
-        {illustration ? (
+        {visual ? visual : illustration ? (
           <ProductIllustration scene={illustration} />
         ) : (
           image && <ProductVisual image={image} />

@@ -4,10 +4,12 @@ import { SiteNavigation, SiteFooter, SiteConsent } from "./site-chrome";
 import { DesignTheme, Hero, FeatureShowcase, VisualCards, EditorialList, TabbedShowcase, ProcessSteps, FAQSection, CTABanner, ContactSection, ContactPreview, type Theme } from "./sections";
 import { homepageContent } from "./homepage-content";
 import { ImpactSplit } from "./ImpactSplit";
+import { QuoteTrace } from "./quote-visuals";
 import { DemoShowcase } from "./demo-showcase";
 import { demosFor } from "./demo-placement";
 
 type Section =
+  | { kind: "trace"; props: ComponentProps<typeof QuoteTrace> }
   | { kind: "impact"; props: ComponentProps<typeof ImpactSplit> & { id?: string } }
   | { kind: "feature"; props: ComponentProps<typeof FeatureShowcase> }
   | { kind: "visual"; props: ComponentProps<typeof VisualCards> }
@@ -20,7 +22,10 @@ export type MarketingPageData = {
   beforeDemo?: Section[];
   sections: Section[];
   faq: ComponentProps<typeof FAQSection>;
-  cta: { title: string; description: string };
+  /** Copy for the inline demo; the shared default is used when omitted. */
+  demo?: { title: string; description: string };
+  /** An accent line selects the statement layout instead of the illustrated one. */
+  cta: { title: string; description: string; accent?: string };
 };
 type TemplateProps = { lang: Locale; theme?: Theme; data: MarketingPageData };
 
@@ -51,6 +56,7 @@ function Sections({ sections }: { sections: Section[] }) {
   return <>{sections.map((section, i) => {
     const key = section.props.id ?? i;
     switch (section.kind) {
+      case "trace": return <QuoteTrace key={key} {...section.props} />;
       case "impact": return <ImpactSplit key={key} {...section.props} />;
       case "feature": return <FeatureShowcase key={key} {...section.props} />;
       case "visual": return <VisualCards key={key} {...section.props} />;
@@ -62,12 +68,13 @@ function Sections({ sections }: { sections: Section[] }) {
 }
 
 function ContextDemo({ lang, data }: TemplateProps) {
-  return <DemoShowcase lang={lang} ids={demosFor(data.path)} id="demo" libraryHref={`https://www.processspark.com/${lang}/demos`} />;
+  return <DemoShowcase lang={lang} {...data.demo} ids={demosFor(data.path)} id="demo" libraryHref={`https://www.processspark.com/${lang}/demos`} />;
 }
 
 function EarlyCTA({ lang, data }: TemplateProps) {
   const c = homepageContent(lang);
   const actions = [c.hero.actions[0], { ...c.hero.actions[1], href: "#demo" }];
+  if (data.cta.accent) return <CTABanner {...data.cta} id="discovery" actions={[c.hero.actions[0]]} variant="statement" tone="light" />;
   return <CTABanner {...data.cta} id="discovery" actions={actions} variant="background" backgroundPreset="brand" tone="light" illustration={data.hero.illustration} />;
 }
 

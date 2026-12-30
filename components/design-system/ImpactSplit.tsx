@@ -12,13 +12,14 @@ export type ImpactCopy = {
 };
 
 type Props = { lang: Locale; href: string } & (
-  | { variant: "calculator"; activity: string }
+  | { variant: "calculator"; activity: string; people?: number; maxPeople?: number }
   | { variant: "text"; copy: ImpactCopy }
 );
 
 export function ImpactSplit(props: Props) {
   const es = props.lang === "es";
-  const [people, setPeople] = useState(50);
+  const maxPeople = (props.variant === "calculator" && props.maxPeople) || 200;
+  const [people, setPeople] = useState((props.variant === "calculator" && props.people) || 50);
   const [salary, setSalary] = useState(es ? "30000" : "80000");
   const [hours, setHours] = useState("1");
   const valid = salary !== "" && hours !== "" && +salary >= 0 && +salary <= 10000000 && +hours >= 0 && +hours <= 40;
@@ -31,9 +32,9 @@ export function ImpactSplit(props: Props) {
           <label className="impact-count">
             <span>{es ? "Personas que realizan esta tarea" : "People doing this task"}</span>
             <output>{people}</output>
-            <input type="range" min="0" max="200" value={people} onChange={e => setPeople(+e.target.value)} aria-label={es ? "Personas" : "People"} />
+            <input type="range" min="0" max={maxPeople} value={people} onChange={e => setPeople(+e.target.value)} aria-label={es ? "Personas" : "People"} />
           </label>
-          <div className="impact-scale" aria-hidden="true">{[0,50,100,150,200].map(n => <span key={n}>{n}</span>)}</div>
+          <div className="impact-scale" aria-hidden="true">{[0, .25, .5, .75, 1].map(n => <span key={n}>{Math.round(n * maxPeople)}</span>)}</div>
           <label>{es ? "Salario medio anual por persona (EUR)" : "Average annual salary per person (AUD)"}
             <input type="number" min="0" max="10000000" step="any" value={salary} onChange={e => setSalary(e.target.value)} />
           </label>

@@ -279,6 +279,13 @@
   background: var(--ds-tint);
   box-shadow: 0 0 0 1px var(--ds-line);
 }
+/* Card photo rules must not stretch a portrait inside an illustration. */
+.psds-image-card .psds-illustration-reviewer {
+  width: 58px;
+  aspect-ratio: auto;
+  border-radius: 13px;
+  box-shadow: 0 0 0 1px var(--ds-line);
+}
 .psds-illustration[data-presentation="framed"] .psds-illustration-fragment {
   box-shadow: 0 9px 24px #182c5620, 0 2px 5px #182c5610;
 }

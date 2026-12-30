@@ -1,0 +1,172 @@
+/* Quotation visuals. Colours, radii and type roles come from the .psds tokens. */
+.qv-paper {
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  border-radius: var(--ds-card-radius);
+}
+.psds .qv-paper p { color: inherit; }
+.qv-reviewer {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-view-box: inset(5% 19% 50% 52%);
+}
+.psds .qv-review {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--ds-small);
+  font-weight: var(--ds-label-weight);
+}
+
+/* Hero: the email sits behind the draft that answers it. */
+.psds-hero:has(.qv-hero) { overflow: clip; }
+.qv-hero {
+  display: grid;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+}
+.qv-email {
+  width: 88%;
+  padding: 24px 26px 56px;
+  display: grid;
+  gap: 12px;
+  background: color-mix(in srgb, var(--ds-brand) 14%, white);
+}
+.psds .qv-email p { font-size: .9375rem; line-height: 1.6; }
+.psds .qv-email .qv-email-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ds-brand-ink);
+}
+.qv-email mark {
+  color: inherit;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ds-accent) 30%, white);
+  border-radius: 3px;
+  padding: 1px 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.qv-draft {
+  width: 84%;
+  justify-self: end;
+  margin-top: -36px;
+  padding: 22px 26px;
+  box-shadow: 0 24px 56px rgb(2 8 30 / .42);
+}
+.psds .qv-draft .qv-draft-title { font-weight: 700; }
+.qv-draft dl { margin: 8px 0 16px; }
+.qv-draft dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--ds-line);
+  font-size: var(--ds-small);
+}
+.qv-draft dt { color: var(--ds-muted); }
+.qv-draft dd { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qv-draft .qv-total { border-bottom: 0; font-size: 1.125rem; }
+.qv-draft .qv-total dt { color: inherit; font-weight: 700; }
+
+/* The sum. Four figures across, each standing on its own source. */
+.qv-sheet {
+  background: linear-gradient(120deg, var(--ds-tint), color-mix(in srgb, var(--ds-brand) 13%, white));
+  border-radius: var(--ds-radius);
+  padding: var(--ds-panel-padding);
+}
+.psds .qv-item { color: var(--ds-ink); font-weight: var(--ds-label-weight); }
+.qv-sum {
+  display: grid;
+  grid-template-columns: .8fr 1.25fr 1fr 1.45fr;
+  margin: 28px 0 0;
+}
+.qv-term { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.qv-term dt { color: var(--ds-muted); font-size: var(--ds-small); }
+.qv-term dd { margin: 0; }
+.qv-figure {
+  position: relative;
+  font-size: clamp(1.75rem, 3.7vw, 3.25rem);
+  font-weight: var(--ds-heading-weight);
+  letter-spacing: -.04em;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.qv-operator {
+  position: absolute;
+  right: calc(100% + .32em);
+  color: var(--ds-muted);
+  font-weight: var(--ds-body-weight);
+}
+.qv-term[data-result="true"] .qv-figure { color: var(--ds-brand); }
+.qv-source {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 52px 28px 0 0;
+  font-size: var(--ds-small);
+  line-height: 1.5;
+  color: var(--ds-muted);
+}
+.qv-source::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  height: 32px;
+  border-left: 2px solid var(--ds-brand);
+}
+.qv-source svg { color: var(--ds-brand); }
+.qv-source strong { display: block; color: var(--ds-ink); font-size: var(--ds-body); }
+.qv-sheet figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--ds-ink) 16%, transparent);
+  font-size: var(--ds-small);
+}
+
+.qv-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 14% center;
+  border-radius: var(--ds-radius);
+}
+
+/* On a phone the sum is set out as you would write it by hand. */
+@media (max-width: 760px) {
+  .qv-sum { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .qv-term {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: baseline;
+    padding-block: 14px;
+  }
+  .qv-term dt { grid-area: 1 / 1; color: var(--ds-ink); font-weight: var(--ds-label-weight); }
+  .qv-figure { grid-area: 1 / 2; font-size: clamp(1.375rem, 7vw, 1.75rem); }
+  .qv-source { grid-area: 2 / 1 / 3 / 3; padding: 2px 0 0; }
+  .qv-source::before, .qv-source svg { display: none; }
+  .qv-source strong { display: inline; font-size: inherit; margin-right: .4em; }
+  .qv-term[data-result="true"] { border-top: 2px solid var(--ds-ink); }
+  .qv-sheet figcaption { margin-top: 10px; }
+}
+@media (max-width: 540px) {
+  .qv-email, .qv-draft { width: 95%; padding-inline: 18px; }
+  .qv-draft dl > div { gap: 12px; }
+}

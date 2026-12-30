@@ -1,13 +1,16 @@
 import { createElement } from "react";
-import { ClipboardCheck, FileSearch, ScanLine, Workflow } from "lucide-react";
+import { ClipboardCheck, Mail, Tags, UserRoundCheck } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { controlPattern, industriesForProduct, product, productsByGroup, problemsForProduct } from "@/lib/catalogue";
+import { product } from "@/lib/catalogue";
 import { manufacturingPageCopy } from "@/lib/i18n/manufacturing-page";
 import { productFaq } from "@/lib/faq";
+import { quotesDemo } from "@/lib/quotes-demo";
 import { illustration } from "./illustration-content";
 import { marketingContent } from "./marketing-content";
 import { visuals } from "./examples";
 import { previewPage, previewRoute } from "./architecture";
+import type { IllustrationScene } from "./product-illustration";
+import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
 import type { ImageAsset, ShowcaseTab } from "./sections";
 import type { MarketingPageData } from "./marketing-page-template";
 
@@ -19,7 +22,7 @@ function destination(lang: Locale, path: string) {
 }
 
 export function quotationImpact(lang: Locale) {
-  return { variant: "calculator" as const, lang, href: "#contact", activity: lang === "es"
+  return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: lang === "es"
     ? "Estima el valor del tiempo que tu equipo podría dedicar a los clientes al automatizar la preparación de ofertas. Ajusta los valores de ejemplo."
     : "Estimate the value of time your team could spend with customers by automating quote preparation. Adjust the example figures to match your team." };
 }
@@ -40,75 +43,159 @@ export function manufacturingImpact(lang: Locale) {
   } };
 }
 
+export function quotationTrace(lang: Locale) {
+  return lang === "es" ? {
+    lang, title: "Cada precio muestra de dónde sale.",
+    description: "Los borradores siguen tus reglas de precios, sin cifras que adivinar. Tu equipo puede comprobar cada dato con su origen antes de enviar la oferta.",
+  } : {
+    lang, title: "Every price shows where it came from.",
+    description: "Drafts follow your pricing rules, so there is no guesswork to unpick. Your team can check each figure against its source before the quote goes out.",
+  };
+}
+
+/** Scenes for the quotation page. Figures and names follow lib/quotes-demo.ts. */
+function quotationScenes(lang: Locale) {
+  const es = lang === "es";
+  const t = (en: string, spanish: string) => es ? spanish : en;
+  const demo = quotesDemo[lang];
+  const item = product(lang, "quotes-rfqs");
+  const net = demo.draft.line.net;
+  return {
+    sorting: {
+      title: t("RFQ sorting", "Clasificación de solicitudes"), palette: "blue",
+      source: { label: t("Incoming email", "Correo recibido"), value: demo.email.subject, icon: "mail" },
+      panel: { title: t("AI classification", "Clasificación con IA"), rows: [
+        { label: t("Type", "Tipo"), value: t("Quote request", "Solicitud"), tone: "info" },
+        { label: t("Forwarded to", "Enviado a"), value: t("Sales", "Ventas"), tone: "info" },
+      ] },
+      outcome: { title: t("Added to the RFQ dashboard", "Añadida al panel de solicitudes"), description: t("Your sales team is notified.", "Tu equipo comercial recibe un aviso."), status: "neutral" },
+    },
+    waiting: {
+      title: t("Open RFQs", "Solicitudes abiertas"), palette: "blue",
+      source: { label: t("Ask", "Pregunta"), value: item.prompt.question, icon: "document" },
+      panel: { title: demo.inbox.title, rows: [
+        { label: demo.company, value: demo.statuses.ready, tone: "attention" },
+        { label: demo.rows[0].customer, value: demo.statuses.sent, tone: "info" },
+        { label: demo.rows[1].customer, value: demo.statuses.order, tone: "success" },
+      ] },
+      outcome: { title: t("One draft needs approval", "Un borrador pendiente de aprobar"), description: demo.company, status: "attention" },
+    },
+    test: {
+      title: t("Past quote check", "Prueba con una oferta pasada"), palette: "blue",
+      source: { label: t("Past quote", "Oferta pasada"), value: demo.draft.line.item, icon: "document" },
+      panel: { title: t("Price check", "Comprobación del precio"), rows: [
+        { label: t("Quoted by your team", "Ofertado por tu equipo"), value: net },
+        { label: t("New draft", "Borrador nuevo"), value: net },
+        { label: t("Difference", "Diferencia"), value: t("A$0.00", "0,00 €"), tone: "success" },
+      ] },
+      outcome: { title: t("The prices match", "Los precios coinciden"), description: t("Move on to the next past quote.", "Pasa a la siguiente oferta."), status: "success" },
+    },
+    estimate: {
+      title: t("Estimating", "Presupuestos"), palette: "blue",
+      source: { label: t("Enquiry", "Consulta"), value: t("Work with no price list", "Trabajo sin tarifa"), icon: "document" },
+      panel: { title: t("First-draft estimate", "Primer presupuesto"), rows: [
+        { label: t("Similar jobs", "Trabajos parecidos"), value: t("Found", "Encontrados"), tone: "info" },
+        { label: t("Costs", "Costes"), value: t("From past jobs", "Del histórico"), tone: "info" },
+        { label: t("Assumptions", "Supuestos"), value: t("Listed", "Enumerados"), tone: "info" },
+      ] },
+      outcome: { title: t("Your estimator decides", "Decide quien presupuesta"), description: t("Review every assumption.", "Revisa cada supuesto."), status: "neutral" },
+    },
+    portal: {
+      title: t("Customer portal", "Portal de clientes"), palette: "blue",
+      source: { label: t("Customer", "Cliente"), value: demo.company, icon: "mail" },
+      panel: { title: t("Order PO-4471", "Pedido PO-4471"), rows: [
+        { label: t("Order", "Pedido"), value: t("Confirmed", "Confirmado"), tone: "success" },
+        { label: t("Delivery", "Entrega"), value: t("Scheduled", "Programada"), tone: "info" },
+        { label: t("Invoice", "Factura"), value: t("Not issued yet", "Sin emitir"), tone: "attention" },
+      ] },
+      outcome: { title: t("Customers can look it up", "El cliente lo consulta"), description: t("Read from your own systems.", "Datos de tus propios sistemas."), status: "neutral" },
+    },
+  } satisfies Record<string, IllustrationScene>;
+}
+
 export function quotationContent(lang: Locale): MarketingPageData {
   const es = lang === "es";
   const t = (en: string, spanish: string) => es ? spanish : en;
   const path = "/solutions/quotes-rfqs";
   const item = product(lang, "quotes-rfqs");
   const copy = getDictionary(lang).productPage;
-  const pattern = controlPattern(lang, item.control);
-  const group = productsByGroup(lang).find(g => g.id === item.group)!;
-  const related = [...new Set([...item.related, ...group.products.filter(p => p.id !== item.id).map(p => p.id)])].map(id => product(lang, id));
+  const scenes = quotationScenes(lang);
+  const relatedCards = ([
+    ["estimating-bids", scenes.estimate, "neutral"],
+    ["customer-portal", scenes.portal, "brand"],
+    ["invoice-bookkeeping", illustration("invoice", lang), "warm"],
+  ] as const).map(([id, scene, backgroundPreset]) => {
+    const related = product(lang, id);
+    return {
+      title: related.shortName, description: related.oneLine, illustration: scene, backgroundPreset,
+      link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, related.href) },
+    };
+  });
   return {
     path,
     hero: {
       title: t("Turn RFQs into quotations, ready for your review.", "Convierte solicitudes en ofertas listas para revisar."),
-      description: item.lead,
-      illustration: illustration("quotation", lang),
-      visualGradient: "blue-navy",
+      description: t(
+        "Our quotation software reads each request, prices it from your price list and customer discounts, and drafts the reply. Your team makes the final call.",
+        "Nuestro software de presupuestos lee cada solicitud, calcula el precio con tu tarifa y los descuentos del cliente y redacta la respuesta. Tu equipo tiene la última palabra."),
+      visual: createElement(QuoteHeroVisual, { lang }),
     },
-    beforeDemo: [{
-      kind: "visual", props: {
-        variant: "editorial", cardAccent: "gradient", tone: "light",
-        title: t("From incoming enquiries to priced quotations.", "De la solicitud a la oferta valorada."),
-        items: [
-          { title: t("Identify incoming RFQs and route them to sales.", "Identifica las solicitudes de oferta y envíalas a ventas."), illustration: illustration("email", lang) },
-          { title: t("Price the requested items using your catalogue.", "Aplica los precios de tu catálogo a los artículos solicitados."), illustration: illustration("quotation", lang) },
-          { title: t("Check prices before accepting the order.", "Comprueba los precios antes de aceptar el pedido."), image: { ...visuals.order, alt: t("Customer order price checks", "Comprobación de precios del pedido") } },
-        ],
-      },
-    }],
+    beforeDemo: [{ kind: "trace", props: { ...quotationTrace(lang), id: "capabilities" } }],
+    demo: {
+      title: t("Follow one RFQ from inbox to order.", "Sigue una solicitud desde el correo hasta el pedido."),
+      description: t("Step into Matt’s role: open the request, check the draft and send the quote.", "Ponte en el lugar de Matt: abre la solicitud, revisa el borrador y envía la oferta."),
+    },
+    cta: {
+      title: t("Your team knows the customer.", "Tu equipo conoce al cliente."),
+      accent: t("Let the draft do the arithmetic.", "Deja que el borrador haga las cuentas."),
+      description: copy.contactText,
+    },
     sections: [
+      { kind: "tabs", props: {
+        title: t("Keep every RFQ moving.", "Que ninguna solicitud se quede parada."),
+        description: t("RFQ automation helps before the quote is written and after the order comes back.", "La automatización ayuda antes de redactar la oferta y también cuando llega el pedido."),
+        variant: "pill", tone: "tint", visualBackground: "varied",
+        tabs: [
+          { label: t("Sort requests", "Clasificar"), title: t("Get RFQs to sales without the forwarding.", "Las solicitudes llegan a ventas sin reenvíos."),
+            description: t("AI separates quote requests from the rest of the inbox, forwards them to sales and adds them to one dashboard.", "La IA separa las solicitudes de oferta del resto del correo, las envía a ventas y las añade a un único panel."),
+            illustration: scenes.sorting, gradient: "blue" },
+          { label: t("See what’s waiting", "Ver pendientes"), title: t("Know which customers still need an answer.", "Sabrás qué clientes esperan respuesta."),
+            description: t("Ask in plain English. See which drafts need approval, which quotes have gone out and which became orders.", "Pregunta con tus palabras. Consulta qué borradores faltan por aprobar, qué ofertas se han enviado y cuáles son ya pedidos."),
+            illustration: scenes.waiting, gradient: "soft-navy" },
+          { label: t("Check the order", "Comprobar el pedido"), title: t("Catch a price difference before you accept.", "Detecta diferencias de precio antes de aceptar."),
+            description: t("When the purchase order arrives, its prices are compared with your catalogue and the differences are marked for your team.", "Cuando llega el pedido, sus precios se comparan con tu catálogo y las diferencias quedan marcadas para tu equipo."),
+            image: { ...visuals.order, alt: t("ProcessSpark order check showing a purchase order price of €69.20 against a catalogue price of €191.74", "Comprobación de un pedido en ProcessSpark: 69,20 € en el pedido frente a 191,74 € en el catálogo"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, gradient: "blue-grey" },
+        ],
+      } },
       { kind: "feature", props: {
-        id: "capabilities", title: t("Quotation software for your sales team.", "Software de presupuestos para tu equipo comercial."),
-        description: item.oneLine, bullets: item.covers,
-        image: { ...visuals.quote, alt: t("Actual ProcessSpark email classification workflow", "Flujo real de clasificación de correos en ProcessSpark"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" },
-        tone: "light",
+        id: "first-step",
+        title: t("Start with one inbox. Prove it on past quotes.", "Empieza con un buzón. Compruébalo con ofertas pasadas."),
+        description: t("You see the prices match before anything new goes to a customer.", "Verás que los precios coinciden antes de enviar nada nuevo a un cliente."),
+        illustration: scenes.test,
+        items: [
+          { title: t("Pick one channel", "Elige un canal"), description: t("RFQ emails are a good place to begin.", "Los correos con solicitudes son un buen comienzo.") },
+          { title: t("Share your rules", "Comparte tus reglas"), description: t("Your price list and discounts need to be written down somewhere the system can read.", "Tu tarifa y tus descuentos deben estar escritos en un lugar que el sistema pueda leer.") },
+          { title: t("Test past quotes", "Prueba ofertas pasadas"), description: t("Compare new drafts with prices you have already sent.", "Compara los borradores con precios que ya has enviado.") },
+          { title: t("Keep approval", "Mantén la aprobación"), description: t("Your staff approve every quote before it is sent.", "Tu equipo aprueba cada oferta antes de enviarla.") },
+        ].map((entry, i) => ({ ...entry, icon: createElement([Mail, Tags, ClipboardCheck, UserRoundCheck][i], { size: 22, "aria-hidden": true }) })),
       } },
       { kind: "impact", props: quotationImpact(lang) },
       { kind: "feature", props: {
-        title: t("Built around your team and your sales process.", "Adaptado a tu equipo y a tus procesos comerciales."),
-        description: problemsForProduct(lang, item.id).map(p => p.statement + " " + p.change).join(" "),
-        illustration: illustration("quotation", lang),
-        items: [
-          { title: copy.controlHeading, description: pattern.title.replace(/[.!?]$/, "") + ". " + item.controlText },
-          { title: copy.whoForHeading, description: item.whoFor },
-          { title: copy.firstStepHeading, description: item.firstStep },
-          { title: copy.goodToKnowHeading, description: item.goodToKnow.join(" ") },
-        ].map((entry, i) => ({ ...entry, icon: createElement([ClipboardCheck, Workflow, ScanLine, FileSearch][i], { size: 22, "aria-hidden": true }) })),
+        title: t("Quotation software for manufacturers and distributors.", "Software de presupuestos para fabricantes y distribuidores."),
+        description: t("A good fit if you price from a tariff and customer discounts, including wholesalers and industrial suppliers.", "Encaja si calculas con una tarifa y descuentos por cliente, también en mayoristas y proveedores industriales."),
+        visual: createElement(QuoteDispatchPhoto, { lang }),
+        actions: [
+          { label: t("Explore manufacturing", "Explorar fabricación"), href: destination(lang, "/industries/manufacturing") },
+          { label: t("Read the RFQ guide", "Leer la guía de ofertas"), href: destination(lang, "/resources/articles/automate-rfqs") },
+        ],
+        reverse: true, tone: "tint",
       } },
-      ...industriesForProduct(lang, item.id).filter(({industry}) => industry.id === "manufacturing").map(({ industry, example }): MarketingPageData["sections"][number] => ({
-        kind: "feature", props: {
-          title: t("Quotation automation for manufacturing.", "Automatización de ofertas para fabricación."),
-          description: example,
-          image: { src: "/images/industry-icons/manufacturing-adrian.webp", alt: t("Factory outline and portrait of Adrian, a production worker", "Icono de fábrica y retrato de Adrián, operario de producción"), fit: "contain", background: "illustration", gradient: "blue-grey" },
-          actions: [{ label: t("Explore manufacturing", "Explorar fabricación"), href: destination(lang, industry.href) }],
-          tone: "tint", reverse: true,
-        },
-      })),
       { kind: "visual", props: {
-        title: copy.worksWithHeading, description: item.worksWith, variant: "media-first", cardAccent: "none",
-        items: related.map(p => ({
-          title: p.shortName, description: p.oneLine,
-          illustration: illustration(p.id === "invoice-bookkeeping" ? "invoice" : p.id === "customer-portal" ? "email" : "quotation", lang),
-          backgroundPreset: p.id === "invoice-bookkeeping" ? "warm" : p.id === "customer-portal" ? "cool" : "brand",
-          link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, p.href) },
-        })),
-        actions: [{ label: t("Read the RFQ automation guide", "Leer la guía de automatización de ofertas"), href: destination(lang, "/resources/articles/automate-rfqs") }],
+        title: t("Works alongside your quotes.", "Funciona junto a tus ofertas."), description: item.worksWith,
+        variant: "media-first", cardAccent: "none", tone: "light", items: relatedCards,
       } },
     ],
     faq: { title: copy.faq.heading, items: productFaq(copy.faq, item) },
-    cta: { title: t("Spend less time preparing quotations.", "Dedica menos tiempo a preparar ofertas."), description: copy.contactText },
   };
 }
 
