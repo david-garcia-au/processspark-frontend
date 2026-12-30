@@ -52,7 +52,7 @@ function BatchTrace({ lang }: VisualProps) {
         <div className="sv-trace-jobs">
           {jobs.map((job) => (
             <div key={job.customer}>
-              <p><strong>{job.customer}</strong>{t(`${job.units.length} units`, `${job.units.length} unidades`)}</p>
+              <p><strong>{t(job.customer, job.customer)}</strong>{t(`${job.units.length} units`, `${job.units.length} unidades`)}</p>
               <ul>
                 {job.units.map((n) => <li key={n} className="sv-plate" data-open={n === 42}>{`PS100-00${n}`}</li>)}
               </ul>
@@ -102,7 +102,7 @@ export function productionTracking(lang: Locale): SolutionPageSpec {
           label: t("Plan the job", "Planificar"), title: t("Find out what’s missing before you start.", "Descubre qué falta antes de empezar."),
           description: t("Create jobs from an accepted order. The kitting list shows what is needed and what is in stock, and your team can request the rest.", "Crea órdenes a partir de un pedido aceptado. La lista de piezas muestra qué hace falta y qué hay en stock, y tu equipo puede pedir el resto."),
           illustration: scene(
-            ["Harbour Water", t("customer order", "pedido de cliente"), "document"],
+            [t("Harbour Water", "Harbour Water"), t("customer order", "pedido de cliente"), "document"],
             [t("Parts for 6 pump skids", "Piezas para 6 equipos"), [t("Frame", "Bastidor"), t("6 in stock", "6 en stock"), "success"], [t("Motor", "Motor"), t("6 in stock", "6 en stock"), "success"], [t("Pump seals", "Juntas"), t("0 in stock", "0 en stock"), "attention"]],
             [t("Pump seals requested", "Juntas solicitadas"), t("Before the job is released.", "Antes de lanzar la orden."), "attention"],
             "matt", t("Please supply *6 pump skids*. We need them on site by *30\u00a0April*.", "Necesitamos *6 equipos de bombeo* en planta antes del *30 de abril*.")),

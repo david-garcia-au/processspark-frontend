@@ -20,7 +20,7 @@ function Hero({ lang }: VisualProps) {
 function TwelveClients({ lang }: VisualProps) {
   const t = translator(lang);
   const clients: [string, string, boolean?][] = [
-    ["Harbour Café", t("Complete", "Completo")], ["Moreno Joinery", t("Complete", "Completo")], ["Bright Dental", t("Complete", "Completo")],
+    [t("Harbour Café", "Harbour Café"), t("Complete", "Completo")], ["Moreno Joinery", t("Complete", "Completo")], ["Bright Dental", t("Complete", "Completo")],
     ["Oakline", t("Bank statement missing", "Falta el extracto"), true], ["Vega Studio", t("Complete", "Completo")], ["Peak Cycles", t("Reminded today", "Recordatorio hoy")],
     ["Alder Farm", t("Complete", "Completo")], ["Nova Print", t("Complete", "Completo")], ["Costa Foods", t("Reminded today", "Recordatorio hoy")],
     ["Ridge Electrical", t("Complete", "Completo")], ["Luna Florist", t("No reply in 9 days", "9 días sin responder"), true], ["Marsh Auto", t("Complete", "Completo")],

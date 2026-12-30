@@ -36,7 +36,7 @@ export function IndustriesHub({ lang = "en", theme }: PageProps) {
         description={t("Orders come in by email, jobs move on paper, and the person who knows where everything is has gone to lunch.", "Los pedidos llegan por correo, los trabajos se mueven en papel y quien sabe dónde está todo se ha ido a comer.")}
         bullets={[t("Quotes out the same day, checked by your team", "Ofertas el mismo día, revisadas por tu equipo"), t("Every job visible without walking the floor", "Cada trabajo a la vista, sin recorrer la planta"), t("Defects recorded, held and followed up", "Defectos registrados, retenidos y con seguimiento")]}
         visual={<StoryScene story={scene(
-          ["Harbour Water", t("on the phone", "por teléfono"), "workflow"],
+          [t("Harbour Water", "Harbour Water"), t("on the phone", "por teléfono"), "workflow"],
           [t("Job for 6 pump skids", "Orden de 6 equipos de bombeo"), [t("Finished", "Terminados"), "3", "success"], [t("On the bench", "En el puesto"), "2", "info"], [t("On hold", "Retenido"), "1", "attention"]],
           [t("Sarah answers on the first call", "Sarah responde a la primera"), t("Five on Friday, one to confirm.", "Cinco el viernes y uno por confirmar."), "success"],
           "sarah", t("Will *all six* be ready *by Friday*?", "¿Estarán *los seis* *el viernes*?"))} />}

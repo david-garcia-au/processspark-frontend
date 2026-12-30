@@ -58,6 +58,7 @@ const trade: [RegExp, string][] = [
   [/\b300 mm\b/g, "12-inch"], [/\b50 mm\b/g, "2-inch"], [/(\d) m × /g, "$1 ft × "],
   [/\b182 °C/g, "360 °F"], [/\b29 °C/g, "84 °F"], [/\b5 °C/g, "41 °F"], [/\b78 °C/g, "172 °F"], [/\b70 °C/g, "158 °F"],
   [/\b4\.1 bar\b/g, "59 psi"], [/\b5\.0 to 6\.5 bar\b/g, "73 to 94 psi"], [/\b6\.2 bar\b/g, "90 psi"], [/Pressure \*6\.2\*/g, "Pressure *90*"], [/\b7 bar\b/g, "100 psi"],
+  [/\bin Madrid\b/g, "in Ohio"],
   [/L\. Tran, 3\/5/g, "L. Tran, 5/3"],
   [/\bprincipal contractor\b/g, "general contractor"], [/\bprogress claims\b/g, "progress billings"], [/\bprogress claim\b/g, "progress billing"],
   [/(\d%) retention\b/g, "$1 retainage"], [/\bpractical completion\b/g, "substantial completion"],

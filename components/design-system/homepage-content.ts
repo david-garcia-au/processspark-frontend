@@ -117,7 +117,7 @@ function teamStories(lang: Lang): Story[] {
       ["NCR-0587", [t("Part", "Pieza"), t("VB-50 valve body", "Cuerpo de válvula VB-50"), "info"], [t("Risk", "Riesgo"), t("Leak", "Fuga"), "attention"], [t("Held for testing", "Retenidas para prueba"), t("Last 40 bodies", "Últimos 40 cuerpos"), "attention"]],
       [t("Production finds the cause", "Producción busca la causa"), t("Due 28 November.", "Antes del 28 de noviembre."), "attention"],
       "zoe", t("There’s a *scratch on the sealing face*. *Two in a row*.", "Hay un *arañazo en la superficie de cierre*. *Dos seguidas*.")),
-    scene(["Harbour Water", t("on the phone", "por teléfono"), "workflow"],
+    scene([t("Harbour Water", "Harbour Water"), t("on the phone", "por teléfono"), "workflow"],
       [t("Job for 6 pump skids", "Orden de 6 equipos de bombeo"), [t("Finished", "Terminados"), "3", "success"], [t("On the bench", "En el puesto"), "2", "info"], [t("On hold", "Retenido"), "1", "attention"]],
       [t("One unit needs a decision", "Un equipo espera decisión"), t("Ben can answer without walking the floor.", "Ben responde sin recorrer el taller."), "attention"],
       "matt", t("When will *our pumps* be ready?", "¿Cuándo estarán *nuestras bombas*?")),

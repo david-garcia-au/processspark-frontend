@@ -19,7 +19,7 @@ function Hero({ lang }: VisualProps) {
 function OldSpreadsheet({ lang }: VisualProps) {
   const t = translator(lang);
   const rows = [
-    ["Harbour Water", "6", t("12 Apr", "12 abr"), "0.85"],
+    [t("Harbour Water", "Harbour Water"), "6", t("12 Apr", "12 abr"), "0.85"],
     ["Westline", "3", t("ASK LIAM", "PREGUNTAR A LIAM"), "1.10"],
     ["Brookvale Foods", "12", t("9 Apr", "9 abr"), "#REF!"],
     ["Hillcrest Water", "8", t("soon", "pronto"), "#REF!"],

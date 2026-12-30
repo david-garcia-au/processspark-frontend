@@ -32,10 +32,10 @@ function WeekPlan({ lang }: VisualProps) {
   const t = translator(lang);
   const days = [t("Mon", "Lun"), t("Tue", "Mar"), t("Wed", "Mié"), t("Thu", "Jue"), t("Fri", "Vie")];
   const rows: { name: string; blocks: Block[] }[] = [
-    { name: "Marcus", blocks: [{ from: 1, to: 4, label: "Harbour Water", kind: "a" }, { from: 4, to: 6, label: t("On leave", "Vacaciones"), kind: "leave" }] },
+    { name: "Marcus", blocks: [{ from: 1, to: 4, label: t("Harbour Water", "Harbour Water"), kind: "a" }, { from: 4, to: 6, label: t("On leave", "Vacaciones"), kind: "leave" }] },
     { name: "Noah", blocks: [{ from: 1, to: 6, label: "Westline", kind: "b" }] },
-    { name: "Liam", blocks: [{ from: 1, to: 3, label: "Westline", kind: "b" }, { from: 5, to: 6, label: "Harbour Water", kind: "a" }] },
-    { name: t("Nobody yet", "Sin asignar"), blocks: [{ from: 4, to: 5, label: "Harbour Water", kind: "gap" }] },
+    { name: "Liam", blocks: [{ from: 1, to: 3, label: "Westline", kind: "b" }, { from: 5, to: 6, label: t("Harbour Water", "Harbour Water"), kind: "a" }] },
+    { name: t("Nobody yet", "Sin asignar"), blocks: [{ from: 4, to: 5, label: t("Harbour Water", "Harbour Water"), kind: "gap" }] },
   ];
   return (
     <Exhibit
