@@ -139,6 +139,14 @@ The `ContextualDemo` adapter now inserts the approved showcase into existing sol
 ### Solution and industry page candidates
 Review `Page templates / Solution` (quotation automation) and `Page templates / Industry` (manufacturing), each with English and Spanish stories. Their data-driven compositions use `marketing-page-template.tsx` and content adapters in `marketing-page-content.ts`. Both share site chrome, the approved Hero, contextual demo, FAQ, illustrated CTA and contact preview. Solution pages focus on one outcome and workflow; industry pages show connected capabilities, jumping to detailed sections including operator competency, with real staging captures where available. Preserve existing catalogue copy, FAQs and article routes; no independent design tokens or new demo scripts. Existing homepage and architecture preview navigation leads to these two stories only, keeping other links unchanged. These are review candidates, not changes to the live Next.js page templates, metadata, structured data or lead form. Confirm both page structures before extending them across the catalogue.
 
+### Homepage redesign (review)
+The homepage shows one idea: ProcessSpark prepares the work and people decide. This replaces the earlier homepage composition notes above. Order: hero, exceptions, business-area tabs, statement CTA, demos, solution index, industries, implementation, FAQ, contact. `homepage-visuals.tsx` holds the four page-specific pieces:
+- `HomeHeroVisual`: one finished job for each promise in the H1, with the person responsible.
+- `ExceptionField`: 38 invoices with one flagged, using `lib/invoice-demo.ts`. These are demo figures, not customer results; keep the note that says so.
+- `SolutionIndex`: the same eight solution destinations as the former card grid, grouped by team.
+- `LeadScale`: the three implementation options on a scale from the customer's team to ProcessSpark.
+The contact section is the only closing CTA. Use `Portrait` for small face crops; it does not rely on `object-view-box`, which Safari and Firefox do not support.
+
 ### Quotation page redesign (review)
 The quotation candidate uses one worked example throughout: the Tandrel RFQ from `lib/quotes-demo.ts`, also played by the inline demo. `quote-visuals.tsx` holds the hero composition (customer email and the draft that answers it) and the traceable price, which is also available as Section patterns / Traceable Price. Update the demo script rather than copying new figures into the page.
 Give each section a different illustration and keep it consistent with the claim beside it. Hero and FeatureShowcase accept a `visual` node for page-specific compositions. In template data, `cta.accent` selects the statement CTA and `demo` overrides the inline demo heading. ImpactSplit accepts `people` and `maxPeople` so its starting example suits the audience.

@@ -2,6 +2,7 @@ import { Calculator, Mail, Tags, UserRoundCheck, type LucideIcon } from "lucide-
 import { Fragment, useId, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { quotesDemo } from "@/lib/quotes-demo";
+import { Portrait } from "./portrait";
 import "./quote-visuals.css";
 
 /** Both visuals tell the same story as the interactive quotation demo, so
@@ -52,13 +53,6 @@ function highlight(text: string, marks: readonly string[]): ReactNode {
   );
 }
 
-function Reviewer() {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="qv-reviewer" src="/images/demo-matt.webp" alt="" width={40} height={40} />
-  );
-}
-
 /** The customer's words on top, the draft that answers them underneath. */
 export function QuoteHeroVisual({ lang }: { lang: Locale }) {
   const demo = quotesDemo[lang];
@@ -82,7 +76,7 @@ export function QuoteHeroVisual({ lang }: { lang: Locale }) {
           {w.answers.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           <div className="qv-total"><dt>{total.label}</dt><dd>{total.value}</dd></div>
         </dl>
-        <p className="qv-review"><Reviewer />{w.review}</p>
+        <p className="qv-review"><Portrait name="matt" />{w.review}</p>
       </div>
     </div>
   );
@@ -129,7 +123,7 @@ export function QuoteTrace({ lang, title, description, id }: {
           </dl>
           <figcaption>
             <span>{w.stock}</span>
-            <span className="qv-review"><Reviewer />{w.approval}</span>
+            <span className="qv-review"><Portrait name="matt" />{w.approval}</span>
           </figcaption>
         </figure>
       </div>

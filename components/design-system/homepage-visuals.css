@@ -1,0 +1,193 @@
+/* Homepage visuals. Colours, radii and type roles come from the .psds tokens. */
+
+/* Hero: one card per job in the headline, stepping down like a list. */
+.hv-jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.hv-jobs li {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  width: 84%;
+  overflow: hidden;
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  box-shadow: 0 18px 44px rgb(2 8 30 / .32);
+}
+.hv-jobs li:nth-child(2) { margin-left: 8%; }
+.hv-jobs li:nth-child(3) { margin-left: 16%; }
+.hv-jobs .ps-portrait { width: 100%; height: 100%; min-height: 124px; border-radius: 0; }
+.hv-jobs li > div { padding: 18px 22px; align-self: center; min-width: 0; }
+.psds .hv-jobs p { color: inherit; font-size: var(--ds-small); line-height: 1.45; }
+.psds .hv-jobs .hv-result {
+  margin-block: 2px 4px;
+  font-size: var(--ds-h3);
+  font-weight: var(--ds-heading-weight);
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.psds .hv-jobs .hv-result[data-alert="true"] { color: #b93e18; }
+.psds .hv-jobs .hv-next { color: var(--ds-muted); }
+
+/* 38 invoices. The flagged one drops a line to its explanation below. */
+.hv-exceptions { --hv-gap: clamp(8px, 1.25vw, 16px); }
+.hv-exceptions h2 span { display: inline-block; }
+@media (min-width: 851px) {
+  .hv-exceptions .psds-section-heading { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+.hv-field {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  gap: var(--hv-gap);
+}
+.hv-field span {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: clamp(3px, .5vw, 6px);
+  background:
+    linear-gradient(currentColor, currentColor) 35.5% 26% / 38% 7% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 50% / 56% 5% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 66% / 56% 5% no-repeat,
+    color-mix(in srgb, var(--ds-brand) 11%, white);
+  color: color-mix(in srgb, var(--ds-brand) 38%, white);
+}
+.hv-field span[data-flagged="true"] {
+  color: white;
+  background-color: var(--ds-accent);
+}
+.hv-field span[data-flagged="true"]::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 10px);
+  left: calc(50% - 1px);
+  height: 36px;
+  border-left: 2px solid var(--ds-accent);
+}
+.hv-outcomes {
+  display: grid;
+  /* The second column starts under the flagged invoice (column 11 of 19). */
+  grid-template-columns: calc((100% + var(--hv-gap)) * 10 / 19) minmax(0, 1fr);
+  margin-top: 56px;
+}
+.hv-outcomes > :first-child { padding-right: var(--ds-gap); }
+.hv-outcomes h3 { font-size: var(--ds-feature-heading); letter-spacing: -.03em; }
+.psds .hv-outcomes > div > p { margin-top: 12px; max-width: 46ch; }
+.psds .hv-outcomes .psds-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: var(--ds-brand-ink);
+  font-weight: var(--ds-label-weight);
+}
+.psds .hv-outcomes .psds-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hv-exception dl { margin: 16px 0 0; }
+.hv-exception dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--ds-line);
+}
+.hv-exception dt { font-weight: var(--ds-label-weight); }
+.hv-exception dt span { display: block; color: var(--ds-muted); font-size: var(--ds-small); font-weight: var(--ds-body-weight); }
+.hv-exception dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.psds .hv-exception .hv-owner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  max-width: none;
+  color: var(--ds-ink);
+  font-size: var(--ds-small);
+  font-weight: var(--ds-label-weight);
+}
+
+/* Solution directory: rules separate the teams, nothing is boxed. */
+.hv-index { border-top: 1px solid var(--ds-line); }
+.hv-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--ds-gap);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--ds-line);
+}
+.hv-group h3 { padding-top: 12px; }
+.hv-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.psds .hv-group a { display: block; height: 100%; padding: 12px 16px; border-radius: 12px; transition: background-color .18s; }
+.psds .hv-group a:hover { background: var(--ds-tint); }
+.hv-group strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ds-brand-ink);
+  font-weight: var(--ds-label-weight);
+  font-size: var(--ds-subheading);
+  line-height: 1.4;
+}
+.hv-group strong svg { margin-top: 4px; }
+.hv-group a > span { display: block; margin-top: 4px; color: var(--ds-muted); }
+
+/* The bar runs from the customer's colour to ours: it shows who leads. */
+.hv-scale {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hv-scale::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--ds-accent), color-mix(in srgb, var(--ds-accent) 40%, white) 38%, color-mix(in srgb, var(--ds-brand) 40%, white) 62%, var(--ds-brand));
+}
+.hv-scale li { padding: 36px var(--ds-gap) 0 0; }
+.psds .hv-scale li > p { margin-top: 10px; }
+.hv-scale h3 { font-size: var(--ds-feature-heading); letter-spacing: -.03em; }
+
+@media (max-width: 850px) {
+  .hv-jobs { max-width: 620px; }
+  .hv-group { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .psds .hv-group a { padding-inline: 0; }
+  .psds .hv-group a:hover { background: none; }
+}
+@media (max-width: 640px) {
+  .hv-jobs { gap: 12px; }
+  .hv-jobs li { grid-template-columns: 96px minmax(0, 1fr); width: 100%; }
+  .hv-jobs li:nth-child(n) { margin-left: 0; }
+  .hv-jobs li > div { padding: 14px 16px; }
+  .hv-field { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .hv-outcomes { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
+  .hv-exception { order: -1; }
+  .hv-field span[data-flagged="true"]::after { display: none; }
+  .hv-group ul { grid-template-columns: minmax(0, 1fr); }
+  .hv-scale {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-left: 32px;
+  }
+  .hv-scale::before {
+    inset: 0 auto 0 0;
+    width: 10px;
+    height: auto;
+    background: linear-gradient(180deg, var(--ds-accent), color-mix(in srgb, var(--ds-accent) 40%, white) 38%, color-mix(in srgb, var(--ds-brand) 40%, white) 62%, var(--ds-brand));
+  }
+  .hv-scale li { padding: 0; }
+}

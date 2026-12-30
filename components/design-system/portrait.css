@@ -1,0 +1,9 @@
+.ps-portrait {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-color: var(--ds-tint);
+}

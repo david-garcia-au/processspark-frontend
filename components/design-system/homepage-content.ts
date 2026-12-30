@@ -1,8 +1,11 @@
 // Proposed homepage content. Keep copy independent of Storybook and layout.
+import { createElement } from "react";
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
+import { quotesDemo } from "@/lib/quotes-demo";
 import { previewRoute } from "./architecture";
 import { illustration } from "./illustration-content";
+import { HomeHeroVisual } from "./homepage-visuals";
 import type { Action, CardItem } from "./sections";
 
 type LocalizedText = [en: string, es: string];
@@ -91,6 +94,22 @@ const solutions: SolutionEntry[] = [
   },
 ];
 
+/** The sales tab continues the Tandrel quote shown in the hero and the demo. */
+function salesScene(lang: Lang) {
+  const base = illustration("quotation", lang);
+  const { newRow, draft } = quotesDemo[lang];
+  const es = lang === "es";
+  return {
+    ...base,
+    source: { ...base.source, value: newRow.request },
+    panel: { ...base.panel, tone: "blue" as const, rows: [
+      { label: draft.cols.qty, value: draft.line.qty, tone: "info" as const },
+      { label: draft.cols.list, value: draft.line.list, tone: "info" as const },
+      { label: es ? "Descuento" : "Discount", value: draft.line.discount, tone: "info" as const },
+    ] },
+  };
+}
+
 export function homepageContent(lang: Lang) {
   const es = lang === "es";
   const t = (pair: LocalizedText) => pair[es ? 1 : 0];
@@ -154,8 +173,7 @@ export function homepageContent(lang: Lang) {
       description: es
         ? "Una plataforma de automatización de procesos con IA para pymes. Automatiza tareas repetitivas, simplifica tus flujos de trabajo y mantén el control de tu negocio."
         : "An AI-powered business process automation platform for SMEs. Automate repetitive tasks, streamline workflows and keep your team in control.",
-      illustration: illustration("quotation", lang),
-      visualGradient: "blue-navy" as const,
+      visual: createElement(HomeHeroVisual, { lang }),
       actions: [
         contact,
         {
@@ -164,25 +182,38 @@ export function homepageContent(lang: Lang) {
         },
       ],
     },
+    exceptions: {
+      title: es ? "Llegan 38 facturas. Una necesita tu atención." : "38 invoices come in. One needs your attention.",
+      description: es
+        ? "ProcessSpark lee y comprueba el trabajo rutinario y lleva las excepciones a la persona adecuada. Este ejemplo sale de nuestra demo de facturas."
+        : "ProcessSpark reads and checks the routine work, then takes the exceptions to the right person. This example comes from our invoice demo.",
+      action: { label: es ? "Ver las demos" : "Try the demos", href: "#interactive-demos" },
+    },
     solutions: {
-      title: es
-        ? "Envía ofertas más rápido, detecta errores y reduce el papeleo."
-        : "Get quotes out faster, catch errors and cut paperwork.",
+      title: es ? "¿Qué tarea delegarías primero?" : "Which job would you hand over first?",
       description: es
         ? "Automatiza las tareas diarias de ventas, finanzas y operaciones, desde los correos entrantes hasta las órdenes de producción."
         : "Automate everyday tasks across sales, finance and operations, from incoming emails to shop floor work orders.",
-      items: [solutions[0], solutions[7], ...solutions.slice(1, 7)].map((entry) => ({
-        title: t(entry.title),
-        description: t(entry.description),
-        link: explore(entry.path, t(entry.linkLabel)),
+      groups: ([
+        [["Sales and service", "Ventas y atención al cliente"], [0, 7]],
+        [["Finance and purchasing", "Finanzas y compras"], [1, 6]],
+        [["Shop floor and site", "Planta e instalaciones"], [2, 5]],
+        [["Quality and knowledge", "Calidad y conocimiento"], [3, 4]],
+      ] as [LocalizedText, number[]][]).map(([group, entries]) => ({
+        title: t(group),
+        items: entries.map((index) => {
+          const entry = solutions[index];
+          return { title: t(entry.title), description: t(entry.description), href: explore(entry.path, "").href };
+        }),
       })),
     },
-    statement: { ...m.statement, actions: [m.statement.actions[0], { ...m.statement.actions[1], href: "#interactive-demos" }] },
+    statement: { ...m.statement, actions: [contact] },
     showcase: {
       title: es ? "Automatiza tus procesos de negocio, en un solo lugar." : "Automate your business processes, all in one place.",
       description: es ? "Una plataforma para ventas, compras, formación y competencias, control horario, gestión de proyectos y operaciones. Descubre cómo funciona en toda tu empresa." : "One platform for sales, procurement, training and competencies, time and attendance, project management and operations. See how it works across your business.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
+        ...(i === 0 ? { title: es ? "Convierte correos de clientes en ofertas para revisar." : "Turn customer emails into quotes you can review.", illustration: salesScene(lang) } : {}),
         actions: [explore(tabPaths[i].path, t(tabPaths[i].linkLabel))],
       })),
     },
@@ -196,24 +227,28 @@ export function homepageContent(lang: Lang) {
     implementation: {
       title: m.implementationTitle,
       description: m.implementationDescription,
-      items: m.modes,
+      items: m.modes.map((mode, i) => ({
+        title: mode.title,
+        description: mode.description,
+        scope: (es ? [
+          "Tu equipo se encarga de la configuración, la migración de datos y la puesta en marcha.",
+          "Compartimos la configuración, la migración de datos y la puesta en marcha.",
+          "Nos encargamos de la configuración, la migración de datos y la puesta en marcha.",
+        ] : [
+          "Your team handles configuration, data migration and rollout.",
+          "We share configuration, data migration and rollout.",
+          "We handle configuration, data migration and rollout.",
+        ])[i],
+      })),
     },
     faq: m.faqs.general,
-    cta: {
+    start: {
       title: es
         ? "Empieza por un proceso. Mejora el resto a tu ritmo."
         : "Start with one process. Improve the rest at your pace.",
       description: es
-        ? "Cuéntanos dónde pierde tiempo tu equipo. Exploramos qué se puede automatizar y qué decisiones deben seguir en manos de las personas."
-        : "Show us where your team loses time. We’ll explore what can be automated and which decisions should stay with your people.",
-      illustration: illustration("quotation", lang),
-      actions: [
-        contact,
-        {
-          ...demo,
-          href: "#interactive-demos",
-        },
-      ],
+        ? "Ayudamos a pymes en España y Australia. Cuéntanos dónde pierde tiempo tu equipo. Exploramos qué se puede automatizar y qué decisiones deben seguir en manos de las personas."
+        : "We help SMEs in Australia and Spain. Show us where your team loses time. We’ll explore what can be automated and which decisions should stay with your people.",
     },
     contact: {
       title: es ? "Hablemos de tu empresa." : "Let's talk about your business.",
