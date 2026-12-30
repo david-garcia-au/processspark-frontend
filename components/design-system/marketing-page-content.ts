@@ -9,7 +9,7 @@ import { illustration } from "./illustration-content";
 import { marketingContent } from "./marketing-content";
 import { visuals } from "./examples";
 import { previewPage, previewRoute } from "./architecture";
-import type { IllustrationScene } from "./product-illustration";
+import { scene, StoryScene } from "./story-scene";
 import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
 import type { ImageAsset, ShowcaseTab } from "./sections";
 import type { MarketingPageData } from "./marketing-page-template";
@@ -53,63 +53,40 @@ export function quotationTrace(lang: Locale) {
   };
 }
 
-/** Scenes for the quotation page. Figures and names follow lib/quotes-demo.ts. */
-function quotationScenes(lang: Locale) {
-  const es = lang === "es";
-  const t = (en: string, spanish: string) => es ? spanish : en;
-  const demo = quotesDemo[lang];
-  const net = demo.draft.line.net;
+/** Tab and first-step stories for the quotation page, from lib/quotes-demo.ts. */
+function quotationStories(lang: Locale) {
+  const t = (en: string, spanish: string) => lang === "es" ? spanish : en;
+  const { company, line, statuses, rows } = { ...quotesDemo[lang], line: quotesDemo[lang].draft.line };
   return {
-    sorting: {
-      title: t("RFQ sorting", "Clasificación de solicitudes"), palette: "blue",
-      source: { label: t("Incoming email", "Correo recibido"), value: demo.email.subject, icon: "mail" },
-      panel: { title: t("AI classification", "Clasificación con IA"), rows: [
-        { label: t("Type", "Tipo"), value: t("Quote request", "Solicitud"), tone: "info" },
-        { label: t("Forwarded to", "Enviado a"), value: t("Sales", "Ventas"), tone: "info" },
-      ] },
-      outcome: { title: t("Added to the RFQ dashboard", "Añadida al panel de solicitudes"), description: t("Your sales team is notified.", "Tu equipo comercial recibe un aviso."), status: "neutral" },
-    },
-    waiting: {
-      title: t("Open RFQs", "Solicitudes abiertas"), palette: "blue",
-      source: { label: t("RFQ dashboard", "Panel de solicitudes"), value: t("3 requests logged", "3 solicitudes registradas"), icon: "document" },
-      panel: { title: demo.inbox.title, rows: [
-        { label: demo.company, value: demo.statuses.ready, tone: "attention" },
-        { label: demo.rows[0].customer, value: demo.statuses.sent, tone: "info" },
-        { label: demo.rows[1].customer, value: demo.statuses.order, tone: "success" },
-      ] },
-      outcome: { title: t("One draft needs approval", "Un borrador pendiente de aprobar"), description: demo.company, status: "attention" },
-    },
-    test: {
-      title: t("Past quote check", "Prueba con una oferta pasada"), palette: "blue",
-      source: { label: t("Past quote", "Oferta pasada"), value: demo.draft.line.item, icon: "document" },
-      panel: { title: t("Price check", "Comprobación del precio"), rows: [
-        { label: t("Quoted by your team", "Ofertado por tu equipo"), value: net },
-        { label: t("New draft", "Borrador nuevo"), value: net },
-        { label: t("Difference", "Diferencia"), value: t("A$0.00", "0,00 €"), tone: "success" },
-      ] },
-      outcome: { title: t("The prices match", "Los precios coinciden"), description: t("Move on to the next past quote.", "Pasa a la siguiente oferta."), status: "success" },
-    },
-    estimate: {
-      title: t("Estimating", "Presupuestos"), palette: "blue",
-      source: { label: t("Enquiry", "Consulta"), value: t("Work with no price list", "Trabajo sin tarifa"), icon: "document" },
-      panel: { title: t("First-draft estimate", "Primer presupuesto"), rows: [
-        { label: t("Similar jobs", "Trabajos parecidos"), value: t("Found", "Encontrados"), tone: "info" },
-        { label: t("Costs", "Costes"), value: t("From past jobs", "Del histórico"), tone: "info" },
-        { label: t("Assumptions", "Supuestos"), value: t("Listed", "Enumerados"), tone: "info" },
-      ] },
-      outcome: { title: t("Your estimator decides", "Decide quien presupuesta"), description: t("Review every assumption.", "Revisa cada supuesto."), status: "neutral" },
-    },
-    portal: {
-      title: t("Customer portal", "Portal de clientes"), palette: "blue",
-      source: { label: t("Customer", "Cliente"), value: demo.company, icon: "mail" },
-      panel: { title: t("Order PO-4471", "Pedido PO-4471"), rows: [
-        { label: t("Order", "Pedido"), value: t("Confirmed", "Confirmado"), tone: "success" },
-        { label: t("Delivery", "Entrega"), value: t("Scheduled", "Programada"), tone: "info" },
-        { label: t("Invoice", "Factura"), value: t("Not issued yet", "Sin emitir"), tone: "attention" },
-      ] },
-      outcome: { title: t("Customers can look it up", "El cliente lo consulta"), description: t("Read from your own systems.", "Datos de tus propios sistemas."), status: "neutral" },
-    },
-  } satisfies Record<string, IllustrationScene>;
+    sorting: scene([company, t("to sales@", "a ventas@"), "mail"],
+      [t("What AI found", "Lo que ha visto la IA"), [t("Kind", "Tipo"), t("Quote request", "Solicitud de oferta"), "info"], [t("Item", "Artículo"), "VS-BV50", "info"], [t("Needed by", "Fecha límite"), t("12 December", "12 de diciembre"), "attention"]],
+      [t("Matt has it already", "Matt ya la tiene"), t("Nobody had to forward it.", "Nadie tuvo que reenviarla."), "success"],
+      "matt", t("*RFQ*: stainless ball valves DN50. We need them *by 12 December*.", "*Solicitud de oferta*: válvulas de bola inox DN50. Las necesitamos *antes del 12 de diciembre*.")),
+    waiting: scene([rows[0].customer, t("on the phone", "por teléfono"), "workflow"],
+      [t("Open requests", "Solicitudes abiertas"), [rows[0].customer, statuses.sent, "success"], [company, statuses.ready, "attention"], [rows[1].customer, statuses.order, "success"]],
+      [t("One still needs Matt", "Una espera a Matt"), t("Brookvale’s quote went out two hours ago.", "La oferta de Brookvale salió hace dos horas."), "attention"],
+      "matt", t("Did you get *our request*? We haven’t *heard back*.", "¿Recibisteis *nuestra solicitud*? *No hemos sabido nada*.")),
+    order: scene(["Anna", company, "mail"],
+      [t("Checked against your quote", "Comparado con tu oferta"), [t("Quantity", "Cantidad"), "40", "success"], [t("You quoted", "Ofertaste"), t("A$163.68 each", "163,68 € cada una"), "info"], [t("Their order says", "Su pedido dice"), t("A$158.00 each", "158,00 € cada una"), "attention"]],
+      [t("A$227.20 less than quoted", "227,20 € menos de lo ofertado"), t("Matt calls Anna before he accepts.", "Matt llama a Anna antes de aceptar."), "attention"],
+      "matt", t("Please supply 40 ball valves at *A$158.00 each*.", "Rogamos nos sirváis 40 válvulas a *158,00 € cada una*.")),
+    test: scene(["Matt", t("before going live", "antes de empezar"), "document"],
+      [line.item, [t("What Matt quoted", "Lo que ofertó Matt"), line.net, "info"], [t("What the draft says", "Lo que dice el borrador"), line.net, "info"], [t("Difference", "Diferencia"), t("A$0.00", "0,00 €"), "success"]],
+      [t("The prices match", "Los precios coinciden"), t("Matt tries the next one.", "Matt prueba con la siguiente."), "success"],
+      "matt", t("Try it on one *we’ve already sent*. I want to see *the same price*.", "Pruébalo con una *que ya enviamos*. Quiero ver *el mismo precio*.")),
+    estimate: scene([t("Customer", "Cliente"), t("no price list", "sin tarifa"), "document"],
+      [t("First estimate", "Primer presupuesto"), [t("Similar jobs", "Trabajos parecidos"), "3", "info"], [t("Your assumptions", "Tus supuestos"), t("Listed", "Enumerados"), "info"]],
+      [t("Your estimator decides", "Decide quien presupuesta"), t("Every assumption is on show.", "Cada supuesto queda a la vista."), "neutral"],
+      "sarah", t("Can you price *a one-off frame*? Drawing attached.", "¿Podéis presupuestar *un bastidor a medida*? Adjunto plano.")),
+    portal: scene(["Anna", company, "mail"],
+      [t("Order PO-4471", "Pedido PO-4471"), [t("Order", "Pedido"), t("Confirmed", "Confirmado"), "success"], [t("Delivery", "Entrega"), t("Friday", "Viernes"), "info"]],
+      [t("Anna looks it up herself", "Anna lo consulta sola"), t("Matt’s phone stays quiet.", "A Matt no le suena el teléfono."), "success"],
+      "matt", t("*Has our order shipped yet?*", "*¿Ha salido ya nuestro pedido?*")),
+    invoice: scene(["Dunvale Electrical", "INV-88213", "document"],
+      [t("Not on the order", "No estaba en el pedido"), [t("4 extra lights", "4 luminarias de más"), t("A$1,156.00", "1.156,00 €"), "attention"], [t("Call-out fee", "Desplazamiento"), t("A$450.00", "450,00 €"), "attention"]],
+      [t("Marta holds the payment", "Marta retiene el pago"), t("Until Dunvale explains.", "Hasta que Dunvale lo aclare."), "attention"],
+      "marta", t("*24* LED lights and *one site call-out*.", "*24* luminarias LED y *un desplazamiento*.")),
+  };
 }
 
 export function quotationContent(lang: Locale): MarketingPageData {
@@ -118,15 +95,16 @@ export function quotationContent(lang: Locale): MarketingPageData {
   const path = "/solutions/quotes-rfqs";
   const item = product(lang, "quotes-rfqs");
   const copy = getDictionary(lang).productPage;
-  const scenes = quotationScenes(lang);
+  const stories = quotationStories(lang);
+  const story = (name: keyof typeof stories) => createElement(StoryScene, { story: stories[name] });
   const relatedCards = ([
-    ["estimating-bids", scenes.estimate, "neutral"],
-    ["customer-portal", scenes.portal, "brand"],
-    ["invoice-bookkeeping", illustration("invoice", lang), "warm"],
-  ] as const).map(([id, scene, backgroundPreset]) => {
+    ["estimating-bids", ["Estimating & Bids", "Presupuestos y licitaciones"], "estimate", "neutral"],
+    ["customer-portal", ["Customer Portal", "Portal del cliente"], "portal", "brand"],
+    ["invoice-bookkeeping", ["Invoice Matching", "Conciliación de facturas"], "invoice", "warm"],
+  ] as const).map(([id, name, scene, backgroundPreset]) => {
     const related = product(lang, id);
     return {
-      title: related.shortName, description: related.oneLine, illustration: scene, backgroundPreset,
+      title: t(name[0], name[1]), description: related.oneLine, visual: story(scene), backgroundPreset,
       link: { label: t("Explore solution", "Explorar solución"), href: destination(lang, related.href) },
     };
   });
@@ -157,20 +135,20 @@ export function quotationContent(lang: Locale): MarketingPageData {
         tabs: [
           { label: t("Sort requests", "Clasificar"), title: t("Get RFQs to sales without the forwarding.", "Las solicitudes llegan a ventas sin reenvíos."),
             description: t("AI separates quote requests from the rest of the inbox, forwards them to sales and adds them to one dashboard.", "La IA separa las solicitudes de oferta del resto del correo, las envía a ventas y las añade a un único panel."),
-            illustration: scenes.sorting, gradient: "blue" },
+            visual: story("sorting"), gradient: "blue" },
           { label: t("See what’s waiting", "Ver pendientes"), title: t("Know which customers still need an answer.", "Sabrás qué clientes esperan respuesta."),
             description: t("Every request is logged on one RFQ dashboard, so you can see which drafts are waiting and mark each one off once you have replied.", "Cada solicitud queda registrada en un panel, para que veas qué borradores esperan y marques cada una cuando hayas respondido."),
-            illustration: scenes.waiting, gradient: "soft-navy" },
+            visual: story("waiting"), gradient: "soft-navy" },
           { label: t("Check the order", "Comprobar el pedido"), title: t("Catch a price difference before you accept.", "Detecta diferencias de precio antes de aceptar."),
             description: t("When the customer’s purchase order arrives, its prices are checked against your quote and your catalogue. Any difference is marked for your team.", "Cuando llega el pedido del cliente, sus precios se comprueban con tu oferta y tu catálogo. Cualquier diferencia queda marcada para tu equipo."),
-            image: { ...visuals.order, alt: t("ProcessSpark order check showing a purchase order price of €69.20 against a catalogue price of €191.74", "Comprobación de un pedido en ProcessSpark: 69,20 € en el pedido frente a 191,74 € en el catálogo"), caption: t("Actual ProcessSpark demonstration screen", "Pantalla real de demostración de ProcessSpark"), fit: "contain" }, gradient: "blue-grey" },
+            visual: story("order"), gradient: "blue-grey" },
         ],
       } },
       { kind: "feature", props: {
         id: "first-step",
         title: t("Start with one inbox. Prove it on past quotes.", "Empieza con un buzón. Compruébalo con ofertas pasadas."),
         description: t("You see the prices match before anything new goes to a customer.", "Verás que los precios coinciden antes de enviar nada nuevo a un cliente."),
-        illustration: scenes.test,
+        visual: story("test"),
         items: [
           { title: t("Pick one channel", "Elige un canal"), description: t("RFQ emails are a good place to begin.", "Los correos con solicitudes son un buen comienzo.") },
           { title: t("Share your rules", "Comparte tus reglas"), description: t("Your price list and discounts need to be written down somewhere the system can read.", "Tu tarifa y tus descuentos deben estar escritos en un lugar que el sistema pueda leer.") },

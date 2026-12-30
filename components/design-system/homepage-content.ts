@@ -3,8 +3,8 @@ import { createElement } from "react";
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
 import { quotesDemo } from "@/lib/quotes-demo";
+import { scene, StoryScene, type Story } from "./story-scene";
 import { previewRoute } from "./architecture";
-import { illustration } from "./illustration-content";
 import { HomeHeroVisual } from "./homepage-visuals";
 import type { Action, CardItem } from "./sections";
 
@@ -94,20 +94,43 @@ const solutions: SolutionEntry[] = [
   },
 ];
 
-/** The sales tab continues the Tandrel quote shown in the hero and the demo. */
-function salesScene(lang: Lang) {
-  const base = illustration("quotation", lang);
-  const { newRow, draft } = quotesDemo[lang];
+/** One story per team, in tab order. Quote, inspection, quality and shop-floor
+ * details match the interactive demos. */
+function teamStories(lang: Lang): Story[] {
   const es = lang === "es";
-  return {
-    ...base,
-    source: { ...base.source, value: newRow.request },
-    panel: { ...base.panel, tone: "blue" as const, rows: [
-      { label: draft.cols.qty, value: draft.line.qty, tone: "info" as const },
-      { label: draft.cols.list, value: draft.line.list, tone: "info" as const },
-      { label: es ? "Descuento" : "Discount", value: draft.line.discount, tone: "info" as const },
-    ] },
-  };
+  const t = (en: string, spanish: string) => es ? spanish : en;
+  const { draft, company } = quotesDemo[lang];
+  const total = draft.totals[draft.totals.length - 1].value;
+  return [
+    scene(["Anna", company, "mail"],
+      [t("Draft quote", "Borrador de oferta"), [t("Quantity", "Cantidad"), draft.line.qty, "info"], [t("List price", "Precio de tarifa"), draft.line.list, "info"], [t("Her discount", "Su descuento"), draft.line.discount, "info"]],
+      [total, t("Matt checks it, then sends it.", "Matt lo revisa y lo envía."), "neutral"],
+      "matt", t("We need *40 stainless ball valves, DN50*. What’s your *best price*?", "Necesitamos *40 válvulas de bola inox DN50*. ¿Cuál es vuestro *mejor precio*?")),
+    scene(["Aquaflow Parts", t("invoice AQ-21044", "factura AQ-21044"), "document"],
+      [t("Compared with your order", "Comparada con tu pedido"), [t("Ordered", "Pedido"), t("6 at A$310", "6 a 310 €"), "info"], [t("Received", "Recibido"), "6", "success"], [t("Billed", "Facturado"), t("6 at A$340", "6 a 340 €"), "attention"]],
+      [t("A$180 too much", "180 € de más"), t("Marta asks before she pays.", "Marta pregunta antes de pagar."), "attention"],
+      "marta", t("Six sets of pump seals at *A$340 each*.", "Seis juegos de juntas a *340 € cada uno*.")),
+    scene(["Maria", t("quality", "calidad"), "document"],
+      ["NCR-0587", [t("Part", "Pieza"), t("VB-50 valve body", "Cuerpo de válvula VB-50"), "info"], [t("Risk", "Riesgo"), t("Leak", "Fuga"), "attention"], [t("Held for testing", "Retenidas para prueba"), t("Last 40 bodies", "Últimos 40 cuerpos"), "attention"]],
+      [t("Production finds the cause", "Producción busca la causa"), t("Due 28 November.", "Antes del 28 de noviembre."), "attention"],
+      "zoe", t("There’s a *scratch on the sealing face*. *Two in a row*.", "Hay un *arañazo en la superficie de cierre*. *Dos seguidas*.")),
+    scene(["Harbour Water", t("on the phone", "por teléfono"), "workflow"],
+      [t("Job for 6 pump skids", "Orden de 6 equipos de bombeo"), [t("Finished", "Terminados"), "3", "success"], [t("On the bench", "En el puesto"), "2", "info"], [t("On hold", "Retenido"), "1", "attention"]],
+      [t("One unit needs a decision", "Un equipo espera decisión"), t("Ben can answer without walking the floor.", "Ben responde sin recorrer el taller."), "attention"],
+      "matt", t("When will *our pumps* be ready?", "¿Cuándo estarán *nuestras bombas*?")),
+    scene(["John", t("TR-200 press inspection", "inspección de la prensa TR-200"), "document"],
+      [t("In the office two minutes later", "En la oficina dos minutos después"), [t("Site", "Ubicación"), t("Plant 2, line 3", "Planta 2, línea 3"), "info"], [t("Emergency stop", "Parada de emergencia"), t("Works", "Funciona"), "success"], [t("Guards secure", "Protecciones firmes"), "No", "attention"]],
+      [t("Repair job raised", "Trabajo de reparación creado"), t("No paper to type in later.", "Sin papel que pasar después."), "success"],
+      "john", t("*Light curtain bracket loose* on the *left side*.", "*Soporte de la barrera óptica suelto* en el *lado izquierdo*.")),
+    scene([company, t("by email", "por correo"), "mail"],
+      [t("What AI found", "Lo que ha visto la IA"), [t("About", "Asunto"), t("Order PO-4471", "Pedido PO-4471"), "info"], [t("Kind", "Tipo"), t("Urgent question", "Consulta urgente"), "attention"], [t("Answered", "Respondida"), t("Not yet", "Todavía no"), "attention"]],
+      [t("Matt has been told", "Matt ya está avisado"), t("It stays on the list until he replies.", "Sigue en la lista hasta que responda."), "attention"],
+      "matt", t("*Where’s our order?* The shutdown starts *on Friday*.", "*¿Dónde está nuestro pedido?* La parada empieza *el viernes*.")),
+    scene(["Dylan", t("assembly bench 1", "banco de montaje 1"), "workflow"],
+      [t("Fit motor", "Montar motor"), [t("Needs", "Exige"), t("Torque, level 3", "Par, nivel 3"), "info"], [t("Dylan has", "Dylan tiene"), t("Level 1", "Nivel 1"), "attention"], [t("Zoe has", "Zoe tiene"), t("Level 3", "Nivel 3"), "success"]],
+      [t("Zoe takes this step", "Zoe hace este paso"), t("It won’t open for Dylan yet.", "Para Dylan todavía no se abre."), "success"],
+      "zoe", t("*I’ll fit the motor*. It *can’t be that hard*.", "*Yo monto el motor*. *No será tan difícil*.")),
+  ];
 }
 
 export function homepageContent(lang: Lang) {
@@ -115,6 +138,7 @@ export function homepageContent(lang: Lang) {
   const t = (pair: LocalizedText) => pair[es ? 1 : 0];
   const c = copy(lang);
   const m = marketingContent(lang);
+  const stories = teamStories(lang);
   const [contact, demo] = c.actions;
   const route = (path: string) => previewRoute(lang, path);
   const explore = (path: string, label: string): Action => ({
@@ -213,7 +237,13 @@ export function homepageContent(lang: Lang) {
       description: es ? "Una plataforma para ventas, compras, formación y competencias, control horario, gestión de proyectos y operaciones. Descubre cómo funciona en toda tu empresa." : "One platform for sales, procurement, training and competencies, time and attendance, project management and operations. See how it works across your business.",
       tabs: m.tabs.map((tab, i) => ({
         ...tab,
-        ...(i === 0 ? { title: es ? "Convierte correos de clientes en ofertas para revisar." : "Turn customer emails into quotes you can review.", illustration: salesScene(lang) } : {}),
+        ...(i === 0 ? { title: es ? "Convierte correos de clientes en ofertas para revisar." : "Turn customer emails into quotes you can review." } : {}),
+        ...(i === 5 ? {
+          title: es ? "Que ningún correo de un cliente quede sin respuesta." : "Make sure every customer email gets an answer.",
+          description: es ? "La IA identifica de qué trata cada mensaje, avisa a la persona adecuada y lo anota. Ves cuáles siguen esperando." : "AI works out what each message is about, alerts the right person and logs it. You can see which ones are still waiting.",
+        } : {}),
+        illustration: undefined,
+        visual: createElement(StoryScene, { story: stories[i] }),
         actions: [explore(tabPaths[i].path, t(tabPaths[i].linkLabel))],
       })),
     },

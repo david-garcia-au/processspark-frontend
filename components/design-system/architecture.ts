@@ -1,6 +1,6 @@
 import { menus, type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
-import { solutionPageStory } from "./solution-pages/paths";
+import { reviewPageStory } from "./solution-pages/paths";
 
 type Text = [en: string, es: string];
 type Entry = { id: string; name: Text; description?: Text; path?: string; icon?: IconName };
@@ -67,8 +67,7 @@ const menuIcons: Record<string, IconName> = {
   "production-tracking": "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "sensors-iot": "activity",
   "employee-service-desk": "headset", "training-skills": "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
   "manufacturing-industry": "factory", "maintenance-industry": "wrench", "accounting-industry": "calculator",
-  "process-automation": "repeat", "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "database",
-  "data-analytics": "chart-column", "cloud-infrastructure": "database", "web-development": "file-text",
+  "ai-consulting": "lightbulb", implementation: "clipboard-check", integration: "repeat", "custom-software": "file-spreadsheet",
   problems: "book-open", cybersecurity: "shield-check",
 };
 
@@ -82,7 +81,7 @@ export function previewRoute(lang: Locale, path: string) {
   const [pathname, hash] = path.split("#");
   const anchor = hash ? "#" + hash : "";
   if (pathname === "/solutions/quotes-rfqs") return previewPage(lang, "solution", anchor);
-  const story = solutionPageStory(pathname, lang === "es");
+  const story = reviewPageStory(pathname, lang === "es");
   if (story) return `/iframe.html?id=${story}&viewMode=story${anchor}`;
   if (pathname === "/industries/manufacturing") return previewPage(lang, "industry", anchor);
   return localePath(lang, path);
@@ -100,7 +99,7 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
   const column = (heading: Text, items: MenuItem[]): MenuColumn => ({ heading: t(heading), items });
   const menu = (id: Menu["id"], name: Text, href: string, columns: MenuColumn[], links: Menu["links"] = []): Menu => ({
     id, label: t(name), href, toggleLabel: t(["Show " + name[0].toLowerCase(), "Ver " + name[1].toLowerCase()]),
-    current: id === "platform" ? path === "/platform" : id === "solutions" && (path.startsWith("/solutions") || path.startsWith("/industries")),
+    current: id === "platform" ? path === "/platform" : id === "services" ? path.startsWith("/services") : id === "solutions" && (path.startsWith("/solutions") || path.startsWith("/industries")),
     columns, links,
   });
   const platform = menu("platform", ["Platform", "Plataforma"], platformHref, [
@@ -114,27 +113,21 @@ export function architectureMenus(lang: Locale, path: string, contactHref: strin
   ]);
   // Concise service descriptions are specific to this menu; platform and solution
   // links remain deliberately compact.
-  const serviceItem = (id: string, name: Text, hint: Text, href = contactHref): MenuItem => ({
-    id, label: t(name), href, hint: t(hint), icon: menuIcons[id],
+  const serviceItem = (id: string, name: Text, hint: Text): MenuItem => ({
+    ...item(entry(id, name, "/services/" + id)), hint: t(hint),
   });
   const services = menu("services", ["Services", "Servicios"], homeAnchor("#approach"), [
-    column(["Core services", "Servicios principales"], [
-      serviceItem("process-automation", ["Business Process Automation", "Automatización de procesos"],
-        ["Simplify recurring tasks with automated workflows.", "Simplifica tareas repetitivas con flujos automatizados."]),
-      serviceItem("ai-consulting", ["AI Consulting & Custom Solutions", "Consultoría IA y soluciones a medida"],
-        ["Identify AI opportunities and build tailored solutions.", "Identifica oportunidades de IA y crea soluciones a medida."]),
-      serviceItem("implementation", ["Platform Implementation", "Implantación de la plataforma"],
-        ["Configure the platform, migrate data and guide your rollout.", "Configura la plataforma, migra datos y facilita la puesta en marcha."], homeAnchor("#approach")),
-      serviceItem("integration", ["Systems Integration", "Integración de sistemas"],
-        ["Connect your existing software, data and workflows.", "Conecta tus sistemas, datos y flujos de trabajo."]),
+    column(["Plan and start", "Planificar y empezar"], [
+      serviceItem("ai-consulting", ["AI Consulting & Automation", "Consultoría de IA y automatización"],
+        ["Find out where AI helps, and where a simple rule is enough.", "Descubre dónde ayuda la IA y dónde basta con una regla sencilla."]),
+      serviceItem("implementation", ["Implementation", "Implantación"],
+        ["Start with one team and bring your data across.", "Empieza con un equipo y trae tus datos."]),
     ]),
-    column(["Supporting services", "Servicios complementarios"], [
-      serviceItem("data-analytics", ["Data & Analytics", "Datos y analítica"],
-        ["Turn operational data into useful reports and dashboards.", "Convierte datos operativos en informes y cuadros de mando útiles."]),
-      serviceItem("cloud-infrastructure", ["Cloud Infrastructure", "Infraestructura cloud"],
-        ["Design cloud infrastructure for your business applications.", "Diseña infraestructura cloud para tus aplicaciones empresariales."]),
-      serviceItem("web-development", ["Web Development", "Desarrollo web"],
-        ["Build web applications around your business processes.", "Desarrolla aplicaciones web adaptadas a tus procesos."]),
+    column(["Connect and build", "Conectar y crear"], [
+      serviceItem("integration", ["Systems Integration", "Integración de sistemas"],
+        ["Stop typing the same order into every system.", "Deja de escribir el mismo pedido en cada programa."]),
+      serviceItem("custom-software", ["Custom Software", "Software a medida"],
+        ["Replace the spreadsheet your business depends on.", "Sustituye la hoja de cálculo de la que depende tu empresa."]),
     ]),
   ], [{ href: homeAnchor("#approach"), label: t(["Implementation options", "Opciones de implantación"]) }, { href: contactHref, label: t(["Discuss your project", "Hablemos de tu proyecto"]) }]);
   const resources = menus(lang, path, { ...dict.header.menu, solutions: dict.header.solutions }, contactHref).find(m => m.id === "resources")!;

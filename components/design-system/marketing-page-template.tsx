@@ -33,7 +33,10 @@ type TemplateProps = { lang: Locale; theme?: Theme; data: MarketingPageData };
 function PageFrame({ lang, theme, data, page, children }: TemplateProps & { page: "solutions" | "industries"; children: ReactNode }) {
   const c = homepageContent(lang);
   const dict = getDictionary(lang);
-  const actions = [c.hero.actions[0], { ...c.hero.actions[1], href: "#demo" }];
+  const hasDemo = demosFor(data.path).length > 0;
+  const actions = [c.hero.actions[0], hasDemo
+    ? { ...c.hero.actions[1], href: "#demo" }
+    : { label: lang === "es" ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
   return <>
     <div id="top" />
     <SiteConsent lang={lang} />

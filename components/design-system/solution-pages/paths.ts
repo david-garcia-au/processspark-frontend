@@ -12,7 +12,18 @@ export const solutionPageSlugs = [
 ] as const;
 export type SolutionPageSlug = (typeof solutionPageSlugs)[number];
 
-export const solutionPageStory = (path: string, spanish: boolean) => {
-  const slug = solutionPageSlugs.find((id) => path === "/solutions/" + id);
-  return slug && `page-templates-solution-pages--${slug}-${spanish ? "spanish" : "english"}`;
+export const servicePageSlugs = ["ai-consulting", "implementation", "integration", "custom-software"] as const;
+export type ServicePageSlug = (typeof servicePageSlugs)[number];
+
+const groups = [
+  { base: "/solutions/", story: "solution-pages", slugs: solutionPageSlugs },
+  { base: "/services/", story: "service-pages", slugs: servicePageSlugs },
+] as const;
+
+export const reviewPageStory = (path: string, spanish: boolean) => {
+  for (const { base, story, slugs } of groups) {
+    const slug = slugs.find((id) => path === base + id);
+    if (slug) return `page-templates-${story}--${slug}-${spanish ? "spanish" : "english"}`;
+  }
+  return undefined;
 };

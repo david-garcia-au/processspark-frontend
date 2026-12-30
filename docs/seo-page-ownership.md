@@ -141,4 +141,17 @@ Storybook candidates only. Each file in `components/design-system/solution-pages
 
 Production traceability and training move from `/industries/manufacturing` to their own pages. The industry page keeps sector intent and links to them. Menu labels now use the searched term where it is also the clearest name; URLs of existing pages are unchanged.
 
-**Confirm before publishing:** the time and attendance page does not claim to meet Spain's working-time record rules. Services still has no pages of its own.
+**Confirm before publishing:** the time and attendance page does not claim to meet Spain's working-time record rules. The four service pages are listed below.
+
+### Service pages
+
+These replace the seven-item Services list in the 29 December information architecture.
+
+| Path | English primary phrase | Spanish primary phrase |
+|---|---|---|
+| /services/ai-consulting | ai consulting for small business: US 590 (14), AU 40 (34) | consultoría ia: 320 (27) |
+| /services/implementation | not researched; supports buyers already evaluating | not researched |
+| /services/integration | system integration services: US 320 (12), AU 20 (19) | integración de sistemas: 140 (10) |
+| /services/custom-software | custom software development: US 390 (35), AU 210 (13) | desarrollo de software a medida: 140 (5); desarrollo de aplicaciones web: 410 (5) |
+
+The homepage keeps "business process automation". **Confirm before publishing:** the 15-minute free call, the one-team, one-quarter pilot and the promise to agree price before work starts all come from existing site copy or are new commitments the owner must accept.

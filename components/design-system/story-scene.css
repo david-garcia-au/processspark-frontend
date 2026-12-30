@@ -1,0 +1,72 @@
+/* Tabs: someone's words, what the system made of them, who takes over. */
+.sv-story { width: 100%; max-width: 500px; margin: auto; display: grid; padding: 28px 0; }
+.sv-story-said {
+  width: 90%;
+  padding: 20px 22px 50px;
+  display: grid;
+  gap: 10px;
+  color: var(--ds-ink);
+  background: color-mix(in srgb, var(--ds-brand) 13%, white);
+  border-radius: var(--ds-card-radius);
+}
+.psds .sv-story-said p { color: inherit; font-size: var(--ds-button); line-height: 1.6; margin: 0; }
+.psds .sv-story-said .sv-story-from { display: flex; gap: 9px; color: var(--ds-brand-ink); font-size: var(--ds-small); line-height: 1.4; }
+.sv-story-from svg { flex: none; margin-top: 1px; }
+.sv-story-made {
+  width: 88%;
+  justify-self: end;
+  margin-top: -32px;
+  padding: 20px 22px;
+  color: var(--ds-ink);
+  background: var(--ds-bg);
+  border-radius: var(--ds-card-radius);
+  box-shadow: 0 20px 48px rgb(13 27 51 / .2);
+}
+.psds .sv-story-made p { color: inherit; margin: 0; }
+.psds .sv-story-made .sv-story-title { font-weight: 700; }
+.sv-story-made dd[data-alert="true"] { color: #b93e18; }
+.sv-story-end { display: flex; align-items: center; gap: 12px; }
+.psds .sv-story-end p { font-size: var(--ds-small); line-height: 1.4; }
+.sv-story-end strong { display: block; font-size: var(--ds-h3); font-weight: var(--ds-heading-weight); letter-spacing: -.025em; line-height: 1.25; }
+.sv-story-end .ps-portrait { width: 48px; height: 48px; }
+.sv-story-said mark {
+  color: inherit;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ds-accent) 30%, white);
+  border-radius: 3px;
+  padding: 1px 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sv-story-made dl { margin: 10px 0 18px; }
+.sv-story-made dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--ds-line);
+  font-size: var(--ds-small);
+}
+.sv-story-made dt { color: var(--ds-muted); }
+.sv-story-made dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Hero size, on the dark background. */
+.sv-story[data-large="true"] { max-width: 570px; padding: 0; }
+.sv-story[data-large="true"] .sv-story-said { padding: 26px 28px 62px; background: color-mix(in srgb, var(--ds-brand) 14%, white); }
+.sv-story[data-large="true"] .sv-story-made { margin-top: -38px; padding: 24px 28px; box-shadow: 0 24px 56px rgb(2 8 30 / .42); }
+.psds .psds-hero[data-tone] .sv-story :is(.sv-story-said, .sv-story-made) p { color: var(--ds-ink); }
+.psds .psds-hero[data-tone] .sv-story .sv-story-said .sv-story-from { color: var(--ds-brand-ink); }
+.psds .sv-story[data-large="true"] .sv-story-said p:last-child { font-size: 1.1875rem; line-height: 1.5; }
+
+/* Inside a card: tighter, so three sit side by side. */
+.psds-card-media .sv-story { padding: 22px 18px; align-self: center; }
+.psds-card-media .sv-story :is(.sv-story-said, .sv-story-made) { width: 95%; padding-inline: 16px; }
+.psds .psds-card-media .sv-story-said p { font-size: var(--ds-small); }
+.psds .psds-card-media .sv-story-end strong { font-size: 1.0625rem; }
+.psds .psds-card-media .sv-story-end .ps-portrait { width: 40px; height: 40px; }
+
+@media (max-width: 540px) {
+  .psds-tab-visual .sv-story { padding: 22px 14px; }
+  .sv-story .sv-story-said, .sv-story .sv-story-made { width: 96%; padding-inline: 18px; }
+}

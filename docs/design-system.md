@@ -165,8 +165,12 @@ David singled out the quotation and homepage hero illustrations as the standard 
 3. **The outcome is the largest thing** in the picture. Orange marks only what needs attention.
 4. **A person decides at the end.** Show who, with their portrait.
 
-Use `scene()` for this pattern in tabs and feature sections: source, panel, outcome, person, then their words with `*asterisks*` around the parts to highlight. Do not use `ProductIllustration` for new pages. Each page also has one exhibit of its own (batch trace, skills matrix, carried facts, supplier slips, method statement, week of hours, five emails, week plan). Do not reuse an exhibit on another page.
+Use `scene()` and `StoryScene` from `components/design-system/story-scene.tsx` for this pattern in heroes (`large`), tabs, feature sections and media-first cards: source, panel, outcome, person, then their words with `*asterisks*` around the parts to highlight. Do not use `ProductIllustration` for new pages. Each page also has one exhibit of its own (batch trace, skills matrix, carried facts, supplier slips, method statement, week of hours, five emails, week plan). Do not reuse an exhibit on another page.
 
 People, companies and figures match the demo on the same page (`lib/flow-demo.ts`, `lib/quotes-demo.ts`). Capabilities were checked against the platform's help articles. Say plainly what a product does not do.
 
 On phones, redraw an exhibit so its point is visible without scrolling sideways. Avoid the older images with green panels or invented product screens.
+
+The homepage team tabs and every tab, first-step and related card on the quotation page now use the same illustration.
+
+**Service pages** (stories: Page templates / Service pages) use the same kit. Services has four items: AI consulting and automation, implementation, systems integration, and custom software. Data and analytics is a tab on custom software; cloud infrastructure and web development are no longer separate services. A page without a relevant demo omits the demo section, and its second hero button becomes "See an example".

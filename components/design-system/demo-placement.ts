@@ -57,6 +57,7 @@ export const demoPlacements = {
   "/solutions/time-attendance": ["crm-leave"],
   "/solutions/email-automation": ["quotes"],
   "/solutions/job-management": ["crm-lead-to-project"],
+  "/services/ai-consulting": ["quotes", "invoices"],
   "/industries/manufacturing": ["crm-workstation-traceability", "non-conformance", "crm-training-qualified", "crm-purchase-to-invoice"],
   "/industries/equipment-maintenance": ["inspection-form", "manuals", "maintenance-data"],
   "/industries/accounting-firms": ["invoices", "crm-purchase-to-invoice", "contracts"],

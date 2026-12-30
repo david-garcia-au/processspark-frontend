@@ -30,6 +30,8 @@ export type CardItem = {
   image?: ImageAsset;
   icon?: ReactNode;
   illustration?: IllustrationScene;
+  /** Page-specific composition for media-first cards. */
+  visual?: ReactNode;
   industryIllustration?: IndustryIllustrationData;
   responsibilities?: { label: string; owner: string; tone?: "team" | "processspark" | "shared" }[];
   backgroundPreset?: BackgroundPreset;
@@ -531,9 +533,9 @@ export function VisualCards({
               ) : (
                 i.image && <ProductVisual image={i.image} />
               ))}
-            {variant === "media-first" && (i.illustration || i.image) && (
+            {variant === "media-first" && (i.visual || i.illustration || i.image) && (
               <div className="psds-card-media" data-background={i.backgroundPreset ?? "brand"}>
-                {i.illustration ? (
+                {i.visual ? i.visual : i.illustration ? (
                   <div className="psds-card-media-composition">
                     <IllustrationDetailCard {...i.illustration.panel} />
                     <IllustrationOutcomeCard {...i.illustration.outcome} />
