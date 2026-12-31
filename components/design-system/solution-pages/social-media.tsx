@@ -24,6 +24,7 @@ function NetworkRules({ lang }: VisualProps) {
     ["LinkedIn", t("Text of up to 3,000 characters, with photos, a video or a PDF.", "Texto de hasta 3.000 caracteres, con fotos, un vídeo o un PDF."), t("Answer them here.", "Los respondes aquí.")],
     ["Instagram", t("A photo or a video, with up to 2,200 characters. If you forget the picture, it tells you before you publish.", "Una foto o un vídeo, con hasta 2.200 caracteres. Si te olvidas de la imagen, te avisa antes de publicar."), t("Answer them here, in public or in private.", "Los respondes aquí, en público o en privado.")],
     ["YouTube", t("One video with its title, thumbnail and playlist. Public, unlisted or private.", "Un vídeo con su título, miniatura y lista de reproducción. Público, oculto o privado."), t("You still answer these on YouTube.", "Estos los sigues respondiendo en YouTube.")],
+    [t("Facebook, TikTok, X, Google Business, Threads and Pinterest", "Facebook, TikTok, X, Google Business, Threads y Pinterest"), t("Tell us which ones you use. We connect them for you during setup.", "Dinos cuáles usas. Te las conectamos durante la implantación."), t("It depends on the network.", "Depende de la red.")],
   ];
   return (
     <Exhibit
@@ -34,7 +35,7 @@ function NetworkRules({ lang }: VisualProps) {
         <thead><tr>{heads.map((head) => <th scope="col" key={head}>{head}</th>)}</tr></thead>
         <tbody>
           {rows.map(([network, post, comments]) => (
-            <tr key={network}>
+            <tr key={network} data-none={network.includes("TikTok") || undefined}>
               <th scope="row">{network}</th>
               <td data-label={heads[1]}>{post}</td>
               <td data-label={heads[2]}>{comments}</td>
@@ -53,8 +54,8 @@ export function socialMedia(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Who has the Instagram password?", "¿Quién tiene la contraseña de Instagram?"),
       description: t(
-        "Social media management for companies without a marketing department. Post to LinkedIn, Instagram and YouTube from one place, and decide who can publish.",
-        "Gestión de redes sociales para empresas sin departamento de marketing. Publica en LinkedIn, Instagram y YouTube desde un solo sitio y decide quién puede hacerlo."),
+        "Social media management for companies without a marketing department. Post to LinkedIn, Instagram, YouTube and other networks from one place, and decide who can publish.",
+        "Gestión de redes sociales para empresas sin departamento de marketing. Publica en LinkedIn, Instagram, YouTube y otras redes desde un solo sitio y decide quién puede hacerlo."),
       visual: Hero,
     },
     exhibit: NetworkRules,
@@ -116,7 +117,7 @@ export function socialMedia(lang: Locale): SolutionPageSpec {
       bullets: [
         t("It’s part of the same platform as your customers and projects, so there’s no extra program to open.", "Está en la misma plataforma que tus clientes y proyectos, así que no hay otro programa que abrir."),
         t("Your people write the posts. We don’t fill your page with text from a robot.", "Las publicaciones las escribe tu gente. No llenamos tu página con textos de un robot."),
-        t("It doesn’t manage paid ads. If you run large campaigns, a specialist tool will suit you better.", "No gestiona anuncios de pago. Si haces grandes campañas, te irá mejor una herramienta especializada."),
+        t("Posts and comments live here. Paid ads, WhatsApp or your online shop can be connected as a separate integration.", "Aquí están las publicaciones y los comentarios. Los anuncios, WhatsApp o tu tienda online se pueden conectar como una integración aparte."),
       ],
       scene: scene(
         ["David", t("owner, 7:40 pm", "dueño, 19:40"), "workflow"],
@@ -130,11 +131,11 @@ export function socialMedia(lang: Locale): SolutionPageSpec {
       items: [
         { title: t("CRM for manufacturers", "CRM para pymes industriales"), description: t("Keep the new contact and follow up on time.", "Guarda el contacto nuevo y haz seguimiento a tiempo."), path: "/solutions/crm-manufacturers" },
         { title: t("Quoting software", "Ofertas y presupuestos"), description: t("Send the price while they still remember you.", "Envía el precio mientras aún se acuerdan de ti."), path: "/solutions/quotes-rfqs" },
-        { title: t("AI email automation", "Automatización de correos con IA"), description: t("Get each inquiry to the right person.", "Lleva cada consulta a la persona adecuada."), path: "/solutions/email-automation" },
+        { title: t("Systems integration", "Integración de sistemas"), description: t("Connect WhatsApp, your shop or your ads.", "Conecta WhatsApp, tu tienda o tus anuncios."), path: "/services/integration" },
       ],
     },
     faq: [
-      { question: t("Which networks does it work with?", "¿Con qué redes funciona?"), answer: t("LinkedIn, Instagram and YouTube. It doesn’t post to Facebook, TikTok or X.", "LinkedIn, Instagram y YouTube. No publica en Facebook, TikTok ni X.") },
+      { question: t("Which networks does it work with?", "¿Con qué redes funciona?"), answer: t("LinkedIn, Instagram and YouTube are ready from the first day. If you use Facebook, TikTok, X, Google Business, Threads or Pinterest, we connect them for you during setup.", "LinkedIn, Instagram y YouTube están listas desde el primer día. Si usas Facebook, TikTok, X, Google Business, Threads o Pinterest, te las conectamos durante la implantación.") },
       { question: t("Do people need the account passwords?", "¿Hace falta dar las contraseñas?"), answer: t("No. An administrator connects each account once, on the network’s own sign-in page. Everyone else uses their ProcessSpark user.", "No. Un administrador conecta cada cuenta una vez, en la página de la propia red. Los demás usan su usuario de ProcessSpark.") },
       { question: t("Can one person write and another approve?", "¿Puede escribir una persona y aprobar otra?"), answer: t("There’s no formal approval step today. People with permission can save a draft for a colleague to check and publish. Without that permission, nobody can write or publish.", "Hoy no hay un paso formal de aprobación. Quien tiene permiso puede guardar un borrador para que otra persona lo revise y lo publique. Sin ese permiso, nadie puede escribir ni publicar.") },
       { question: t("Can we control which photos are used?", "¿Podemos controlar qué fotos se usan?"), answer: t("Yes. You can limit posts to files from one folder. People put the approved pictures there, and nobody uploads one straight from their computer.", "Sí. Puedes limitar las publicaciones a los archivos de una carpeta. Ahí se guardan las imágenes aprobadas y nadie sube una directamente desde su ordenador.") },

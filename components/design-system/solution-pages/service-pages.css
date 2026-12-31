@@ -77,3 +77,11 @@
   .sp-grid th, .sp-grid td { padding: 9px 7px; font-size: .75rem; }
   .sp-grid [data-hide="true"] { display: none; }
 }
+
+/* Integration: what we can connect, by kind. */
+.sp-connections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px var(--ds-gap); margin: 0; }
+.sp-connections > div { padding-top: 18px; border-top: 1px solid var(--ds-line); }
+.sp-connections dt { font-size: var(--ds-h3); font-weight: var(--ds-label-weight); letter-spacing: -.02em; line-height: 1.35; }
+.sp-connections dd { margin: 8px 0 0; color: var(--ds-muted); line-height: 1.6; text-wrap: pretty; }
+@media (max-width: 1000px) { .sp-connections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .sp-connections { grid-template-columns: minmax(0, 1fr); gap: 22px; } }

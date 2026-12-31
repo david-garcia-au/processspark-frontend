@@ -24,8 +24,8 @@ export const seoPages = {
     ["AI Email Automation for Business", "AI email automation that sorts incoming messages, alerts the right person and prepares the next step, from a draft quote to a follow-up task. You decide."],
     ["Automatización de correos con IA", "Automatización de correos con IA: clasifica los mensajes, avisa a la persona adecuada y prepara el siguiente paso, desde una oferta hasta una tarea."]),
   "/solutions/social-media": e(
-    ["Social Media Management for Manufacturers", "Social media management for companies without a marketing team. Post to LinkedIn, Instagram and YouTube from one place and decide who can publish."],
-    ["Gestión de redes sociales para pymes", "Gestión de redes sociales para pymes. Publica en LinkedIn, Instagram y YouTube desde un solo sitio, sin compartir contraseñas y con tus permisos."]),
+    ["Social Media Management for Manufacturers", "Social media management for companies without a marketing team. Post to LinkedIn, Instagram, YouTube and more from one place."],
+    ["Gestión de redes sociales para pymes", "Gestión de redes sociales para pymes. Publica en LinkedIn, Instagram, YouTube y otras desde un solo sitio, sin compartir contraseñas."]),
   "/solutions/health-safety": e(
     ["Safety Management Software and SWMS", "Safety management software for site and factory teams. Report hazards, prepare SWMS, run toolbox talks and keep every signature, in one place and on any device."],
     ["Software PRL para pymes", "Software PRL para pymes. Avisa de riesgos, prepara procedimientos de trabajo, registra charlas de seguridad y guarda cada firma desde cualquier dispositivo."]),
@@ -125,8 +125,8 @@ export const seoPages = {
     ["About Us: Manufacturing and IT Experience", "Meet ProcessSpark: more than 40 years of combined experience in manufacturing, process engineering and IT, with teams in Australia and Spain."],
     ["Sobre nosotros: industria y tecnología", "Conoce ProcessSpark: más de 40 años de experiencia combinada en fabricación, ingeniería de procesos y tecnología, en España y Australia."]),
   "/partners": e(
-    ["Partner Program for ISO 9001 Consultants", "Join the ProcessSpark partner program. Introduce a client, keep all your own fees and earn 25% of their subscription for up to three years."],
-    ["Programa de partners para consultores ISO", "Programa de partners de ProcessSpark. Presenta a un cliente, conserva tus honorarios y gana el 25 % de su suscripción durante un máximo de tres años."]),
+    ["Partner Program for Consultants and Advisers", "Join the ProcessSpark partner program. Introduce a client, charge for your own services and earn a commission on their software subscription."],
+    ["Programa de partners para consultores", "Programa de partners de ProcessSpark. Presenta a un cliente, cobra por tus propios servicios y gana una comisión por su suscripción al software."]),
   "/demos": e(
     ["Interactive Software Demos", "Try 15 interactive software demos without booking a call. Follow a quote, an invoice check, a factory job or a leave request from start to finish."],
     ["Demos interactivas de software", "Prueba 15 demos interactivas de software sin reservar una llamada. Sigue una oferta, una factura, una orden de fabricación o unas vacaciones."]),

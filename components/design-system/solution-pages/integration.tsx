@@ -48,6 +48,29 @@ function FourCopies({ lang }: VisualProps) {
   );
 }
 
+/** What we can connect through our integration provider. Each one is set up per customer, so never call them ready-made. */
+function Connections({ lang }: VisualProps) {
+  const t = translator(lang);
+  const groups: [string, string[]][] = [
+    [t("Messages", "Mensajes"), ["WhatsApp", "Telegram", "Slack", "Discord", "iMessage", "LINE", "WeChat"]],
+    [t("Email, calendars and files", "Correo, calendarios y archivos"), ["Google", "Microsoft", t("Other email (IMAP)", "Otros correos (IMAP)")]],
+    [t("Shops and websites", "Tiendas y webs"), ["Shopify", "WordPress", "Webflow", "Wix"]],
+    ["CRM", ["HubSpot", "Salesforce", "LeadConnector"]],
+    [t("Ads", "Anuncios"), ["Meta", "Google", "LinkedIn", "TikTok", "Microsoft", "Pinterest", "Reddit", "X", "OpenAI", "The Trade Desk"]],
+    [t("Social media", "Redes sociales"), ["LinkedIn", "Instagram", "YouTube", "Facebook", "TikTok", "X", "Google Business", "Threads", "Pinterest"]],
+  ];
+  return (
+    <Exhibit id="connections" tone="tint"
+      title={t("Is yours on the list?", "¿Está el tuyo en la lista?")}
+      description={t("We set up each one for your company. What can pass between them depends on the tool and the plan you pay for. If yours isn’t here, ask us.", "Configuramos cada uno para tu empresa. Los datos que pueden pasar dependen del programa y del plan que tengas. Si el tuyo no está, pregúntanos.")}
+    >
+      <dl className="sp-connections">{groups.map(([name, items]) => <div key={name}><dt>{name}</dt><dd>{items.join(", ")}</dd></div>)}</dl>
+    </Exhibit>
+  );
+}
+
+const Exhibits = (props: VisualProps) => <><FourCopies {...props} /><Connections {...props} /></>;
+
 export function integration(lang: Locale): SolutionPageSpec {
   const t = translator(lang);
   return {
@@ -59,7 +82,7 @@ export function integration(lang: Locale): SolutionPageSpec {
         "Integración de sistemas para pymes. Los datos pasan entre los programas que ya usas y tu equipo deja de copiarlos."),
       visual: Hero,
     },
-    exhibit: FourCopies,
+    exhibit: Exhibits,
     statement: {
       title: t("You already paid for good software.", "Ya has pagado por buenos programas."),
       accent: t("Let’s get it talking.", "Hagamos que se hablen."),
@@ -134,6 +157,7 @@ export function integration(lang: Locale): SolutionPageSpec {
     faq: [
       { question: t("What is systems integration?", "¿Qué es la integración de sistemas?"), answer: t("Making separate pieces of software share information, so it’s entered once and used everywhere it’s needed.", "Hacer que programas distintos compartan datos, para que se introduzcan una vez y se usen donde hagan falta.") },
       { question: t("Can you connect to our ERP or accounting software?", "¿Podéis conectar con nuestro ERP o contabilidad?"), answer: t("Often. It depends on what your version allows. We check that first, and if a direct link isn’t possible we look at a scheduled file.", "A menudo sí. Depende de lo que permita tu versión. Lo comprobamos primero y, si no es posible una conexión directa, estudiamos un archivo programado.") },
+      { question: t("Can you connect WhatsApp, Shopify or HubSpot?", "¿Podéis conectar WhatsApp, Shopify o HubSpot?"), answer: t("Yes, and many others. We agree what should pass between them and who can see it, then we set it up for your company.", "Sí, y muchos otros. Acordamos qué datos deben pasar y quién puede verlos, y lo configuramos para tu empresa.") },
       { question: t("What happens when one of the systems is updated?", "¿Qué pasa cuando se actualiza un programa?"), answer: t("A link can need changes when software changes. We agree with you who watches it and who fixes it.", "Una conexión puede necesitar cambios cuando cambia un programa. Acordamos contigo quién la vigila y quién la corrige.") },
       { question: t("Is our data safe?", "¿Están seguros nuestros datos?"), answer: t("We agree what is shared, where it goes and who can see it before connecting anything. Each link gets only the access it needs.", "Antes de conectar nada acordamos qué se comparte, dónde va y quién puede verlo. Cada conexión recibe solo el acceso que necesita.") },
     ],

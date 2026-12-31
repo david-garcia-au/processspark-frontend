@@ -209,19 +209,21 @@ Rules for ISO content:
 
 ## Partner program — 31 December 2026
 
-`/partners` is for ISO 9001 consultants and people who refer customers. No search target: it is reached from the Resources menu, the footer, the ISO 9001 page, posts and direct messages.
+`/partners` is for people who advise businesses: lean, ISO 9001 and ERP consultants, integrators, HR advisers, accounting firms, IT providers. No search target: it is reached from the Resources menu, the footer, the ISO 9001 page, posts and direct messages.
 
-The terms appear in `site-pages/partners.tsx`, the page description in `lib/seo-pages.ts` and `lib/llms.ts`. Change them together, and keep them equal to the partner agreement:
-- Consultant partner: 25% of the subscription for up to three years, while the client stays. Refer & Earn: 15% for 12 months, with a minimum reward (amount in the agreement, not on the page, because it depends on the currency).
-- Consultant partners get a free workspace with every module. Phone use is limited.
-- Each introduction has a partner ID. The partner portal does not exist yet: do not mention it on the site until it does.
-- Partners can sell process consulting, configuration and implementation, and ongoing support, and keep 100% of it. ProcessSpark does not sell ISO consulting. The client pays the same for the software either way. No commission on setup or custom work ProcessSpark does itself.
-- Introductions are protected for 120 days. Commission is paid on money received, without tax or AI usage. Users and modules added later count from the first full month charged.
-- The partner is responsible for telling the client about the commission. ProcessSpark does not check it. Do not promise that the client always knows.
-- Certification bodies and their auditors cannot join. There are no sales partners or limited places, and no targets for now.
+**The commission is private.** Percentages, how long they last, minimums and time limits never appear on the site, in `lib/llms.ts`, in metadata or in public posts. They are in the partner guide (PDF), sent after a first conversation, and in the agreement.
+
+What the page may say:
+- Partners charge for their own services and keep all of it. They also earn a commission on the subscription.
+- Two options: consultant partner (stays involved, free workspace, higher commission for longer) and Refer & Earn.
+- We are not subject matter experts or consultants in the partner's field. No sales targets for now.
+- The partner looks after the client relationship. Do not promise that the client always knows about the commission.
+- Each client is registered and gets an ID. The partner portal does not exist yet: do not mention it on the site until it does.
 
 ## Social media page — 31 December 2026
 
 `/solutions/social-media` explains the platform's social media module. Search volumes have not been checked, and the title is not aimed at the general "social media management" searches, where specialist tools compete.
 
-It says there is no approval step, no paid ads and no YouTube comments, because the platform has none of them today. Check the platform before changing that.
+It says there is no approval step and no YouTube comments, because the platform has neither today. Check the platform before changing that.
+
+Networks: the platform lets a customer connect LinkedIn, Instagram and YouTube by themselves. The other networks and every tool on `/services/integration#connections` are supported by our integration provider but need work from us for each customer, so the site says "we connect them for you". Snapchat is left out while it is in closed beta. When a network is added to the platform, move it to "ready to use" here, on the page and in `lib/llms.ts`.
