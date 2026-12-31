@@ -14,7 +14,7 @@ import { PageSection, type PageProps, type Question } from "./shared";
 export function partnersFaq(lang: Locale): Question[] {
   const t = translator(lang);
   return [
-    { question: t("Do I need to know the software?", "¿Tengo que conocer el programa?"), answer: t("Not to begin with. We show it to your client with you in the meeting. Later you can learn to configure it and charge for that work, or leave it to us.", "Para empezar, no. Se lo enseñamos a tu cliente contigo en la reunión. Más adelante puedes aprender a configurarlo y cobrar por ese trabajo, o dejárnoslo a nosotros.") },
+    { question: t("Do I need to know the software?", "¿Tengo que conocer el programa?"), answer: t("Not to begin with. We show it to your client with you in the meeting. Consultant partners also get a free workspace with every module, to learn it and show it to clients. Phone use is limited. Once you know it, you can configure it for clients and charge for that work, or leave it to us.", "Para empezar, no. Se lo enseñamos a tu cliente contigo en la reunión. Los partners consultores tienen además un espacio de trabajo gratuito con todos los módulos, para aprenderlo y enseñarlo. El uso del teléfono está limitado. Cuando lo conozcas, puedes configurarlo para tus clientes y cobrar por ese trabajo, o dejárnoslo a nosotros.") },
     { question: t("Will you take over my consulting work?", "¿Me vais a quitar el trabajo de consultoría?"), answer: t("No. We’re not ISO experts and we don’t offer ISO consulting. You are, so tell us what your clients need. It helps us decide what to improve next.", "No. No somos expertos en ISO ni ofrecemos consultoría ISO. Tú sí lo eres, así que cuéntanos qué necesitan tus clientes. Nos ayuda a decidir qué mejorar.") },
     { question: t("Are there sales targets?", "¿Hay objetivos de venta?"), answer: t("No. Recommend it where it fits and leave it out where it doesn’t. You can keep recommending other software too.", "No. Recomiéndalo donde encaje y déjalo fuera donde no. También puedes seguir recomendando otros programas.") },
     { question: t("What if my client is already talking to you?", "¿Y si mi cliente ya está hablando con vosotros?"), answer: t("Then the introduction doesn’t count, and we’ll tell you before you spend any time on it.", "Entonces la presentación no cuenta, y te lo diremos antes de que le dediques tiempo.") },
@@ -37,7 +37,7 @@ function Earnings({ lang }: { lang: Locale }) {
       text: t("For ISO 9001 and quality consultants who stay involved: you help choose where to start and support the client as the work changes.", "Para consultores de ISO 9001 y calidad que siguen implicados: ayudas a elegir por dónde empezar y acompañas al cliente en el cambio."),
       total: t("$125 a month, $4,500 over three years", "125 € al mes, 4.500 € en tres años") },
     { name: t("Refer & Earn", "Recomienda y gana"), rate: "15%", paid: 12,
-      text: t("For anyone who knows a company that needs this. You make the introduction and we do the rest. Our smallest plans pay a fixed amount instead.", "Para cualquiera que conozca una empresa que lo necesite. Tú nos presentas y nosotros hacemos el resto. En los planes más pequeños se paga una cantidad fija."),
+      text: t("For anyone who knows a company that needs this. You make the introduction and we do the rest. There’s a minimum reward, so small clients count too.", "Para cualquiera que conozca una empresa que lo necesite. Tú nos presentas y nosotros hacemos el resto. Hay un mínimo, para que los clientes pequeños también cuenten."),
       total: t("$75 a month, $900 over one year", "75 € al mes, 900 € en un año") },
   ].map((row) => ({ ...row, rate: lang === "es" ? row.rate.replace("%", "\u202f%") : row.rate }));
   return (
@@ -114,7 +114,7 @@ export function PartnersPage({ lang = "en", theme }: PageProps) {
           [t("What she sends us", "Lo que nos envía"),
             [t("Her client", "Su cliente"), t("Makes pumps", "Fabrica bombas"), "info"],
             [t("Where to start", "Por dónde empezar"), t("Training records", "La formación"), "info"],
-            [t("Client knows we pay her", "El cliente sabe que le pagamos"), t("Yes", "Sí"), "success"]],
+            [t("Her commission", "Su comisión"), t("25%, up to 3 years", "25 %, hasta 3 años"), "success"]],
           [t("Hers for 120 days", "Suya durante 120 días"), t("We confirm it by email.", "Se lo confirmamos por correo."), "success"],
           "marta", t("They passed in May. By *August* the training records were *back in Excel*.", "Pasaron la auditoría en mayo. En *agosto* los registros de formación estaban *otra vez en Excel*."))} />} />
       <PageSection id="earn" title={t("Four ways to earn from one client.", "Cuatro formas de ganar con un cliente.")}
@@ -124,22 +124,22 @@ export function PartnersPage({ lang = "en", theme }: PageProps) {
       <EditorialList id="roles" tone="tint" layout="columns" columns={3} title={t("You know the client. We build the software.", "Tú conoces al cliente. Nosotros hacemos el software.")}
         items={[
           { title: t("You", "Tú"), bullets: [t("Spot the record that keeps going missing", "Detectas el registro que siempre se pierde"), t("Ask your client before you introduce us", "Pides permiso a tu cliente antes de presentarnos"), t("Do the consulting, setup and support you want to take on", "Haces la consultoría, la configuración y el soporte que quieras")] },
-          { title: "ProcessSpark", bullets: [t("Shows the platform and says if it doesn’t fit", "Enseña la plataforma y dice si no encaja"), t("Does the setup and training you’d rather not do", "Hace la configuración y la formación que prefieras no hacer"), t("Signs the software contract and invoices for it", "Firma el contrato del software y lo factura")] },
-          { title: t("Your client", "Tu cliente"), bullets: [t("Knows from the start that we pay you", "Sabe desde el principio que te pagamos"), t("Pays the same for the software with or without a partner", "Paga lo mismo por el software con partner o sin él"), t("Starts with a pilot and can stop when it ends", "Empieza con un piloto y puede parar al terminar")] },
+          { title: "ProcessSpark", bullets: [t("Gives consultant partners a free workspace with every module", "Da a los partners consultores un espacio gratuito con todos los módulos"), t("Shows the platform and says if it doesn’t fit", "Enseña la plataforma y dice si no encaja"), t("Does the setup and training you’d rather not do", "Hace la configuración y la formación que prefieras no hacer"), t("Signs the software contract and invoices for it", "Firma el contrato del software y lo factura")] },
+          { title: t("Your client", "Tu cliente"), bullets: [t("Keeps you as their adviser", "Sigue contando contigo como asesor"), t("Pays the same for the software with or without a partner", "Paga lo mismo por el software con partner o sin él"), t("Starts with a pilot and can stop when it ends", "Empieza con un piloto y puede parar al terminar")] },
         ]} />
       <ProcessSteps id="partner-steps" title={t("From a phone call to your first payment.", "De una llamada a tu primer cobro.")}
         items={[
           { title: t("Talk to us", "Habla con nosotros"), description: t("Tell us who you work with. If it makes sense for both of us, you get a short agreement to read.", "Cuéntanos con quién trabajas. Si nos conviene a los dos, te enviamos un acuerdo corto para que lo leas.") },
-          { title: t("Introduce one client", "Presenta a un cliente"), description: t("Pick one with a problem you’ve already seen. We confirm the introduction in writing.", "Elige uno con un problema que ya hayas visto. Confirmamos la presentación por escrito.") },
+          { title: t("Introduce one client", "Presenta a un cliente"), description: t("Pick one with a problem you’ve already seen. We confirm it by email and give it a partner ID, so the commission is yours.", "Elige uno con un problema que ya hayas visto. La confirmamos por correo y le damos un ID de partner, para que la comisión sea tuya.") },
           { title: t("Look at it together", "Lo vemos juntos"), description: t("You, your client and us in one meeting. We show that one job, and your client decides.", "Tu cliente, tú y nosotros en una reunión. Enseñamos ese trabajo concreto y tu cliente decide.") },
           { title: t("Get paid", "Cobra"), description: t("Your client pays us and we pay you your share.", "Tu cliente nos paga y te pagamos tu parte.") },
         ]} />
       <PageSection id="rules" tone="tint" title={t("The rules, before you ask.", "Las condiciones, antes de que preguntes.")}>
         <dl className="pg-areas">{rules.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
       </PageSection>
-      <CTABanner variant="statement" tone="light" id="disclosure" actions={[apply]}
-        title={t("If you can’t tell your client about it,", "Si no se lo puedes contar a tu cliente,")} accent={t("we won’t pay it.", "no te lo pagamos.")}
-        description={t("They trust you because you’re on their side. We’d like to keep it that way.", "Confía en ti porque estás de su lado. Queremos que siga siendo así.")} />
+      <CTABanner variant="statement" tone="light" id="relationship" actions={[apply]}
+        title={t("The client is yours.", "El cliente es tuyo.")} accent={t("The software is ours.", "El software es nuestro.")}
+        description={t("You look after the relationship, including what you need to tell them about your commission. We don’t get in between.", "Tú cuidas la relación, también lo que debas contarle sobre tu comisión. Nosotros no nos metemos en medio.")} />
       <FAQSection id="faq" layout="centered" tone="light" title={t("What consultants ask first", "Lo primero que pregunta un consultor")} items={partnersFaq(lang)} />
       <ContactSection id="apply" tone="tint" title={t("Tell us who you work with.", "Cuéntanos con quién trabajas.")}
         description={t("We’ll call you, answer your questions and tell you honestly whether your clients are a good fit.", "Te llamaremos, responderemos a tus preguntas y te diremos con sinceridad si encajamos con tus clientes.")}>

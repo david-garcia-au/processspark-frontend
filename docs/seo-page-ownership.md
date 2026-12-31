@@ -212,9 +212,12 @@ Rules for ISO content:
 `/partners` is for ISO 9001 consultants and people who refer customers. No search target: it is reached from the Resources menu, the footer, the ISO 9001 page, posts and direct messages.
 
 The terms appear in `site-pages/partners.tsx`, the page description in `lib/seo-pages.ts` and `lib/llms.ts`. Change them together, and keep them equal to the partner agreement:
-- Consultant partner: 25% of the subscription for up to three years, while the client stays. Refer & Earn: 15% for 12 months, or a fixed amount on the smallest plans.
+- Consultant partner: 25% of the subscription for up to three years, while the client stays. Refer & Earn: 15% for 12 months, with a minimum reward (amount in the agreement, not on the page, because it depends on the currency).
+- Consultant partners get a free workspace with every module. Phone use is limited.
+- Each introduction has a partner ID. The partner portal does not exist yet: do not mention it on the site until it does.
 - Partners can sell process consulting, configuration and implementation, and ongoing support, and keep 100% of it. ProcessSpark does not sell ISO consulting. The client pays the same for the software either way. No commission on setup or custom work ProcessSpark does itself.
-- Introductions are protected for 120 days. Commission is paid on money received, without tax or AI usage. The client always knows.
+- Introductions are protected for 120 days. Commission is paid on money received, without tax or AI usage. Users and modules added later count from the first full month charged.
+- The partner is responsible for telling the client about the commission. ProcessSpark does not check it. Do not promise that the client always knows.
 - Certification bodies and their auditors cannot join. There are no sales partners or limited places, and no targets for now.
 
 ## Social media page — 31 December 2026
