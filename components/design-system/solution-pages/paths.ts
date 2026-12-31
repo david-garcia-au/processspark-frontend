@@ -21,6 +21,7 @@ export const solutionPageSlugs = [
   "employee-service-desk",
   "talk-to-your-documents",
   "talk-to-your-data",
+  "social-media",
 ] as const;
 export type SolutionPageSlug = (typeof solutionPageSlugs)[number];
 
@@ -62,6 +63,7 @@ const single: Record<string, string> = {
   "/resources/downloads": "site-pages--downloads",
   "/demos": "site-pages--demos",
   "/about": "site-pages--about",
+  "/partners": "site-pages--partners",
   "/privacy": "site-pages--privacy",
 };
 

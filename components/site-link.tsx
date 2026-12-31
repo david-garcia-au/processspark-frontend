@@ -8,6 +8,7 @@ export type PageId =
   | "platform"
   | "services"
   | "about"
+  | "partners"
   | "resources"
   | "solutions"
   | "industries"

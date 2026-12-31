@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 const names = new Map([...solutionGroups.flatMap((group) => group.entries), ...serviceEntries, ...resourceEntries].map((entry) => [entry.path!, entry.name[0]]));
 const main: Record<string, string> = {
   "/": "Homepage", "/platform": "Platform", "/solutions": "All solutions", "/services": "All services", "/industries": "All industries",
-  "/problems": "Problems we solve", "/resources": "Resources", "/about": "About", "/privacy": "Privacy",
+  "/problems": "Problems we solve", "/resources": "Resources", "/about": "About", "/partners": "Partner program", "/privacy": "Privacy",
 };
 const languages = { en: "", "en-us": "US site", es: "Spanish" };
 

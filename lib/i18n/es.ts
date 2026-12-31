@@ -456,6 +456,7 @@ export const es: Dictionary = {
       useCases: "Aplicaciones prácticas",
       approach: "Cómo trabajamos",
       about: "Sobre nosotros",
+      partners: "Programa de partners",
       demo: "Demo",
       privacy: "Política de privacidad",
     },

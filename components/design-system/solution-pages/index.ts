@@ -25,6 +25,7 @@ import { sensorsIot } from "./sensors-iot";
 import { employeeServiceDesk } from "./employee-service-desk";
 import { talkToYourDocuments } from "./talk-to-your-documents";
 import { talkToYourData } from "./talk-to-your-data";
+import { socialMedia } from "./social-media";
 import { manufacturing } from "./manufacturing";
 import { equipmentMaintenance } from "./equipment-maintenance";
 import { accountingFirms } from "./accounting-firms";
@@ -50,6 +51,7 @@ export const solutionPageSpecs: Record<SolutionPageSlug, (lang: Locale) => Solut
   "employee-service-desk": employeeServiceDesk,
   "talk-to-your-documents": talkToYourDocuments,
   "talk-to-your-data": talkToYourData,
+  "social-media": socialMedia,
 };
 
 export const solutionPage = (slug: SolutionPageSlug, lang: Locale) => buildPage(lang, solutionPageSpecs[slug](lang));

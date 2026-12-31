@@ -20,6 +20,8 @@ type ProcessBriefProps = {
   email: string;
   /** Preselects this category (a product page passes its own). */
   defaultCategory?: CategoryId;
+  /** Replaces the topic list. `value` is what the team reads, in English. */
+  topics?: { value: string; label: string }[];
   /** Landing-page form: name, email, company and one line. The category is sent as a hidden field. */
   compact?: boolean;
   /** Landing form without the free-text box: this text is sent as the message. */
@@ -33,6 +35,7 @@ export function ProcessBrief({
   copy,
   email,
   defaultCategory,
+  topics,
   compact = false,
   processDefault,
   submitLabel,
@@ -132,10 +135,10 @@ export function ProcessBrief({
         ) : (
           <label>
             {copy.category.label}
-            <select name="category" defaultValue={defaultValue}>
-              {categories.map(({ id, value }) => (
-                <option key={id} value={value}>
-                  {copy.category.options[id]}
+            <select name="category" defaultValue={topics ? topics[0].value : defaultValue}>
+              {(topics ?? categories.map(({ id, value }) => ({ value, label: copy.category.options[id] }))).map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
                 </option>
               ))}
             </select>

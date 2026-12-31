@@ -27,6 +27,8 @@ const about: Text[] = [
   ["How a project starts: with one process, one team and one quarter as a pilot. The customer can stop when the pilot ends. The first call is free.",
     "Cómo empieza un proyecto: con un proceso, un equipo y un trimestre como piloto. El cliente puede parar cuando termina. La primera llamada es gratuita."],
   ["Pricing: not published. Scope and price are agreed before work starts.", "Precios: no se publican. El alcance y el precio se acuerdan antes de empezar."],
+  ["Partner program: open to ISO 9001 and quality consultants, and to anyone who can introduce a customer. Consultants earn 25% of the client’s subscription for up to three years while the client stays; referrals earn 15% for the first year. Partners can also sell process consulting, platform configuration and ongoing support, and keep 100% of that income. The client always knows about the commission. Certification bodies and their auditors cannot join.",
+    "Programa de partners: abierto a consultores de ISO 9001 y calidad, y a quien pueda presentar a un cliente. Los consultores ganan el 25 % de la suscripción del cliente durante un máximo de tres años, mientras siga siendo cliente; las recomendaciones, el 15 % durante el primer año. Los partners también pueden vender consultoría de procesos, configuración de la plataforma y soporte, y conservan el 100 % de esos ingresos. El cliente siempre conoce la comisión. Las entidades de certificación y sus auditores no pueden participar."],
   ["Hosting and security: Amazon Web Services, each customer’s data kept separate, encryption in transit and at rest, two-step sign-in for people who can work from outside the company, and recovery to any second of the last 35 days on request.",
     "Alojamiento y seguridad: Amazon Web Services, datos de cada cliente separados, cifrado en tránsito y en reposo, acceso en dos pasos para quien puede trabajar desde fuera de la empresa y recuperación a cualquier segundo de los últimos 35 días si se solicita."],
 ];
@@ -95,7 +97,7 @@ export function buildLlmsTxt(locale: Exclude<Locale, "en-us">): string {
     ]) : []),
     ...section(t("More", "Más información"), [
       `- [${seo.title}](${absoluteUrl(localePath(locale, "/"))}): ${seo.description}`,
-      ...(["/demos", "/resources/downloads", "/resources/cybersecurity", "/about", "/privacy"] as const).map((path) => link(path)),
+      ...(["/demos", "/resources/downloads", "/resources/cybersecurity", "/about", "/partners", "/privacy"] as const).map((path) => link(path)),
       `- [${t("This summary in Spanish", "Este resumen en inglés")}](${absoluteUrl(t("/es/llms.txt", "/llms.txt"))})`,
       `- [${t("Sitemap", "Mapa del sitio")}](${absoluteUrl("/sitemap.xml")})`,
     ]),

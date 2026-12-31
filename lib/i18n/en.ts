@@ -444,6 +444,7 @@ export const en = {
       useCases: "Practical applications",
       approach: "How we work",
       about: "About",
+      partners: "Partner program",
       demo: "Demo",
       privacy: "Privacy Policy",
     },

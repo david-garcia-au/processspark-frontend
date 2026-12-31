@@ -12,6 +12,7 @@ const sections: Record<string, [en: string, es: string]> = {
   "/resources/articles": ["Guides", "Guías"],
   "/demos": ["Demos", "Demos"],
   "/about": ["About", "Quiénes somos"],
+  "/partners": ["Partner program", "Programa de partners"],
   "/privacy": ["Privacy", "Privacidad"],
 };
 

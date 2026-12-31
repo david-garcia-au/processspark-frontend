@@ -206,3 +206,19 @@ Rules for ISO content:
 - The history of changes is kept for 1 to 5 years, chosen by the customer. The platform default is 1 year.
 
 `lib/llms.ts` holds the text that tells AI assistants who we are. Pages, modules and guides are added by themselves; review the `about`, `goodFit` and `limits` lists whenever the offer changes.
+
+## Partner program — 31 December 2026
+
+`/partners` is for ISO 9001 consultants and people who refer customers. No search target: it is reached from the Resources menu, the footer, the ISO 9001 page, posts and direct messages.
+
+The terms appear in `site-pages/partners.tsx`, the page description in `lib/seo-pages.ts` and `lib/llms.ts`. Change them together, and keep them equal to the partner agreement:
+- Consultant partner: 25% of the subscription for up to three years, while the client stays. Refer & Earn: 15% for 12 months, or a fixed amount on the smallest plans.
+- Partners can sell process consulting, configuration and implementation, and ongoing support, and keep 100% of it. ProcessSpark does not sell ISO consulting. The client pays the same for the software either way. No commission on setup or custom work ProcessSpark does itself.
+- Introductions are protected for 120 days. Commission is paid on money received, without tax or AI usage. The client always knows.
+- Certification bodies and their auditors cannot join. There are no sales partners or limited places, and no targets for now.
+
+## Social media page — 31 December 2026
+
+`/solutions/social-media` explains the platform's social media module. Search volumes have not been checked, and the title is not aimed at the general "social media management" searches, where specialist tools compete.
+
+It says there is no approval step, no paid ads and no YouTube comments, because the platform has none of them today. Check the platform before changing that.

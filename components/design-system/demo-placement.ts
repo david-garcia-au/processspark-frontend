@@ -70,8 +70,7 @@ export const demoPlacements = {
   "/resources/articles/digital-maintenance-inspections": ["inspection-form"],
   "/resources/articles/ai-business-process-automation-guide": ["quotes", "invoices"],
   "/resources/articles/iso-9001-2026-changes": ["crm-training-qualified"],
-  // Use in dedicated social-management content if/when approved; not AI email automation.
-  "topic:social-media": ["crm-social"],
+  "/solutions/social-media": ["crm-social"],
 } as const satisfies Record<string, readonly DemoId[]>;
 
 export const allDemoIds = demoEntries.map((entry) => entry.id).filter((id): id is DemoId => id in demoLabels);

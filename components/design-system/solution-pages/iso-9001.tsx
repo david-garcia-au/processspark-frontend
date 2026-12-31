@@ -1,5 +1,6 @@
 import { CalendarCheck, FileText, SearchCheck, UsersRound } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import { siteRoute } from "../architecture";
 import { StoryScene } from "../story-scene";
 import { Exhibit, scene, translator, type SolutionPageSpec, type VisualProps } from "./kit";
 import "./core-pages.css";
@@ -61,6 +62,7 @@ function AuditorQuestions({ lang }: VisualProps) {
           ))}
         </tbody>
       </table>
+      <p className="cp-audit-after">{t("Are you the consultant?", "¿Eres su consultor?")} <a href={siteRoute(lang, "/partners")}>{t("See how we work together", "Mira cómo trabajamos juntos")}</a></p>
     </Exhibit>
   );
 }

@@ -13,6 +13,7 @@ const sayings: Record<string, [en: string, es: string]> = {
   "estimating-bids": ["We’ve built one like this. What did it cost?", "Ya hicimos uno parecido. ¿Cuánto costó?"],
   "crm-manufacturers": ["Did anyone ever call them back?", "¿Alguien les devolvió la llamada?"],
   "email-automation": ["That email’s been sitting there since Tuesday.", "Ese correo lleva ahí desde el martes."],
+  "social-media": ["Who has the Instagram password?", "¿Quién tiene la contraseña de Instagram?"],
   "customer-portal": ["They’re on the phone asking where their order is. Again.", "Otra vez al teléfono, preguntando por su pedido."],
   "invoice-bookkeeping": ["We ordered twenty. Why does this say twenty-four?", "Pedimos veinte. ¿Por qué pone veinticuatro?"],
   purchasing: ["The job’s ready to start and the parts aren’t here.", "El trabajo está listo y las piezas no han llegado."],

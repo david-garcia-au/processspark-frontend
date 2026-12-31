@@ -104,6 +104,14 @@ export function Footer({
                 </SiteLink>
               </li>
               <li>
+                <SiteLink
+                  href={localePath(lang, "/partners")}
+                  aria-current={current(localePath(lang, "/partners"))}
+                >
+                  {copy.links.partners}
+                </SiteLink>
+              </li>
+              <li>
                 <a href={site.demoUrl}>{copy.links.demo}</a>
               </li>
             </ul>

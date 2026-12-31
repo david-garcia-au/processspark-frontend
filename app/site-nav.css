@@ -46,6 +46,12 @@ html body .header[data-site-nav] .nav-mega[data-menu="services"] ul.nav-mega-lis
 @media (max-width: 1100px) {
   html body .header[data-site-nav] .desktop-nav { display: none; }
   html body .header[data-site-nav] .mobile-toggle { display: block; }
+  html body .header[data-site-nav] .nav-cta { margin-left: auto; }
+}
+/* The button takes over from the version picker, which pushes the row right on wide screens
+   and is hidden earlier in Spanish. */
+@media (max-width: 1200px) {
+  html[lang="es"] body .header[data-site-nav] .nav-cta { margin-left: auto; }
 }
 .psds-card[id] { scroll-margin-top: 110px; }
 .header[data-site-nav] .nav-mega .nav-menu-icon {
@@ -59,6 +65,7 @@ html body .header[data-site-nav] .nav-mega[data-menu="services"] ul.nav-mega-lis
 html body .header[data-site-nav] .nav-mega ul.nav-mega-list a { gap: 9px; white-space: normal; }
 .header[data-site-nav] .nav-mega .nav-menu-text { min-width: 0; }
 
+.header[data-site-nav] .nav-mega[data-menu="resources"] .nav-mega-columns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 /* Keep every resource accessible on shorter laptop viewports. */
 .header[data-site-nav] .nav-mega[data-menu="resources"] { max-height: calc(100dvh - 100px); overflow-y: auto; }
 .header[data-site-nav] .nav-dropdown[data-plain="true"] { display: flex; align-items: center; }

@@ -12,7 +12,7 @@ export const platformModules: Entry[] = [
   { id: "ai", name: ["AI automations", "Automatizaciones con IA"], icon: "lightbulb", description: ["Extract information from documents and prepare work for human review with configurable AI workflows.", "Extrae información de documentos y prepara tareas para su revisión mediante flujos de IA configurables."], path: "/solutions/email-automation" },
   { id: "crm", name: ["CRM", "CRM"], icon: "phone", description: ["Keep each customer’s emails, quotes and projects together, and follow up on time.", "Reúne los correos, las ofertas y los proyectos de cada cliente y haz seguimiento a tiempo."], path: "/solutions/crm-manufacturers" },
   { id: "sales", name: ["Sales and orders", "Ventas y pedidos"], icon: "chart-column", description: ["Prepare quotations from RFQs, manage customer orders and use your catalogue prices.", "Prepara ofertas a partir de solicitudes, gestiona pedidos de clientes y utiliza los precios de tu catálogo."], path: "/solutions/quotes-rfqs" },
-  { id: "social", name: ["Social media", "Redes sociales"], icon: "message-circle-question", description: ["Write a post once and publish it to LinkedIn, Instagram and YouTube. You choose who can publish, and nobody needs the passwords.", "Escribe una vez y publica en LinkedIn, Instagram y YouTube. Tú eliges quién puede publicar y nadie necesita las contraseñas."], path: "/demos#crm-social" },
+  { id: "social", name: ["Social media", "Redes sociales"], icon: "message-circle-question", description: ["Write a post once and publish it to LinkedIn, Instagram and YouTube. You choose who can publish, and nobody needs the passwords.", "Escribe una vez y publica en LinkedIn, Instagram y YouTube. Tú eliges quién puede publicar y nadie necesita las contraseñas."], path: "/solutions/social-media" },
   { id: "procurement", name: ["Procurement", "Compras"], icon: "package", description: ["Manage supplier records, purchasing documents and supplier invoice checks.", "Gestiona registros de proveedores, documentación de compras y la revisión de facturas."], path: "/solutions/purchasing" },
   { id: "manufacturing", name: ["Manufacturing execution", "Ejecución de la producción"], icon: "factory", description: ["Track production orders, work in progress, operator qualifications and shop floor records.", "Controla órdenes de producción, trabajo en curso, cualificaciones y registros de taller."], path: "/solutions/production-tracking" },
   { id: "quality", name: ["Quality management", "Gestión de calidad"], icon: "shield-check", description: ["Record non-conformances, assign corrective actions and follow issues to resolution.", "Registra no conformidades, asigna acciones correctivas y sigue las incidencias hasta su resolución."], path: "/solutions/quality-management" },
@@ -32,6 +32,7 @@ export const solutionGroups: { heading: Text; entries: Entry[] }[] = [
     solution("estimating-bids", ["Estimating & Bid Automation", "Presupuestos a medida y licitaciones"]),
     solution("crm-manufacturers", ["CRM for Manufacturers", "CRM para pymes industriales"]),
     solution("email-automation", ["AI Email Automation", "Automatización de correos con IA"]),
+    solution("social-media", ["Social Media Management", "Redes sociales"]),
     solution("customer-portal", ["Customer Portal", "Portal del cliente"]),
   ] },
   { heading: ["Finance & Procurement", "Finanzas y compras"], entries: [
@@ -88,9 +89,14 @@ export const resourceEntries: Entry[] = [
   { id: "cybersecurity", name: ["Security and your data", "Seguridad y tus datos"], path: "/resources/cybersecurity",
     description: ["How we protect your data and get it back.", "Cómo protegemos y recuperamos tus datos."] },
 ];
+/** For people who bring customers, not for customers. */
+export const partnerEntries: Entry[] = [
+  { id: "partners", icon: "users-round", name: ["Partner program", "Programa de partners"], path: "/partners",
+    description: ["For ISO 9001 consultants. Keep your fees and earn 25%.", "Para consultores ISO 9001. Conserva tus honorarios y gana el 25 %."] },
+];
 
 const menuIcons: Record<string, IconName> = {
-  "quotes-rfqs": "file-text", "estimating-bids": "ruler", "email-automation": "mail", "crm-manufacturers": "phone", purchasing: "truck", "health-safety": "triangle-alert", "time-attendance": "hourglass", "job-management": "clipboard-list", "customer-portal": "users-round",
+  "quotes-rfqs": "file-text", "estimating-bids": "ruler", "email-automation": "mail", "social-media": "message-circle-question", "crm-manufacturers": "phone", purchasing: "truck", "health-safety": "triangle-alert", "time-attendance": "hourglass", "job-management": "clipboard-list", "customer-portal": "users-round",
   "invoice-bookkeeping": "receipt-text", "supplier-portal": "package", "contractor-portal": "hard-hat",
   "production-tracking": "factory", "digitise-paperwork": "clipboard-pen", "quality-management": "shield-check", "iso-9001": "clipboard-check", "sensors-iot": "activity",
   "employee-service-desk": "headset", "training-skills": "id-card", "talk-to-your-documents": "book-open", "talk-to-your-data": "database",
@@ -134,8 +140,9 @@ export function architectureMenus(lang: Locale, path: string): Menu[] {
       column(["Plan and start", "Planificar y empezar"], serviceEntries.slice(0, 2)),
       column(["Connect and build", "Conectar y crear"], serviceEntries.slice(2)),
     ]),
-    menu("resources", ["Resources", "Recursos"], "/resources", under("/resources", "/demos"), [
+    menu("resources", ["Resources", "Recursos"], "/resources", under("/resources", "/demos", "/partners"), [
       column(["Learn and explore", "Aprende y explora"], resourceEntries),
+      column(["Work with us", "Trabaja con nosotros"], partnerEntries),
     ]),
   ];
 }
