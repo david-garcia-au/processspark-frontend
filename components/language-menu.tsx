@@ -67,7 +67,7 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
               onClick={() => rememberLanguageChoice(locale)}
             >
               <LocaleMark locale={locale} />
-              <span>{markets[locale]}{locale === "en" && " (English)"}</span>
+              <span>{markets[locale]}</span>
               {locale === lang && <Check size={17} aria-hidden="true" />}
             </a>
           </li>

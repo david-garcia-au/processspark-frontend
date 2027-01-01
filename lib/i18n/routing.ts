@@ -33,7 +33,8 @@ export function negotiateLocale(header: string | null): Locale | undefined {
  * Locale for a visitor on an unprefixed URL. A saved choice (cookie) beats the
  * browser preference, which beats the default. English readers get the US
  * version only when they are in the US: many computers in Australia are set to
- * US English, so the browser alone cannot tell.
+ * US English, so the browser alone cannot tell. Visitors in Brazil get the
+ * Portuguese version whatever their browser language.
  */
 export function preferredLocale(
   cookieValue: string | undefined,
@@ -41,6 +42,8 @@ export function preferredLocale(
   country: string | null = null,
 ): Locale {
   if (cookieValue && hasLocale(cookieValue)) return cookieValue;
+  // Brazilian visitors get Portuguese whatever their browser language.
+  if (country?.toUpperCase() === "BR") return "pt-br";
   const preferred = negotiateLocale(acceptLanguage);
   if (preferred === "es" && country?.toUpperCase() === "MX") return "es-mx";
   if (preferred === "en" && country?.toUpperCase() === "US") return "en-us";

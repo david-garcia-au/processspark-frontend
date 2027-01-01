@@ -186,6 +186,7 @@
   background: center / cover no-repeat;
   box-shadow: inset 0 0 0 1px rgb(13 27 51 / 9%);
 }
+.locale-flag[data-market="en"] { background-image: url("/flags/au.svg"); }
 .locale-flag[data-market="en-us"] { background-image: url("/flags/us.svg"); }
 .locale-flag[data-market="es"] { background-image: url("/flags/es.svg"); }
 .locale-flag[data-market="es-mx"] { background-image: url("/flags/mx.svg"); }
