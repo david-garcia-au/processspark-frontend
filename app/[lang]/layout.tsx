@@ -56,7 +56,7 @@ const sans = Manrope({
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
+  return locales.filter(l => l !== "pt-br").map((lang) => ({ lang }));
 }
 
 type SocialImage = string | { url: string | URL };

@@ -1,5 +1,7 @@
 "use client";
 
+import { isBrPage } from "@/lib/i18n/br-paths";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { hreflang, localeNames, localePath, locales, type Locale } from "@/lib/i18n/config";
@@ -51,11 +53,11 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
         onClick={() => setOpen(!open)}
       >
         <Globe size={17} aria-hidden="true" />
-        <span>{lang === "es-mx" ? "ES-MX" : localeNames[lang]}</span>
+        <span>{lang === "es-mx" ? "ES-MX" : lang === "pt-br" ? "PT-BR" : localeNames[lang]}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       <ul id={list} hidden={!open}>
-        {locales.map((locale) => (
+        {locales.filter(l => l !== "pt-br" || isBrPage(path)).map((locale) => (
           <li key={locale}>
             <a
               href={localePath(locale, path)}

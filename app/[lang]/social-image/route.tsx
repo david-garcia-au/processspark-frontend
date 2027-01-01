@@ -7,7 +7,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales
-    .filter((lang) => lang !== defaultLocale)
+    .filter((lang) => lang !== defaultLocale && lang !== "pt-br")
     .map((lang) => ({ lang }));
 }
 

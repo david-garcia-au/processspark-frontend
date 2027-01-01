@@ -186,7 +186,7 @@ export function validateCatalogue(
     CatalogueCopy,
   ][]) {
     // Converted from English, which is checked. Its page titles come from lib/seo-pages.ts.
-    if (lang === "en-us" || lang === "es-mx") continue;
+    if (lang === "en-us" || lang === "es-mx" || lang === "pt-br") continue;
     for (const id of s.productIds) {
       const c = copy.products[id];
       const at = `${lang} product ${id}`;

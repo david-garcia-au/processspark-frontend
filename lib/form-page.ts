@@ -8,7 +8,7 @@ const main: Record<string, string> = {
   "/": "Homepage", "/platform": "Platform", "/solutions": "All solutions", "/services": "All services", "/industries": "All industries",
   "/problems": "Problems we solve", "/resources": "Resources", "/about": "About", "/partners": "Partner program", "/privacy": "Privacy",
 };
-const languages = { en: "", "en-us": "US site", es: "Spanish", "es-mx": "Spanish (Mexico)" };
+const languages = { en: "", "en-us": "US site", es: "Spanish", "es-mx": "Spanish (Mexico)", "pt-br": "Portuguese (Brazil)" };
 
 /** The page a contact form was sent from, as shown in the notification email.
  * The browser supplies the path, so only addresses that exist are accepted. */

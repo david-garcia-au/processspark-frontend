@@ -82,6 +82,7 @@ export function Footer({
             <h2 className="site-footer-title">{copy.exploreHeading}</h2>
             <ul className="site-footer-links">
               {navigation.explore.map((item) => <li key={item.href}><SiteLink href={item.href} aria-current={current(item.href)}>{item.label}</SiteLink></li>)}
+              {lang !== "pt-br" && <>
               <li>
                 <SiteLink
                   href={localePath(lang, "/problems")}
@@ -114,6 +115,7 @@ export function Footer({
               <li>
                 <a href={site.demoUrl}>{copy.links.demo}</a>
               </li>
+              </>}
             </ul>
           </div>
           <div>
@@ -123,7 +125,10 @@ export function Footer({
               </SiteLink>
             </h2>
             <ul className="site-footer-links">
-              {industries(lang).map((industry) => (
+              {(lang === "pt-br" ? [
+                { id: "manufacturing", href: "/pt-br/industries/manufacturing", copy: { shortName: "Indústria" } },
+                { id: "maintenance", href: "/pt-br/industries/equipment-maintenance", copy: { shortName: "Manutenção" } },
+              ] : industries(lang)).map((industry) => (
                 <li key={industry.id}>
                   <SiteLink
                     href={industry.href}
@@ -137,7 +142,7 @@ export function Footer({
           </div>
           <div>
             <h2 className="site-footer-title">
-              <SiteLink href={localePath(lang, "/resources")}>
+              <SiteLink href={localePath(lang, lang === "pt-br" ? "/solutions" : "/resources")}>
                 {copy.resourcesHeading}
               </SiteLink>
             </h2>
@@ -166,7 +171,7 @@ export function Footer({
           <LanguageSwitcher lang={lang} copy={switcherCopy} path={here} />
           <span className="site-footer-legal">
             <SiteLink
-              href={localePath(lang, "/privacy")}
+              href={localePath(lang === "pt-br" ? "en" : lang, "/privacy")}
               aria-current={page === "privacy" ? "page" : undefined}
             >
               {copy.links.privacy}

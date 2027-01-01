@@ -26,7 +26,8 @@ mexico.seo = { ...mexico.seo, title: "Automatización de procesos para pymes | P
   socialTitle: "Cotizaciones, compras y producción en un solo lugar", socialDescription: description,
   keywords: ["automatización de procesos", "software para pymes en México", "sistema de cotizaciones", "control de producción", "matriz de habilidades", "gestión de proveedores"],
 };
-const dictionaries = { en, es, "es-mx": mexico };
+import { brazil } from "./br";
+const dictionaries = { "pt-br": brazil, en, es, "es-mx": mexico };
 
 /**
  * Server-side only. Client components must receive the slice they need as

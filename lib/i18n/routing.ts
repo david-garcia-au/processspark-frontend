@@ -1,3 +1,4 @@
+import { isBrPage } from "./br-paths";
 import { defaultLocale, hasLocale, type Locale } from "./config";
 
 export type RoutingDecision =
@@ -18,7 +19,7 @@ export function negotiateLocale(header: string | null): Locale | undefined {
       const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
       const weight = q ? Number.parseFloat(q.slice(2)) : 1;
       return {
-        primary: tag.trim().toLowerCase().split("-")[0],
+        primary: /^pt(?:-br)?$/i.test(tag.trim()) ? "pt-br" : tag.trim().toLowerCase().split("-")[0],
         weight: Number.isNaN(weight) ? 0 : weight,
         index,
       };
@@ -65,6 +66,9 @@ export function resolveRequest(
   // /en-US/about, typed the way browsers write it.
   if (hasLocale(first.toLowerCase())) {
     return { action: "redirect", pathname: pathname.replace(first, first.toLowerCase()), permanent: true };
+  }
+  if (preferred === "pt-br" && !isBrPage(pathname)) {
+    return { action: "redirect", pathname: "/en" + pathname, permanent: false };
   }
   return {
     action: "redirect",

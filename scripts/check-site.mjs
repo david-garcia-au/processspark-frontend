@@ -22,7 +22,7 @@ async function load(path) {
   return page;
 }
 
-const languages = ["en", "en-us", "es", "es-mx"];
+const languages = ["en", "en-us", "es", "es-mx", "pt-br"];
 const homes = languages.map((lang) => `/${lang}`);
 for (const lang of languages) {
   const { html } = await load(`/${lang}`);
@@ -73,6 +73,13 @@ for (const [from, to, hash] of anchors) {
 }
 
 const sitemap = all(await (await fetch(`${base}/sitemap.xml`)).text(), /<loc>([^<]+)<\/loc>/g).map(normal);
+const brazil = sitemap.filter(p => p === "/pt-br" || p.startsWith("/pt-br/"));
+if (brazil.length < 18) problems.push("Missing Brazilian commercial pages");
+for (const path of brazil) {
+  const { html } = await load(path);
+  if (!html?.includes('lang="pt-BR"') || !html.includes("Solicitar uma conversa") || !html.includes("pt_BR"))
+    problems.push(path + ": check Portuguese metadata and contact form");
+}
 const titles = new Map();
 const descriptions = new Map();
 const pairs = new Map();
