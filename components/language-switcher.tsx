@@ -1,13 +1,12 @@
 "use client";
 
-import { isBrAd, isBrPage } from "@/lib/i18n/br-paths";
+import { availableMarkets, LocaleMark, markets } from "./locale-mark";
 
 import {
   hreflang,
   localeCodes,
   localeNames,
   localePath,
-  locales,
   type Locale,
 } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
@@ -40,7 +39,7 @@ export function LanguageSwitcher({
   path = "/",
   className,
   short = false,
-  versions = locales.filter(l => isBrAd(path) ? ["en", "es", "pt-br"].includes(l) : l !== "pt-br" || isBrPage(path)),
+  versions,
 }: LanguageSwitcherProps) {
   return (
     <div
@@ -49,16 +48,17 @@ export function LanguageSwitcher({
       className={cn("lang-switch", className)}
       data-short={short || undefined}
     >
-      {versions.map((locale) =>
+      {availableMarkets(path, versions).map((locale) =>
         locale === lang ? (
           <span
             key={locale}
             className="lang-switch-item"
             lang={hreflang[locale]}
             aria-current="true"
-            aria-label={localeNames[locale]}
+            aria-label={`${markets[locale]} (${localeNames[locale]})`}
           >
-            {short ? localeCodes[locale] : localeNames[locale]}
+            <LocaleMark locale={locale} />
+            {short ? localeCodes[locale] : markets[locale]}
           </span>
         ) : (
           <a
@@ -67,10 +67,11 @@ export function LanguageSwitcher({
             href={localePath(locale, path)}
             lang={hreflang[locale]}
             hrefLang={hreflang[locale]}
-            aria-label={localeNames[locale]}
+            aria-label={`${markets[locale]} (${localeNames[locale]})`}
             onClick={() => rememberLanguageChoice(locale)}
           >
-            {short ? localeCodes[locale] : localeNames[locale]}
+            <LocaleMark locale={locale} />
+            {short ? localeCodes[locale] : markets[locale]}
           </a>
         ),
       )}

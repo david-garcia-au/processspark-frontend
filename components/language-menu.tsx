@@ -1,10 +1,10 @@
 "use client";
 
-import { isBrAd, isBrPage } from "@/lib/i18n/br-paths";
+import { availableMarkets, LocaleMark, markets } from "./locale-mark";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, ChevronDown, Globe } from "lucide-react";
-import { hreflang, localeNames, localePath, locales, type Locale } from "@/lib/i18n/config";
+import { Check, ChevronDown } from "lucide-react";
+import { hreflang, localeNames, localePath, type Locale } from "@/lib/i18n/config";
 import { rememberLanguageChoice } from "@/lib/i18n/language-choice";
 
 /**
@@ -47,18 +47,18 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
       <button
         type="button"
         ref={button}
-        aria-label={`${label}: ${localeNames[lang]}`}
+        aria-label={`${label}: ${markets[lang]} (${localeNames[lang]})`}
         aria-expanded={open}
         aria-controls={list}
         onClick={() => setOpen(!open)}
       >
-        <Globe size={17} aria-hidden="true" />
-        <span>{lang === "es-mx" ? "ES-MX" : lang === "pt-br" ? "PT-BR" : localeNames[lang]}</span>
+        <LocaleMark locale={lang} />
+        <span>{lang === "en-us" ? "US" : markets[lang]}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       <ul id={list} hidden={!open}>
-        {locales.filter(l => isBrAd(path) ? ["en", "es", "pt-br"].includes(l) : l !== "pt-br" || isBrPage(path)).map((locale) => (
-          <li key={locale}>
+        {availableMarkets(path).map((locale) => (
+          <li key={locale} data-market={locale}>
             <a
               href={localePath(locale, path)}
               lang={hreflang[locale]}
@@ -66,7 +66,8 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
               aria-current={locale === lang ? "true" : undefined}
               onClick={() => rememberLanguageChoice(locale)}
             >
-              {localeNames[locale]}
+              <LocaleMark locale={locale} />
+              <span>{markets[locale]}{locale === "en" && " (English)"}</span>
               {locale === lang && <Check size={17} aria-hidden="true" />}
             </a>
           </li>

@@ -176,3 +176,34 @@
 .site-footer .lang-switch a.lang-switch-item:hover {
   color: var(--orange-wash);
 }
+
+/* One mark for each regional site. Standard English serves the global site. */
+.locale-flag {
+  flex: none;
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  background: center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(13 27 51 / 9%);
+}
+.locale-flag[data-market="en-us"] { background-image: url("/flags/us.svg"); }
+.locale-flag[data-market="es"] { background-image: url("/flags/es.svg"); }
+.locale-flag[data-market="es-mx"] { background-image: url("/flags/mx.svg"); }
+.locale-flag[data-market="pt-br"] { background-image: url("/flags/br.svg"); }
+.lang-menu .locale-globe,
+.lang-switch .locale-globe {
+  flex: none;
+  width: 24px;
+  color: #3195b4;
+}
+.lang-menu ul { min-width: 228px; }
+.lang-menu a { justify-content: flex-start; gap: 12px; }
+.lang-menu a > svg:last-child { margin-left: auto; }
+.lang-menu li[data-market="en"] {
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+  padding-top: 5px;
+}
+.lang-switch .lang-switch-item { gap: 8px; }
+.lang-switch[data-short] .locale-flag { width: 16px; height: 12px; }
+.lang-switch[data-short] .lang-switch-item { gap: 4px; padding-inline: 6px; }
