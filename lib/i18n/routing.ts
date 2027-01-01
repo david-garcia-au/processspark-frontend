@@ -1,4 +1,4 @@
-import { defaultLocale, hasLocale, isUS, type Locale } from "./config";
+import { defaultLocale, hasLocale, type Locale } from "./config";
 
 export type RoutingDecision =
   | { action: "next" }
@@ -41,6 +41,7 @@ export function preferredLocale(
 ): Locale {
   if (cookieValue && hasLocale(cookieValue)) return cookieValue;
   const preferred = negotiateLocale(acceptLanguage);
+  if (preferred === "es" && country?.toUpperCase() === "MX") return "es-mx";
   if (preferred === "en" && country?.toUpperCase() === "US") return "en-us";
   return preferred ?? defaultLocale;
 }
@@ -62,7 +63,7 @@ export function resolveRequest(
   const first = pathname.split("/")[1] ?? "";
   if (hasLocale(first)) return { action: "next" };
   // /en-US/about, typed the way browsers write it.
-  if (isUS(first.toLowerCase() as Locale)) {
+  if (hasLocale(first.toLowerCase())) {
     return { action: "redirect", pathname: pathname.replace(first, first.toLowerCase()), permanent: true };
   }
   return {

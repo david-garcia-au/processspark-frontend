@@ -1,4 +1,5 @@
 import { isUS, type Locale } from "@/lib/i18n/config";
+import { mx } from "./i18n/mx";
 import { us } from "@/lib/i18n/us";
 
 /**
@@ -338,6 +339,16 @@ export const usSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
     "Production Tracking Software for Job Shops",
     "Production tracking software for job shops and small-batch assembly. See where each job is, what went into it and which checks it passed. Keep your ERP."],
 };
+export const mxSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
+  "/industries/equipment-maintenance": ["Órdenes de trabajo de mantenimiento", "Programa servicios, asigna técnicos y consulta el historial de cada equipo. Registra fotos y resultados en la orden de trabajo desde el celular."],
+  "/solutions/quotes-rfqs": ["Sistema de cotizaciones industriales", "Convierte las solicitudes que llegan por correo en cotizaciones con tus precios y descuentos. Revisa cada partida antes de enviar la propuesta."],
+  "/solutions/quality-management": ["Gestión de no conformidades en manufactura", "Registra una no conformidad con fotos, identifica el lote afectado y verifica las acciones correctivas antes de cerrar el reporte."],
+  "/solutions/training-skills": ["Matriz de habilidades para operadores", "Consulta la capacitación de cada operador, revisa la vigencia de sus certificados y verifica quién puede trabajar en cada estación."],
+  "/solutions/supplier-portal": ["Gestión de proveedores y documentos", "Centraliza el alta de proveedores, solicita documentos y revisa su vigencia antes de autorizar una orden de compra."],
+  "/industries/manufacturing": ["Control de producción para pymes", "Consulta el avance de cada orden de producción, identifica faltantes y rastrea los lotes desde la recepción de materiales hasta la entrega."],
+};
+export const isMxPage = (path: string) => path === "/" || Object.hasOwn(mxSeo, path);
+
 export const isUsPage = (path: string) => path === "/" || path in usSeo;
 
 export type SeoPath = keyof typeof seoPages;
@@ -345,6 +356,10 @@ export const seoPaths = Object.keys(seoPages) as SeoPath[];
 export const isSeoPath = (path: string): path is SeoPath => path in seoPages;
 
 export function pageSeo(lang: Locale, path: SeoPath) {
+  if (lang === "es-mx") {
+    const [title, description] = mxSeo[path] ?? seoPages[path].es.map(mx);
+    return { title, description };
+  }
   if (isUS(lang)) {
     const [title, description] = usSeo[path] ?? seoPages[path].en.map(us);
     return { title, description };

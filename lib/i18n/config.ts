@@ -2,11 +2,12 @@
  * Locale configuration. No dictionary imports here, so this file is safe to
  * use from the proxy, route handlers and client code.
  */
-export const locales = ["en", "en-us", "es"] as const;
+export const locales = ["en", "en-us", "es", "es-mx"] as const;
 export type Locale = (typeof locales)[number];
 /** Languages content is written in. The US version starts from English. */
 export type ContentLocale = "en" | "es";
-export const contentLocale = (locale: Locale): ContentLocale => (locale === "es" ? "es" : "en");
+export const isSpanish = (locale: Locale) => locale === "es" || locale === "es-mx";
+export const contentLocale = (locale: Locale): ContentLocale => (isSpanish(locale) ? "es" : "en");
 export const isUS = (locale: Locale) => locale === "en-us";
 /**
  * Fallback when the visitor's language is unknown or unsupported, and the
@@ -19,9 +20,9 @@ export function hasLocale(value: string): value is Locale {
 /** Cookie that remembers an explicit language choice (read by proxy.ts). */
 export const localeCookie = "NEXT_LOCALE";
 /** Value of <html lang>. */
-export const htmlLang: Record<Locale, string> = { en: "en", "en-us": "en-US", es: "es" };
+export const htmlLang: Record<Locale, string> = { en: "en", "en-us": "en-US", es: "es", "es-mx": "es-MX" };
 /** Value used for hreflang and JSON-LD inLanguage. */
-export const hreflang: Record<Locale, string> = { en: "en", "en-us": "en-US", es: "es-ES" };
+export const hreflang: Record<Locale, string> = { en: "en", "en-us": "en-US", es: "es-ES", "es-mx": "es-MX" };
 /**
  * Value of og:locale. The default locale is left out on purpose: its tags
  * stay as they were before localisation.
@@ -30,12 +31,13 @@ export const ogLocale: Record<Locale, string | undefined> = {
   en: undefined,
   "en-us": "en_US",
   es: "es_ES",
+  "es-mx": "es_MX",
 };
 /** Names in the version picker, each in its own language. No flags: a flag is a
  * country, not a language. */
-export const localeNames: Record<Locale, string> = { en: "English", "en-us": "English (US)", es: "Español" };
+export const localeNames: Record<Locale, string> = { en: "English", "en-us": "English (US)", es: "Español", "es-mx": "Español (México)" };
 /** Short form, for the narrow bar of the advert pages. */
-export const localeCodes: Record<Locale, string> = { en: "EN", "en-us": "US", es: "ES" };
+export const localeCodes: Record<Locale, string> = { en: "EN", "en-us": "US", es: "ES", "es-mx": "MX" };
 /** Public path for a site-relative path in the given locale. */
 export function localePath(locale: Locale, path = "/"): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;

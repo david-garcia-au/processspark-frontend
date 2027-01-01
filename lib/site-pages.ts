@@ -1,9 +1,10 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { us } from "@/lib/i18n/us";
 import type { Locale } from "@/lib/i18n";
 import { pageSeo, seoPaths, type SeoPath } from "@/lib/seo-pages";
 
 /** Name of the section a page belongs to, for breadcrumbs and share cards. */
-const section = (lang: Locale, labels: [string, string]) => lang === "es" ? labels[1] : lang === "en-us" ? us(labels[0]) : labels[0];
+const section = (lang: Locale, labels: [string, string]) => isSpanish(lang) ? labels[1] : lang === "en-us" ? us(labels[0]) : labels[0];
 const sections: Record<string, [en: string, es: string]> = {
   "/platform": ["Platform", "Plataforma"],
   "/solutions": ["Solutions", "Soluciones"],
@@ -25,7 +26,7 @@ export function breadcrumbTrail(lang: Locale, path: SeoPath) {
   const parts = path.split("/").slice(1);
   const parents = parts.slice(0, -1).map((_, i) => "/" + parts.slice(0, i + 1).join("/"));
   return [
-    { name: lang === "es" ? "Inicio" : "Home", path: "/" },
+    { name: isSpanish(lang) ? "Inicio" : "Home", path: "/" },
     ...parents.map((parent) => ({ name: section(lang, sections[parent]), path: parent })),
     { name: sections[path] ? section(lang, sections[path]) : pageSeo(lang, path).title, path },
   ];

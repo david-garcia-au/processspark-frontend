@@ -1,5 +1,6 @@
 "use client";
 
+import { isSpanish } from "@/lib/i18n/config";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { allDemoIds, demoLabel, type DemoId } from "../demo-placement";
@@ -15,7 +16,7 @@ const groups: { name: [string, string]; ids: DemoId[] }[] = [
 
 /** Every demo, one player at a time. /demos#quotes opens that demo. */
 export function DemoLibrary({ lang }: { lang: Locale }) {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   const [active, setActive] = useState<DemoId>("quotes");
   const player = useRef<HTMLDivElement>(null);
   useEffect(() => {

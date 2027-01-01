@@ -1,3 +1,6 @@
+import { mxSolution } from "../mx-pages";
+import { mx } from "@/lib/i18n/mx";
+import { isSpanish } from "@/lib/i18n/config";
 import { createElement, useId, type ComponentType, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { getDictionary, isUS, type Locale } from "@/lib/i18n";
@@ -12,7 +15,7 @@ import "./solution-pages.css";
 export { scene } from "../story-scene";
 
 export type Translate = (en: string, es: string) => string;
-export const translator = (lang: Locale): Translate => (en, es) => (lang === "es" ? es : isUS(lang) ? us(en) : en);
+export const translator = (lang: Locale): Translate => (en, es) => (lang === "es-mx" ? mx(es) : isSpanish(lang) ? es : isUS(lang) ? us(en) : en);
 
 export type VisualProps = { lang: Locale };
 
@@ -51,7 +54,7 @@ export type SolutionPageSpec = {
 const gradients = ["blue", "soft-navy", "blue-grey", "blue"] as const;
 
 export function buildPage(lang: Locale, shared: SolutionPageSpec): MarketingPageData {
-  const spec = isUS(lang) ? withUsCopy(toUS(shared)) : shared;
+  const spec = lang === "es-mx" ? mxSolution(shared) : isUS(lang) ? withUsCopy(toUS(shared)) : shared;
   const t = translator(lang);
   const copy = getDictionary(lang).productPage;
   return {

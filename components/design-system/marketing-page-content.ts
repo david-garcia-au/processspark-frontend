@@ -1,3 +1,5 @@
+import { mxQuoting } from "./mx-pages";
+import { isSpanish } from "@/lib/i18n/config";
 import { createElement } from "react";
 import { ClipboardCheck, Mail, Tags, UserRoundCheck } from "lucide-react";
 import { getDictionary, isUS, type Locale } from "@/lib/i18n";
@@ -12,13 +14,13 @@ import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
 import type { MarketingPageData } from "./marketing-page-template";
 
 export function quotationImpact(lang: Locale) {
-  return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: lang === "es"
+  return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: isSpanish(lang)
     ? "Estima el valor del tiempo que tu equipo podría dedicar a los clientes al automatizar la preparación de ofertas. Ajusta los valores de ejemplo."
     : "Estimate the value of time your team could spend with customers by automating quote preparation. Adjust the example figures to match your team." };
 }
 
 export function manufacturingImpact(lang: Locale) {
-  return { variant: "text" as const, lang, href: "#contact", copy: lang === "es" ? {
+  return { variant: "text" as const, lang, href: "#contact", copy: isSpanish(lang) ? {
     leftTitle: "Un proveedor avisa de un lote defectuoso.",
     leftBody: "¿Qué unidades llevan esas piezas? ¿Quién las montó y qué controles pasaron?",
     rightTitle: "Localiza las unidades afectadas",
@@ -34,7 +36,7 @@ export function manufacturingImpact(lang: Locale) {
 }
 
 export function quotationTrace(lang: Locale) {
-  return lang === "es" ? {
+  return isSpanish(lang) ? {
     lang, title: "Cada precio muestra de dónde sale.",
     description: "Los borradores siguen tus reglas de precios, sin cifras que adivinar. Tu equipo puede comprobar cada dato con su origen antes de enviar la oferta.",
   } : {
@@ -81,7 +83,7 @@ function quotationStories(lang: Locale) {
 
 export function quotationContent(lang: Locale): MarketingPageData {
   const page = sharedQuotation(lang);
-  return isUS(lang) ? withUsQuoting(page) : page;
+  return lang === "es-mx" ? mxQuoting(page) : isUS(lang) ? withUsQuoting(page) : page;
 }
 
 function sharedQuotation(lang: Locale): MarketingPageData {

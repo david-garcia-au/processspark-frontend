@@ -1,9 +1,10 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { Actions } from "./sections";
 import { copy, type Lang } from "./examples";
 
 export function FoundationPreview({ lang = "en" }: { lang?: Lang }) {
   const c = copy(lang);
-  const es = lang === "es";
+  const es = isSpanish(lang);
   return (
     <div className="psds-section">
       <div className="psds-shell psds-type-specimens">

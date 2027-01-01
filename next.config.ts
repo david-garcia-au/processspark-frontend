@@ -17,6 +17,7 @@ const config: NextConfig = {
         permanent: true,
       })),
       // There is no US set of advert pages yet, so US visitors get the English one.
+      { source: "/es-mx/lp/:product", destination: "/es/lp/:product", permanent: false },
       { source: "/en-us/lp/:product", destination: "/en/lp/:product", permanent: false },
     ];
   },

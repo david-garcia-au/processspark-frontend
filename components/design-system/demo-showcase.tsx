@@ -1,5 +1,6 @@
 "use client";
 
+import { isSpanish } from "@/lib/i18n/config";
 import { lazy, Suspense, useId, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -14,7 +15,7 @@ export function DemoShowcase({
 }: {
   lang?: Locale; ids: readonly DemoId[]; title?: string; description?: string; id?: string; libraryHref?: string;
 }) {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   const headingId = useId();
   const available = [...new Set(ids)].filter((demo) => allDemoIds.includes(demo));
   const [selected, setSelected] = useState<DemoId | undefined>(available[0]);

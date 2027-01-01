@@ -12,7 +12,7 @@ type PhoneCardsProps = {
  * decides which one comes first (the reader's own region), otherwise the
  * order of `phones` (lib/site.ts) applies. Used in the dark footer.
  */
-const firstRegion: Record<Locale, string> = { en: "AU", "en-us": "AU", es: "ES" };
+const firstRegion: Record<Locale, string> = { en: "AU", "en-us": "AU", es: "ES", "es-mx": "ES" };
 
 export function PhoneCards({ lang }: PhoneCardsProps) {
   const ready = [...readyPhones()].sort(

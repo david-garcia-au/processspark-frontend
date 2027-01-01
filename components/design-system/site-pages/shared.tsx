@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { homepageContent } from "../homepage-content";
-import { serviceEntries, siteRoute, solutionGroups, type Entry } from "../architecture";
+import { localized, serviceEntries, siteRoute, solutionGroups, type Entry } from "../architecture";
 import { CTABanner, type Action, type Theme, type Tone } from "../sections";
 import "./site-pages.css";
 
@@ -15,7 +15,7 @@ export const heroActions = (lang: Locale, second: Action): Action[] => [homepage
 
 const entries: Entry[] = [...solutionGroups.flatMap((group) => group.entries), ...serviceEntries];
 /** The menu name of a page, so links read the same everywhere. */
-export const pageName = (lang: Locale, path: string) => entries.find((entry) => entry.path === path)!.name[lang === "es" ? 1 : 0];
+export const pageName = (lang: Locale, path: string) => localized(lang, entries.find((entry) => entry.path === path)!.name);
 
 export function PageSection({ title, description, tone = "light", id, children }: {
   title: string; description?: string; tone?: Tone; id?: string; children: ReactNode;

@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { FileSpreadsheet, ListChecks, MousePointerClick, UserRound } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { StoryScene } from "../story-scene";
@@ -41,7 +42,7 @@ function OldSpreadsheet({ lang }: VisualProps) {
             <thead><tr><th aria-hidden="true" /><th scope="col">A</th><th scope="col" data-hide="true">D</th><th scope="col">H</th><th scope="col" data-col="q">Q</th></tr></thead>
             <tbody>
               {rows.map(([customer, qty, date, q], i) => (
-                <tr key={customer}><th scope="row">{i + 41}</th><td>{customer}</td><td data-hide="true">{qty}</td><td>{date}</td><td data-col="q" data-broken={q.startsWith("#")}>{lang === "es" ? q.replace(".", ",") : q}</td></tr>
+                <tr key={customer}><th scope="row">{i + 41}</th><td>{customer}</td><td data-hide="true">{qty}</td><td>{date}</td><td data-col="q" data-broken={q.startsWith("#")}>{isSpanish(lang) ? q.replace(".", ",") : q}</td></tr>
               ))}
             </tbody>
           </table>

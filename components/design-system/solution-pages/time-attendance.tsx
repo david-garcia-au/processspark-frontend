@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { CalendarDays, Clock, FolderKanban, UserRoundCheck } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { Portrait } from "../portrait";
@@ -40,7 +41,7 @@ const SCALE = 48;
 
 function TeamWeek({ lang }: VisualProps) {
   const t = translator(lang);
-  const n = (value: number) => value.toLocaleString(lang === "es" ? "es-ES" : "en-AU");
+  const n = (value: number) => value.toLocaleString(isSpanish(lang) ? "es-ES" : "en-AU");
   return (
     <Exhibit
       title={t("Four timesheets look right. One needs a question.", "Cuatro partes de horas cuadran. Uno merece una pregunta.")}
@@ -140,7 +141,7 @@ export function timeAttendance(lang: Locale): SolutionPageSpec {
       description: t("Run it beside your current timesheets and compare the totals.", "Úsalo junto a tus partes actuales y compara los totales."),
       scene: scene(
         ["Marcus", t("after the first week", "tras la primera semana"), "workflow"],
-        [t("Compared with paper", "Comparado con el papel"), [t("Paper total", "Total en papel"), "190 h", "info"], [t("Clocked total", "Total fichado"), "187.5 h".replace(".", lang === "es" ? "," : "."), "info"], [t("Missing from paper", "Sin anotar en papel"), t("2 breaks", "2 pausas"), "attention"]],
+        [t("Compared with paper", "Comparado con el papel"), [t("Paper total", "Total en papel"), "190 h", "info"], [t("Clocked total", "Total fichado"), "187.5 h".replace(".", isSpanish(lang) ? "," : "."), "info"], [t("Missing from paper", "Sin anotar en papel"), t("2 breaks", "2 pausas"), "attention"]],
         [t("The difference has a reason", "La diferencia tiene motivo"), t("You can see which day.", "Ves qué día fue."), "neutral"],
             "sarah", t("I’m sure I wrote down *all my hours*. *Didn’t I?*", "Seguro que apunté *todas mis horas*. *¿O no?*")),
       items: [

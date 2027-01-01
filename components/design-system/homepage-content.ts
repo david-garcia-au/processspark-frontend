@@ -1,4 +1,6 @@
+import { mxHome } from "./mx-pages";
 // Proposed homepage content. Keep copy independent of Storybook and layout.
+import { isSpanish } from "@/lib/i18n/config";
 import { createElement } from "react";
 import { copy, type Lang } from "./examples";
 import { marketingContent } from "./marketing-content";
@@ -140,11 +142,11 @@ export type HomepageContent = ReturnType<typeof sharedHomepage>;
 
 export function homepageContent(lang: Lang): HomepageContent {
   const page = sharedHomepage(lang);
-  return isUS(lang) ? withUsHome(toUS(page)) : page;
+  return lang === "es-mx" ? mxHome(page) : isUS(lang) ? withUsHome(toUS(page)) : page;
 }
 
 function sharedHomepage(lang: Lang) {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   const t = (pair: LocalizedText) => pair[es ? 1 : 0];
   const c = copy(lang);
   const m = marketingContent(lang);

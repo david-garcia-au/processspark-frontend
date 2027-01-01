@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { CalendarCheck, Factory, Footprints, Users } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { StoryScene } from "../story-scene";
@@ -26,7 +27,7 @@ function OneDay({ lang }: VisualProps) {
     ["14:15", "marta", t("Marta sends a quote.", "Marta envía una oferta."), t("The enquiry arrived this morning.", "La solicitud llegó esta mañana.")],
     ["16:30", "matt", t("Ben plans tomorrow.", "Ben planifica mañana."), t("Nobody has to chase the job sheets.", "Nadie tiene que perseguir los partes.")],
   ];
-  const time = (h: string) => lang === "es" ? h : ({ "14:15": "2:15 pm", "16:30": "4:30 pm", "7:02": "7:02 am", "9:40": "9:40 am", "11:20": "11:20 am" }[h] ?? h);
+  const time = (h: string) => isSpanish(lang) ? h : ({ "14:15": "2:15 pm", "16:30": "4:30 pm", "7:02": "7:02 am", "9:40": "9:40 am", "11:20": "11:20 am" }[h] ?? h);
   return (
     <Exhibit
       title={t("One ordinary Tuesday, without the clipboard.", "Un martes cualquiera, sin la carpeta de papeles.")}

@@ -1,3 +1,5 @@
+import { toMX } from "@/lib/i18n/mx";
+import { isSpanish } from "@/lib/i18n/config";
 import type { IllustrationScene, IllustrationPalette, IllustrationRowTone, IndustryIllustrationData } from "./product-illustration";
 import { isUS } from "@/lib/i18n/config";
 import { toUS } from "@/lib/i18n/us";
@@ -294,7 +296,7 @@ export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
   const sourceTones: Record<SceneKey, IllustrationPalette> = {
     quotation: "blue", invoice: "violet", production: "blue", quality: "violet", paperwork: "mint", email: "violet", training: "blue",
   };
-  const scene = lang === "es" ? spanish[key] : isUS(lang) ? toUS(english[key]) : english[key];
+  const scene = lang === "es-mx" ? toMX(spanish[key]) : isSpanish(lang) ? spanish[key] : isUS(lang) ? toUS(english[key]) : english[key];
   // Existing contextual demo photography, not customer or employee identities.
   const portrait = key === "quotation" ? {
     src: "/images/demo-matt.webp", alt: "", position: "center", crop: "inset(5% 19% 50% 52%)",
@@ -315,7 +317,7 @@ export function illustration(key: SceneKey, lang: Lang): IllustrationScene {
 
 /** Industry vignettes use sample workflow fields, not customer performance claims. */
 export function industryIllustration(key: "manufacturing" | "maintenance" | "accounting", lang: Lang): IndustryIllustrationData {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   if (key === "manufacturing") return {
     palette: "blue", role: es ? "Producción" : "Production",
     portrait: { src: "/images/demo-john.webp", alt: "", crop: "inset(0% 51% 48% 14%)" },

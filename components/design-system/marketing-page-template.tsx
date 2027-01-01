@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import type { PageId } from "@/components/site-link";
 import type { CategoryId } from "@/lib/content";
@@ -40,7 +41,7 @@ function PageBody({ lang, theme, data, page, children }: TemplateProps & { page:
   const hasDemo = demosFor(data.path).length > 0;
   const actions = [c.hero.actions[0], hasDemo
     ? { ...c.hero.actions[1], href: "#demo" }
-    : { label: lang === "es" ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
+    : { label: isSpanish(lang) ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
   return <PageFrame lang={lang} theme={theme} page={page} path={data.path} category={data.category}>
     <Hero {...data.hero} actions={actions} variant="wide" tone="dark" />
     {children}

@@ -22,7 +22,7 @@ async function load(path) {
   return page;
 }
 
-const languages = ["en", "en-us", "es"];
+const languages = ["en", "en-us", "es", "es-mx"];
 const homes = languages.map((lang) => `/${lang}`);
 for (const lang of languages) {
   const { html } = await load(`/${lang}`);
@@ -102,6 +102,30 @@ for (const path of sitemap) {
 // Versions must point at each other, or search engines ignore them.
 for (const [path, versions] of pairs) for (const [code, target] of versions) {
   if (code !== "x-default" && ![...(pairs.get(target)?.values() ?? [])].includes(path)) problems.push(`${path} and ${target} do not point at each other`);
+}
+
+// Regional Spanish pages without distinct copy share the Spanish canonical.
+const mexico = new Set(["", "/industries/equipment-maintenance", "/industries/manufacturing",
+  "/solutions/quotes-rfqs", "/solutions/quality-management", "/solutions/training-skills", "/solutions/supplier-portal"]);
+for (const path of sitemap.filter(p => p === "/es" || p.startsWith("/es/"))) {
+  const suffix = path.slice(3);
+  const regional = "/es-mx" + suffix;
+  const { status, html } = await load(regional);
+  if (status !== 200 || !html?.includes('lang="es-MX"')) {
+    problems.push(regional + ": missing Mexican Spanish page");
+    continue;
+  }
+  const expected = mexico.has(suffix) ? regional : path;
+  const [canonical = ""] = all(html, /<link rel="canonical" href="([^"]+)"/g);
+  if (normal(canonical) !== expected || pairs.has(regional) !== mexico.has(suffix))
+    problems.push(regional + ": check Mexican canonical and sitemap");
+  if (mexico.has(suffix)) {
+    for (const prefix of ["/en", "/en-us", "/es", "/es-mx"]) {
+      const links = pairs.get(prefix + suffix);
+      if (links?.get("es-MX") !== regional || links?.get("es-ES") !== path)
+        problems.push(prefix + suffix + ": incorrect Spanish alternates");
+    }
+  }
 }
 
 // Commercial pages have independent US copy. A missing usSeo entry would

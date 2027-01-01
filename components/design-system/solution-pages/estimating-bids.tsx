@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { Archive, Hammer, ListTodo, Scale } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { StoryScene } from "../story-scene";
@@ -21,7 +22,7 @@ function Hero({ lang }: VisualProps) {
 
 function PastJobs({ lang }: VisualProps) {
   const t = translator(lang);
-  const d = (n: string) => lang === "es" ? n.replace(".", ",") : n;
+  const d = (n: string) => isSpanish(lang) ? n.replace(".", ",") : n;
   const jobs = [
     { size: 2.4, price: 3900, note: t("March, painted", "Marzo, pintado") },
     { size: 3.0, price: 4650, note: t("July, painted", "Julio, pintado") },

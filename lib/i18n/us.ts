@@ -1,3 +1,5 @@
+import { toMX } from "./mx";
+
 /**
  * American wording for the en-us version. English pages are written once, in
  * lib and components; this turns that text into US spelling, dates, money and
@@ -117,7 +119,8 @@ export function toUS<T>(value: T): T {
 
 /** Adds the US version to content written in English and Spanish. It is worked
  * out the first time it is read, so other pages do not pay for it. */
-export function withUS<E, S>(content: { en: E; es: S }): { en: E; "en-us": E; es: S } {
+export function withUS<E, S>(content: { en: E; es: S }): { en: E; "en-us": E; es: S; "es-mx": S } {
+  let mexico: S | undefined;
   let cached: E | undefined;
-  return { en: content.en, es: content.es, get "en-us"() { return (cached ??= toUS(content.en)); } };
+  return { en: content.en, es: content.es, get "es-mx"() { return (mexico ??= toMX(content.es)); }, get "en-us"() { return (cached ??= toUS(content.en)); } };
 }

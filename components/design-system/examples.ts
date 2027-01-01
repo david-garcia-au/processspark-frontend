@@ -1,3 +1,4 @@
+import { isSpanish } from "@/lib/i18n/config";
 import { isUS, type Locale } from "@/lib/i18n/config";
 import { toUS } from "@/lib/i18n/us";
 import type {
@@ -579,4 +580,4 @@ export const spanish: typeof english = {
     people: "Personas y conocimiento",
   },
 };
-export const copy = (lang: Lang) => (lang === "es" ? spanish : isUS(lang) ? toUS(english) : english);
+export const copy = (lang: Lang) => (isSpanish(lang) ? spanish : isUS(lang) ? toUS(english) : english);

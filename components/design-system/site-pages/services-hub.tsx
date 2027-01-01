@@ -30,7 +30,7 @@ export function servicesFaq(lang: Locale): Question[] {
 
 export function ServicesHub({ lang = "en", theme }: PageProps) {
   const t = translator(lang);
-  const text = (pair: [string, string]) => pair[lang === "es" ? 1 : 0];
+  const text = (pair: [string, string]) => t(...pair);
   return (
     <PageFrame lang={lang} theme={theme} page="services" path="/services">
       <Hero variant="wide" tone="dark"

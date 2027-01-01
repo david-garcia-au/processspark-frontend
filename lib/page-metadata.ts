@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { languageAlternates } from "@/lib/alternates";
 import { defaultLocale, hasLocale, isUS, localePath, locales, ogLocale } from "@/lib/i18n";
-import { isSeoPath, isUsPage, pageSeo } from "@/lib/seo-pages";
+import { isSeoPath, isMxPage, isUsPage, pageSeo } from "@/lib/seo-pages";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const localeParams = () => locales.map((lang) => ({ lang }));
@@ -25,7 +25,9 @@ export function pageMetadata(lang: string, path: string, publishedTime?: string)
     description,
     // A US page that only differs in spelling names the English page as the
     // original, so the two never compete in search.
-    alternates: isUS(lang) && !isUsPage(path)
+    alternates: lang === "es-mx" && !isMxPage(path)
+      ? { canonical: localePath("es", path) }
+      : isUS(lang) && !isUsPage(path)
       ? { canonical: localePath(defaultLocale, path) }
       : { canonical: url, languages: languageAlternates(path) },
     openGraph: publishedTime

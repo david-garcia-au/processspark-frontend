@@ -51,7 +51,7 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
         onClick={() => setOpen(!open)}
       >
         <Globe size={17} aria-hidden="true" />
-        <span>{localeNames[lang]}</span>
+        <span>{lang === "es-mx" ? "ES-MX" : localeNames[lang]}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       <ul id={list} hidden={!open}>

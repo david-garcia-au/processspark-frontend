@@ -1,5 +1,6 @@
 /** Candidate marketing content, independent of Storybook. Reuse these objects on
  * the real website after approval. Links are preview anchors for now. */
+import { isSpanish } from "@/lib/i18n/config";
 import { illustration } from "./illustration-content";
 import type { IllustrationOverviewData } from "./product-illustration";
 import { isUS } from "@/lib/i18n/config";
@@ -8,7 +9,7 @@ import { copy, type Lang } from "./examples";
 import type { Action, CardItem, ShowcaseTab } from "./sections";
 
 export function homeOverview(lang: Lang): IllustrationOverviewData {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   const invoice = illustration("invoice", lang);
   return {
     panels: [
@@ -28,7 +29,7 @@ export function marketingContent(lang: Lang) {
 }
 
 function sharedContent(lang: Lang) {
-  const es = lang === "es";
+  const es = isSpanish(lang);
   const c = copy(lang);
   const contact = c.actions[0];
   const ctaActions = c.actions;

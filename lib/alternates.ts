@@ -1,9 +1,9 @@
 import { defaultLocale, hreflang, isUS, localePath, locales } from "@/lib/i18n";
-import { isUsPage } from "@/lib/seo-pages";
+import { isMxPage, isUsPage } from "@/lib/seo-pages";
 import { absoluteUrl } from "@/lib/site";
 
 /** Languages in which a page is offered to search engines. */
-export const indexedLocales = (path: string) => locales.filter((locale) => !isUS(locale) || isUsPage(path));
+export const indexedLocales = (path: string) => locales.filter((locale) => locale === "es-mx" ? isMxPage(path) : !isUS(locale) || isUsPage(path));
 
 /**
  * hreflang alternates for a page, given its locale-less path ("/" or "/about").

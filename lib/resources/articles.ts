@@ -1,3 +1,5 @@
+import { toMX } from "@/lib/i18n/mx";
+import { isSpanish } from "@/lib/i18n/config";
 import { isUS, type Locale } from "@/lib/i18n/config";
 import { toUS } from "@/lib/i18n/us";
 import { englishArticles } from "./articles-en";
@@ -134,7 +136,7 @@ export const isArticleId = (value: string): value is ArticleId =>
   (articleIds as readonly string[]).includes(value);
 
 export function article(lang: Locale, id: ArticleId) {
-  const copy = lang === "es" ? spanishArticles[id] : isUS(lang) ? (usArticles[id] ?? toUS(englishArticles[id])) : englishArticles[id];
+  const copy = lang === "es-mx" ? toMX(spanishArticles[id]) : isSpanish(lang) ? spanishArticles[id] : isUS(lang) ? (usArticles[id] ?? toUS(englishArticles[id])) : englishArticles[id];
   const words = [
     copy.intro,
     copy.takeaway,
@@ -146,8 +148,8 @@ export function article(lang: Locale, id: ArticleId) {
   return {
     ...copy,
     ...evidence[id],
-    sources: evidence[id].sources?.filter((source) => !source.only || source.only === lang)
-      .map((source) => ({ label: source.label[lang === "es" ? 1 : 0], url: source.url })),
+    sources: evidence[id].sources?.filter((source) => !source.only || source.only === (lang === "es-mx" ? "es" : lang))
+      .map((source) => ({ label: source.label[isSpanish(lang) ? 1 : 0], url: source.url })),
     id,
     path: articlePath(id),
     minutes: Math.max(3, Math.ceil(words / 190)),
