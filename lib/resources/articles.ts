@@ -1,6 +1,7 @@
 import { toMX } from "@/lib/i18n/mx";
 import { isSpanish } from "@/lib/i18n/config";
 import { isUS, type Locale } from "@/lib/i18n/config";
+import { phrases } from "@/lib/i18n/br-phrases";
 import { toUS } from "@/lib/i18n/us";
 import { englishArticles } from "./articles-en";
 import { spanishArticles } from "./articles-es";
@@ -8,6 +9,22 @@ import { usArticles } from "./articles-us";
 
 /** Guides without their own date were published together. */
 const firstPublished = "2026-12-26";
+
+/** pt-br guide text comes from the phrase table, keyed by the English sentence. */
+const brText = (text: string) => phrases[text] ?? text;
+const brCopy = (copy: ArticleCopy): ArticleCopy => ({
+  ...copy,
+  intro: brText(copy.intro),
+  takeaway: brText(copy.takeaway),
+  solutionLabel: brText(copy.solutionLabel),
+  sections: copy.sections.map((section) => ({
+    ...section,
+    heading: brText(section.heading),
+    paragraphs: section.paragraphs.map(brText),
+    points: section.points?.map(brText),
+  })),
+  checklist: copy.checklist.map(brText),
+});
 
 export const articleIds = [
   "automate-rfqs",
@@ -136,7 +153,7 @@ export const isArticleId = (value: string): value is ArticleId =>
   (articleIds as readonly string[]).includes(value);
 
 export function article(lang: Locale, id: ArticleId) {
-  const copy = lang === "es-mx" ? toMX(spanishArticles[id]) : isSpanish(lang) ? spanishArticles[id] : isUS(lang) ? (usArticles[id] ?? toUS(englishArticles[id])) : englishArticles[id];
+  const copy = lang === "pt-br" ? brCopy(englishArticles[id]) : lang === "es-mx" ? toMX(spanishArticles[id]) : isSpanish(lang) ? spanishArticles[id] : isUS(lang) ? (usArticles[id] ?? toUS(englishArticles[id])) : englishArticles[id];
   const words = [
     copy.intro,
     copy.takeaway,
@@ -149,7 +166,7 @@ export function article(lang: Locale, id: ArticleId) {
     ...copy,
     ...evidence[id],
     sources: evidence[id].sources?.filter((source) => !source.only || source.only === (lang === "es-mx" ? "es" : lang))
-      .map((source) => ({ label: source.label[isSpanish(lang) ? 1 : 0], url: source.url })),
+      .map((source) => ({ label: lang === "pt-br" ? brText(source.label[0]) : source.label[isSpanish(lang) ? 1 : 0], url: source.url })),
     id,
     path: articlePath(id),
     minutes: Math.max(3, Math.ceil(words / 190)),

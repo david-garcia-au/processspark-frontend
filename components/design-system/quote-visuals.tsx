@@ -43,6 +43,22 @@ const words = withUS({
     approval: "No se envía nada hasta que Matt lo aprueba.",
     figure: "Ejemplo de cálculo de un precio de oferta rastreable",
   },
+} as const, {
+  from: "Tandrel Packaging",
+  marks: ["40 válvulas esfera de inox DN50", "até 12 de dezembro", "pressão nominal", "prazo de entrega", "melhor preço"],
+  draft: "Rascunho de orçamento",
+  answers: [["Pressão nominal", "63 bar (PN63)"], ["Prazo de entrega", "3 dias úteis"]],
+  review: "Matt confere e envia",
+  labels: ["Quantidade", "Preço de tabela", "Desconto", "Preço líquido"],
+  sources: [
+    ["E-mail da Anna", "“Precisamos de 40 válvulas esfera de inox DN50”"],
+    ["Tabela de 2026", "Item VS-BV50"],
+    ["Condições da Tandrel", "Cliente estratégico, 12% sobre a tabela"],
+    ["Sua regra de preço", "Quantidade × preço de tabela, menos o desconto"],
+  ],
+  stock: "60 em estoque, então a entrega sai em até 3 dias úteis.",
+  approval: "Nada é enviado antes da aprovação do Matt.",
+  figure: "Exemplo de cálculo de um preço de orçamento rastreável",
 } as const);
 
 function highlight(text: string, marks: readonly string[]): ReactNode {

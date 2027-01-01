@@ -3,6 +3,7 @@ import { isSpanish } from "@/lib/i18n/config";
 import { type Menu, type MenuItem, type MenuColumn, type IconName } from "@/lib/catalogue";
 import { isUS, localePath, type Locale } from "@/lib/i18n/config";
 import { us } from "@/lib/i18n/us";
+import { phrases } from "@/lib/i18n/br-phrases";
 import { inStorybook } from "./link-mode";
 import { reviewPageStory } from "./solution-pages/paths";
 
@@ -107,7 +108,7 @@ const menuIcons: Record<string, IconName> = {
   problems: "book-open", cybersecurity: "shield-check",
 };
 
-export function localized(lang: Locale, text: Text) { return lang === "es-mx" ? mx(text[1]) : isSpanish(lang) ? text[1] : isUS(lang) ? us(text[0]) : text[0]; }
+export function localized(lang: Locale, text: Text) { return lang === "pt-br" ? phrases[text[0]] ?? text[0] : lang === "es-mx" ? mx(text[1]) : isSpanish(lang) ? text[1] : isUS(lang) ? us(text[0]) : text[0]; }
 
 /** A page of the site. Storybook opens the matching story instead. */
 export function siteRoute(lang: Locale, path: string) {

@@ -1,6 +1,7 @@
 import { translator } from "../solution-pages/kit";
 import { type ProblemPageId } from "@/lib/catalogue";
 import type { Locale } from "@/lib/i18n";
+import { phrases } from "@/lib/i18n/br-phrases";
 import { problemGuides } from "@/lib/i18n/problem-guides";
 import { pageSeo } from "@/lib/seo-pages";
 import { siteRoute } from "../architecture";
@@ -12,6 +13,14 @@ import { problemSolution } from "./problems-hub";
 import { heroActions, pageName, PageSection, Statement, type PageProps } from "./shared";
 
 type Moments = { before: Story; after: Story; second: string };
+/** pt-br problem copy and guides are English, so every string is looked up in the phrase table. */
+function inPortuguese<T>(lang: Locale, value: T): T {
+  if (lang !== "pt-br") return value;
+  if (typeof value === "string") return (phrases[value] ?? value) as T;
+  if (Array.isArray(value)) return value.map((item) => inPortuguese(lang, item)) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, inPortuguese(lang, item)])) as T;
+  return value;
+}
 
 /** The moment the problem shows itself, and the same moment once it is fixed. */
 function moments(lang: Locale): Record<ProblemPageId, Moments> {
@@ -110,8 +119,8 @@ function moments(lang: Locale): Record<ProblemPageId, Moments> {
 
 export function ProblemPage({ lang = "en", theme, id }: PageProps & { id: ProblemPageId }) {
   const t = translator(lang);
-  const guide = problemGuides[lang][id];
-  const copy = getProblemCopy(lang, id);
+  const guide = inPortuguese(lang, problemGuides[lang][id]);
+  const copy = inPortuguese(lang, getProblemCopy(lang, id));
   const { before, after, second } = moments(lang)[id];
   const link = (path: string) => ({ label: pageName(lang, path), href: siteRoute(lang, path) });
   return (

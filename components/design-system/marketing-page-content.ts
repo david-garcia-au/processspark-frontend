@@ -6,6 +6,7 @@ import { getDictionary, isUS, type Locale } from "@/lib/i18n";
 import { product } from "@/lib/catalogue";
 import { productFaq } from "@/lib/faq";
 import { quotesDemo } from "@/lib/quotes-demo";
+import { phrases } from "@/lib/i18n/br-phrases";
 import { siteRoute } from "./architecture";
 import { translator } from "./solution-pages/kit";
 import { withUsQuoting } from "./us-pages";
@@ -13,10 +14,18 @@ import { scene, StoryScene } from "./story-scene";
 import { QuoteDispatchPhoto, QuoteHeroVisual } from "./quote-visuals";
 import type { MarketingPageData } from "./marketing-page-template";
 
+/** Catalogue copy is English for pt-br, so it is looked up in the phrase table. */
+function brText(lang: Locale, text: string) {
+  return lang === "pt-br" ? phrases[text] ?? text : text;
+}
+function brProduct<T extends { oneLine: string; whoFor: string; controlText: string; firstStep: string; worksWith: string; goodToKnow: string[] }>(lang: Locale, item: T): T {
+  return { ...item, oneLine: brText(lang, item.oneLine), whoFor: brText(lang, item.whoFor), controlText: brText(lang, item.controlText),
+    firstStep: brText(lang, item.firstStep), worksWith: brText(lang, item.worksWith), goodToKnow: item.goodToKnow.map((text) => brText(lang, text)) };
+}
 export function quotationImpact(lang: Locale) {
-  return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: isSpanish(lang)
+  return { variant: "calculator" as const, lang, href: "#contact", people: 5, maxPeople: 40, activity: brText(lang, isSpanish(lang)
     ? "Estima el valor del tiempo que tu equipo podría dedicar a los clientes al automatizar la preparación de ofertas. Ajusta los valores de ejemplo."
-    : "Estimate the value of time your team could spend with customers by automating quote preparation. Adjust the example figures to match your team." };
+    : "Estimate the value of time your team could spend with customers by automating quote preparation. Adjust the example figures to match your team.") };
 }
 
 export function manufacturingImpact(lang: Locale) {
@@ -40,8 +49,8 @@ export function quotationTrace(lang: Locale) {
     lang, title: "Cada precio muestra de dónde sale.",
     description: "Los borradores siguen tus reglas de precios, sin cifras que adivinar. Tu equipo puede comprobar cada dato con su origen antes de enviar la oferta.",
   } : {
-    lang, title: "Every price shows where it came from.",
-    description: "Drafts follow your pricing rules, so there is no guesswork to unpick. Your team can check each figure against its source before the quote goes out.",
+    lang, title: brText(lang, "Every price shows where it came from."),
+    description: brText(lang, "Drafts follow your pricing rules, so there is no guesswork to unpick. Your team can check each figure against its source before the quote goes out."),
   };
 }
 
@@ -89,7 +98,7 @@ export function quotationContent(lang: Locale): MarketingPageData {
 function sharedQuotation(lang: Locale): MarketingPageData {
   const t = translator(lang);
   const path = "/solutions/quotes-rfqs";
-  const item = product(lang, "quotes-rfqs");
+  const item = brProduct(lang, product(lang, "quotes-rfqs"));
   const copy = getDictionary(lang).productPage;
   const stories = quotationStories(lang);
   const story = (name: keyof typeof stories) => createElement(StoryScene, { story: stories[name] });
@@ -98,7 +107,7 @@ function sharedQuotation(lang: Locale): MarketingPageData {
     ["customer-portal", ["Customer Portal", "Portal del cliente"], "portal", "brand"],
     ["invoice-bookkeeping", ["Invoice Matching", "Conciliación de facturas"], "invoice", "warm"],
   ] as const).map(([id, name, scene, backgroundPreset]) => {
-    const related = product(lang, id);
+    const related = brProduct(lang, product(lang, id));
     return {
       title: t(name[0], name[1]), description: related.oneLine, visual: story(scene), backgroundPreset,
       link: { label: t("Explore solution", "Explorar solución"), href: siteRoute(lang, `/solutions/${id}`) },

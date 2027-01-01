@@ -67,7 +67,7 @@ export function articleOpening(lang: Locale): Record<ArticleId, { lead: string; 
       lead: t("ISO 9001 has a new edition. If you’re certified, you have until 30 September 2029 to move to it. Most of what you do today still counts. Here’s what doesn’t, and what to do first.",
         "La ISO 9001 tiene edición nueva. Si ya tienes el certificado, dispones hasta el 30 de septiembre de 2029 para adaptarte. Casi todo lo que haces hoy sigue valiendo. Aquí explicamos lo que cambia y por dónde empezar."),
       story: scene([t("Certification body", "Entidad de certificación"), t("a letter for Maria", "una carta para Maria"), "mail"],
-        [t("What she has to change", "Qué tiene que cambiar"), [t("The whole system", "Todo el sistema"), "No", "success"], [t("Risks and opportunities", "Riesgos y oportunidades"), t("Separate them", "Separarlos"), "attention"], [t("Planned changes", "Cambios previstos"), t("Check they worked", "Ver si funcionan"), "attention"]],
+        [t("What she has to change", "Qué tiene que cambiar"), [t("The whole system", "Todo el sistema"), t("No", "No"), "success"], [t("Risks and opportunities", "Riesgos y oportunidades"), t("Separate them", "Separarlos"), "attention"], [t("Planned changes", "Cambios previstos"), t("Check they worked", "Ver si funcionan"), "attention"]],
         [t("It fits on one page", "Cabe en una hoja"), t("She expected a new manual.", "Esperaba otro manual."), "success"], "zoe",
         t("*A new edition*. Do we have to *start again*?", "*Una edición nueva*. ¿Tenemos que *empezar de cero*?")),
     },

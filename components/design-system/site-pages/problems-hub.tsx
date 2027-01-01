@@ -1,5 +1,6 @@
 import { translator } from "../solution-pages/kit";
 import { isProblemPageId, problem, problemsByGroup, type ProblemId } from "@/lib/catalogue";
+import { phrases } from "@/lib/i18n/br-phrases";
 import { pageSeo } from "@/lib/seo-pages";
 import { PageFrame } from "../page-frame";
 import { Hero } from "../sections";
@@ -14,15 +15,17 @@ const answers: Partial<Record<ProblemId, string>> = {
 };
 export const problemSolution = (id: ProblemId) => answers[id] ?? `/solutions/${problem("en", id).products[0]}`;
 
+/** Catalogue copy is English for pt-br, so it is looked up in the phrase table. */
+const brText = (lang: PageProps["lang"], text: string) => (lang === "pt-br" ? phrases[text] ?? text : text);
 export function ProblemsHub({ lang = "en", theme }: PageProps) {
   const t = translator(lang);
   const groups = problemsByGroup(lang).groups.map((group) => ({
-    title: group.heading,
+    title: brText(lang, group.heading),
     rows: group.problemIds.map((id) => {
       const item = problem(lang, id);
       const path = problemSolution(id);
       return {
-        id, say: item.statement, note: item.change, name: pageName(lang, path), path,
+        id, say: brText(lang, item.statement), note: brText(lang, item.change), name: pageName(lang, path), path,
         ...(isProblemPageId(id) ? { more: { label: `${t("Read the guide", "Lee la guía")}: ${pageSeo(lang, `/problems/${id}`).title}`, path: `/problems/${id}` } } : {}),
       };
     }),

@@ -75,7 +75,7 @@ export function employeeServiceDesk(lang: Locale): SolutionPageSpec {
             "zoe", t("Is there *anything I still need to fill in*?", "¿*Me falta algo por rellenar*?")),
         },
         {
-          label: "IT", title: t("Fix the easy ones. Ticket the rest.", "Resuelve lo fácil. Abre aviso para el resto."),
+          label: t("IT", "IT"), title: t("Fix the easy ones. Ticket the rest.", "Resuelve lo fácil. Abre aviso para el resto."),
           description: t("Common steps are answered at once. Anything else becomes a request with the details already filled in.", "Los pasos habituales se responden al momento. Lo demás se convierte en un aviso con los datos ya rellenos."),
           illustration: scene(
             ["Tom", t("dispatch office", "expediciones"), "layers"],
@@ -88,7 +88,7 @@ export function employeeServiceDesk(lang: Locale): SolutionPageSpec {
           description: t("Pay disputes, health and anything sensitive go to a person you name. The assistant doesn’t try to handle them.", "Las quejas de nómina, la salud y los temas delicados van a la persona que tú elijas. El asistente no intenta resolverlos."),
           illustration: scene(
             [t("Private question", "Consulta privada"), t("9:12 am", "9:12"), "mail"],
-            [t("Passed to Anna", "Pasada a Anna"), [t("Answered by AI", "Respondida por IA"), "No", "info"], [t("Who can see it", "Quién la ve"), t("Only Anna", "Solo Anna"), "success"], [t("She replies", "Responde"), t("This morning", "Esta mañana"), "success"]],
+            [t("Passed to Anna", "Pasada a Anna"), [t("Answered by AI", "Respondida por IA"), t("No", "No"), "info"], [t("Who can see it", "Quién la ve"), t("Only Anna", "Solo Anna"), "success"], [t("She replies", "Responde"), t("This morning", "Esta mañana"), "success"]],
             [t("They talk at eleven", "Hablan a las once"), t("Some things need a door that closes.", "Hay cosas que piden cerrar la puerta."), "success"],
             "sarah", t("My mum’s ill. *Can I change my shifts* for a while?", "Mi madre está enferma. *¿Puedo cambiar turnos* un tiempo?")),
         },
