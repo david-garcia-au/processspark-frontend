@@ -1,12 +1,22 @@
 import { privacyBR } from "./br-privacy";
 import { en, type Dictionary } from "./en";
 
-// The Brazilian routes use their own commercial content. Only shared UI reads this dictionary.
+// Brazilian Portuguese copy for the shared site components.
 export const brazil: Dictionary = {
   ...en, privacyPage: privacyBR,
   common: { ...en.common, brandLabel: "ProcessSpark – Início", skipLink: "Ir para o conteúdo" },
   languageSwitcher: { label: "Idioma" },
-  seo: { ...en.seo, socialImage: {
+  hero: { ...en.hero, ctaPrimary: "Agendar uma conversa gratuita" },
+  productPage: { ...en.productPage, contactText: "Mostre como sua equipe trabalha hoje e vamos identificar o primeiro passo.",
+    faq: { ...en.productPage.faq, heading: "Perguntas frequentes" } },
+  seo: { ...en.seo,
+    title: "Automação de processos com IA para PMEs | ProcessSpark",
+    description: "Transforme e-mails em orçamentos, confira notas fiscais e acompanhe a produção em uma plataforma de automação com IA para pequenas e médias empresas.",
+    tagline: "Menos retrabalho. Mais tempo para produzir.",
+    socialTitle: "Automação de processos com IA para PMEs",
+    socialDescription: "Da cotação à entrega, conecte vendas, compras e produção com a ProcessSpark.",
+    keywords: ["automação de processos", "software para PMEs", "orçamentos", "gestão da qualidade", "controle de produção"],
+    socialImage: {
     alt: "ProcessSpark – Automação de processos com IA para pequenas e médias empresas",
     line1: "Menos retrabalho.", line2: "Mais tempo para produzir.",
     sub: "Automação de processos com IA.", tagline: "INDÚSTRIA E MANUTENÇÃO.",
@@ -18,7 +28,7 @@ export const brazil: Dictionary = {
     sloganKicker: "Do orçamento à entrega, acompanhe cada etapa.", exploreHeading: "Conheça",
     industriesHeading: "Setores", resourcesHeading: "Recursos", talkHeading: "Fale conosco",
     followLabel: "Siga a ProcessSpark", backToTop: "Voltar ao topo", cookieSettings: "Configurar cookies",
-    links: { ...en.footer.links, privacy: "Política de privacidade" } },
+    links: { ...en.footer.links, problems: "Problemas que resolvemos", approach: "Como trabalhamos", about: "Sobre nós", partners: "Parceiros", demo: "Agendar demonstração", privacy: "Política de privacidade" } },
   consent: {
     regionLabel: "Preferências de privacidade", heading: "Sua privacidade",
     textBefore: "Usamos cookies necessários para o funcionamento do site. Com sua autorização, usamos também cookies opcionais para entender o uso do site. Você pode mudar sua escolha a qualquer momento. Consulte a ",

@@ -43,7 +43,7 @@ export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
       lang={lang}
       copy={dict.footer}
       navigation={lang === "pt-br" ? {
-        explore: [brLink("/platform"), brLink("/solutions"), brLink("/problems"), brLink("/services"), brLink("/partners"), brLink("/about")],
+        explore: [brLink("/platform"), brLink("/solutions"), brLink("/services")],
         resources: [brLink("/resources/articles"), brLink("/demos"), brLink("/resources/downloads"), brLink("/resources/cybersecurity")],
       } : { explore, resources }}
       switcherCopy={dict.languageSwitcher}

@@ -82,7 +82,6 @@ export function Footer({
             <h2 className="site-footer-title">{copy.exploreHeading}</h2>
             <ul className="site-footer-links">
               {navigation.explore.map((item) => <li key={item.href}><SiteLink href={item.href} aria-current={current(item.href)}>{item.label}</SiteLink></li>)}
-              {lang !== "pt-br" && <>
               <li>
                 <SiteLink
                   href={localePath(lang, "/problems")}
@@ -115,7 +114,6 @@ export function Footer({
               <li>
                 <a href={site.demoUrl}>{copy.links.demo}</a>
               </li>
-              </>}
             </ul>
           </div>
           <div>

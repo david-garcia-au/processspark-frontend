@@ -1,6 +1,11 @@
-import { PrivacyContent } from "@/components/design-system/site-pages/privacy";
+import { solutionPage } from "@/components/design-system/solution-pages";
+import { PageStructuredData, HomeStructuredData } from "@/components/structured-data";
+import { homepageContent } from "@/components/design-system/homepage-content";
+import { ServicesHub, servicesFaq } from "@/components/design-system/site-pages/services-hub";
+import { IndustriesHub, industriesFaq } from "@/components/design-system/site-pages/industries-hub";
+import { DemosPage } from "@/components/design-system/site-pages/demos-page";
+import { PrivacyPage } from "@/components/design-system/site-pages/privacy";
 import { PageSection } from "@/components/design-system/site-pages/shared";
-import { DemoLibrary } from "@/components/design-system/site-pages/demos";
 import { DemoShowcase } from "@/components/design-system/demo-showcase";
 import { demosFor } from "@/components/design-system/demo-placement";
 import { HomepageTemplate } from "@/components/design-system/homepage-template";
@@ -92,7 +97,16 @@ export default async function BrazilPage(props: Props) {
   };
   const visual = scene(["Equipe", "agora", "mail"], [copy.label, ...copy.rows],
     ["Próxima etapa", copy.steps[1], "neutral"], "marta", copy.message);
-  if (path === "/") return <HomepageTemplate lang="pt-br" />;
+  const lang = "pt-br";
+  if (path === "/") return <><HomeStructuredData lang={lang} faq={homepageContent(lang).faq.items} /><HomepageTemplate lang={lang} /></>;
+  if (path === "/industries") return <><PageStructuredData lang={lang} path={path} type="CollectionPage" faq={industriesFaq(lang)} /><IndustriesHub lang={lang} /></>;
+  if (path === "/services") return <><PageStructuredData lang={lang} path={path} type="CollectionPage" faq={servicesFaq(lang)} /><ServicesHub lang={lang} /></>;
+  if (path === "/privacy") return <><PageStructuredData lang={lang} path={path} /><PrivacyPage lang={lang} /></>;
+  if (path === "/demos") return <><PageStructuredData lang={lang} path={path} /><DemosPage lang={lang} /></>;
+  if (!ad && path === "/solutions/quality-management") {
+    const data = solutionPage("quality-management", lang);
+    return <><PageStructuredData lang={lang} path={path} faq={data.faq.items} /><SolutionTemplate lang={lang} data={data} /></>;
+  }
   const structured = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />;
   if (!ad && /^\/(solutions|industries|services)\//.test(path)) {
     const tailored = tailoredSolutions.has(path.split("/")[2]);
@@ -117,10 +131,10 @@ export default async function BrazilPage(props: Props) {
   return <>
     {!ad && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
     <a className="skip-link" href="#main">{dict.common.skipLink}</a>
-    <HeaderBar {...common} copy={dict.header} menus={brazilMenus(path)} cards={{}} contactHref={path === "/privacy" ? "/pt-br#contact" : "#contact"} />
+    <HeaderBar {...common} copy={dict.header} menus={brazilMenus(path)} cards={{}} contactHref={"#contact"} />
     <DesignTheme lang="pt-BR">
       <main id="main">
-        {path === "/privacy" ? <PrivacyContent lang="pt-br" /> : <>
+        <>
           <Hero title={copy.heading} description={copy.description}
             visual={<StoryScene story={visual} large />} visualGradient="blue-grey"
             actions={[{ label: "Agendar uma conversa gratuita", href: "#contact" },
@@ -131,9 +145,7 @@ export default async function BrazilPage(props: Props) {
           {article ? <article className="psds-shell pg-article" id="processo">
             <aside><h2>Neste artigo</h2><ol>{copy.stages.map((title,i) => <li key={title}><a href={"#parte-" + i}>{title}</a></li>)}</ol></aside>
             <div className="pg-prose">{copy.steps.map((text,i) => <section id={"parte-" + i} key={text}><h2>{copy.stages[i]}</h2><p>{text}</p></section>)}</div>
-          </article> : path === "/demos" ?
-            <PageSection title="Escolha uma tarefa e inicie a demonstração" id="processo"><DemoLibrary lang="pt-br" /></PageSection>
-            : path === "/resources/downloads" ?
+          </article> : path === "/resources/downloads" ?
               <EditorialList id="processo" title="Guias em PDF" items={Object.entries(guides).filter(([id]) => id !== "apresentacao").map(([id,guide]) => ({
                 title: guide.title, description: guide.intro, link: { label: "Baixar PDF", href: "/guias/" + id + ".pdf" },
               }))} />
@@ -146,9 +158,9 @@ export default async function BrazilPage(props: Props) {
           <ContactSection title="Converse com a nossa equipe" description="Conte qual tarefa toma mais tempo na sua empresa. Vamos avaliar juntos o que pode ser automatizado.">
             <ProcessBrief lang="pt-br" email={site.email} copy={dict.contact.form} />
           </ContactSection>
-        </>}
+        </>
       </main>
     </DesignTheme>
-    <Footer {...common} copy={dict.footer} navigation={{ explore: [link("/platform"), link("/solutions"), link("/problems"), link("/services"), link("/partners"), link("/about")], resources: resources.map(link) }} />
+    <Footer {...common} copy={dict.footer} navigation={{ explore: [link("/platform"), link("/solutions"), link("/services")], resources: resources.map(link) }} />
   </>;
 }

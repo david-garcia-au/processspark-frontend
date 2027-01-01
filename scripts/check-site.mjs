@@ -87,6 +87,19 @@ for (const path of brazil) {
 const adsBR = ["contractor-portal", "customer-portal", "digitise-paperwork", "employee-service-desk",
   "estimating-bids", "invoice-bookkeeping", "quotes-rfqs", "sensors-iot", "supplier-portal",
   "talk-to-your-data", "talk-to-your-documents"].map(id => "/pt-br/lp/" + id);
+// Ignore copy length and generated IDs. Check section order, heading levels,
+// form placement and illustration components against the global template.
+function layoutSignature(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  return [...main.matchAll(/<(section|article|h[123]|form|img)\b([^>]*)>/gi)]
+    .map(([, tag, attrs]) => tag + ":" + (attrs.match(/class="([^"]*)"/)?.[1] ?? "")).join("|");
+}
+const sharedBrazil = new Set(["", "/industries", "/services", "/privacy", "/demos", "/solutions/quality-management"]);
+for (const suffix of sharedBrazil) {
+  const original = layoutSignature((await load("/en" + suffix)).html ?? "");
+  const translated = layoutSignature((await load("/pt-br" + suffix)).html ?? "");
+  if (!original || original !== translated) problems.push("/pt-br" + suffix + ": template differs from English");
+}
 for (const path of [...brazil, ...adsBR]) {
   const { status, html } = await load(path);
   if (status !== 200 || !html?.includes('lang="pt-BR"')) {

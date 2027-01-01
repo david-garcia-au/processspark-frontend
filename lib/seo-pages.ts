@@ -1,3 +1,4 @@
+import { commercial } from "./i18n/br-commercial";
 import { isUS, type Locale } from "@/lib/i18n/config";
 import { mx } from "./i18n/mx";
 import { us } from "@/lib/i18n/us";
@@ -356,6 +357,10 @@ export const seoPaths = Object.keys(seoPages) as SeoPath[];
 export const isSeoPath = (path: string): path is SeoPath => path in seoPages;
 
 export function pageSeo(lang: Locale, path: SeoPath) {
+  if (lang === "pt-br") {
+    const { title, description } = commercial[path];
+    return { title, description };
+  }
   if (lang === "es-mx") {
     const [title, description] = mxSeo[path] ?? seoPages[path].es.map(mx);
     return { title, description };
