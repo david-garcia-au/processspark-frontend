@@ -1,4 +1,4 @@
-import { isBrPage } from "./br-paths";
+import { isBrAd, isBrPage } from "./br-paths";
 import { defaultLocale, hasLocale, type Locale } from "./config";
 
 export type RoutingDecision =
@@ -67,7 +67,7 @@ export function resolveRequest(
   if (hasLocale(first.toLowerCase())) {
     return { action: "redirect", pathname: pathname.replace(first, first.toLowerCase()), permanent: true };
   }
-  if (preferred === "pt-br" && !isBrPage(pathname)) {
+  if (preferred === "pt-br" && !isBrPage(pathname) && !isBrAd(pathname)) {
     return { action: "redirect", pathname: "/en" + pathname, permanent: false };
   }
   return {

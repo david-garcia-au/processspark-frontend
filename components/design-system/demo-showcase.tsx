@@ -25,12 +25,12 @@ export function DemoShowcase({
     <section id={id} className="psds-section psds-demo-showcase" data-tone="tint" aria-labelledby={headingId}>
       <div className="psds-shell">
         <header className="psds-section-heading" data-center="true">
-          <h2 id={headingId}>{title ?? (es ? "Míralo en acción." : "See it in action.")}</h2>
-          <p className="psds-subheading">{description ?? (es ? "Explora un proceso real paso a paso, desde la primera tarea hasta el resultado." : "Follow a real workflow step by step, from the first task to the outcome.")}</p>
+          <h2 id={headingId}>{title ?? (lang === "pt-br" ? "Veja como funciona" : es ? "Míralo en acción." : "See it in action.")}</h2>
+          <p className="psds-subheading">{description ?? (lang === "pt-br" ? "Acompanhe o processo do início ao fim." : es ? "Explora un proceso real paso a paso, desde la primera tarea hasta el resultado." : "Follow a real workflow step by step, from the first task to the outcome.")}</p>
         </header>
         <div className="psds-demo-inner">
           {available.length > 1 && (
-            <div className="psds-demo-switch" role="group" aria-label={es ? "Elige una demostración" : "Choose a demonstration"}>
+            <div className="psds-demo-switch" role="group" aria-label={lang === "pt-br" ? "Escolha uma demonstração" : es ? "Elige una demostración" : "Choose a demonstration"}>
               {available.map((demo) => (
                 <button key={demo} type="button" aria-pressed={active === demo} onClick={() => setSelected(demo)}>
                   <Play size={16} aria-hidden="true" />{demoLabel(lang, demo)}
@@ -39,13 +39,13 @@ export function DemoShowcase({
             </div>
           )}
           <div className="psds-demo-player" aria-label={demoLabel(lang, active)} data-demo-id={active}>
-            <Suspense fallback={<div className="psds-demo-loading" role="status">{es ? "Cargando demostración…" : "Loading demonstration…"}</div>}>
+            <Suspense fallback={<div className="psds-demo-loading" role="status">{lang === "pt-br" ? "Carregando demonstração…" : es ? "Cargando demostración…" : "Loading demonstration…"}</div>}>
               <DemoPlayer key={lang + ":" + active} id={active} lang={lang} />
             </Suspense>
           </div>
           <div className="psds-demo-footer">
             <a className="psds-text-link" href={libraryHref ?? localePath(lang, "/demos")}>
-              {es ? "Ver todas las demostraciones" : "Explore all demonstrations"}<ArrowRight size={16} aria-hidden="true" />
+              {lang === "pt-br" ? "Ver todas as demonstrações" : es ? "Ver todas las demostraciones" : "Explore all demonstrations"}<ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

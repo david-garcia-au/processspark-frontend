@@ -127,6 +127,7 @@ export function Footer({
             <ul className="site-footer-links">
               {(lang === "pt-br" ? [
                 { id: "manufacturing", href: "/pt-br/industries/manufacturing", copy: { shortName: "Indústria" } },
+                { id: "accounting", href: "/pt-br/industries/accounting-firms", copy: { shortName: "Escritórios contábeis" } },
                 { id: "maintenance", href: "/pt-br/industries/equipment-maintenance", copy: { shortName: "Manutenção" } },
               ] : industries(lang)).map((industry) => (
                 <li key={industry.id}>
@@ -142,7 +143,7 @@ export function Footer({
           </div>
           <div>
             <h2 className="site-footer-title">
-              <SiteLink href={localePath(lang, lang === "pt-br" ? "/solutions" : "/resources")}>
+              <SiteLink href={localePath(lang, "/resources")}>
                 {copy.resourcesHeading}
               </SiteLink>
             </h2>
@@ -171,7 +172,7 @@ export function Footer({
           <LanguageSwitcher lang={lang} copy={switcherCopy} path={here} />
           <span className="site-footer-legal">
             <SiteLink
-              href={localePath(lang === "pt-br" ? "en" : lang, "/privacy")}
+              href={localePath(lang, "/privacy")}
               aria-current={page === "privacy" ? "page" : undefined}
             >
               {copy.links.privacy}

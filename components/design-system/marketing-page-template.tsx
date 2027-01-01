@@ -41,7 +41,7 @@ function PageBody({ lang, theme, data, page, children }: TemplateProps & { page:
   const hasDemo = demosFor(data.path).length > 0;
   const actions = [c.hero.actions[0], hasDemo
     ? { ...c.hero.actions[1], href: "#demo" }
-    : { label: isSpanish(lang) ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
+    : { label: lang === "pt-br" ? "Ver exemplo" : isSpanish(lang) ? "Mira un ejemplo" : "See an example", href: "#capabilities" }];
   return <PageFrame lang={lang} theme={theme} page={page} path={data.path} category={data.category}>
     <Hero {...data.hero} actions={actions} variant="wide" tone="dark" />
     {children}

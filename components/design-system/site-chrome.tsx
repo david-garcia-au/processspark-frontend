@@ -1,3 +1,4 @@
+import { brazilMenus, link as brLink } from "./br-navigation";
 import { HeaderBar } from "@/components/header-bar";
 import { architectureMenus, localized, resourceEntries, siteRoute } from "./architecture";
 import { Footer } from "@/components/footer";
@@ -21,7 +22,7 @@ export function SiteNavigation({ lang = "en", page = "home", path, hasContact }:
       brandLabel={dict.common.brandLabel}
       page={page}
       path={here}
-      menus={architectureMenus(lang, here)}
+      menus={lang === "pt-br" ? brazilMenus(here) : architectureMenus(lang, here)}
       cards={{}}
       contactHref={contactHref}
     />
@@ -41,7 +42,10 @@ export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
     <Footer
       lang={lang}
       copy={dict.footer}
-      navigation={{ explore, resources }}
+      navigation={lang === "pt-br" ? {
+        explore: [brLink("/platform"), brLink("/solutions"), brLink("/problems"), brLink("/services"), brLink("/partners"), brLink("/about")],
+        resources: [brLink("/resources/articles"), brLink("/demos"), brLink("/resources/downloads"), brLink("/resources/cybersecurity")],
+      } : { explore, resources }}
       switcherCopy={dict.languageSwitcher}
       brandLabel={dict.common.brandLabel}
       page={page}

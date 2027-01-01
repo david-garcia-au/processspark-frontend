@@ -155,7 +155,7 @@ export default async function LandingPage({
               copy={dict.languageSwitcher}
               path={path}
               short
-              versions={["en", "es"]}
+              versions={["en", "es", "pt-br"]}
             />
             <SiteLink className="nav-cta lp-bar-cta" href="#book">
               {copy.ctaShort}

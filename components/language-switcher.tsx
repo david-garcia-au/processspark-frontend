@@ -1,6 +1,6 @@
 "use client";
 
-import { isBrPage } from "@/lib/i18n/br-paths";
+import { isBrAd, isBrPage } from "@/lib/i18n/br-paths";
 
 import {
   hreflang,
@@ -40,7 +40,7 @@ export function LanguageSwitcher({
   path = "/",
   className,
   short = false,
-  versions = locales.filter(l => l !== "pt-br" || isBrPage(path)),
+  versions = locales.filter(l => isBrAd(path) ? ["en", "es", "pt-br"].includes(l) : l !== "pt-br" || isBrPage(path)),
 }: LanguageSwitcherProps) {
   return (
     <div

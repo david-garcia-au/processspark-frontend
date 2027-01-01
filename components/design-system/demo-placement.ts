@@ -24,7 +24,17 @@ export const demoLabels = {
 } as const;
 
 export type DemoId = keyof typeof demoLabels;
-export const demoLabel = (lang: Locale, id: DemoId) => lang === "es-mx" ? mx(demoLabels[id][1]) : lang === "en-us" ? us(demoLabels[id][0]) : demoLabels[id][isSpanish(lang) ? 1 : 0];
+const brazilLabels: Record<DemoId, string> = {
+  manuals: "Diagnóstico de equipamentos com IA", contracts: "Consulta a contratos com IA",
+  "maintenance-data": "Dados de manutenção", quotes: "Da cotação ao orçamento",
+  "service-desk": "Central do colaborador", invoices: "Conferência de notas fiscais",
+  "non-conformance": "Gestão de não conformidades", "inspection-form": "Inspeções digitais",
+  "crm-lead-to-project": "Do primeiro contato ao projeto", "crm-leave": "Pedido e aprovação de férias",
+  "crm-purchase-to-invoice": "Da compra à nota fiscal", "crm-training-qualified": "Treinamento de admissão",
+  "crm-workstation-traceability": "Rastreabilidade na produção", "crm-risk-notice": "Aviso de risco",
+  "crm-social": "Gestão de redes sociais",
+};
+export const demoLabel = (lang: Locale, id: DemoId) => lang === "pt-br" ? brazilLabels[id] : lang === "es-mx" ? mx(demoLabels[id][1]) : lang === "en-us" ? us(demoLabels[id][0]) : demoLabels[id][isSpanish(lang) ? 1 : 0];
 
 export const demoPlacements = {
   homepage: ["quotes", "invoices", "crm-workstation-traceability"],

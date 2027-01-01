@@ -9,17 +9,25 @@ import "./site-pages.css";
 
 /** Legal text comes from the dictionary, unchanged. */
 export function PrivacyPage({ lang = "en", theme }: PageProps) {
-  const t = translator(lang);
+  return (
+    <PageFrame lang={lang} theme={theme} page="privacy" path="/privacy" contact={false}>
+      <PrivacyContent lang={lang} />
+    </PageFrame>
+  );
+}
+
+export function PrivacyContent({ lang = "en" }: PageProps) {
+  const contents = lang === "pt-br" ? "Nesta página" : translator(lang)("On this page", "En esta página");
   const { privacyPage: page, footer } = getDictionary(lang);
   const { cookieTable: table } = page;
   return (
-    <PageFrame lang={lang} theme={theme} page="privacy" path="/privacy" contact={false}>
+    <>
       <Hero variant="compact" tone="dark" title={page.heading} description={page.intro} />
       <div className="psds-section" data-tone="light">
         <div className="psds-shell pg-article">
           <aside>
-            <nav aria-label={t("On this page", "En esta página")}>
-              <h2>{t("On this page", "En esta página")}</h2>
+            <nav aria-label={contents}>
+              <h2>{contents}</h2>
               <ol>{page.sections.map((section) => <li key={section.id}><a href={`#privacy-${section.id}`}>{section.heading}</a></li>)}</ol>
             </nav>
             <p>{page.updatedLabel}: {page.updated}</p>
@@ -45,6 +53,6 @@ export function PrivacyPage({ lang = "en", theme }: PageProps) {
           </div>
         </div>
       </div>
-    </PageFrame>
+    </>
   );
 }

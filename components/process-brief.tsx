@@ -185,7 +185,7 @@ export function ProcessBrief({
       </Button>
       {compact ? null : (
         <a
-          href="/downloads/processspark-overview.pdf"
+          href={lang === "pt-br" ? "/guias/apresentacao.pdf" : "/downloads/processspark-overview.pdf"}
           download="ProcessSpark-overview.pdf"
           className="download-brief"
         >

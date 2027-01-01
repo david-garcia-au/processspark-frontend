@@ -1,6 +1,6 @@
 "use client";
 
-import { isBrPage } from "@/lib/i18n/br-paths";
+import { isBrAd, isBrPage } from "@/lib/i18n/br-paths";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
@@ -57,7 +57,7 @@ export function LanguageMenu({ lang, label, path = "/" }: { lang: Locale; label:
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       <ul id={list} hidden={!open}>
-        {locales.filter(l => l !== "pt-br" || isBrPage(path)).map((locale) => (
+        {locales.filter(l => isBrAd(path) ? ["en", "es", "pt-br"].includes(l) : l !== "pt-br" || isBrPage(path)).map((locale) => (
           <li key={locale}>
             <a
               href={localePath(locale, path)}

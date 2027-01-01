@@ -106,7 +106,7 @@ export function ConsentBanner({ lang, copy, brandLabel }: ConsentBannerProps) {
           </h2>
           <p>
             {copy.textBefore}
-            <SiteLink href={localePath(lang === "pt-br" ? "en" : lang, "/privacy")}>
+            <SiteLink href={localePath(lang, "/privacy")}>
               {copy.policyLinkLabel}
             </SiteLink>
             {copy.textAfter}

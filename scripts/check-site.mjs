@@ -74,12 +74,36 @@ for (const [from, to, hash] of anchors) {
 
 const sitemap = all(await (await fetch(`${base}/sitemap.xml`)).text(), /<loc>([^<]+)<\/loc>/g).map(normal);
 const brazil = sitemap.filter(p => p === "/pt-br" || p.startsWith("/pt-br/"));
-if (brazil.length < 18) problems.push("Missing Brazilian commercial pages");
+const english = sitemap.filter(p => p === "/en" || p.startsWith("/en/"));
+for (const path of english) {
+  if (!brazil.includes("/pt-br" + path.slice(3))) problems.push(path + ": no Portuguese counterpart");
+}
 for (const path of brazil) {
   const { html } = await load(path);
-  if (!html?.includes('lang="pt-BR"') || !html.includes("Solicitar uma conversa") || !html.includes("pt_BR"))
+  if (!html?.includes('lang="pt-BR"') || (path !== "/pt-br/privacy" && !html.includes("Solicitar uma conversa")) || !html.includes("pt_BR"))
     problems.push(path + ": check Portuguese metadata and contact form");
 }
+// Ad landing pages are translated too, but remain outside the organic sitemap.
+const adsBR = ["contractor-portal", "customer-portal", "digitise-paperwork", "employee-service-desk",
+  "estimating-bids", "invoice-bookkeeping", "quotes-rfqs", "sensors-iot", "supplier-portal",
+  "talk-to-your-data", "talk-to-your-documents"].map(id => "/pt-br/lp/" + id);
+for (const path of [...brazil, ...adsBR]) {
+  const { status, html } = await load(path);
+  if (status !== 200 || !html?.includes('lang="pt-BR"')) {
+    problems.push(path + ": missing Portuguese version");
+    continue;
+  }
+  if (adsBR.includes(path) && (sitemap.includes(path) ||
+    !/<meta name="robots" content="[^"]*noindex/.test(html) ||
+    !html.includes('rel="canonical" href="https://www.processspark.com' + path + '"')))
+    problems.push(path + ": incorrect advertising metadata");
+  const visible = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  if (/\b(?:book a (?:free|call)|see it in action|your team|our team|let.s talk|learn more|start with one|the customer|en esta página|ver todas las|solicitar una|política de privacidad|enviar solicitud)\b/i.test(visible))
+    problems.push(path + ": check untranslated text");
+  if (!html.includes('href="/pt-br/privacy"') || html.includes('href="/downloads/processspark-overview.pdf"'))
+    problems.push(path + ": check local privacy and download links");
+}
+
 const titles = new Map();
 const descriptions = new Map();
 const pairs = new Map();
@@ -96,6 +120,9 @@ for (const path of sitemap) {
   if (h1 !== 1) problems.push(`${path}: ${h1} main headings`);
   if (normal(canonical) !== path) problems.push(`${path}: canonical is ${canonical}`);
   const versions = new Map([...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((match) => [match[1], normal(match[2])]));
+  if (!versions.has("pt-BR")) problems.push(path + ": missing Portuguese alternate");
+  if (path.startsWith("/pt-br") && /href="\/en\/privacy"/.test(html) && path !== "/pt-br/privacy")
+    problems.push(path + ": English privacy link");
   if (versions.size < 3) problems.push(`${path}: language versions missing`);
   if (![...versions.values()].includes(path)) problems.push(`${path}: does not list itself as a version`);
   pairs.set(path, versions);

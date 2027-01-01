@@ -9,7 +9,7 @@
  */
 import type { Person } from "@/lib/crm-demo";
 import type { Locale } from "@/lib/i18n/config";
-import { withUS } from "@/lib/i18n/us";
+import { demoLocales } from "@/lib/i18n/br-demo";
 
 type Brief = { label: string; text: string };
 type Intro = { photo: string; alt: string; line: string };
@@ -65,7 +65,7 @@ export type FormsDemo = {
   };
 };
 
-export const formsDemo: Record<Locale, FormsDemo> = withUS({
+export const formsDemo: Record<Locale, FormsDemo> = demoLocales({
   en: {
     heading: "Scan the machine, answer the checklist, skip the typing",
     headingAccent: "skip the typing",

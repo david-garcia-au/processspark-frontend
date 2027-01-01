@@ -7,11 +7,11 @@ import { allDemoIds, demoLabel, type DemoId } from "../demo-placement";
 
 const DemoPlayer = lazy(() => import("../demo-player"));
 
-const groups: { name: [string, string]; ids: DemoId[] }[] = [
-  { name: ["Sales", "Ventas"], ids: ["quotes", "crm-lead-to-project", "crm-social"] },
-  { name: ["Finance and purchasing", "Finanzas y compras"], ids: ["invoices", "crm-purchase-to-invoice", "contracts"] },
-  { name: ["Factory and service", "Fábrica y servicio"], ids: ["crm-workstation-traceability", "non-conformance", "inspection-form", "manuals", "maintenance-data"] },
-  { name: ["People and safety", "Personas y seguridad"], ids: ["service-desk", "crm-leave", "crm-training-qualified", "crm-risk-notice"] },
+const groups: { name: [string, string, string]; ids: DemoId[] }[] = [
+  { name: ["Sales", "Ventas", "Vendas"],  ids: ["quotes", "crm-lead-to-project", "crm-social"] },
+  { name: ["Finance and purchasing", "Finanzas y compras", "Finanças e compras"],  ids: ["invoices", "crm-purchase-to-invoice", "contracts"] },
+  { name: ["Factory and service", "Fábrica y servicio", "Fábrica e manutenção"],  ids: ["crm-workstation-traceability", "non-conformance", "inspection-form", "manuals", "maintenance-data"] },
+  { name: ["People and safety", "Personas y seguridad", "Pessoas e segurança"],  ids: ["service-desk", "crm-leave", "crm-training-qualified", "crm-risk-notice"] },
 ];
 
 /** Every demo, one player at a time. /demos#quotes opens that demo. */
@@ -39,14 +39,14 @@ export function DemoLibrary({ lang }: { lang: Locale }) {
     <div className="pg-demos">
       <div className="pg-demo-list">
         {groups.map((group) => (
-          <div key={group.name[0]} role="group" aria-label={group.name[es ? 1 : 0]}>
-            <h3>{group.name[es ? 1 : 0]}</h3>
+          <div key={group.name[0]} role="group" aria-label={group.name[lang === "pt-br" ? 2 : es ? 1 : 0]}>
+            <h3>{group.name[lang === "pt-br" ? 2 : es ? 1 : 0]}</h3>
             {group.ids.map((id) => <button key={id} type="button" aria-pressed={active === id} onClick={() => choose(id)}>{demoLabel(lang, id)}</button>)}
           </div>
         ))}
       </div>
       <div className="pg-demo-player psds-demo-player" ref={player} aria-label={demoLabel(lang, active)} data-demo-id={active}>
-        <Suspense fallback={<div className="psds-demo-loading" role="status">{es ? "Cargando demostración…" : "Loading demonstration…"}</div>}>
+        <Suspense fallback={<div className="psds-demo-loading" role="status">{lang === "pt-br" ? "Carregando demonstração…" : es ? "Cargando demostración…" : "Loading demonstration…"}</div>}>
           <DemoPlayer key={lang + ":" + active} id={active} lang={lang} />
         </Suspense>
       </div>

@@ -9,7 +9,7 @@
  * same way, keyed by product id, in both languages.
  */
 import type { Locale } from "@/lib/i18n/config";
-import { withUS } from "@/lib/i18n/us";
+import { demoLocales } from "@/lib/i18n/br-demo";
 
 export type Person = { name: string; role: string; initials: string; tint: string };
 
@@ -120,7 +120,7 @@ export type CrmDemoUi = {
   regionLabel: string;
 };
 
-export const crmDemoUi: Record<Locale, CrmDemoUi> = withUS({
+export const crmDemoUi: Record<Locale, CrmDemoUi> = demoLocales({
   en: {
     run: "Run the demo",
     replay: "Run it again",
@@ -147,7 +147,7 @@ export const crmDemoUi: Record<Locale, CrmDemoUi> = withUS({
   },
 });
 
-export const docsDemo: Record<Locale, DocsDemo> = withUS({
+export const docsDemo: Record<Locale, DocsDemo> = demoLocales({
   en: {
     heading: "Upload a manual, define permissions, get the answers",
     headingAccent: "get the answers",
@@ -407,7 +407,7 @@ export const docsDemo: Record<Locale, DocsDemo> = withUS({
  * manuals story; Anna is a contracts manager, Matt a project manager, and Anna
  * asks the documents on his behalf. No fault photo; it closes on Matt.
  */
-export const contractsDemo: Record<Locale, DocsDemo> = withUS({
+export const contractsDemo: Record<Locale, DocsDemo> = demoLocales({
   en: {
     heading: "Upload a contract, set access, get the answers",
     headingAccent: "get the answers",

@@ -8,7 +8,7 @@
  */
 import type { Person } from "@/lib/crm-demo";
 import type { Locale } from "@/lib/i18n/config";
-import { withUS } from "@/lib/i18n/us";
+import { demoLocales } from "@/lib/i18n/br-demo";
 
 type Brief = { label: string; text: string };
 
@@ -43,7 +43,7 @@ export type DataDemo = {
   briefs: { start: Brief; intro: Brief; result: Brief };
 };
 
-export const dataDemo: Record<Locale, DataDemo> = withUS({
+export const dataDemo: Record<Locale, DataDemo> = demoLocales({
   en: {
     heading: "Ask your records a question, get the exact answer",
     headingAccent: "get the exact answer",

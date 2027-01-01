@@ -1,8 +1,9 @@
+import { privacyBR } from "./br-privacy";
 import { en, type Dictionary } from "./en";
 
 // The Brazilian routes use their own commercial content. Only shared UI reads this dictionary.
 export const brazil: Dictionary = {
-  ...en,
+  ...en, privacyPage: privacyBR,
   common: { ...en.common, brandLabel: "ProcessSpark – Início", skipLink: "Ir para o conteúdo" },
   languageSwitcher: { label: "Idioma" },
   seo: { ...en.seo, socialImage: {
@@ -15,13 +16,13 @@ export const brazil: Dictionary = {
     links: { ...en.header.links, about: "Sobre nós" } },
   footer: { ...en.footer, navLabel: "Rodapé", slogan: "Conecte as equipes da sua empresa.",
     sloganKicker: "Do orçamento à entrega, acompanhe cada etapa.", exploreHeading: "Conheça",
-    industriesHeading: "Setores", resourcesHeading: "Soluções", talkHeading: "Fale conosco",
+    industriesHeading: "Setores", resourcesHeading: "Recursos", talkHeading: "Fale conosco",
     followLabel: "Siga a ProcessSpark", backToTop: "Voltar ao topo", cookieSettings: "Configurar cookies",
-    links: { ...en.footer.links, privacy: "Política de privacidade (em inglês)" } },
+    links: { ...en.footer.links, privacy: "Política de privacidade" } },
   consent: {
     regionLabel: "Preferências de privacidade", heading: "Sua privacidade",
     textBefore: "Usamos cookies necessários para o funcionamento do site. Com sua autorização, usamos também cookies opcionais para entender o uso do site. Você pode mudar sua escolha a qualquer momento. Consulte a ",
-    policyLinkLabel: "política de privacidade (em inglês)", textAfter: ".",
+    policyLinkLabel: "política de privacidade", textAfter: ".",
     moreInfo: "Saiba mais", moreInfoClose: "Ocultar detalhes",
     detailsNecessaryHeading: "Necessários", detailsNecessary: "NEXT_LOCALE guarda seu idioma e ps_consent registra sua escolha de cookies. Ambos ficam sempre ativos.",
     detailsOptionalHeading: "Opcionais", detailsOptional: "Se você aceitar todos os cookies, o AWS CloudWatch RUM usará cwr_s e cwr_u para medir o desempenho e identificar erros.",
@@ -41,7 +42,7 @@ export const brazil: Dictionary = {
     } },
     process: { label: "Como funciona hoje?", placeholder: "Exemplo: conferimos cada nota fiscal com o pedido de compra em uma planilha." },
     honeypotLabel: "Deixe este campo em branco", submit: "Solicitar uma conversa", sending: "Enviando…",
-    pdf: "Baixar apresentação em inglês (PDF)", statusSending: "Enviando sua mensagem…",
+    pdf: "Baixar apresentação (PDF)", statusSending: "Enviando sua mensagem…",
     statusSent: "Recebemos sua mensagem. Nossa equipe entrará em contato.",
     statusError: { before: "Não foi possível enviar. Escreva para", after: " e entraremos em contato." },
   } },

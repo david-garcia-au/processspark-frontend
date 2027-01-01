@@ -7,7 +7,7 @@
  * Every string is written once as L(en, es) and resolved per language below.
  */
 import type { ContentLocale, Locale } from "@/lib/i18n/config";
-import { withUS } from "@/lib/i18n/us";
+import { demoLocales } from "@/lib/i18n/br-demo";
 
 export type FlowTone = "blue" | "amber" | "green" | "gray" | "red";
 export type FlowBrief = { label: string; text: string };
@@ -470,7 +470,7 @@ const demos = [leadDemo, leaveDemo, buyDemo, trainDemo, wsDemo, safetyDemo, soci
 export const flowDemoIds = demos.map((d) => d.id);
 export type FlowDemoId = (typeof flowDemoIds)[number];
 
-export const flowDemos: Record<Locale, Record<string, FlowDemo>> = withUS({
+export const flowDemos: Record<Locale, Record<string, FlowDemo>> = demoLocales({
   en: Object.fromEntries(demos.map((d) => [d.id, resolve(d, "en")])),
   es: Object.fromEntries(demos.map((d) => [d.id, resolve(d, "es")])),
 });

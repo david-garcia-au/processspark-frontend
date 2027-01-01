@@ -6,7 +6,7 @@
  */
 import type { Locale } from "@/lib/i18n/config";
 import type { Person } from "@/lib/crm-demo";
-import { withUS } from "@/lib/i18n/us";
+import { demoLocales } from "@/lib/i18n/br-demo";
 
 export type RfqStatus = "new" | "drafting" | "ready" | "sent" | "order";
 type Brief = { label: string; text: string };
@@ -60,7 +60,7 @@ export type QuotesDemo = {
   };
 };
 
-export const quotesDemo: Record<Locale, QuotesDemo> = withUS({
+export const quotesDemo: Record<Locale, QuotesDemo> = demoLocales({
   en: {
     heading: "Receive an RFQ, review the draft quote, win the order",
     headingAccent: "win the order",
