@@ -1,4 +1,10 @@
-export const phrases: Record<string, string> = {
+import { phrases as chrome } from "./br-phrases-chrome";
+import { phrases as problems } from "./br-phrases-problems";
+import { phrases as site } from "./br-phrases-site";
+import { phrases as solutions } from "./br-phrases-solutions";
+import { phrases as resources } from "./br-phrases-resources";
+
+const core: Record<string, string> = {
   "Explore service": "Conhecer serviço",
   "Explore industry": "Conhecer setor",
   "Explore solution": "Conhecer solução",
@@ -238,3 +244,5 @@ export const phrases: Record<string, string> = {
   "Systems Integration": "Integração de sistemas",
   "Custom Software": "Software sob medida"
 };
+
+export const phrases: Record<string, string> = { ...core, ...chrome, ...problems, ...site, ...solutions, ...resources };

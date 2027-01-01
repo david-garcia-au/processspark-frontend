@@ -119,8 +119,8 @@ export function toUS<T>(value: T): T {
 
 /** Adds the US version to content written in English and Spanish. It is worked
  * out the first time it is read, so other pages do not pay for it. */
-export function withUS<E, S>(content: { en: E; es: S }): { en: E; "en-us": E; es: S; "es-mx": S; "pt-br": E } {
+export function withUS<E, S, P = E>(content: { en: E; es: S }, pt?: P): { en: E; "en-us": E; es: S; "es-mx": S; "pt-br": P } {
   let mexico: S | undefined;
   let cached: E | undefined;
-  return { "pt-br": content.en, en: content.en, es: content.es, get "es-mx"() { return (mexico ??= toMX(content.es)); }, get "en-us"() { return (cached ??= toUS(content.en)); } };
+  return { "pt-br": (pt ?? content.en) as P, en: content.en, es: content.es, get "es-mx"() { return (mexico ??= toMX(content.es)); }, get "en-us"() { return (cached ??= toUS(content.en)); } };
 }

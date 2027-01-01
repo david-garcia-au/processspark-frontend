@@ -43,7 +43,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   // Adverts exist in the languages they are written in; there is no US set yet.
-  return (["en", "es"] as const).flatMap((lang) =>
+  return (["en", "es", "pt-br"] as const).flatMap((lang) =>
     productIds.map((product) => ({ lang, product })),
   );
 }

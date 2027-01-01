@@ -333,7 +333,7 @@ export const commercial: Record<BrPath, Copy> = {
     "answer": "Compare o novo preço com o pedido original e encaminhe a diferença ao responsável para decidir se é preciso renegociar ou aprovar a alteração."
   },
   "/solutions/invoice-bookkeeping": {
-    "label": "Notas fiscais",
+    "label": "Conferência de notas fiscais",
     "title": "Conferência de notas fiscais com pedidos",
     "heading": "Encontre divergências antes de aprovar o pagamento.",
     "description": "Compare itens, preços e totais das notas fiscais com os pedidos de compra e sinalize possíveis duplicidades para o financeiro.",
@@ -574,7 +574,7 @@ export const commercial: Record<BrPath, Copy> = {
     "answer": "Defina quais informações podem ser compartilhadas. Teste a visão de um usuário externo antes de liberar o portal."
   },
   "/solutions/contractor-portal": {
-    "label": "Portal de terceiros",
+    "label": "Gestão de terceirizados",
     "title": "Gestão de terceiros e prestadores de serviço",
     "heading": "Confira a documentação antes de agendar a equipe externa.",
     "description": "Organize documentos dos prestadores de serviço, acompanhe vencimentos e identifique pendências antes da mobilização para o trabalho.",
@@ -603,7 +603,7 @@ export const commercial: Record<BrPath, Copy> = {
     "answer": "A equipe responsável deve conferir o conteúdo e decidir sobre a liberação segundo as regras da empresa."
   },
   "/solutions/job-management": {
-    "label": "Gestão de serviços",
+    "label": "Ordens de serviço",
     "title": "Gestão de ordens de serviço e equipes",
     "heading": "Do chamado ao encerramento, acompanhe o serviço.",
     "description": "Distribua ordens de serviço, reúna instruções e acompanhe horas, materiais e pendências sem procurar informações em várias conversas.",

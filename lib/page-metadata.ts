@@ -5,7 +5,7 @@ import { defaultLocale, hasLocale, isUS, localePath, locales, ogLocale } from "@
 import { isSeoPath, isMxPage, isUsPage, pageSeo } from "@/lib/seo-pages";
 import { absoluteUrl, site } from "@/lib/site";
 
-export const localeParams = () => locales.filter(l => l !== "pt-br").map((lang) => ({ lang }));
+export const localeParams = () => locales.map((lang) => ({ lang }));
 
 /**
  * Metadata for every page except the home page: canonical and hreflang from
