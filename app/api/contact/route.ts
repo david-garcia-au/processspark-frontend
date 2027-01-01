@@ -96,7 +96,9 @@ function notificationEmail(
   locale: Locale,
   page: ReturnType<typeof formPage>,
 ) {
-  const subject = oneLine(`Home Contact Form received, Sender: ${b.name}`).slice(0, MAX_SUBJECT);
+  const subject = oneLine(
+    `New enquiry from ${b.name}, ${b.company} | ${page?.name ?? "page unknown"}`,
+  ).slice(0, MAX_SUBJECT);
   const rows: [string, string][] = [
     ["Name", b.name],
     ["Email", b.email],
