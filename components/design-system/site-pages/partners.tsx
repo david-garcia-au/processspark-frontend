@@ -19,6 +19,7 @@ export function partnersFaq(lang: Locale): Question[] {
     { question: t("Do I need to know the software?", "¿Tengo que conocer el programa?"), answer: t("Not to begin with. We show it to your client with you in the meeting. Partners who stay involved also get a free workspace with every module, to learn it and show it to clients. Phone use is limited.", "Para empezar, no. Se lo enseñamos a tu cliente contigo en la reunión. Quien sigue implicado tiene además un espacio de trabajo gratuito con todos los módulos, para aprenderlo y enseñarlo. El uso del teléfono está limitado.") },
     { question: t("Are there sales targets?", "¿Hay objetivos de venta?"), answer: t("No. Recommend it where it fits and leave it out where it doesn’t. You can keep recommending other software too.", "No. Recomiéndalo donde encaje y déjalo fuera donde no. También puedes seguir recomendando otros programas.") },
     { question: t("What if my client is already talking to you?", "¿Y si mi cliente ya está hablando con vosotros?"), answer: t("Then the introduction doesn’t count, and we’ll tell you before you spend any time on it.", "Entonces la presentación no cuenta, y te lo diremos antes de que le dediques tiempo.") },
+    ...(lang === "en-us" ? [{ question: "Can I stay involved after referring a client?", answer: "Yes. A quality consultant might design the inspection process and lead training while we configure the software. Agree on roles with the client before work starts." }] : []),
   ];
 }
 
@@ -68,8 +69,8 @@ export function PartnersPage({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="partners" path="/partners" contact={false}>
       <Hero variant="wide" tone="dark"
-        title={t("You fix the process. Then the spreadsheets come back.", "Tú arreglas el proceso. Y luego vuelve el Excel.")}
-        description={t(
+        title={lang === "en-us" ? "Help clients keep the changes you made." : t("You fix the process. Then the spreadsheets come back.", "Tú arreglas el proceso. Y luego vuelve el Excel.")}
+        description={lang === "en-us" ? "Turn a client’s new procedure into a workflow their team can follow. Keep your consulting fees and earn a commission on software referrals." : t(
           "A partner programme for people who advise businesses, from lean and ISO 9001 consultants to accounting firms. Introduce a client, keep all your own fees and earn a commission on the software.",
           "Un programa de partners para quien asesora a empresas, desde consultores de lean o ISO 9001 hasta despachos contables. Presenta a un cliente, conserva todos tus honorarios y gana una comisión por el software.")}
         actions={[apply, { label: t("See how you earn", "Mira cómo ganas"), href: "#earn" }]}

@@ -30,8 +30,8 @@ export function ProblemsHub({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="problems" path="/problems">
       <Hero variant="wide" tone="dark"
-        title={t("Twenty things people say before they call us.", "Veinte cosas que nos dicen antes de llamarnos.")}
-        description={t(
+        title={lang === "en-us" ? "Which of these 20 delays costs you time?" : t("Twenty things people say before they call us.", "Veinte cosas que nos dicen antes de llamarnos.")}
+        description={lang === "en-us" ? "A quote waits for pricing. A crew leaves without a signed checklist. Find a familiar problem and see what your team can change first." : t(
           "Business process automation examples from real working days. Find the sentence your team keeps repeating and see what could change.",
           "Ejemplos de automatización de procesos del día a día. Encuentra la frase que repite tu equipo y mira qué podría cambiar.")}
         actions={heroActions(lang, { label: t("See all twenty", "Ver las veinte"), href: "#problems" })}
@@ -44,7 +44,7 @@ export function ProblemsHub({ lang = "en", theme }: PageProps) {
           [t("This one can go first", "Este puede ser el primero"), t("It happens every week.", "Pasa todas las semanas."), "neutral"],
           "marta", t("I’m *typing in* what someone else *already typed*.", "Estoy *escribiendo* lo que otra persona *ya escribió*."))} />} />
       <PageSection id="problems" title={t("Does one of these sound like you?", "¿Te suena alguna de estas?")}
-        description={t("On the left, the problem as people describe it. On the right, what changes and where to read more.", "A la izquierda, el problema tal como nos lo cuentan. A la derecha, qué cambia y dónde leer más.")}>
+        description={lang === "en-us" ? "Pick a situation from your last shift or service call. Follow the link to see a practical first step and what to measure." : t("On the left, the problem as people describe it. On the right, what changes and where to read more.", "A la izquierda, el problema tal como nos lo cuentan. A la derecha, qué cambia y dónde leer más.")}>
         <SayingsIndex lang={lang} groups={groups} />
       </PageSection>
       <Statement lang={lang} title={t("Yours isn’t here?", "¿El tuyo no está?")} accent={t("It’s probably a cousin of one that is.", "Seguro que es pariente de alguno.")} />

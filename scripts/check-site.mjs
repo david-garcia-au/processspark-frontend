@@ -104,6 +104,24 @@ for (const [path, versions] of pairs) for (const [code, target] of versions) {
   if (code !== "x-default" && ![...(pairs.get(target)?.values() ?? [])].includes(path)) problems.push(`${path} and ${target} do not point at each other`);
 }
 
+// Commercial pages have independent US copy. A missing usSeo entry would
+// silently drop a page from both the sitemap and every locale's alternates.
+for (const path of sitemap) {
+  if (!/^\/en\/(platform|partners|industries|solutions|services|problems)(\/|$)/.test(path)) continue;
+  const suffix = path.slice(3);
+  const usPath = "/en-us" + suffix;
+  const expected = { en: path, "en-US": usPath, "es-ES": "/es" + suffix, "x-default": path };
+  for (const variant of new Set(Object.values(expected))) {
+    if (!pairs.has(variant)) {
+      problems.push(`${variant}: missing commercial page in sitemap`);
+      continue;
+    }
+    for (const [code, target] of Object.entries(expected)) {
+      if (pairs.get(variant).get(code) !== target) problems.push(`${variant}: expected ${code} alternate at ${target}`);
+    }
+  }
+}
+
 // Check rendered pages (including regional versions not in the sitemap).
 // Keep code, identifiers and locale-independent URL slugs out of the checks.
 const englishTerms = {

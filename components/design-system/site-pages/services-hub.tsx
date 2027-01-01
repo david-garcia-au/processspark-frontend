@@ -24,6 +24,7 @@ export function servicesFaq(lang: Locale): Question[] {
     { question: t("How much is a project?", "¿Cuánto cuesta un proyecto?"), answer: t("It depends on the work, so we don’t publish a price that would be wrong for you. You agree the scope and the price in writing before anything starts.", "Depende del trabajo, así que no publicamos un precio que no te serviría. Acuerdas el alcance y el precio por escrito antes de empezar.") },
     { question: t("Do we need an IT department?", "¿Necesitamos un departamento de informática?"), answer: t("No. We need someone who knows how the work is done and an hour or two of their week.", "No. Necesitamos a alguien que sepa cómo se hace el trabajo y una o dos horas suyas por semana.") },
     { question: t("Do you work with companies in the US?", "¿Trabajáis con empresas de toda España?"), answer: t("Yes, remotely. We work from Australia and Spain, so we agree meeting times that suit your day.", "Sí. Trabajamos desde España y Australia, y casi todo se puede hacer a distancia.") },
+    ...(lang === "en-us" ? [{ question: "What should I bring to a discovery call?", answer: "The call is free. Bring a walkthrough of one recent job, with sensitive details removed. Show us where someone had to rekey data, wait for approval or track down a missing document." }] : []),
   ];
 }
 
@@ -33,8 +34,8 @@ export function ServicesHub({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="services" path="/services">
       <Hero variant="wide" tone="dark"
-        title={t("Bring us the job nobody wants to do.", "Tráenos el trabajo que nadie quiere hacer.")}
-        description={t(
+        title={lang === "en-us" ? "Bring us one slow workflow." : t("Bring us the job nobody wants to do.", "Tráenos el trabajo que nadie quiere hacer.")}
+        description={lang === "en-us" ? "Show us a recent order, invoice or service ticket. We’ll help you decide what to automate, what to connect and where a person should review the work." : t(
           "AI automation services for SMEs: consulting, implementation, systems integration and custom software. We start small and measure what changed.",
           "Servicios de automatización con IA para pymes: consultoría, implantación, integración de sistemas y software a medida. Empezamos por algo pequeño y medimos el cambio.")}
         actions={heroActions(lang, { label: t("See the four services", "Ver los cuatro servicios"), href: "#services" })}

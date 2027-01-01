@@ -11,6 +11,7 @@ export function industriesFaq(lang: Locale): Question[] {
   return [
     { question: t("We’re not in any of these. Can you still help?", "No somos de ninguno de estos sectores. ¿Podéis ayudarnos?"), answer: t("Probably. If your day runs on email, spreadsheets and paper, the problems are much the same. Tell us about one and we’ll be straight with you.", "Seguramente. Si tu día depende del correo, las hojas de cálculo y el papel, los problemas se parecen mucho. Cuéntanos uno y te responderemos con sinceridad.") },
     { question: t("Is this for SMEs?", "¿Es para pymes?"), answer: t("Yes, especially when work passes between several teams, because that’s where things get lost. If an off-the-shelf product would cost you less and do enough, we’ll say so.", "Sí, sobre todo cuando el trabajo pasa por varios equipos, porque ahí es donde se pierden las cosas. Si un producto estándar te cuesta menos y es suficiente, te lo diremos.") },
+    ...(lang === "en-us" ? [{ question: "Can a manufacturer use the field service tools too?", answer: "Yes. A shop that also services equipment can start with production tracking and add field inspections for its service crews. We’ll map where the two teams need to share information." }] : []),
   ];
 }
 
@@ -19,8 +20,8 @@ export function IndustriesHub({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="industries" path="/industries">
       <Hero variant="wide" tone="dark"
-        title={t("We know what your Monday looks like.", "Sabemos cómo son tus lunes.")}
-        description={t(
+        title={lang === "en-us" ? "What’s waiting on your desk?" : t("We know what your Monday looks like.", "Sabemos cómo son tus lunes.")}
+        description={lang === "en-us" ? "A rush order, a service call or a stack of client receipts? See how teams in your industry get that work moving." : t(
           "Process automation by industry: software for manufacturers, equipment maintenance companies and accounting firms.",
           "Automatización de procesos por sector: software para fábricas, empresas de mantenimiento y asesorías.")}
         actions={heroActions(lang, { label: t("Find your industry", "Encuentra tu sector"), href: "#manufacturing" })}

@@ -17,6 +17,7 @@ export function platformFaq(lang: Locale): Question[] {
     { question: t("Is it an ERP?", "¿Es un ERP?"), answer: t("It does some of the same jobs, but it isn’t meant to replace your accounting. Many customers keep their ERP and use this for the work around it.", "Hace parte de lo mismo, pero no pretende sustituir tu contabilidad. Puedes mantener tu ERP y usar esto para el trabajo que hay alrededor.") },
     { question: t("Can it connect to our existing software?", "¿Se conecta con nuestro software actual?"), answer: t("Often, yes. We look at each system and tell you what can be connected before you commit to anything.", "A menudo, sí. Revisamos cada sistema y te decimos qué se puede conectar antes de que te comprometas a nada.") },
     { question: t("Who sets it up?", "¿Quién la configura?"), answer: t("You can, we can, or we do it together. It depends on how much time your team has.", "Podéis hacerlo vosotros, nosotros o juntos. Depende del tiempo que tenga tu equipo.") },
+    ...(lang === "en-us" ? [{ question: "Can we start with just one workflow?", answer: "Yes. For example, start by tracking customer POs. Add purchasing or production when those teams are ready to work from the same records." }] : []),
   ];
 }
 
@@ -32,8 +33,8 @@ export function PlatformPage({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="platform" path="/platform">
       <Hero variant="wide" tone="dark"
-        title={t("Enter it once. Everyone works from it.", "Escríbelo una vez. Todos trabajan con ello.")}
-        description={t(
+        title={lang === "en-us" ? "One order. One record across teams." : t("Enter it once. Everyone works from it.", "Escríbelo una vez. Todos trabajan con ello.")}
+        description={lang === "en-us" ? "Sales enters the PO once. Purchasing sees what to buy, the shop sees what to build, and quality can check the same order before it ships." : t(
           "A business management platform for SMEs. Sales, purchasing, production, quality and people share the same records, so nobody has to ask twice.",
           "Una plataforma de gestión para pymes. Ventas, compras, producción, calidad y personas comparten los mismos datos, y nadie tiene que preguntar dos veces.")}
         actions={heroActions(lang, { label: t("See it in action", "Míralo en acción"), href: "#interactive-demos" })}

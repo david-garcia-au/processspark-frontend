@@ -11,7 +11,7 @@ export type ProblemCopy = {
   measure: { title: string; text: string };
 };
 
-export const problemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = withUS({
+const sharedProblemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = withUS({
   en: {
     "retyping-paper": {
       heading: "Stop typing what someone already typed.",
@@ -129,3 +129,51 @@ export const problemCopy: Record<Locale, Record<ProblemPageId, ProblemCopy>> = w
     },
   },
 });
+
+const usProblems: Record<ProblemPageId, Pick<ProblemCopy, "heading" | "signs" | "measure">> = {
+  "retyping-paper": {
+    heading: "How many times did you enter that PO number?",
+    signs: "A vendor sends a PDF. Receiving prints it, marks it up and hands it to someone who keys the same information into a spreadsheet.",
+    measure: { title: "Compare a week of packing slips.", text: "Count transposed digits and missing quantities. Compare the time spent entering each slip with the time it takes to review extracted fields." },
+  },
+  "spreadsheet-few-people": {
+    heading: "The meeting starts in ten minutes. Who knows Excel?",
+    signs: "You need a list of past-due jobs. Only one person knows which tabs to open and which canceled orders to leave out.",
+    measure: { title: "Time one recurring question.", text: "Ask two shift leads for the same backlog figure. Compare how long it takes and whether they include the same orders." },
+  },
+  "know-how-in-heads": {
+    heading: "What happens when your lead tech retires?",
+    signs: "The repair history says “fixed.” The person who remembers which part failed is about to leave.",
+    measure: { title: "Count repeat calls to the lead tech.", text: "Pick a recurring fault. Track how often a crew has to call for the same instructions after the repair notes become searchable." },
+  },
+  "forms-not-filled": {
+    heading: "The crew left. The checklist is still blank.",
+    signs: "By Friday, three sites blur together. The office has the photos but can’t tell which work order they belong to.",
+    measure: { title: "Count the callbacks after each inspection.", text: "For one crew, compare two weeks of paper checklists with two weeks of mobile forms. Count missing photos, unsigned checks and calls to fill in the gaps." },
+  },
+  "invoice-mismatch": {
+    heading: "Why are we paying for parts we never got?",
+    signs: "A partial shipment lands at the dock. The bill covers the entire order, and accounts payable has no easy way to see the difference.",
+    measure: { title: "Separate billing errors from timing issues.", text: "Review a month of flagged invoices. Count confirmed overcharges separately from shipments that arrived after the invoice." },
+  },
+  "chasing-suppliers": {
+    heading: "Is that vendor’s insurance still current?",
+    signs: "The COI in the shared folder expired last week. A replacement may be sitting in a buyer’s inbox.",
+    measure: { title: "Count the last-minute renewals.", text: "Review the vendors scheduled for next month. How many need a follow-up now, and how many do you first hear about on the day of the job?" },
+  },
+  "slow-quotes": {
+    heading: "The buyer needs a quote. Who’s working on it?",
+    signs: "A repeat order waits behind a custom bid because both landed in the same inbox and nobody sorted them.",
+    measure: { title: "Track time to the first usable quote.", text: "Compare repeat orders with other repeat orders. Measure from receipt of the RFQ to the reviewed quote, including time spent waiting for a price." },
+  },
+  "machine-stops": {
+    heading: "The line stopped. Was there a warning?",
+    signs: "The shift log records when the line went down. The temperature trend may show when the problem started.",
+    measure: { title: "Measure the warning time.", text: "Compare the first unusual reading with the time the line stopped. Track how many alerts led to a useful inspection and how many were false alarms." },
+  },
+};
+
+export function getProblemCopy(lang: Locale, id: ProblemPageId): ProblemCopy {
+  const shared = sharedProblemCopy[lang][id];
+  return lang === "en-us" ? { ...shared, ...usProblems[id] } : shared;
+}

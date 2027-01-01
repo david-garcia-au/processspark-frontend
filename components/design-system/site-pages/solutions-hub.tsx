@@ -40,6 +40,7 @@ export function solutionsFaq(lang: Locale): Question[] {
     { question: t("Can we buy just one?", "¿Podemos contratar solo una?"), answer: t("Yes. Each one works by itself. They share the same records if you add another later.", "Sí. Cada una funciona sola. Si más adelante añades otra, comparten los mismos datos.") },
     { question: t("Which ones are tailored to us?", "¿Cuáles se hacen a medida?"), answer: t("The customer, supplier and contractor portals, estimating, and machine monitoring. They depend on your systems, your rules and your equipment, so we build each one for you. The scope and the price are agreed before we start.", "Los portales de clientes, proveedores y contratistas, los presupuestos a medida y la monitorización de equipos. Dependen de tus programas, tus reglas y tus máquinas, así que creamos cada uno para ti. El alcance y el precio se acuerdan antes de empezar.") },
     { question: t("What if another product suits us better?", "¿Y si otro producto nos conviene más?"), answer: t("We’ll tell you, and tell you which one.", "Te lo diremos, y te diremos cuál.") },
+    ...(lang === "en-us" ? [{ question: "Which workflow should we automate first?", answer: "Pick a recent delay and trace it back one step. If a quote sat for days waiting on a price lookup, start with quoting. If a bill stalled over missing parts, start with receiving and invoice matching." }] : []),
   ];
 }
 
@@ -54,8 +55,8 @@ export function SolutionsHub({ lang = "en", theme }: PageProps) {
   return (
     <PageFrame lang={lang} theme={theme} page="solutions" path="/solutions">
       <Hero variant="wide" tone="dark"
-        title={t("Which of these did you hear this week?", "¿Cuál de estas has oído esta semana?")}
-        description={t(
+        title={lang === "en-us" ? "What held up work this week?" : t("Which of these did you hear this week?", "¿Cuál de estas has oído esta semana?")}
+        description={lang === "en-us" ? "An RFQ sat in the inbox. A vendor billed for parts you never received. Find the workflow that helps your team catch it next time." : t(
           "Business operations software for SMEs: practical solutions for sales, finance, production, people and data. You only need one to begin.",
           "Software de gestión empresarial para pymes: soluciones prácticas para ventas, finanzas, producción, personas y datos. Para empezar basta con una.")}
         actions={heroActions(lang, { label: t("Find your sentence", "Encuentra tu frase"), href: "#all" })}

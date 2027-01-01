@@ -9,10 +9,138 @@ export type UsCopy = {
   tabs?: Text & { items: (Text | undefined)[] };
   start?: Text;
   fit: Text & { bullets: string[] };
-  faq: { question: string; answer: string }[];
+  faq?: { question: string; answer: string }[];
 };
 
 export const usCopy: Record<string, UsCopy> = {
+  "/solutions/digitise-paperwork": {
+    hero: { title: "Finish the inspection on the spot.", description: "Turn a paper checklist into a form your crew can open on a phone. Record the job number, add photos and send the results back to the office." },
+    fit: { title: "Start with the form that comes back incomplete.", description: "Pick a routine inspection and try it on the equipment your crew checks every day.", bullets: [
+      "Bring your existing checklist.",
+      "Have a technician try it from a phone browser.",
+      "Check that the office can find the record by job.",
+    ] },
+  },
+  "/solutions/training-skills": {
+    hero: { title: "Who can run this station today?", description: "Check training records before assigning a shift. See who needs supervision, who can work independently and whose certification is about to expire." },
+    fit: { title: "Make the shift lead’s decision easier.", description: "When a qualified operator calls out, check who else can cover the station.", bullets: [
+      "Set the skill level each operation requires.",
+      "Record outside certifications and expiration dates.",
+      "Verify hands-on skills alongside exam results.",
+    ] },
+  },
+  "/solutions/time-attendance": {
+    hero: { title: "Catch missed punches before payday.", description: "Employees clock in and out from a phone or computer. Supervisors can resolve open shifts before sending approved hours to payroll." },
+    fit: { title: "Give payroll a clean set of hours.", description: "Run one crew through a pay period and compare the export with your current timesheets.", bullets: [
+      "Check start times, breaks and end times.",
+      "Resolve missing clock-outs before approval.",
+      "Confirm the file format with your payroll provider.",
+    ] },
+  },
+  "/solutions/purchasing": {
+    hero: { title: "Ordered 50. Received 40. Billed for 50?", description: "Keep the PO, receiving record and vendor invoice together. Your accounts payable team can see what arrived before approving the bill." },
+    fit: { title: "Follow one PO through receiving.", description: "When a shipment arrives in two boxes a week apart, buyers and accounts payable need the same count.", bullets: [
+      "Confirm the vendor is approved.",
+      "Record each delivery and keep the balance open.",
+      "Review discrepancies before approving the invoice.",
+    ] },
+  },
+  "/solutions/iso-9001": {
+    hero: { title: "Show the auditor how the job was done.", description: "Start with a serial number. Trace the parts, check the operator’s qualifications and pull up the inspection record while the auditor is there." },
+    fit: { title: "Try a mock audit on one finished unit.", description: "Ask someone outside production to follow the job from assembly to final inspection.", bullets: [
+      "Find the operator’s training record.",
+      "Review the check that released the unit.",
+      "Follow any defect through corrective action and verification.",
+    ] },
+  },
+  "/solutions/job-management": {
+    hero: { title: "Know who’s going where tomorrow.", description: "Plan the crew, check availability and put the day’s site details and tasks where technicians can find them on their phones." },
+    fit: { title: "Plan the next site visit with dispatch.", description: "A schedule change affects the office, the crew and the subcontractor due on site.", bullets: [
+      "Check availability before assigning work.",
+      "Review training requirements for the job.",
+      "Give each technician the right checklist.",
+    ] },
+  },
+  "/solutions/contractor-portal": {
+    hero: { title: "Is the crew cleared for Monday?", description: "Give contractors a single place to upload documents. See whose insurance expires before the job starts and who still needs site orientation." },
+    fit: { title: "Set the rules for each site.", description: "We build the portal around your requirements. Your team makes the clearance decision.", bullets: [
+      "List the documents each trade needs.",
+      "Set reminders for expiring coverage.",
+      "Review exceptions before the crew arrives.",
+    ] },
+  },
+  "/solutions/email-automation": {
+    hero: { title: "Who’s answering that email?", description: "Send quote requests to estimating and delivery questions to customer service. Give the person replying a draft to check first." },
+    fit: { title: "Start with a busy shared inbox.", description: "Choose a mailbox where the same message gets forwarded two or three times.", bullets: [
+      "Define categories using real customer requests.",
+      "Check why a message was assigned to a team.",
+      "Keep a person in charge of customer replies.",
+    ] },
+  },
+  "/solutions/estimating-bids": {
+    hero: { title: "What did the last job like this cost?", description: "Build a first estimate from similar jobs. Your estimator checks the hours, materials and assumptions before putting a price on the work." },
+    fit: { title: "Bring a bid you’ve already won.", description: "We’ll check whether your past jobs contain enough detail to build a useful estimate.", bullets: [
+      "Compare the new scope with earlier work.",
+      "Check labor and material allowances.",
+      "Leave the final bid with your estimator.",
+    ] },
+  },
+  "/solutions/sensors-iot": {
+    hero: { title: "Which machine needs attention?", description: "Put equipment readings in one view. When a pump moves outside its normal range, the maintenance team knows where to look first." },
+    fit: { title: "Start with one machine and one reading.", description: "We’ll look at signals your equipment already provides before suggesting new sensors.", bullets: [
+      "Choose a reading your team acts on.",
+      "Set operating limits in the units you use.",
+      "Agree on who investigates an exception.",
+    ] },
+  },
+  "/solutions/social-media": {
+    hero: { title: "Who can post the job site photos?", description: "Connect your company accounts once. Give the right people access to draft and schedule posts using photos your team has cleared for use." },
+    fit: { title: "Turn a finished project into a customer update.", description: "Keep approved project photos in one folder and choose who can publish them.", bullets: [
+      "Draft a post for a coworker to review.",
+      "Schedule it for the right channel.",
+      "Follow up when a customer comments.",
+    ] },
+  },
+  "/solutions/talk-to-your-data": {
+    hero: { title: "Which jobs missed their ship date?", description: "Ask a question in plain English. Check the orders behind the answer before you call the customer or change the production schedule." },
+    fit: { title: "Start with last week’s production meeting.", description: "Take a question that usually sends someone back to a spreadsheet.", bullets: [
+      "Ask about a date range and a team.",
+      "Compare the answer with a report you trust.",
+      "Open the underlying records to check exceptions.",
+    ] },
+  },
+  "/solutions/talk-to-your-documents": {
+    hero: { title: "Where does the manual say that?", description: "Ask about a part, a service interval or a contract term. Follow the answer back to the document and check the original wording." },
+    fit: { title: "Try the question your lead tech hears every day.", description: "Use a manual your team already relies on and check what the assistant finds.", bullets: [
+      "Start with a known model and part number.",
+      "Compare the answer with the original page.",
+      "Follow the approved procedure for safety steps.",
+    ] },
+  },
+  "/services/custom-software": {
+    hero: { title: "When the spreadsheet becomes the job.", description: "Show us how your team prices work or tracks orders. We’ll build a web app around the decisions that make your process different." },
+    fit: { title: "Test the app against a real job.", description: "Keep your spreadsheet available while your team checks the new workflow.", bullets: [
+      "Map formulas and exceptions with the people who use them.",
+      "Decide which records to migrate.",
+      "Compare the results before switching over.",
+    ] },
+  },
+  "/services/implementation": {
+    hero: { title: "Give one team a working pilot.", description: "Pick a workflow and a date to review it. We’ll help move the records you need and train the people doing the work." },
+    fit: { title: "Decide what success looks like up front.", description: "For a quoting pilot, compare time to first draft and the corrections each quote needs.", bullets: [
+      "Choose a baseline from recent RFQs.",
+      "Run the pilot alongside your current process.",
+      "Review the results before expanding.",
+    ] },
+  },
+  "/services/integration": {
+    hero: { title: "Stop entering the same PO twice.", description: "Show us where an order gets retyped. We’ll check what both systems support and how to move the right fields between them." },
+    fit: { title: "Follow a single order across systems.", description: "Agree on which system owns each field before moving customer data.", bullets: [
+      "Check software versions and API access.",
+      "Map order numbers, line items and units.",
+      "Decide who handles failed transfers and changes.",
+    ] },
+  },
   "/industries/manufacturing": {
     hero: { title: "Where’s that work order?", description: "Track jobs from the first RFQ to final inspection. See which parts are missing and what’s holding up the next shift." },
     fit: { title: "For shops that have outgrown the job board.", description: "Start with one order that’s hard to track. Follow it through purchasing, production and inspection.", bullets: [
@@ -263,6 +391,6 @@ export function withUsCopy(spec: SolutionPageSpec): SolutionPageSpec {
       : spec.tabs,
     start: { ...spec.start, ...own.start },
     fit: { ...spec.fit, ...own.fit },
-    faq: own.faq,
+    faq: own.faq ?? spec.faq,
   };
 }

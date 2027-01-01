@@ -7,7 +7,7 @@ import { siteRoute } from "../architecture";
 import { PageFrame } from "../page-frame";
 import { FAQSection, FeatureShowcase, Hero, ProcessSteps } from "../sections";
 import { scene, StoryScene, type Story } from "../story-scene";
-import { problemCopy } from "./problem-copy";
+import { getProblemCopy } from "./problem-copy";
 import { problemSolution } from "./problems-hub";
 import { heroActions, pageName, PageSection, Statement, type PageProps } from "./shared";
 
@@ -111,7 +111,7 @@ function moments(lang: Locale): Record<ProblemPageId, Moments> {
 export function ProblemPage({ lang = "en", theme, id }: PageProps & { id: ProblemPageId }) {
   const t = translator(lang);
   const guide = problemGuides[lang][id];
-  const copy = problemCopy[lang][id];
+  const copy = getProblemCopy(lang, id);
   const { before, after, second } = moments(lang)[id];
   const link = (path: string) => ({ label: pageName(lang, path), href: siteRoute(lang, path) });
   return (

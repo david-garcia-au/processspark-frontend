@@ -205,6 +205,96 @@ export const seoPages = {
 /** Pages with their own US copy. Only these are offered to Google as /en-us;
  * every other US page names the English one as the original. */
 export const usSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
+  "/problems": [
+    "20 Workflow Automation Examples for SMBs",
+    "Explore 20 everyday delays in purchasing, production and field service. Find a manual step your team can automate and see how to measure the change."],
+  "/problems/retyping-paper": [
+    "Stop Retyping Packing Slips and PDFs",
+    "Extract PO numbers and quantities from scanned packing slips. Compare the results with the original before entering them into your receiving records."],
+  "/problems/spreadsheet-few-people": [
+    "Get Answers From Excel Without the Expert",
+    "Find out which work orders are late without waiting for the person who built the spreadsheet. Ask a question and check the rows behind the answer."],
+  "/problems/know-how-in-heads": [
+    "How to Capture Maintenance Know-How",
+    "Keep repair notes, photos and equipment manuals searchable so a new technician can find what worked on the last service call."],
+  "/problems/forms-not-filled": [
+    "Replace Paper Checklists on Service Calls",
+    "Replace paper checklists with phone-based inspections. See how to capture photos, flag missing details and keep a record for each service call."],
+  "/problems/invoice-mismatch": [
+    "How to Catch Vendor Invoice Discrepancies",
+    "Compare vendor bills with purchase orders and receipts. Catch duplicate invoices, incorrect unit prices and charges for items still on back order."],
+  "/problems/chasing-suppliers": [
+    "Track Vendor Insurance and Certificate Dates",
+    "Keep vendor certificates of insurance and qualifications current. Set renewal reminders and see which documents still need review before work starts."],
+  "/problems/slow-quotes": [
+    "How to Cut RFQ Response Time in a Job Shop",
+    "See where RFQs stall between the inbox and estimating. Separate repeat parts from custom work and give estimators a draft they can verify."],
+  "/problems/machine-stops": [
+    "How to Spot Early Signs of Machine Downtime",
+    "Use equipment readings to spot changes before a line stops. Start with one recurring fault and decide which readings need a maintenance review."],
+  "/platform": [
+    "Business Process Automation Platform for SMBs",
+    "Follow a customer PO from sales to shipping. Give buyers, production leads and quality teams one place to check the status of each order."],
+  "/solutions": [
+    "Workflow Automation Solutions for SMBs",
+    "Find software for the work slowing down your team, from estimating jobs and matching invoices to documenting defects and tracking training."],
+  "/industries": [
+    "Industry Software for Small Businesses",
+    "Explore workflows for US manufacturers, field service teams and accounting firms. See how each team handles orders, inspections and client paperwork."],
+  "/services": [
+    "Business Automation Services for SMBs",
+    "Get help choosing an AI use case, connecting business systems or rolling out a new workflow. Start with one process and a clear way to measure results."],
+  "/partners": [
+    "Software Partner Program for US Consultants",
+    "Help clients put your recommendations to work. Keep your consulting fees and earn software commissions through the ProcessSpark partner program."],
+  "/solutions/digitise-paperwork": [
+    "Digital Inspection Forms and Checklists",
+    "Replace paper checklists with mobile inspection forms. Capture photos and job details at the work site and review completed records back at the office."],
+  "/solutions/training-skills": [
+    "Employee Training and Skills Matrix Software",
+    "See who can run each operation, track certificate expiration dates and check operator qualifications before a work order starts."],
+  "/solutions/time-attendance": [
+    "Time Clock and Timesheet Approval Software",
+    "Let employees clock in from a browser. Review missing punches and breaks, approve weekly timesheets and export hours for payroll."],
+  "/solutions/purchasing": [
+    "Purchase Order Management Software for SMBs",
+    "Approve purchases, track partial deliveries and check vendor invoices against purchase orders and receiving records before payment."],
+  "/solutions/iso-9001": [
+    "ISO 9001 Audit Evidence Software",
+    "Find training records, inspection results and corrective actions by job. Show auditors who performed the work and how your team verified it."],
+  "/solutions/job-management": [
+    "Job Scheduling Software for Field Crews",
+    "Schedule technicians and subcontractors, spot time-off conflicts and give crews the site details and checklists they need for each job."],
+  "/solutions/contractor-portal": [
+    "Contractor Document Management Portal",
+    "Collect certificates of insurance, permits and orientation records before contractors arrive. Flag missing paperwork for your site team to review."],
+  "/solutions/email-automation": [
+    "AI Email Routing for Shared Inboxes",
+    "Sort incoming email by request type, route messages to the right team and review drafted replies before they go to customers."],
+  "/solutions/estimating-bids": [
+    "Job Estimating and Bid Software",
+    "Use completed jobs to draft estimates for custom work. Review labor hours, materials and scope before sending a bid to a customer."],
+  "/solutions/sensors-iot": [
+    "Industrial Equipment Monitoring Software",
+    "Track pressure, temperature and vibration across your equipment. See readings outside your operating limits and investigate the cause."],
+  "/solutions/social-media": [
+    "Social Media Scheduling for Small Teams",
+    "Schedule posts for LinkedIn, Instagram and YouTube. Give teammates access to publish company updates without sharing account passwords."],
+  "/solutions/talk-to-your-data": [
+    "AI Business Data Analysis for SMBs",
+    "Ask which jobs ran late or which orders are open. Check the records behind each answer using your existing access permissions."],
+  "/solutions/talk-to-your-documents": [
+    "AI Document Search for Operations Teams",
+    "Find answers in equipment manuals, contracts and procedures. Open the source document to verify details before acting on an AI response."],
+  "/services/custom-software": [
+    "Custom Business Software Development",
+    "Replace a hard-to-maintain spreadsheet with a web app built around your workflow. Agree on screens, rules and integrations before development."],
+  "/services/implementation": [
+    "Business Software Implementation Services",
+    "Pilot one workflow with one team. Plan data migration, train users and compare results before rolling ProcessSpark out to other departments."],
+  "/services/integration": [
+    "Business Systems Integration Services",
+    "Connect order entry, purchasing and accounting workflows. Check API access, file formats and permissions before committing to an integration."],
   "/industries/manufacturing": [
     "Manufacturing Workflow Software for SMBs",
     "Track work orders from quote to shipment. See what’s running, what’s on hold and which parts are missing on your shop floor."],
