@@ -10,7 +10,7 @@ export function industriesFaq(lang: Locale): Question[] {
   const t = translator(lang);
   return [
     { question: t("We’re not in any of these. Can you still help?", "No somos de ninguno de estos sectores. ¿Podéis ayudarnos?"), answer: t("Probably. If your day runs on email, spreadsheets and paper, the problems are much the same. Tell us about one and we’ll be straight with you.", "Seguramente. Si tu día depende del correo, las hojas de cálculo y el papel, los problemas se parecen mucho. Cuéntanos uno y te responderemos con sinceridad.") },
-    { question: t("Is this for SMBs?", "¿Es para pymes?"), answer: t("Yes, especially when work passes between several teams, because that’s where things get lost. If an off-the-shelf product would cost you less and do enough, we’ll say so.", "Sí, sobre todo cuando el trabajo pasa por varios equipos, porque ahí es donde se pierden las cosas. Si un producto estándar te cuesta menos y es suficiente, te lo diremos.") },
+    { question: t("Is this for SMEs?", "¿Es para pymes?"), answer: t("Yes, especially when work passes between several teams, because that’s where things get lost. If an off-the-shelf product would cost you less and do enough, we’ll say so.", "Sí, sobre todo cuando el trabajo pasa por varios equipos, porque ahí es donde se pierden las cosas. Si un producto estándar te cuesta menos y es suficiente, te lo diremos.") },
   ];
 }
 

@@ -1,7 +1,9 @@
+import { us } from "@/lib/i18n/us";
 import type { Locale } from "@/lib/i18n";
 import { pageSeo, seoPaths, type SeoPath } from "@/lib/seo-pages";
 
 /** Name of the section a page belongs to, for breadcrumbs and share cards. */
+const section = (lang: Locale, labels: [string, string]) => lang === "es" ? labels[1] : lang === "en-us" ? us(labels[0]) : labels[0];
 const sections: Record<string, [en: string, es: string]> = {
   "/platform": ["Platform", "Plataforma"],
   "/solutions": ["Solutions", "Soluciones"],
@@ -12,11 +14,11 @@ const sections: Record<string, [en: string, es: string]> = {
   "/resources/articles": ["Guides", "Guías"],
   "/demos": ["Demos", "Demos"],
   "/about": ["About", "Quiénes somos"],
-  "/partners": ["Partner program", "Programa de partners"],
+  "/partners": ["Partner programme", "Programa de partners"],
   "/privacy": ["Privacy", "Privacidad"],
 };
 
-export const sectionName = (lang: Locale, path: string) => sections["/" + path.split("/")[1]][lang === "es" ? 1 : 0];
+export const sectionName = (lang: Locale, path: string) => section(lang, sections["/" + path.split("/")[1]]);
 
 /** Home, section, sub-section and page, as links for the breadcrumb data. */
 export function breadcrumbTrail(lang: Locale, path: SeoPath) {
@@ -24,8 +26,8 @@ export function breadcrumbTrail(lang: Locale, path: SeoPath) {
   const parents = parts.slice(0, -1).map((_, i) => "/" + parts.slice(0, i + 1).join("/"));
   return [
     { name: lang === "es" ? "Inicio" : "Home", path: "/" },
-    ...parents.map((parent) => ({ name: sections[parent][lang === "es" ? 1 : 0], path: parent })),
-    { name: sections[path]?.[lang === "es" ? 1 : 0] ?? pageSeo(lang, path).title, path },
+    ...parents.map((parent) => ({ name: section(lang, sections[parent]), path: parent })),
+    { name: sections[path] ? section(lang, sections[path]) : pageSeo(lang, path).title, path },
   ];
 }
 

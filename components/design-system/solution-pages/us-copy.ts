@@ -13,6 +13,34 @@ export type UsCopy = {
 };
 
 export const usCopy: Record<string, UsCopy> = {
+  "/industries/manufacturing": {
+    hero: { title: "Where’s that work order?", description: "Track jobs from the first RFQ to final inspection. See which parts are missing and what’s holding up the next shift." },
+    fit: { title: "For shops that have outgrown the job board.", description: "Start with one order that’s hard to track. Follow it through purchasing, production and inspection.", bullets: [
+      "Keep drawings and work instructions with the job.",
+      "See which operators are qualified for each step.",
+      "Keep your ERP and start with one shop floor workflow.",
+    ] },
+    faq: [
+      { question: "Can we start with a single work center?", answer: "Yes. Choose one operation and try it with a real work order before adding another station." },
+      { question: "Does this replace our ERP?", answer: "You can keep your ERP. We’ll agree on where orders originate and which updates need to go back before setting up an integration." },
+      { question: "What happens when an inspection fails?", answer: "Put the affected unit on hold and record the defect so the team can review it before work continues." },
+      { question: "Can we check training before work starts?", answer: "Yes. Set the required skills for a routing step. Workstation mode can block an operator who lacks the required training." },
+    ],
+  },
+  "/solutions/quality-management": {
+    hero: { title: "Catch the defect. Keep it from coming back.", description: "Open a nonconformance report at receiving or on the shop floor. Hold affected parts and track corrective actions through verification." },
+    fit: { title: "When a customer asks what changed, show them.", description: "Pull up the NCR to see what failed, who took action and how the team checked the fix.", bullets: [
+      "Attach photos and identify the affected lot.",
+      "Assign corrective actions to the people doing the work.",
+      "Check the results before closing the report.",
+    ] },
+    faq: [
+      { question: "Can receiving open an NCR for a supplier defect?", answer: "Yes. Record the supplier, affected parts and inspection evidence. Document what needs to stay on hold while the issue is reviewed." },
+      { question: "Can one NCR have several owners?", answer: "One person can oversee the report while different team members own individual corrective actions." },
+      { question: "How do we verify a corrective action?", answer: "Check a later batch or repeat the inspection. Record the result so the reviewer can decide whether the fix worked." },
+      { question: "Does ProcessSpark certify our quality system?", answer: "No. It helps your team document nonconformances and follow up on corrective actions. Certification is a separate process." },
+    ],
+  },
   "/industries/equipment-maintenance": {
     hero: { title: "Send the tech with the whole story.",
       description: "Work order software for equipment service companies. Every job, checklist and past repair is on the tech’s phone before the truck pulls in." },

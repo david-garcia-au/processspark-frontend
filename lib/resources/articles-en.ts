@@ -142,7 +142,7 @@ export const englishArticles: ArticleCatalogue = {
     seoTitle:
       "7 manufacturing processes to automate without replacing your ERP",
     description:
-      "Prioritise seven shopfloor and office processes around an existing ERP: RFQs, invoices, production records, training, quality, inspections and operational reporting.",
+      "Prioritise seven shop floor and office processes around an existing ERP: RFQs, invoices, production records, training, quality, inspections and operational reporting.",
     category: "Manufacturing",
     intro:
       "Many manufacturers already have an ERP that handles orders, inventory and financial transactions. Yet the people doing the work still rely on paper travellers, shared spreadsheets, inboxes and manual checks between systems. A complete system replacement may not be the right first step. Start by looking for repeated handoffs where the existing information is reliable enough to support a better workflow.",

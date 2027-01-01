@@ -51,7 +51,7 @@ function PartnerForm({ lang }: { lang: Locale }) {
       ]}
       copy={{
         ...form,
-        eyebrow: t("PARTNER PROGRAM", "PROGRAMA DE PARTNERS"),
+        eyebrow: t("PARTNER PROGRAMME", "PROGRAMA DE PARTNERS"),
         category: { ...form.category, label: t("Which option suits you?", "¿Qué opción te encaja?") },
         process: {
           label: t("What kind of companies do you work with?", "¿Con qué tipo de empresas trabajas?"),
@@ -70,7 +70,7 @@ export function PartnersPage({ lang = "en", theme }: PageProps) {
       <Hero variant="wide" tone="dark"
         title={t("You fix the process. Then the spreadsheets come back.", "Tú arreglas el proceso. Y luego vuelve el Excel.")}
         description={t(
-          "A partner program for people who advise businesses, from lean and ISO 9001 consultants to accounting firms. Introduce a client, keep all your own fees and earn a commission on the software.",
+          "A partner programme for people who advise businesses, from lean and ISO 9001 consultants to accounting firms. Introduce a client, keep all your own fees and earn a commission on the software.",
           "Un programa de partners para quien asesora a empresas, desde consultores de lean o ISO 9001 hasta despachos contables. Presenta a un cliente, conserva todos tus honorarios y gana una comisión por el software.")}
         actions={[apply, { label: t("See how you earn", "Mira cómo ganas"), href: "#earn" }]}
         visual={<StoryScene large story={scene(

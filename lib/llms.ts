@@ -15,7 +15,7 @@ type Text = [en: string, es: string];
 const about: Text[] = [
   ["What it is: a business management platform, plus the people who set it up, connect it to existing systems and build custom software and AI automation around it.",
     "Qué es: una plataforma de gestión empresarial y el equipo que la implanta, la conecta con los sistemas que ya tiene el cliente y crea software a medida y automatizaciones con IA."],
-  ["Who it is for: small and mid-sized businesses (SMBs), above all manufacturers, equipment maintenance and service companies, and accounting firms.",
+  ["Who it is for: small and medium-sized enterprises (SMEs), above all manufacturers, equipment maintenance and service companies, and accounting firms.",
     "Para quién es: pymes, sobre todo fabricantes, empresas de mantenimiento y servicio técnico, y asesorías y despachos contables."],
   ["Where: the team works from Australia and Spain. The website has versions for Australia and international readers, the United States, and Spain.",
     "Dónde: el equipo trabaja desde Australia y España. La web tiene versiones para España, Estados Unidos y Australia y el resto del mundo."],

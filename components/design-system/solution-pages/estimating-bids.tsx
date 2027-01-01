@@ -25,7 +25,7 @@ function PastJobs({ lang }: VisualProps) {
   const jobs = [
     { size: 2.4, price: 3900, note: t("March, painted", "Marzo, pintado") },
     { size: 3.0, price: 4650, note: t("July, painted", "Julio, pintado") },
-    { size: 3.6, price: 5480, note: t("October, galvanized", "Octubre, galvanizado") },
+    { size: 3.6, price: 5480, note: t("October, galvanised", "Octubre, galvanizado") },
   ];
   const x = (size: number) => `${((size - 2.1) / 1.8) * 100}%`;
   return (
@@ -43,7 +43,7 @@ function PastJobs({ lang }: VisualProps) {
         <div className="cp-assume">
           <p><strong>{t("What the draft assumes", "Lo que da por hecho el borrador")}</strong></p>
           <ul>
-            <li>{t("Painted, not galvanized. The drawing doesn’t say.", "Pintado, no galvanizado. El plano no lo indica.")}</li>
+            <li>{t("Painted, not galvanised. The drawing doesn’t say.", "Pintado, no galvanizado. El plano no lo indica.")}</li>
             <li>{t("Steel at July’s price. It has gone up since.", "Acero a precio de julio. Desde entonces ha subido.")}</li>
           </ul>
           <p className="sv-owner"><Portrait name="sarah" />{t("Sarah calls the customer about the finish.", "Sarah llama al cliente para confirmar el acabado.")}</p>
@@ -88,7 +88,7 @@ export function estimatingBids(lang: Locale): SolutionPageSpec {
           illustration: scene(
             [t("Drawing", "Plano"), "CF-3200", "document"],
             [t("Draft estimate", "Presupuesto en borrador"), [t("Steel", "Acero"), m(lang, 1840), "info"], [t("Workshop, 29 h", "Taller, 29 h"), m(lang, 2610), "info"], [t("Finish", "Acabado"), t("Assumed", "Supuesto"), "attention"]],
-            [t("One thing to ask", "Una pregunta pendiente"), t("Painted or galvanized?", "¿Pintado o galvanizado?"), "attention"],
+            [t("One thing to ask", "Una pregunta pendiente"), t("Painted or galvanised?", "¿Pintado o galvanizado?"), "attention"],
             "sarah", t("*Finish to be confirmed*. Otherwise as per *the last one*.", "*Acabado por confirmar*. El resto, como *el anterior*.")),
         },
         {

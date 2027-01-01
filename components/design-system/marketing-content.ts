@@ -169,10 +169,10 @@ function sharedContent(lang: Lang) {
               : "Traditional workflows follow defined rules. AI can interpret emails and documents, classify enquiries or prepare drafts. The two approaches can work together while keeping important decisions under human review.",
           },
           {
-            question: es ? "¿Está ProcessSpark pensado para pymes?" : "Is ProcessSpark for small and mid-sized businesses (SMBs)?",
+            question: es ? "¿Está ProcessSpark pensado para pymes?" : "Is ProcessSpark for small and medium-sized enterprises (SMEs)?",
             answer: es
               ? "Sí. Está pensado para pymes que quieren automatizar tareas sin cambiar todos sus procesos a la vez. Puedes empezar por uno y ampliar cuando lo necesites."
-              : "Yes. It’s designed for SMBs that want to automate work without changing every process at once. Start with one and add more when you need them.",
+              : "Yes. It’s designed for SMEs that want to automate work without changing every process at once. Start with one and add more when you need them.",
           },
           ...c.faq,
           {

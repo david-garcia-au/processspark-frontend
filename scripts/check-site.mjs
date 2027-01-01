@@ -104,6 +104,26 @@ for (const [path, versions] of pairs) for (const [code, target] of versions) {
   if (code !== "x-default" && ![...(pairs.get(target)?.values() ?? [])].includes(path)) problems.push(`${path} and ${target} do not point at each other`);
 }
 
+// Check rendered pages (including regional versions not in the sitemap).
+// Keep code, identifiers and locale-independent URL slugs out of the checks.
+const englishTerms = {
+  en: /\b(?:SMBs?|partner program|galvanized)\b/gi,
+  "en-us": /\b(?:SMEs?|programme|galvanised|expiry|new starters?|on holiday|pass mark|delivery dockets?|recognise|enquir(?:y|ies)|sit it and sign off the practical)\b/gi,
+};
+for (const path of visited) {
+  const locale = path.split("/")[1];
+  if (locale !== "en" && locale !== "en-us") continue;
+  const { html, status } = await load(path);
+  if (status !== 200 || !html) continue;
+  const clean = html.replace(/<script(?![^>]*application\/ld\+json)[^>]*>.*?<\/script>|<style[^>]*>.*?<\/style>/gis, " ");
+  const copy = [
+    clean.replace(/<[^>]+>/g, " "),
+    ...all(clean, /(?:content|alt|aria-label|placeholder)="([^"]*)"/g),
+  ].join(" ").replace(/https?:\/\/[^\s"]+/g, "").replace(/\s+/g, " ");
+  const found = new Set(copy.match(englishTerms[locale]) ?? []);
+  if (found.size) problems.push(`${path}: check ${locale} wording: ${[...found].join(", ")}`);
+}
+
 // US pages: only those with their own copy compete in search, and none may
 // keep wording Americans do not use.
 const foreign = /A\$|\bGST\b|\bVAT\b|SWMS|\b\w*(?:igit|rgan|ptim|ecogn|riorit|tandard|ustom)is(?:e|ed|es|ing|ation)\b|\b(?:labour|colour|favour|catalogue|centre|metre|licence|cheque|enquir\w+|payslips?|judgement|harbour|cancelled|labelled|spanner|tyres?|lorry|fortnight|whilst|mum|tenders?|aluminium)\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/gi;

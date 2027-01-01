@@ -91,7 +91,7 @@ export const resourceEntries: Entry[] = [
 ];
 /** For people who bring customers, not for customers. */
 export const partnerEntries: Entry[] = [
-  { id: "partners", icon: "users-round", name: ["Partner program", "Programa de partners"], path: "/partners",
+  { id: "partners", icon: "users-round", name: ["Partner programme", "Programa de partners"], path: "/partners",
     description: ["For people who advise businesses. Keep your fees and earn on the software.", "Para quien asesora a empresas. Conserva tus honorarios y gana con el software."] },
 ];
 

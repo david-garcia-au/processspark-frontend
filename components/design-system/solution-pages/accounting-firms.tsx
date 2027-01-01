@@ -51,7 +51,7 @@ export function accountingFirms(lang: Locale): SolutionPageSpec {
     },
     exhibit: TwelveClients,
     statement: {
-      title: t("Your clients pay for your judgment.", "Tus clientes pagan por tu criterio."),
+      title: t("Your clients pay for your judgement.", "Tus clientes pagan por tu criterio."),
       accent: t("Stop spending it on file names.", "No lo gastes en nombres de archivo."),
     },
     tabs: {
@@ -118,7 +118,7 @@ export function accountingFirms(lang: Locale): SolutionPageSpec {
       ],
     },
     faq: [
-      { question: t("What can an accounting firm automate first?", "¿Qué puede automatizar primero una asesoría?"), answer: t("Collecting documents. It happens every month, it needs no accounting judgment and everything else waits for it.", "La recogida de documentos. Ocurre cada mes, no necesita criterio contable y todo lo demás depende de ella.") },
+      { question: t("What can an accounting firm automate first?", "¿Qué puede automatizar primero una asesoría?"), answer: t("Collecting documents. It happens every month, it needs no accounting judgement and everything else waits for it.", "La recogida de documentos. Ocurre cada mes, no necesita criterio contable y todo lo demás depende de ella.") },
       { question: t("Does it replace our accounting software?", "¿Sustituye a nuestro programa contable?"), answer: t("No. It prepares and checks what goes into it.", "No. Prepara y revisa lo que entra en él.") },
       { question: t("How accurate is invoice reading?", "¿Qué precisión tiene la lectura de facturas?"), answer: t("It depends on the document. Clean PDFs read well, crumpled photos less so. Every value is shown beside the original so your team can check it.", "Depende del documento. Los PDF limpios se leen bien y las fotos arrugadas, peor. Cada dato aparece junto al original para revisarlo.") },
       { question: t("Where are our clients’ documents kept?", "¿Dónde se guardan los documentos de nuestros clientes?"), answer: t("We agree the location, who has access and how long they are kept before the pilot starts.", "Acordamos la ubicación, quién tiene acceso y cuánto tiempo se guardan antes de empezar el piloto.") },

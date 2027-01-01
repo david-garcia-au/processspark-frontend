@@ -46,7 +46,7 @@ export function solutionsFaq(lang: Locale): Question[] {
 export function SolutionsHub({ lang = "en", theme }: PageProps) {
   const t = translator(lang);
   const { industries } = homepageContent(lang);
-  const text = (pair: [string, string]) => pair[lang === "es" ? 1 : 0];
+  const text = (pair: [string, string]) => t(...pair);
   const groups = solutionGroups.slice(0, 5).map((group) => ({
     title: text(group.heading),
     rows: group.entries.map((entry) => ({ say: text(sayings[entry.id]), name: text(entry.name), path: entry.path!, note: tailoredSolutions.has(entry.id) ? t("Built for your company", "Hecho para tu empresa") : undefined })),
@@ -56,7 +56,7 @@ export function SolutionsHub({ lang = "en", theme }: PageProps) {
       <Hero variant="wide" tone="dark"
         title={t("Which of these did you hear this week?", "¿Cuál de estas has oído esta semana?")}
         description={t(
-          "Business operations software for SMBs: practical solutions for sales, finance, production, people and data. You only need one to begin.",
+          "Business operations software for SMEs: practical solutions for sales, finance, production, people and data. You only need one to begin.",
           "Software de gestión empresarial para pymes: soluciones prácticas para ventas, finanzas, producción, personas y datos. Para empezar basta con una.")}
         actions={heroActions(lang, { label: t("Find your sentence", "Encuentra tu frase"), href: "#all" })}
         visual={<StoryScene large story={scene(

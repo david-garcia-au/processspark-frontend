@@ -55,7 +55,7 @@ export function aiConsulting(lang: Locale): SolutionPageSpec {
     hero: {
       title: t("Find out where AI helps before you pay for it.", "Descubre dónde ayuda la IA antes de pagarla."),
       description: t(
-        "AI consulting for SMBs, from people who have worked in manufacturing, process engineering and IT. If AI isn’t the right tool, we’ll tell you.",
+        "AI consulting for SMEs, from people who have worked in manufacturing, process engineering and IT. If AI isn’t the right tool, we’ll tell you.",
         "Consultoría de IA para pymes, con experiencia en fabricación, ingeniería de procesos y tecnología. Si la IA no es la herramienta adecuada, te lo diremos."),
       visual: Hero,
     },

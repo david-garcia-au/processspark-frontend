@@ -7,6 +7,24 @@ const months = "January|February|March|April|May|June|July|August|September|Octo
 
 /** Exact wording first: longer phrases before the words inside them. */
 const phrases: [RegExp, string][] = [
+  [/small and medium-sized enterprises \(SMEs\)/g, "small and mid-sized businesses (SMBs)"],
+  [/\bSME(s?)\b/g, "SMB$1"],
+  [/Partner Programme/g, "Partner Program"],
+  [/\bnew starters\b/gi, "new hires"],
+  [/\bnew starter\b/gi, "new hire"],
+  [/\bon holiday\b/g, "on vacation"],
+  [/\bdelivery dockets\b/gi, "delivery receipts"],
+  [/sit it and sign off the practical/g, "take it and sign off on the hands-on assessment"],
+  [/pass mark/g, "passing score"],
+  [/\bfill in(?= (?:a |the )?(?:paper |web )?forms?\b| on a |and nobody|[.?])/gi, "fill out"],
+  [/\bform(s?) to fill in\b/g, "form$1 to fill out"],
+  [/\bpay run\b/g, "payroll run"],
+  [/\bTicket raised\b/g, "Ticket opened"],
+  [/\bjob (is )?raised\b/g, "job $1created"],
+  [/\bRaise (a |the )/g, "Create $1"],
+  [/\braise (a report|a defect)/g, "log $1"],
+  [/order is ready to raise/g, "order is ready to issue"],
+  [/\bcold stores\b/g, "cold storage facilities"],
   [/A\$/g, "$"],
   [/ \(ex GST\)/g, ""], [/\bex GST\b/g, "before tax"], [/\bplus GST\b/g, "plus sales tax"], [/\bGST\b/g, "Sales tax"],
   [new RegExp(`\\b(\\d{1,2}) or (\\d{1,2}) (${months})\\b`, "g"), "$3 $1 or $2"],
@@ -18,6 +36,8 @@ const phrases: [RegExp, string][] = [
 ];
 
 const words: Record<string, string> = {
+  galvanised: "galvanized", expiry: "expiration",
+  bespoke: "custom", adviser: "advisor", advisers: "advisors", fitted: "installed",
   labour: "labor", colour: "color", colours: "colors", coloured: "colored", favour: "favor", favourite: "favorite", behaviour: "behavior", neighbour: "neighbor", honour: "honor", harbour: "harbor",
   centre: "center", centres: "centers", metre: "meter", metres: "meters", fibre: "fiber",
   catalogue: "catalog", catalogues: "catalogs", programme: "program", programmes: "programs", judgement: "judgment", grey: "gray", mould: "mold",

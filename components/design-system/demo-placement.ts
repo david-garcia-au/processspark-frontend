@@ -1,3 +1,4 @@
+import { us } from "@/lib/i18n/us";
 import { demoEntries } from "@/lib/demo-gallery";
 import type { Locale } from "@/lib/i18n";
 
@@ -21,7 +22,7 @@ export const demoLabels = {
 } as const;
 
 export type DemoId = keyof typeof demoLabels;
-export const demoLabel = (lang: Locale, id: DemoId) => demoLabels[id][lang === "es" ? 1 : 0];
+export const demoLabel = (lang: Locale, id: DemoId) => lang === "en-us" ? us(demoLabels[id][0]) : demoLabels[id][lang === "es" ? 1 : 0];
 
 export const demoPlacements = {
   homepage: ["quotes", "invoices", "crm-workstation-traceability"],

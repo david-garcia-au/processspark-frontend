@@ -11,11 +11,11 @@ export const en = {
   seo: {
     title: "AI Business Process Automation Platform | ProcessSpark",
     description:
-      "Business process automation for SMBs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
+      "Business process automation for SMEs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     tagline: "Protect your margins. Don’t let opportunities slip away.",
-    socialTitle: "AI automation for SMBs. Protect your margins.",
+    socialTitle: "AI automation for SMEs. Protect your margins.",
     socialDescription:
-      "Business process automation for SMBs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
+      "Business process automation for SMEs. AI drafts quotes, checks supplier invoices and replaces paper forms. Your team approves.",
     keywords: [
       "digital transformation",
       "business transformation",
@@ -34,15 +34,15 @@ export const en = {
       "quote and RFQ automation",
       "sensor monitoring and alerts",
       "document digitisation",
-      "digital transformation for SMBs",
-      "AI and process automation for SMBs",
+      "digital transformation for SMEs",
+      "AI and process automation for SMEs",
       "business process automation",
     ],
     socialImage: {
-      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for SMBs.",
+      alt: "Protect your margins. Don’t let opportunities slip away. AI and process automation for SMEs.",
       line1: "Protect your margins.",
       line2: "Don’t let opportunities slip away.",
-      sub: "AI and process automation for SMBs.",
+      sub: "AI and process automation for SMEs.",
       tagline: "MANUFACTURING. MAINTENANCE. ACCOUNTING.",
     },
     jsonLd: {
@@ -88,7 +88,7 @@ export const en = {
     },
   },
   hero: {
-    title: "AI and business process automation for SMBs.",
+    title: "AI and business process automation for SMEs.",
     kicker: "Protect your margins. Don't let opportunities slip away.",
     subtitle: "Still losing time to manual work and disconnected systems?",
     description:
@@ -444,7 +444,7 @@ export const en = {
       useCases: "Practical applications",
       approach: "How we work",
       about: "About",
-      partners: "Partner program",
+      partners: "Partner programme",
       demo: "Demo",
       privacy: "Privacy Policy",
     },
@@ -770,11 +770,11 @@ export const en = {
   },
   problemsPage: {
     seo: {
-      title: "Business process automation examples for SMBs",
+      title: "Business process automation examples for SMEs",
       description: "Explore 20 practical business process automation examples, from manual data entry and quotations to supplier invoices and equipment monitoring.",
     },
     heading: "What business problems can you automate?",
-    summary: "Explore 20 practical automation opportunities for SMBs. Start with the problem your team experiences, see what could change, and find the relevant solution for your industry.",
+    summary: "Explore 20 practical automation opportunities for SMEs. Start with the problem your team experiences, see what could change, and find the relevant solution for your industry.",
     filterLabel: "Show problems for",
     filterAll: "All industries",
     liveAll: "Showing all {count} problems",
@@ -875,7 +875,7 @@ export const en = {
   resourcesPage: {
     title: "Downloads",
     description:
-      "Five short PDF guides on spotting problems and choosing where to start: shopfloor visibility, know-how, paperwork and data entry, handoffs, and traceability.",
+      "Five short PDF guides on spotting problems and choosing where to start: shop floor visibility, know-how, paperwork and data entry, handoffs, and traceability.",
     intro:
       "Five short guides to spotting problems and choosing where to start.",
     overviewLabel: "GUIDE OVERVIEW",
@@ -884,16 +884,16 @@ export const en = {
     closeOverview: "Close overview",
     guides: [
       {
-        title: "Shopfloor visibility",
+        title: "Shop floor visibility",
         description:
           "Find out how delayed updates and scattered shift records make it harder to spot problems in time.",
-        overviewTitle: "The shopfloor rear-view problem",
+        overviewTitle: "The shop floor rear-view problem",
         overview:
           "Paper shift logs, delayed spreadsheets and updates spread across different systems can leave supervisors piecing together what happened after work has moved on. That makes it harder to spot recurring stoppages, understand open issues and know who needs to act next. This guide explores how teams can capture useful updates during the work, connect them to the relevant line, job or shift, and make status and exceptions easier to see. It also suggests practical measures for understanding how quickly information is noticed and acted on.",
         file: "processspark-brief-shopfloor-visibility.pdf",
       },
       {
-        title: "Shopfloor know-how",
+        title: "Shop floor know-how",
         description:
           "Make useful procedures and experienced staff’s knowledge easier for the team to find.",
         overviewTitle: "When know-how lives with one person",
