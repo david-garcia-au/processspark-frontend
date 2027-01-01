@@ -356,8 +356,29 @@ export type SeoPath = keyof typeof seoPages;
 export const seoPaths = Object.keys(seoPages) as SeoPath[];
 export const isSeoPath = (path: string): path is SeoPath => path in seoPages;
 
+/** Brazilian commercial SEO overrides; keep translated page and paid landing copy independent. */
+const brSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
+  "/industries/equipment-maintenance": ["Software de gestão de manutenção de equipamentos", "Planeje manutenção preventiva, organize ordens de serviço e consulte inspeções, manuais e históricos de falhas com sua equipe técnica."],
+  "/solutions/digitise-paperwork": ["Formulários e checklists digitais", "Crie formulários e checklists digitais para inspeções e ordens de serviço. Registre fotos, medições e pendências no local do trabalho."],
+  "/solutions/invoice-bookkeeping": ["Conferência automática de notas fiscais", "Compare itens, preços e quantidades com pedidos de compra e recebimentos. Identifique duplicidades e divergências antes de aprovar o pagamento."],
+  "/solutions/job-management": ["Sistema de ordem de serviço e gestão de equipes", "Distribua ordens de serviço, reúna instruções e acompanhe horas, materiais e pendências em um só lugar."],
+  "/solutions/production-tracking": ["Controle de produção e rastreabilidade industrial", "Acompanhe ordens e operações no chão de fábrica, registre materiais e unidades e identifique desvios de produção e qualidade."],
+  "/solutions/purchasing": ["Sistema de compras e aprovações", "Organize solicitações e pedidos de compra, aprove aquisições e compare preços e quantidades com os documentos dos fornecedores."],
+  "/solutions/quality-management": ["Software de gestão de não conformidades", "Registre relatórios de não conformidade, investigue causas e acompanhe ações corretivas, responsáveis, prazos e evidências de eficácia."],
+  "/solutions/quotes-rfqs": ["Sistema de orçamentos comerciais com IA", "Transforme solicitações de cotação em orçamentos com IA. Consulte tabelas de preços e descontos, revise os itens e aprove antes de enviar."],
+  "/solutions/supplier-portal": ["Gestão e homologação de fornecedores", "Centralize o cadastro, a homologação e a avaliação de fornecedores. Controle documentos, certificados, vencimentos e pendências em um só lugar."],
+  "/solutions/time-attendance": ["Controle de ponto e horas para PMEs", "Controle entradas, saídas, horas trabalhadas e registros por projeto. Acompanhe pendências, aprove horas e consulte o histórico da equipe."],
+  "/platform": ["Plataforma de gestão empresarial com IA", "Conecte vendas, compras, produção, qualidade e pessoas. Automatize tarefas repetitivas e mantenha os registros em uma única plataforma."],
+  "/solutions/iso-9001": ["Software para gestão da qualidade ISO 9001", "Reúna registros de treinamentos, fornecedores, documentos e ações corretivas para apoiar seu sistema de gestão da qualidade e auditorias."],
+};
+
 export function pageSeo(lang: Locale, path: SeoPath) {
   if (lang === "pt-br") {
+    const override = brSeo[path];
+    if (override) {
+      const [title, description] = override;
+      return { title, description };
+    }
     const { title, description } = commercial[path];
     return { title, description };
   }
