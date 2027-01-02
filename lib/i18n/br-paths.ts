@@ -1,6 +1,6 @@
 // Only routes with original Brazilian copy are eligible for links and indexing.
 export const brPaths = [
-  "/", "/platform", "/solutions", "/industries", "/about",
+  "/", "/platform", "/pricing", "/solutions", "/industries", "/about",
   "/industries/manufacturing", "/industries/equipment-maintenance",
   "/solutions/quotes-rfqs", "/solutions/quality-management", "/solutions/training-skills",
   "/solutions/supplier-portal", "/solutions/production-tracking", "/solutions/purchasing",

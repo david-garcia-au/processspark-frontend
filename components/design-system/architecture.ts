@@ -143,6 +143,7 @@ export function architectureMenus(lang: Locale, path: string): Menu[] {
       column(["Plan and start", "Planificar y empezar"], serviceEntries.slice(0, 2)),
       column(["Connect and build", "Conectar y crear"], serviceEntries.slice(2)),
     ]),
+    menu("pricing", ["Pricing", "Precios"], "/pricing", under("/pricing"), []),
     menu("resources", ["Resources", "Recursos"], "/resources", under("/resources", "/demos", "/partners"), [
       column(["Learn and explore", "Aprende y explora"], resourceEntries),
       column(["Work with us", "Trabaja con nosotros"], partnerEntries),

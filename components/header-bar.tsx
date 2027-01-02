@@ -187,6 +187,9 @@ export function HeaderBar({
     closeTimer.current = window.setTimeout(() => setOpenMenu(null), 200);
   };
 
+  // Pricing comes last, after the fixed About link.
+  const mainMenus = menus.filter((menu) => menu.id !== "pricing");
+  const lastMenus = menus.filter((menu) => menu.id === "pricing");
   const aboutHref = localePath(lang, "/about");
   const here = path ?? pagePath(page);
   const aboutCurrent = page === "about" ? ("page" as const) : undefined;
@@ -284,7 +287,7 @@ export function HeaderBar({
           className="desktop-nav"
           ref={navRef}
         >
-          {menus.map((menu) => {
+          {mainMenus.map((menu) => {
             const isOpen = openMenu === menu.id;
             const panelId = `menu-${menu.id}`;
             if (!menu.columns.length) {
@@ -373,6 +376,9 @@ export function HeaderBar({
           <SiteLink href={aboutHref} aria-current={aboutCurrent}>
             {copy.links.about}
           </SiteLink>
+          {lastMenus.map((menu) => (
+            <SiteLink key={menu.id} href={menu.href} aria-current={menu.current ? "page" : undefined}>{menu.label}</SiteLink>
+          ))}
         </nav>
         <LanguageMenu lang={lang} label={switcherCopy.label} path={here} />
         <Button asChild className="nav-cta">
@@ -397,7 +403,7 @@ export function HeaderBar({
           aria-label={copy.mobileNavLabel}
           inert={!open}
         >
-          {menus.map((menu) => {
+          {mainMenus.map((menu) => {
             const isExpanded = !!expanded[menu.id];
             if (!menu.columns.length) {
               return (
@@ -526,6 +532,12 @@ export function HeaderBar({
             {copy.links.about}
             <ArrowUpRight size={16} />
           </SiteLink>
+          {lastMenus.map((menu) => (
+            <SiteLink key={menu.id} href={menu.href} aria-current={menu.current ? "page" : undefined} onClick={() => setOpen(false)}>
+              {menu.label}
+              <ArrowUpRight size={16} />
+            </SiteLink>
+          ))}
           <SiteLink href={contactHref} onClick={() => setOpen(false)}>
             {copy.demo}
             <ArrowUpRight size={16} />

@@ -1,5 +1,5 @@
 const brazil: Record<string,string> = {
-  Platform: "Plataforma", Solutions: "Soluções", Services: "Serviços", Industries: "Setores",
+  Platform: "Plataforma", Pricing: "Preços", Solutions: "Soluções", Services: "Serviços", Industries: "Setores",
   "Problems we solve": "Problemas que resolvemos", Resources: "Recursos", Guides: "Guias",
   Demos: "Demonstrações", About: "Sobre nós", "Partner programme": "Programa de parceiros", Privacy: "Privacidade",
 };
@@ -12,6 +12,7 @@ import { pageSeo, seoPaths, type SeoPath } from "@/lib/seo-pages";
 const section = (lang: Locale, labels: [string, string]) => lang === "pt-br" ? brazil[labels[0]] : isSpanish(lang) ? labels[1] : lang === "en-us" ? us(labels[0]) : labels[0];
 const sections: Record<string, [en: string, es: string]> = {
   "/platform": ["Platform", "Plataforma"],
+  "/pricing": ["Pricing", "Precios"],
   "/solutions": ["Solutions", "Soluciones"],
   "/services": ["Services", "Servicios"],
   "/industries": ["Industries", "Sectores"],

@@ -57,6 +57,18 @@ export const commercial: Record<BrPath, Copy> = {
     "question": "Preciso substituir meu ERP?",
     "answer": "Primeiro identificamos quais dados devem permanecer no ERP. A troca de informações depende das interfaces disponíveis e do escopo de integração."
   },
+  "/pricing": {
+    "label": "Preços",
+    "title": "Preços da plataforma",
+    "heading": "Comece pequeno. Cresça sem limites.",
+    "description": "Conheça os preços aproximados da ProcessSpark por módulo e por usuário e peça um orçamento para a sua empresa.",
+    "message": "Quanto custa para a minha empresa?",
+    "rows": [["Usuários incluídos", "3"], ["Módulos", "À sua escolha"]],
+    "stages": ["Módulos", "Usuários", "Orçamento"],
+    steps: ["Escolha os módulos de que precisa.", "Acrescente usuários conforme a equipe cresce.", "Receba um orçamento por escrito."],
+    "question": "O preço inclui implantação?",
+    "answer": "Não. A implantação, os impostos e o consumo adicional de IA são orçados à parte."
+  },
   "/solutions": {
     "label": "Soluções",
     "title": "Soluções de automação para empresas",

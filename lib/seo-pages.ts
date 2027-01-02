@@ -114,6 +114,9 @@ export const seoPages = {
     ["Software para asesorías y despachos", "Software para asesorías y despachos contables. Recoge la documentación de tus clientes sin perseguirlos y revisa las facturas antes de contabilizarlas."]),
 
   // Main pages
+  "/pricing": e(
+    ["Software Pricing for SMEs", "Approximate ProcessSpark pricing by module and user. Subscriptions include three operational users. Ask for a personalised quote."],
+    ["Precios del software para pymes", "Precios orientativos de ProcessSpark por módulo y usuario. La suscripción incluye tres usuarios operativos. Pide tu presupuesto."]),
   "/platform": e(
     ["Business Management Software Platform", "One business management platform for SMEs: CRM, quotes, purchasing, production, quality, training, time and projects. Use only what you need."],
     ["Plataforma de gestión para pymes", "Una plataforma de gestión para pymes: CRM, ofertas, compras, producción, calidad, formación, control horario y proyectos. Usa solo lo que necesitas."]),
@@ -368,6 +371,7 @@ const brSeo: Partial<Record<keyof typeof seoPages, Seo>> = {
   "/solutions/quotes-rfqs": ["Sistema de orçamentos comerciais com IA", "Transforme solicitações de cotação em orçamentos com IA. Consulte tabelas de preços e descontos, revise os itens e aprove antes de enviar."],
   "/solutions/supplier-portal": ["Gestão e homologação de fornecedores", "Centralize o cadastro, a homologação e a avaliação de fornecedores. Controle documentos, certificados, vencimentos e pendências em um só lugar."],
   "/solutions/time-attendance": ["Controle de ponto e horas para PMEs", "Controle entradas, saídas, horas trabalhadas e registros por projeto. Acompanhe pendências, aprove horas e consulte o histórico da equipe."],
+  "/pricing": ["Preços do software para PMEs", "Preços aproximados da ProcessSpark por módulo e usuário. A assinatura inclui três usuários operacionais. Peça um orçamento."],
   "/platform": ["Plataforma de gestão empresarial com IA", "Conecte vendas, compras, produção, qualidade e pessoas. Automatize tarefas repetitivas e mantenha os registros em uma única plataforma."],
   "/solutions/iso-9001": ["Software para gestão da qualidade ISO 9001", "Reúna registros de treinamentos, fornecedores, documentos e ações corretivas para apoiar seu sistema de gestão da qualidade e auditorias."],
 };

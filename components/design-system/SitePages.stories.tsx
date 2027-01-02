@@ -6,6 +6,7 @@ import { DemosPage } from "./site-pages/demos-page";
 import { IndustriesHub } from "./site-pages/industries-hub";
 import { PartnersPage } from "./site-pages/partners";
 import { PlatformPage } from "./site-pages/platform";
+import { PricingPage } from "./site-pages/pricing";
 import { PrivacyPage } from "./site-pages/privacy";
 import { ProblemsHub } from "./site-pages/problems-hub";
 import { ArticlesPage, DownloadsPage, ResourcesHub } from "./site-pages/resources";
@@ -25,6 +26,8 @@ const story = (Page: ComponentType<PageProps>, lang: "en" | "es"): Story => ({ r
 
 export const PlatformEnglish = story(PlatformPage, "en");
 export const PlatformSpanish = story(PlatformPage, "es");
+export const PricingEnglish = story(PricingPage, "en");
+export const PricingSpanish = story(PricingPage, "es");
 export const SolutionsEnglish = story(SolutionsHub, "en");
 export const SolutionsSpanish = story(SolutionsHub, "es");
 export const ServicesEnglish = story(ServicesHub, "en");

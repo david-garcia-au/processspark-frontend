@@ -6,6 +6,7 @@ import { localePath, type Locale } from "@/lib/i18n/config";
 export type PageId =
   | "home"
   | "platform"
+  | "pricing"
   | "services"
   | "about"
   | "partners"

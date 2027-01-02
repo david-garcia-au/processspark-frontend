@@ -36,6 +36,7 @@ export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
     link(["Platform", "Plataforma"], "/platform"),
     link(["Solutions", "Soluciones"], "/solutions"),
     link(["Services", "Servicios"], "/services"),
+    link(["Pricing", "Precios"], "/pricing"),
   ];
   const resources = resourceEntries.map((entry) => link(entry.name, entry.path!));
   return (
@@ -43,7 +44,7 @@ export function SiteFooter({ lang = "en", page = "home", path }: ChromeProps) {
       lang={lang}
       copy={dict.footer}
       navigation={lang === "pt-br" ? {
-        explore: [brLink("/platform"), brLink("/solutions"), brLink("/services")],
+        explore: [brLink("/platform"), brLink("/solutions"), brLink("/services"), brLink("/pricing")],
         resources: [brLink("/resources/articles"), brLink("/demos"), brLink("/resources/downloads"), brLink("/resources/cybersecurity")],
       } : { explore, resources }}
       switcherCopy={dict.languageSwitcher}
