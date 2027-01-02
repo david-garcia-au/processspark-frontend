@@ -88,8 +88,26 @@ export function PartnersPage({ lang = "en", theme }: PageProps) {
       </PageSection>
       <EditorialList id="options" tone="tint" layout="columns" columns={2} title={t("Stay involved, or just introduce us.", "Sigue implicado o solo preséntanos.")}
         items={[
-          { title: t("Consultant partner", "Partner consultor"), description: t("You keep working with the client. You help choose where to start and support them as the work changes. You get a free workspace, and a higher commission for longer.", "Sigues trabajando con el cliente. Ayudas a elegir por dónde empezar y le acompañas en el cambio. Tienes un espacio de trabajo gratuito y una comisión más alta, durante más tiempo.") },
-          { title: t("Refer & Earn", "Recomienda y gana"), description: t("You know a company that needs this. You make the introduction and we do the rest. If they subscribe, you earn a commission.", "Conoces una empresa que lo necesita. Tú nos presentas y nosotros hacemos el resto. Si se suscribe, ganas una comisión.") },
+          { title: t("Consultant partner", "Partner consultor"),
+            description: t("Grow your consulting business by helping your customers improve operations, automate processes and adopt AI. Get a free workspace and higher commissions for longer.", "Haz crecer tu consultoría ayudando a tus clientes a mejorar sus operaciones, automatizar procesos y adoptar la IA. Consigue un espacio de trabajo gratuito y comisiones más altas durante más tiempo."),
+            bullets: [
+              t("Run a consultancy, ideally with 10+ active business customers.", "Diriges una consultoría, idealmente con más de 10 clientes empresariales activos."),
+              t("Have expertise in at least one of the business areas ProcessSpark supports.", "Tienes experiencia en al menos una de las áreas de negocio que cubre ProcessSpark."),
+              t("Have established relationships with relevant decision-makers.", "Tienes relaciones consolidadas con quienes toman las decisiones."),
+              t("Can identify improvement opportunities and implement solutions.", "Sabes detectar oportunidades de mejora y poner en marcha soluciones."),
+              t("Can identify existing customers who could benefit from ProcessSpark today.", "Puedes identificar clientes actuales que hoy podrían beneficiarse de ProcessSpark."),
+            ],
+            link: { label: t("Become a consultant partner", "Hazte partner consultor"), href: "#apply" }, linkAsButton: "primary" },
+          { title: t("Refer & Earn", "Recomienda y gana"),
+            description: t("Know a company that could benefit from ProcessSpark? Make the introduction and we’ll do the rest. If they subscribe, you earn a commission.", "¿Conoces una empresa a la que ProcessSpark le vendría bien? Preséntanos y nosotros hacemos el resto. Si se suscribe, ganas una comisión."),
+            bullets: [
+              t("Have a professional network of business contacts.", "Tienes una red profesional de contactos empresariales."),
+              t("Can identify companies that could benefit from automation and AI.", "Sabes identificar empresas que podrían beneficiarse de la automatización y la IA."),
+              t("Prefer to make introductions without managing implementations.", "Prefieres hacer presentaciones sin gestionar implantaciones."),
+              t("Want to earn additional income without ongoing customer responsibilities.", "Quieres ganar ingresos extra sin responsabilidades continuas con el cliente."),
+              t("Prefer flexibility without minimum sales commitments.", "Prefieres flexibilidad, sin compromisos mínimos de venta."),
+            ],
+            link: { label: t("Join Refer & Earn", "Únete a Recomienda y gana"), href: "#apply" }, linkAsButton: "secondary" },
         ]} />
       <EditorialList id="roles" layout="columns" columns={3} title={t("You know the client. We build the software.", "Tú conoces al cliente. Nosotros hacemos el software.")}
         items={[

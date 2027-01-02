@@ -1576,6 +1576,9 @@
 .psds-editorial-list .psds-text-link svg { flex: 0 0 auto; }
 .psds-editorial-list[data-layout="rows"] .psds-text-link { justify-self: end; }
 .psds-editorial-body > .psds-checks:first-child { margin-top: 0; }
+/* margin-top:auto lines the buttons up across cards of different heights. */
+.psds .psds-editorial-item > .psds-card-button { align-self: flex-start; margin-top: auto; }
+.psds-editorial-item:has(> .psds-card-button) > .psds-editorial-body { margin-bottom: 16px; }
 .psds-editorial-nav-link {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

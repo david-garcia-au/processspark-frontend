@@ -27,6 +27,8 @@ export type CardItem = {
   description?: string;
   bullets?: string[];
   link?: Action;
+  /** EditorialList only: show the link as a button at the bottom of the card. */
+  linkAsButton?: "primary" | "secondary";
   image?: ImageAsset;
   icon?: ReactNode;
   illustration?: IllustrationScene;
@@ -451,7 +453,9 @@ export function EditorialList({
                   {item.description && <p>{item.description}</p>}
                   {!!item.bullets?.length && <ul className="psds-checks">{item.bullets.map(b => <li key={b}><Check size={18} aria-hidden="true" /><span>{b}</span></li>)}</ul>}
                 </div>}
-                {item.link && <a className="psds-text-link" href={item.link.href}>{item.link.label}<ArrowRight size={16} aria-hidden="true" /></a>}
+                {item.link && (item.linkAsButton
+                  ? <a className="psds-button psds-card-button" data-secondary={item.linkAsButton === "secondary"} href={item.link.href}>{item.link.label}{item.linkAsButton === "primary" && <ArrowUpRight size={17} aria-hidden="true" />}</a>
+                  : <a className="psds-text-link" href={item.link.href}>{item.link.label}<ArrowRight size={16} aria-hidden="true" /></a>)}
               </>
             )}
           </li>
